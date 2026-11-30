@@ -19,8 +19,14 @@
   var PAD = 56;             // 左右留白
   var CW = W - PAD * 2;     // 正文可用宽
   var MAX_H = 7200;         // 单张上限（750×7200 ≈ 5.4M 像素，iOS 安全）
-  var FS = 25;              // 正文字号
-  var LH = 50;              // 正文行高
+
+  /* 2026-11-30 主人反馈：手机上看长图，一行 25 字太密、看着费劲，改成约 20 字。
+     ⚠️ 只动字号/行距/间距，W、PAD、配色一律不动 —— PC / 手机导出的格式仍统一。
+     CW = 750 - 56*2 = 638；638 / 31 ≈ 20.6，中文正文约 20 字一行。
+     下面所有块级元素（标题/表格/代码/页脚）字号和留白同步放大约 1.24 倍，
+     免得正文变大、其它部分还停在原来的小号。 */
+  var FS = 31;              // 正文字号（约 20 字/行）
+  var LH = 62;              // 正文行高（约 2 倍字号）
 
   var SERIF = '"Iowan Old Style","Palatino Linotype",Palatino,Georgia,' +
               '"Songti SC","Noto Serif SC","SimSun",serif';
@@ -99,6 +105,9 @@
   /* 按可用宽度折行。逐字符量宽（中文按字、英文也逐字，长英文单词可能被拆，
      但本站正文以中文为主，这样最稳，不会出现整行溢出）。连续同一样式合并
      成一段，避免每个字都发一次 fillText。 */
+  /* 行首禁则标点：这些字不能落在行首。 */
+  var NO_START = '，。？！；：、）》」』】〉·…%,.!?:;)';
+
   function layout(runs, maxW) {
     var lines = [[]];
     var width = 0;
@@ -110,8 +119,24 @@
         if (ch === '\n') { lines.push([]); width = 0; continue; }
         var cw = ctx.measureText(ch).width;
         if (width + cw > maxW && width > 0 && lines[lines.length - 1].length) {
-          lines.push([]);
-          width = 0;
+          /* 2026-11-30 主人：不用严格 20 字，但标点别放第一格。
+             折行时就预判：下一个字是禁则标点，就把上一行最后一个字一起
+             带到新行，让「字+标点」作伴。⚠️ 不能事后把字挪走——那样新行
+             会多一个字、两头对齐时直接顶出边界；带字过来后重新量宽即可。 */
+          var prevLine = lines[lines.length - 1];
+          if (NO_START.indexOf(ch) >= 0 && prevLine.length) {
+            var lastSeg = prevLine[prevLine.length - 1];
+            var lastCh = lastSeg.text.slice(-1);
+            if (lastSeg.text.length === 1) prevLine.pop();
+            else lastSeg.text = lastSeg.text.slice(0, -1);
+            lines.push([{ text: lastCh, r: lastSeg.r }]);
+            ctx.font = runFont(lastSeg.r);
+            width = ctx.measureText(lastCh).width;
+            ctx.font = runFont(r);   /* 同一 run 后面的字还得按自己的字体量 */
+          } else {
+            lines.push([]);
+            width = 0;
+          }
         }
         var line = lines[lines.length - 1];
         var last = line[line.length - 1];
@@ -120,27 +145,6 @@
         width += cw;
       }
     });
-
-    /* 中文标点避头：问号/句号/逗号之类落到行首会孤零零挂一行（比如标题
-       「…是什么意思？」只剩一个「？」在第二行）。把上一行最后一个字一起
-       挪下来，让「思？」作伴。上一行只剩一个字时不挪，免得反而空出一行。 */
-    var NO_START = '，。？！；：、）》」』】〉·…%,.!?:;)';
-    for (var li = 1; li < lines.length; li++) {
-      var firstSeg = lines[li][0];
-      if (!firstSeg) continue;
-      /* ⚠️ 连续同样式文字会被上面合并成一整个 segment，所以要看首字符，
-         不能直接判断 segment 长度是不是 1。 */
-      if (NO_START.indexOf(firstSeg.text.charAt(0)) < 0) continue;
-      var prev = lines[li - 1];
-      var prevLen = 0;
-      for (var pi = 0; pi < prev.length; pi++) prevLen += prev[pi].text.length;
-      if (prevLen < 2) continue;
-      var lastSeg = prev[prev.length - 1];
-      var lastCh = lastSeg.text.slice(-1);
-      if (lastSeg.text.length === 1) prev.pop();
-      else lastSeg.text = lastSeg.text.slice(0, -1);
-      lines[li].unshift({ text: lastCh, r: lastSeg.r });
-    }
     return lines;
   }
 
@@ -163,25 +167,49 @@
     var lh = o.lh || LH;
     var baseX = o.x || PAD;
 
-    lines.forEach(function (line) {
+    var availW = o.maxW || CW;
+    lines.forEach(function (line, li) {
       need(lh);
       var cx = baseX;
       var top = y + Math.max(0, (lh - size) / 2);
+
+      /* 两端对齐要按「字」而不是按「片段」加间距，所以先把片段拆回单字。
+         连续同样式文字会被 layout() 合并成一整段，直接在段尾补空白只会
+         把段与段之间拉出大缝，看起来像断句。 */
+      var chars = [];
       line.forEach(function (seg) {
-        ctx.font = runFont(seg.r);
-        var text = seg.text;
-        if (seg.r.s.code) {
-          var cw = ctx.measureText(text).width;
+        for (var ci = 0; ci < seg.text.length; ci++) {
+          chars.push({ ch: seg.text.charAt(ci), r: seg.r });
+        }
+      });
+      var usedW = 0;
+      chars.forEach(function (c) {
+        ctx.font = runFont(c.r);
+        c.w = ctx.measureText(c.ch).width;
+        usedW += c.w;
+      });
+
+      /* 2026-11-30 主人要求正文两端对齐：除最后一行外，把剩下的宽度匀到
+         字间距里。⚠️ 只对正文/列表/引用开（调用处传 justify:true），
+         标题、副标题和页脚保持左对齐 —— 那些被拉开会很难看。 */
+      var gap = 0;
+      if (o.justify && li < lines.length - 1 && chars.length > 1 &&
+          usedW < availW - 1) {
+        gap = (availW - usedW) / (chars.length - 1);
+      }
+      chars.forEach(function (c) {
+        ctx.font = runFont(c.r);
+        if (c.r.s.code) {
           ctx.fillStyle = C.codeBg;
-          ctx.fillRect(cx - 2, top - 2, cw + 4, size + 6);
+          ctx.fillRect(cx - 2, top - 2, c.w + 4, size + 6);
           ctx.fillStyle = C.accent;
-        } else if (seg.r.s.link) {
+        } else if (c.r.s.link) {
           ctx.fillStyle = C.accent;
         } else {
-          ctx.fillStyle = seg.r.s.color || C.text;
+          ctx.fillStyle = c.r.s.color || C.text;
         }
-        ctx.fillText(text, cx, top);
-        cx += ctx.measureText(text).width;
+        ctx.fillText(c.ch, cx, top);
+        cx += c.w + gap;
       });
       y += lh;
     });
@@ -195,12 +223,13 @@
       if (items[i].tagName !== 'LI') continue;
       var marker = ordered ? (n++) + '.' : '•';
       var before = y;
-      drawRich(items[i], { x: PAD + 34, maxW: CW - 34, size: FS, lh: LH });
+      drawRich(items[i], { x: PAD + 42, maxW: CW - 42, size: FS, lh: LH,
+                           justify: true });
       /* 列表符号画在这一项第一行的位置；中途翻页就画在上一页，没关系 */
       ctx.font = font(500, FS, SANS);
       ctx.fillStyle = C.accent;
       ctx.fillText(marker, PAD, before + Math.max(0, (LH - FS) / 2));
-      space(6);
+      space(8);
     }
   }
 
@@ -218,7 +247,7 @@
     if (!rows.length) return;
     var cols = Math.max.apply(null, rows.map(function (r) { return r.length; }));
     var colW = CW / cols;
-    var rowH = 52;
+    var rowH = 64;
     var top = y;
 
     need(rows.length * rowH + 10);
@@ -235,14 +264,14 @@
         ctx.fillRect(PAD, ry, CW, rowH);
       }
       row.forEach(function (cell, ci) {
-        ctx.font = font(cell.head ? 700 : 500, 19, SERIF);
+        ctx.font = font(cell.head ? 700 : 500, 24, SERIF);
         ctx.fillStyle = cell.head ? C.text : C.text2;
         var txt = cell.text;
-        while (ctx.measureText(txt).width > colW - 16 && txt.length > 1) {
+        while (ctx.measureText(txt).width > colW - 20 && txt.length > 1) {
           txt = txt.slice(0, -1);
         }
         if (txt !== cell.text) txt = txt.slice(0, -1) + '…';
-        ctx.fillText(txt, PAD + ci * colW + 10, ry + (rowH - 19) / 2);
+        ctx.fillText(txt, PAD + ci * colW + 12, ry + (rowH - 24) / 2);
       });
       y += rowH;
       if (ri > 0) {
@@ -251,13 +280,13 @@
         ctx.moveTo(PAD, y); ctx.lineTo(PAD + CW, y); ctx.stroke();
       }
     });
-    space(14);
+    space(18);
   }
 
   function drawCode(el) {
     var text = el.textContent.replace(/\n$/, '');
     var lines = text.split('\n');
-    var size = 18, lh = 30, pad = 16;
+    var size = 22, lh = 37, pad = 20;
     var h = lines.length * lh + pad * 2;
     need(h);
     var top = y;
@@ -271,7 +300,7 @@
       ctx.fillText(ln, PAD + pad, top + pad + i * lh);
     });
     y += h;
-    space(18);
+    space(22);
   }
 
   function drawImage(el) {
@@ -292,10 +321,10 @@
         /* 图片跨域把 canvas 弄脏也别让整张图失败，留个占位就行 */
       }
     } else {
-      ctx.font = font(500, 18, SANS);
+      ctx.font = font(500, 22, SANS);
       ctx.fillStyle = C.text3;
       ctx.textAlign = 'center';
-      ctx.fillText('（图片见原文）', PAD + maxW / 2, y + h / 2 - 9);
+      ctx.fillText('（图片见原文）', PAD + maxW / 2, y + h / 2 - 11);
       ctx.textAlign = 'left';
     }
     y += h + 28;
@@ -307,35 +336,38 @@
       var n = kids[i];
       if (n.nodeType === 3) {
         var t = n.nodeValue.trim();
-        if (t) { drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: t }] }); }
+        if (t) {
+          drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: t }] },
+                   { justify: true });
+        }
         continue;
       }
       if (n.nodeType !== 1) continue;
       var tag = n.tagName;
       if (tag === 'P') {
-        drawRich(n);
-        space(16);
+        drawRich(n, { justify: true });
+        space(20);
       } else if (tag === 'H1' || tag === 'H2' || tag === 'H3' || tag === 'H4') {
-        var sizes = { H1: 38, H2: 32, H3: 28, H4: 25 };
+        var sizes = { H1: 47, H2: 40, H3: 35, H4: 31 };
         var s = sizes[tag];
         drawRich(n, { size: s, lh: Math.round(s * 1.6), weight: 600 });
-        space(12);
+        space(15);
       } else if (tag === 'BLOCKQUOTE') {
         ctx.fillStyle = C.soft;
         var qh = 0;
         /* 先量高度：借一个离屏 canvas 太麻烦，直接缩进画，背景后置填充 */
         var qStart = y;
         ctx.font = font(500, FS, SERIF);
-        drawRich(n, { x: PAD + 22, maxW: CW - 30, color: C.text2 });
+        drawRich(n, { x: PAD + 27, maxW: CW - 36, color: C.text2, justify: true });
         qh = y - qStart;
         if (qh > 0) {
           ctx.fillStyle = C.accent;
-          ctx.fillRect(PAD, qStart, 3, Math.min(qh, MAX_H - qStart));
+          ctx.fillRect(PAD, qStart, 4, Math.min(qh, MAX_H - qStart));
         }
-        space(18);
+        space(22);
       } else if (tag === 'UL' || tag === 'OL') {
         drawList(n, tag === 'OL');
-        space(14);
+        space(18);
       } else if (tag === 'TABLE') {
         drawTable(n);
       } else if (tag === 'PRE') {
@@ -343,10 +375,10 @@
       } else if (tag === 'IMG') {
         drawImage(n);
       } else if (tag === 'HR') {
-        need(34);
+        need(42);
         ctx.fillStyle = C.border;
-        ctx.fillRect(PAD, y + 16, CW, 2);
-        y += 34;
+        ctx.fillRect(PAD, y + 20, CW, 2);
+        y += 42;
       } else if (tag === 'DIV' || tag === 'SECTION' || tag === 'SPAN') {
         drawBlocks(n);
       }
@@ -408,23 +440,23 @@
 
       var title = String(opt.title || '');
       drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: title }] },
-               { size: 40, lh: 58, weight: 600 });
+               { size: 50, lh: 72, weight: 600 });
       var sub = String(opt.subtitle || '');
       if (sub) {
         drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: sub }] },
-                 { size: 19, lh: 32, weight: 400, color: C.text2, family: SANS });
+                 { size: 24, lh: 40, weight: 400, color: C.text2, family: SANS });
       }
-      need(28);
+      need(34);
       ctx.fillStyle = C.accent;
-      ctx.fillRect(PAD, y, 64, 3);
-      y += 28;
+      ctx.fillRect(PAD, y, 80, 4);
+      y += 34;
 
       drawBlocks(root);
 
       var footer = String(opt.footer || 'Ever Eternity · 慢慢写，慢慢活');
-      space(26);
+      space(32);
       drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: footer }] },
-               { size: 17, lh: 28, weight: 400, color: C.text3, family: SANS });
+               { size: 21, lh: 35, weight: 400, color: C.text3, family: SANS });
       pageH.push(Math.min(y + PAD, MAX_H));
 
       /* 裁掉每张末尾的空白 */
