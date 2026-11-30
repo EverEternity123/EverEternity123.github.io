@@ -736,6 +736,40 @@
     if (box) box.hidden = false;
   }
 
+  /* ---------- 保存长图 ---------- */
+  /* 2026-11-30 主人要求：文章末尾「分享本文」旁边加「保存长图」。
+     真正的绘制在 longimage.js（独立模块、零依赖），这里只绑按钮和提示。
+     ⚠️ 必须在 bodyEl.innerHTML = MD.render(...) 之后调用 —— 长图读的是渲染好的 DOM。 */
+  function initLongImage(post) {
+    var btn = $('#btn-longimg');
+    if (!btn || !post) return;
+    btn.addEventListener('click', function () {
+      if (!window.LongImage) { toast('长图功能没加载出来', true); return; }
+      var label = $('span', btn);
+      var old = label ? label.textContent : '';
+      btn.disabled = true;
+      if (label) label.textContent = '生成中…';
+      toast('正在生成长图，文章越长越慢…');
+      /* 让提示和按钮文字先画出来，再开始同步绘制 */
+      setTimeout(function () {
+        LongImage.make({
+          title: post.title || '',
+          subtitle: fmtDate(post.date, 'long') + ' · ' + authorOf(post),
+          body: $('#post-body'),
+          footer: 'Ever Eternity · 慢慢写，慢慢活'
+        }).then(function (canvases) {
+          LongImage.show(canvases, post.title || '文章');
+          toast('长图已生成');
+        }).catch(function (err) {
+          toast('长图生成失败：' + (err && err.message ? err.message : '未知错误'), true);
+        }).then(function () {
+          btn.disabled = false;
+          if (label) label.textContent = old;
+        });
+      }, 30);
+    });
+  }
+
   /* ---------- 首页 ---------- */
   function initIndex() {
     var listEl = $('#post-list');
@@ -1052,6 +1086,9 @@
     initShare(post);
 
     bodyEl.innerHTML = MD.render(post.content);
+
+    // 「保存长图」：读的就是上面渲染好的正文 DOM，所以必须放在这里
+    initLongImage(post);
 
     // 上一篇 / 下一篇。只在公开的文章之间走，免得把隐藏的标题漏出去
     var navEl = $('#post-nav');

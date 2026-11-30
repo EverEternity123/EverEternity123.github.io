@@ -835,6 +835,14 @@ a.chip:hover { color: var(--accent); border-color: var(--accent-line); transform
   line-height: 2;
   color: var(--text);
   word-wrap: break-word;
+  /* 2026-11-30 主人说正文笔画太细。
+     ① 中文衬线体（宋体 / 思源宋体）常规字重本来就偏细，500 让浏览器挑更
+        饱满的字重，没有 Medium 的设备会合成一点粗 —— 正好是「稍微加粗」；
+     ② body 上那条 -webkit-font-smoothing: antialiased 在苹果设备会把笔画
+        压得更细，这里只对正文还原成 auto，别的地方不动。
+     ⚠️ 不换字体家族 —— 这套衬线栈是站里的书卷气，只是补厚笔画。 */
+  font-weight: 500;
+  -webkit-font-smoothing: auto;
 }
 
 .post-body p { margin: 0 0 1.45em; }
@@ -1012,6 +1020,66 @@ a.chip:hover { color: var(--accent); border-color: var(--accent-line); transform
   color: var(--bg-elev);
   background: var(--accent);
   border-color: transparent;
+}
+
+/* ---------- 保存长图：结果浮层 ----------
+   ⚠️ 这里跟随主题没问题；主人要统一的是「导出的那张图」（longimage.js 里
+      配色写死），不是弹窗本身。手机上长按图片就能存。 */
+.li-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: rgba(20, 19, 18, .72);
+}
+.li-panel {
+  width: 100%;
+  max-width: 560px;
+  padding: 18px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .3);
+}
+.li-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.li-head strong { font-size: 15px; }
+.li-acts { display: flex; gap: 8px; }
+.li-btn {
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-2);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.li-btn:hover { color: var(--accent); border-color: var(--accent-line); }
+.li-hint { margin: 10px 0 14px; font-size: 12.5px; color: var(--text-3); line-height: 1.6; }
+.li-imgs { display: flex; flex-direction: column; gap: 16px; }
+.li-item img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.li-dl {
+  display: block;
+  margin-top: 6px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--accent);
 }
 
 .post-nav {
