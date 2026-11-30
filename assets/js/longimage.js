@@ -459,8 +459,9 @@
       '      <button class="li-btn" type="button" data-act="close">关闭</button>' +
       '    </div>' +
       '  </div>' +
-      '  <p class="li-hint">手机上长按图片存到相册，电脑上右键另存为；' +
-      '     文章太长会分成几张，请逐张保存。</p>' +
+      '  <p class="li-hint">手机上长按图片存相册；长按没反应的话，用下面的' +
+      '     「新窗口打开」再长按。电脑上右键另存为。文章太长会分成几张，请逐张保存。</p>' +
+      '  <div class="li-msg" hidden></div>' +
       '  <div class="li-imgs"></div>' +
       '</div>';
     document.body.appendChild(overlay);
@@ -491,15 +492,25 @@
           var item = document.createElement('div');
           item.className = 'li-item';
           var img = document.createElement('img');
-          img.src = url;
+          /* ⚠️ 2026-11-30 主人实测：手机长按 blob: 图片只弹「开始保存」然后
+             没下文；系统分享也没反应。改成 data: URL —— 它在手机浏览器眼里
+             就是一张普通图片，长按菜单正常。下载链接仍用 blob:（省内存）。 */
+          img.src = cv.toDataURL('image/png');
           img.alt = '长图第 ' + (i + 1) + ' 张';
           var a = document.createElement('a');
           a.className = 'li-dl';
           a.href = url;
           a.download = safeName(title) + '-长图-' + (i + 1) + '.png';
           a.textContent = '下载第 ' + (i + 1) + ' 张';
+          var open = document.createElement('a');
+          open.className = 'li-dl li-open';
+          open.href = img.src;
+          open.target = '_blank';
+          open.rel = 'noopener';
+          open.textContent = '新窗口打开第 ' + (i + 1) + ' 张';
           item.appendChild(img);
           item.appendChild(a);
+          item.appendChild(open);
           box.appendChild(item);
           resolve();
         }, 'image/png');
@@ -516,7 +527,16 @@
       if (!navigator.canShare({ files: files })) return;
       shareBtn.hidden = false;
       shareBtn.addEventListener('click', function () {
-        navigator.share({ files: files, title: title }).catch(function () {});
+        navigator.share({ files: files, title: title }).catch(function (e) {
+          /* 别静默吞 —— 点了没反应比报错更让人以为功能坏了。给一句人话，
+             并把「新窗口打开」这条兜底路指出来。 */
+          var msg = overlay.querySelector('.li-msg');
+          if (!msg) return;
+          msg.textContent = '系统分享没成功（' +
+            (e && e.name ? e.name : '浏览器不支持') + '），请长按图片，' +
+            '或点「新窗口打开」后再存。';
+          msg.hidden = false;
+        });
       });
     });
   }
