@@ -739,7 +739,19 @@
   /* ---------- 保存长图 ---------- */
   /* 2026-11-30 主人要求：文章末尾「分享本文」旁边加「保存长图」。
      真正的绘制在 longimage.js（独立模块、零依赖），这里只绑按钮和提示。
-     ⚠️ 必须在 bodyEl.innerHTML = MD.render(...) 之后调用 —— 长图读的是渲染好的 DOM。 */
+     ⚠️ 必须在 bodyEl.innerHTML = MD.render(...) 之后调用 —— 长图读的是渲染好的 DOM。
+
+     ⚠️⚠️ 页脚落款必须读**当前的站点信息**（site.js 把 data/site.json 放进
+     SITE.data），不能写死。主人 2026-11-30 改了 hero.title，指出长图末尾
+     那行还是旧的 —— 写死的版本就是这么来的。长图是**点按钮那一刻**现场画的，
+     所以这里读到的值就是最新的：改完站点信息、点「同步最新」，再导出的图
+     立刻跟上。site.json 没读到时退回 HTML 里的兜底文案，别让页脚空着。 */
+  function longImageFooter() {
+    var site = (window.SITE && window.SITE.data) || {};
+    var hero = String((site.hero && site.hero.title) || '').trim();
+    return SITE_NAME + ' · ' + (hero || '慢慢写，慢慢活');
+  }
+
   function initLongImage(post) {
     var btn = $('#btn-longimg');
     if (!btn || !post) return;
@@ -756,7 +768,7 @@
           title: post.title || '',
           subtitle: fmtDate(post.date, 'long') + ' · ' + authorOf(post),
           body: $('#post-body'),
-          footer: 'Ever Eternity · 慢慢写，慢慢活'
+          footer: longImageFooter()
         }).then(function (canvases) {
           LongImage.show(canvases, post.title || '文章');
           toast('长图已生成');

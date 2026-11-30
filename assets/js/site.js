@@ -99,6 +99,12 @@
   function apply(site) {
     if (!site || typeof site !== 'object') return;
 
+    /* 2026-11-30：留一份读到的站点信息给别的功能用。
+       长图的页脚落款要跟着 hero.title 走 —— 主人改了「站点信息」，
+       新生成的长图末尾就要变，不能写死在代码里。
+       ⚠️ apply 被调用时 SITE 对象已经定义好了（app.js 里 SITE.load().then(SITE.apply)）。 */
+    global.SITE.data = site;
+
     var $ = function (s) { return document.querySelector(s); };
 
     var hero = site.hero || {};
