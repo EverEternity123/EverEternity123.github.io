@@ -34,7 +34,35 @@
               '"Microsoft YaHei",sans-serif';
   var MONO  = '"SF Mono",Consolas,"Cascadia Code",Menlo,monospace';
 
-  var C = {};               // 配色，make() 时从 CSS 变量读
+  /* 两套色板都写死在代码里 —— 2026-12-02 主人要在浮层里切白天/黑夜。
+     ⚠️ 仍然不读 CSS 变量、不看页面主题：主题只由浮层按钮决定，
+     同一模式下 PC 和手机导出的图必须一模一样（老约束不变）。 */
+  var THEMES = {
+    light: {
+      bg:     '#faf7f2',
+      elev:   '#ffffff',
+      soft:   '#f3ede3',
+      codeBg: '#f6f2ea',
+      text:   '#2b2723',
+      text2:  '#5f574e',
+      text3:  '#8f8579',
+      border: '#e9e1d5',
+      accent: '#b45309'
+    },
+    dark: {
+      bg:     '#1d1b19',
+      elev:   '#26231f',
+      soft:   '#2e2a25',
+      codeBg: '#292622',
+      text:   '#f2ede4',
+      text2:  '#ccc3b6',
+      text3:  '#9a9083',
+      border: '#4a443c',
+      accent: '#e8a75c'
+    }
+  };
+
+  var C = THEMES.light;     // 当前色板，make() 时按 opts.theme 选
   var pages = [], pageH = [], cv = null, ctx = null, y = 0;
   var imgMap = {};
   var opt = null;
@@ -391,21 +419,11 @@
     var root = opt.body;
     if (!root) return Promise.reject(new Error('没有正文'));
 
-    /* ⚠️ 配色写死，不读 CSS 变量：主人 2026-11-30 要求 PC / 手机导出的长图
-       格式统一。主题是浏览偏好，不该影响分享出去的图 —— 电脑上是暗色、
-       手机上是亮色就出两张不一样的长图，这不行。统一用纸质亮色，手机上看
-       最清楚。宽高 / 字号 / 行距本来就写死，这里把最后一块变量也钉住。 */
-    C = {
-      bg:     '#faf7f2',
-      elev:   '#ffffff',
-      soft:   '#f3ede3',
-      codeBg: '#f6f2ea',
-      text:   '#2b2723',
-      text2:  '#5f574e',
-      text3:  '#8f8579',
-      border: '#e9e1d5',
-      accent: '#b45309'
-    };
+    /* ⚠️ 配色只从上面两套**写死的色板**里选，不读 CSS 变量、不看页面主题：
+       主人 2026-11-30 要 PC / 手机导出统一，2026-12-02 又要能切白天/黑夜。
+       两条并存的办法是「主题由浮层按钮显式传进来」——同一主题下两台设备
+       出来的图还是一模一样，页面本身是亮是暗都不影响。 */
+    C = THEMES[String(opt.theme) === 'dark' ? 'dark' : 'light'];
 
     var imgs = root.querySelectorAll('img');
     imgMap = {};
@@ -453,7 +471,9 @@
 
       drawBlocks(root);
 
-      var footer = String(opt.footer || 'Ever Eternity · 慢慢写，慢慢活');
+      /* 不写死落款：由 app.js longImageFooter() 按当前站点信息传进来。
+         没传就不画这一行，也绝不在模块里塞旧文案（2026-12-02 主人要求）。 */
+      var footer = String(opt.footer || '');
       space(32);
       drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: footer }] },
                { size: 21, lh: 35, weight: 400, color: C.text3, family: SANS });
@@ -475,10 +495,12 @@
     return String(s || '文章').replace(/[\\/:*?"<>|\r\n]/g, '_').slice(0, 60);
   }
 
-  function show(canvases, title, onClose) {
+  function show(canvases, title, onClose, makeOpts) {
     var old = document.getElementById('li-overlay');
     if (old && old.parentNode) old.parentNode.removeChild(old);
 
+    var theme = (makeOpts && String(makeOpts.theme) === 'dark') ? 'dark' : 'light';
+    var urls = [], blobs = [];
     var overlay = document.createElement('div');
     overlay.className = 'li-overlay';
     overlay.id = 'li-overlay';
@@ -487,6 +509,7 @@
       '  <div class="li-head">' +
       '    <strong>长图已生成 · <span class="li-count"></span></strong>' +
       '    <div class="li-acts">' +
+      '      <button class="li-btn" type="button" data-act="theme"></button>' +
       '      <button class="li-btn" type="button" data-act="share" hidden>系统分享</button>' +
       '      <button class="li-btn" type="button" data-act="close">关闭</button>' +
       '    </div>' +
@@ -498,9 +521,10 @@
       '</div>';
     document.body.appendChild(overlay);
 
-    var urls = [], blobs = [];
     var box = overlay.querySelector('.li-imgs');
-    overlay.querySelector('.li-count').textContent = '共 ' + canvases.length + ' 张';
+    var themeBtn = overlay.querySelector('[data-act="theme"]');
+    var shareBtn = overlay.querySelector('[data-act="share"]');
+    var msg = overlay.querySelector('.li-msg');
 
     function close() {
       urls.forEach(function (u) { URL.revokeObjectURL(u); });
@@ -514,63 +538,110 @@
     overlay.querySelector('[data-act="close"]').addEventListener('click', close);
     document.addEventListener('keydown', onKey);
 
-    var jobs = canvases.map(function (cv, i) {
-      return new Promise(function (resolve) {
-        cv.toBlob(function (blob) {
-          if (!blob) return resolve();
-          blobs.push(blob);
-          var url = URL.createObjectURL(blob);
-          urls.push(url);
-          var item = document.createElement('div');
-          item.className = 'li-item';
-          var img = document.createElement('img');
-          /* ⚠️ 2026-11-30 主人实测：手机长按 blob: 图片只弹「开始保存」然后
-             没下文；系统分享也没反应。改成 data: URL —— 它在手机浏览器眼里
-             就是一张普通图片，长按菜单正常。下载链接仍用 blob:（省内存）。 */
-          img.src = cv.toDataURL('image/png');
-          img.alt = '长图第 ' + (i + 1) + ' 张';
-          var a = document.createElement('a');
-          a.className = 'li-dl';
-          a.href = url;
-          a.download = safeName(title) + '-长图-' + (i + 1) + '.png';
-          a.textContent = '下载第 ' + (i + 1) + ' 张';
-          var open = document.createElement('a');
-          open.className = 'li-dl li-open';
-          open.href = img.src;
-          open.target = '_blank';
-          open.rel = 'noopener';
-          open.textContent = '新窗口打开第 ' + (i + 1) + ' 张';
-          item.appendChild(img);
-          item.appendChild(a);
-          item.appendChild(open);
-          box.appendChild(item);
-          resolve();
-        }, 'image/png');
+    function syncThemeBtn() {
+      themeBtn.textContent = theme === 'light' ? '夜间模式' : '白天模式';
+      themeBtn.setAttribute('aria-label',
+        theme === 'light' ? '切换成夜间模式的长图' : '切换成白天模式的长图');
+    }
+
+    /* 重画前先收走上一批：blob URL 不 revoke，连着切几次会堆内存。
+       share 按钮用 onclick 赋值而不是 addEventListener —— 重画时不会重复绑。 */
+    function clear() {
+      urls.forEach(function (u) { URL.revokeObjectURL(u); });
+      urls = [];
+      blobs = [];
+      box.innerHTML = '';
+      shareBtn.hidden = true;
+      shareBtn.onclick = null;
+      msg.hidden = true;
+    }
+
+    function render(list) {
+      clear();
+      overlay.querySelector('.li-count').textContent = '共 ' + list.length + ' 张';
+      var jobs = list.map(function (cv, i) {
+        return new Promise(function (resolve) {
+          cv.toBlob(function (blob) {
+            if (!blob) return resolve();
+            blobs.push(blob);
+            var url = URL.createObjectURL(blob);
+            urls.push(url);
+            var item = document.createElement('div');
+            item.className = 'li-item';
+            var img = document.createElement('img');
+            /* ⚠️ 2026-11-30 主人实测：手机长按 blob: 图片只弹「开始保存」然后
+               没下文；系统分享也没反应。改成 data: URL —— 它在手机浏览器眼里
+               就是一张普通图片，长按菜单正常。下载链接仍用 blob:（省内存）。 */
+            img.src = cv.toDataURL('image/png');
+            img.alt = '长图第 ' + (i + 1) + ' 张';
+            var a = document.createElement('a');
+            a.className = 'li-dl';
+            a.href = url;
+            a.download = safeName(title) + '-长图-' + (i + 1) + '.png';
+            a.textContent = '下载第 ' + (i + 1) + ' 张';
+            var open = document.createElement('a');
+            open.className = 'li-dl li-open';
+            open.href = img.src;
+            open.target = '_blank';
+            open.rel = 'noopener';
+            open.textContent = '新窗口打开第 ' + (i + 1) + ' 张';
+            item.appendChild(img);
+            item.appendChild(a);
+            item.appendChild(open);
+            box.appendChild(item);
+            resolve();
+          }, 'image/png');
+        });
+      });
+
+      return Promise.all(jobs).then(function () {
+        if (!navigator.share || !navigator.canShare || !blobs.length) return;
+        var files = blobs.map(function (b, i) {
+          return new File([b], safeName(title) + '-长图-' + (i + 1) + '.png',
+                          { type: 'image/png' });
+        });
+        if (!navigator.canShare({ files: files })) return;
+        shareBtn.hidden = false;
+        shareBtn.onclick = function () {
+          navigator.share({ files: files, title: title }).catch(function (e) {
+            /* 别静默吞 —— 点了没反应比报错更让人以为功能坏了。 */
+            msg.textContent = '系统分享没成功（' +
+              (e && e.name ? e.name : '浏览器不支持') + '），请长按图片，' +
+              '或点「新窗口打开」后再存。';
+            msg.hidden = false;
+          });
+        };
+      });
+    }
+
+    /* 2026-12-02 主人：浮层里加白天/黑夜切换。重新 make 而不是给 canvas 套
+       CSS 滤镜 —— 滤镜不会改变导出的 PNG，而且会把纸质的配色一起毁掉。 */
+    themeBtn.addEventListener('click', function () {
+      if (!makeOpts || !makeOpts.body) return;
+      themeBtn.disabled = true;
+      var oldText = themeBtn.textContent;
+      themeBtn.textContent = '切换中…';
+      var next = theme === 'light' ? 'dark' : 'light';
+      var opts = {};
+      for (var k in makeOpts) opts[k] = makeOpts[k];
+      opts.theme = next;
+      make(opts).then(function (list) {
+        theme = next;
+        syncThemeBtn();
+        return render(list);
+      }).then(function () {
+        themeBtn.disabled = false;
+      }).catch(function (err) {
+        themeBtn.textContent = oldText;
+        themeBtn.disabled = false;
+        msg.textContent = '切换失败：' + (err && err.message ? err.message : '未知错误');
+        msg.hidden = false;
       });
     });
 
-    Promise.all(jobs).then(function () {
-      var shareBtn = overlay.querySelector('[data-act="share"]');
-      if (!navigator.share || !navigator.canShare || !blobs.length) return;
-      var files = blobs.map(function (b, i) {
-        return new File([b], safeName(title) + '-长图-' + (i + 1) + '.png',
-                        { type: 'image/png' });
-      });
-      if (!navigator.canShare({ files: files })) return;
-      shareBtn.hidden = false;
-      shareBtn.addEventListener('click', function () {
-        navigator.share({ files: files, title: title }).catch(function (e) {
-          /* 别静默吞 —— 点了没反应比报错更让人以为功能坏了。给一句人话，
-             并把「新窗口打开」这条兜底路指出来。 */
-          var msg = overlay.querySelector('.li-msg');
-          if (!msg) return;
-          msg.textContent = '系统分享没成功（' +
-            (e && e.name ? e.name : '浏览器不支持') + '），请长按图片，' +
-            '或点「新窗口打开」后再存。';
-          msg.hidden = false;
-        });
-      });
-    });
+    if (!makeOpts || !makeOpts.body) themeBtn.hidden = true;
+    syncThemeBtn();
+    render(canvases);
   }
 
   window.LongImage = { make: make, show: show, MAX_H: MAX_H };

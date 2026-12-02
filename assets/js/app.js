@@ -745,11 +745,17 @@
      SITE.data），不能写死。主人 2026-11-30 改了 hero.title，指出长图末尾
      那行还是旧的 —— 写死的版本就是这么来的。长图是**点按钮那一刻**现场画的，
      所以这里读到的值就是最新的：改完站点信息、点「同步最新」，再导出的图
-     立刻跟上。site.json 没读到时退回 HTML 里的兜底文案，别让页脚空着。 */
+     立刻跟上。2026-12-02 主人又说「底下那行字不要写死」——以前 fallback
+    是硬编码的「慢慢写，慢慢活」，站点信息没读到时就会露出旧文案。现在
+    改从页面上的 #hero-title 取实时值，实在没有就只留署名。 */
   function longImageFooter() {
     var site = (window.SITE && window.SITE.data) || {};
     var hero = String((site.hero && site.hero.title) || '').trim();
-    return SITE_NAME + ' · ' + (hero || '慢慢写，慢慢活');
+    if (!hero) {
+      var el = document.querySelector('#hero-title');
+      hero = el ? String(el.textContent || '').trim() : '';
+    }
+    return hero ? SITE_NAME + ' · ' + hero : SITE_NAME;
   }
 
   function initLongImage(post) {
@@ -764,13 +770,17 @@
       toast('正在生成长图，文章越长越慢…');
       /* 让提示和按钮文字先画出来，再开始同步绘制 */
       setTimeout(function () {
-        LongImage.make({
+        /* 2026-12-02：参数留一份给浮层 —— 切白天/黑夜时要按同一篇正文重画，
+           不能只给 canvas 套 CSS 滤镜（那样导出的 PNG 根本没变）。 */
+        var opts = {
           title: post.title || '',
           subtitle: fmtDate(post.date, 'long') + ' · ' + authorOf(post),
           body: $('#post-body'),
-          footer: longImageFooter()
-        }).then(function (canvases) {
-          LongImage.show(canvases, post.title || '文章');
+          footer: longImageFooter(),
+          theme: 'light'
+        };
+        LongImage.make(opts).then(function (canvases) {
+          LongImage.show(canvases, opts.title || '文章', null, opts);
           toast('长图已生成');
         }).catch(function (err) {
           toast('长图生成失败：' + (err && err.message ? err.message : '未知错误'), true);
