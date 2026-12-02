@@ -504,7 +504,99 @@
     });
   }
 
-  /* ---------- 结果浮层：手机上长按保存，电脑上右键 / 点下载 ---------- */
+  /* ---------- 极简 ZIP 打包（store，不压缩） ----------
+     2026-12-02 主人：分成好几张时不要「下载第 1 张 / 第 2 张」，一个按钮
+     打包下载。项目零依赖，不引 jszip；PNG 本身已经压缩过，用 store 模式
+     就够，还能省掉整个 deflate 实现。
+     结构：每个文件一条 local file header + 原始字节，最后 central directory
+     + EOCD。⚠️ CRC32 必须算对，否则解压软件报「文件已损坏」；
+     文件名带中文，所以 general purpose flag 要置 0x0800（UTF-8）。 */
+  var CRC_TABLE = null;
+  function crc32(bytes) {
+    if (!CRC_TABLE) {
+      CRC_TABLE = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        CRC_TABLE[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) {
+      crc = (CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8)) >>> 0;
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function utf8Bytes(str) {
+    /* TextEncoder 全站已经在用（现代浏览器 + file:// 都支持） */
+    return new TextEncoder().encode(str);
+  }
+
+  function makeZip(files) {
+    var now = new Date();
+    var dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) |
+                   (now.getSeconds() >> 1)) & 0xFFFF;
+    var dosDate = (((now.getFullYear() - 1980) << 9) |
+                   ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+
+    var parts = [], central = [], offset = 0;
+    files.forEach(function (f) {
+      var nameB = utf8Bytes(f.name);
+      var data = f.data;
+      var crc = crc32(data);
+
+      var lh = new Uint8Array(30 + nameB.length);
+      var lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);   // local file header 签名
+      lv.setUint16(4, 20, true);           // version needed
+      lv.setUint16(6, 0x0800, true);       // UTF-8 文件名
+      lv.setUint16(8, 0, true);            // 0 = store
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true); // compressed size
+      lv.setUint32(22, data.length, true); // uncompressed size
+      lv.setUint16(26, nameB.length, true);
+      lv.setUint16(28, 0, true);
+      lh.set(nameB, 30);
+      parts.push(lh, data);
+
+      var ch = new Uint8Array(46 + nameB.length);
+      var cv2 = new DataView(ch.buffer);
+      cv2.setUint32(0, 0x02014b50, true);  // central directory 签名
+      cv2.setUint16(4, 20, true);
+      cv2.setUint16(6, 20, true);
+      cv2.setUint16(8, 0x0800, true);
+      cv2.setUint16(10, 0, true);
+      cv2.setUint16(12, dosTime, true);
+      cv2.setUint16(14, dosDate, true);
+      cv2.setUint32(16, crc, true);
+      cv2.setUint32(20, data.length, true);
+      cv2.setUint32(24, data.length, true);
+      cv2.setUint16(28, nameB.length, true);
+      cv2.setUint32(42, offset, true);     // 本条 local header 的偏移
+      ch.set(nameB, 46);
+      central.push(ch);
+
+      offset += lh.length + data.length;
+    });
+
+    var cdSize = central.reduce(function (s, c) { return s + c.length; }, 0);
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);     // EOCD 签名
+    ev.setUint16(8, files.length, true);   // 本盘条目数
+    ev.setUint16(10, files.length, true);  // 总条目数
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);        // central directory 起始偏移
+
+    return new Blob(parts.concat(central, [eocd]), { type: 'application/zip' });
+  }
+
+  /* ---------- 结果浮层：手机长按保存，电脑上右键 / 点下载 ---------- */
   function safeName(s) {
     return String(s || '文章').replace(/[\\/:*?"<>|\r\n]/g, '_').slice(0, 60);
   }
@@ -523,13 +615,17 @@
       '  <div class="li-head">' +
       '    <strong>长图已生成 · <span class="li-count"></span></strong>' +
       '    <div class="li-acts">' +
+      /* 2026-12-02 主人：下载按钮放「夜间模式」左边，多张打包成一个 zip，
+         不再每张图下面挂「下载第 N 张」。 */
+      '      <button class="li-btn" type="button" data-act="dl" hidden></button>' +
       '      <button class="li-btn" type="button" data-act="theme"></button>' +
       '      <button class="li-btn" type="button" data-act="share" hidden>系统分享</button>' +
       '      <button class="li-btn" type="button" data-act="close">关闭</button>' +
       '    </div>' +
       '  </div>' +
-      '  <p class="li-hint">手机上长按图片存相册；长按没反应的话，用下面的' +
-      '     「新窗口打开」再长按。电脑上右键另存为。文章太长会分成几张，请逐张保存。</p>' +
+      '  <p class="li-hint">点右上角的下载把长图存下来（分成几张的话会打包成' +
+      '     一个压缩包）。手机存不下来的话，长按图片转发到 QQ / 微信，' +
+      '     再从聊天里保存。</p>' +
       '  <div class="li-msg" hidden></div>' +
       '  <div class="li-imgs"></div>' +
       '</div>';
@@ -537,8 +633,14 @@
 
     var box = overlay.querySelector('.li-imgs');
     var themeBtn = overlay.querySelector('[data-act="theme"]');
+    var dlBtn = overlay.querySelector('[data-act="dl"]');
     var shareBtn = overlay.querySelector('[data-act="share"]');
     var msg = overlay.querySelector('.li-msg');
+
+    function showMsg(text) {
+      msg.textContent = text;
+      msg.hidden = false;
+    }
 
     function close() {
       urls.forEach(function (u) { URL.revokeObjectURL(u); });
@@ -565,43 +667,74 @@
       urls = [];
       blobs = [];
       box.innerHTML = '';
+      dlBtn.hidden = true;
+      dlBtn.onclick = null;
       shareBtn.hidden = true;
       shareBtn.onclick = null;
       msg.hidden = true;
     }
 
+    function triggerDownload(blob, name) {
+      var u = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = u;
+      a.download = name;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      if (a.parentNode) a.parentNode.removeChild(a);
+      /* 立刻 revoke 会让部分浏览器下载中断，等一会儿再收 */
+      setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
+    }
+
+    /* 一张就直接存 PNG；多张打包成一个 zip（省得手机上点十几次）。 */
+    function download() {
+      var list = blobs.filter(Boolean);
+      if (!list.length) return;
+      var name = safeName(title);
+      if (list.length === 1) {
+        triggerDownload(list[0], name + '-长图.png');
+        return;
+      }
+      var label = dlBtn.textContent;
+      dlBtn.disabled = true;
+      dlBtn.textContent = '打包中…';
+      Promise.all(list.map(function (b) { return b.arrayBuffer(); }))
+        .then(function (bufs) {
+          var files = bufs.map(function (b, i) {
+            return { name: name + '-长图-' + (i + 1) + '.png', data: new Uint8Array(b) };
+          });
+          triggerDownload(makeZip(files), name + '-长图.zip');
+        })
+        .catch(function () {
+          showMsg('打包失败，可以长按图片转发到 QQ / 微信保存。');
+        })
+        .then(function () {
+          dlBtn.disabled = false;
+          dlBtn.textContent = label;
+        });
+    }
+
     function render(list) {
       clear();
+      /* 按页序占位，不用 push —— toBlob 是并行的，回调顺序不定，
+         用 push 会让 zip 里的「第 1 张」变成随机某一页。 */
+      blobs = new Array(list.length);
       overlay.querySelector('.li-count').textContent = '共 ' + list.length + ' 张';
       var jobs = list.map(function (cv, i) {
         return new Promise(function (resolve) {
           cv.toBlob(function (blob) {
             if (!blob) return resolve();
-            blobs.push(blob);
-            var url = URL.createObjectURL(blob);
-            urls.push(url);
+            blobs[i] = blob;
             var item = document.createElement('div');
             item.className = 'li-item';
             var img = document.createElement('img');
             /* ⚠️ 2026-11-30 主人实测：手机长按 blob: 图片只弹「开始保存」然后
                没下文；系统分享也没反应。改成 data: URL —— 它在手机浏览器眼里
-               就是一张普通图片，长按菜单正常。下载链接仍用 blob:（省内存）。 */
+               就是一张普通图片，长按菜单正常。 */
             img.src = cv.toDataURL('image/png');
             img.alt = '长图第 ' + (i + 1) + ' 张';
-            var a = document.createElement('a');
-            a.className = 'li-dl';
-            a.href = url;
-            a.download = safeName(title) + '-长图-' + (i + 1) + '.png';
-            a.textContent = '下载第 ' + (i + 1) + ' 张';
-            var open = document.createElement('a');
-            open.className = 'li-dl li-open';
-            open.href = img.src;
-            open.target = '_blank';
-            open.rel = 'noopener';
-            open.textContent = '新窗口打开第 ' + (i + 1) + ' 张';
             item.appendChild(img);
-            item.appendChild(a);
-            item.appendChild(open);
             box.appendChild(item);
             resolve();
           }, 'image/png');
@@ -609,8 +742,14 @@
       });
 
       return Promise.all(jobs).then(function () {
-        if (!navigator.share || !navigator.canShare || !blobs.length) return;
-        var files = blobs.map(function (b, i) {
+        var n = blobs.filter(Boolean).length;
+        if (n) {
+          dlBtn.textContent = n > 1 ? '下载全部（' + n + ' 张）' : '下载长图';
+          dlBtn.hidden = false;
+          dlBtn.onclick = download;
+        }
+        if (!navigator.share || !navigator.canShare || !n) return;
+        var files = blobs.filter(Boolean).map(function (b, i) {
           return new File([b], safeName(title) + '-长图-' + (i + 1) + '.png',
                           { type: 'image/png' });
         });
@@ -619,10 +758,8 @@
         shareBtn.onclick = function () {
           navigator.share({ files: files, title: title }).catch(function (e) {
             /* 别静默吞 —— 点了没反应比报错更让人以为功能坏了。 */
-            msg.textContent = '系统分享没成功（' +
-              (e && e.name ? e.name : '浏览器不支持') + '），请长按图片，' +
-              '或点「新窗口打开」后再存。';
-            msg.hidden = false;
+            showMsg('系统分享没成功（' + (e && e.name ? e.name : '浏览器不支持') +
+                    '），可以长按图片转发到 QQ / 微信，再从聊天里保存。');
           });
         };
       });

@@ -1081,20 +1081,12 @@ a.chip:hover { color: var(--accent); border-color: var(--accent-line); transform
 }
 .li-imgs { display: flex; flex-direction: column; gap: 16px; }
 .li-item img {
+  display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
-.li-dl {
-  display: inline-block;
-  margin: 6px 12px 0 0;
-  font-size: 13px;
-  color: var(--accent);
-}
-/* 保存兜底链接：手机浏览器长按 blob: 图片常常没反应，单独给一条
-   「新窗口打开」走 data: URL —— 在新页面里长按就是普通图片。 */
-.li-open { color: var(--text-2); border-bottom: 1px solid var(--border-2); }
 
 .post-nav {
   margin-top: 30px;
