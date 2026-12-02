@@ -144,7 +144,15 @@
       var text = String(r.text);
       for (var i = 0; i < text.length; i++) {
         var ch = text.charAt(i);
-        if (ch === '\n') { lines.push([]); width = 0; continue; }
+        if (ch === '\n') {
+          /* 2026-12-02 主人指出：评论里「折木爱吃蛋挞」被拉成「折 木 爱 吃 蛋 挞」。
+             这一行是被**硬换行**结束的，本来就短，不是「排满才折」的，不能
+             两端对齐。打个 hard 标记，drawRich() 里跳过。 */
+          lines[lines.length - 1].hard = true;
+          lines.push([]);
+          width = 0;
+          continue;
+        }
         var cw = ctx.measureText(ch).width;
         if (width + cw > maxW && width > 0 && lines[lines.length - 1].length) {
           /* 2026-11-30 主人：不用严格 20 字，但标点别放第一格。
@@ -219,9 +227,15 @@
 
       /* 2026-11-30 主人要求正文两端对齐：除最后一行外，把剩下的宽度匀到
          字间距里。⚠️ 只对正文/列表/引用开（调用处传 justify:true），
-         标题、副标题和页脚保持左对齐 —— 那些被拉开会很难看。 */
+         标题、副标题和页脚保持左对齐 —— 那些被拉开会很难看。
+         ⚠️⚠️ 2026-12-02 补两条「不拉」的例外，都是短行被硬拉丑了：
+           ① 被硬换行（`<br>` / 源码换行）结束的行 —— 评论署名、短句、
+              时间戳这种一行就几个字，拉成「折 木 爱 吃 蛋 挞」很难看；
+           ② 内容不到行宽六成的行 —— 本来就没排满，硬匀开只会字字飞散。
+              正常折行的中文行都排到 95% 以上，这条不会误伤正文。 */
       var gap = 0;
-      if (o.justify && li < lines.length - 1 && chars.length > 1 &&
+      if (o.justify && li < lines.length - 1 && !line.hard &&
+          chars.length > 1 && usedW >= availW * 0.6 &&
           usedW < availW - 1) {
         gap = (availW - usedW) / (chars.length - 1);
       }
