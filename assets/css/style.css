@@ -375,6 +375,12 @@ a.chip:hover { color: var(--accent); border-color: var(--accent-line); transform
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+/* 归档页的搜索框（2026-12-12）。
+   首页那个 input 是固定 220px（要跟「最近写的」标题排一行），
+   归档页没有并排的东西，占满整行更好按 —— 手机上尤其。 */
+.archive-search { margin-bottom: 20px; }
+.archive-search input { width: 100%; }
+
 .tagbar {
   display: flex;
   flex-wrap: wrap;
@@ -933,6 +939,9 @@ a.chip:hover { color: var(--accent); border-color: var(--accent-line); transform
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow);
 }
+/* 2026-12-12：正文图片可以点开放大（app.js 的 initLightbox）。
+   只给 markdown 渲染出来的图加手型光标 —— 页头/图标那些不该显得能点。 */
+.post-body img.md-img { cursor: zoom-in; }
 
 /* ---------- Markdown 表格 ----------
    2026-11-08 主人手机端重写的书评里大量用了 `| 维度 | 评分 |` 表格，
@@ -1024,6 +1033,37 @@ a.chip:hover { color: var(--accent); border-color: var(--accent-line); transform
   background: var(--accent);
   border-color: transparent;
 }
+
+/* ---------- 正文图片点击放大（灯箱） ----------
+   2026-12-12：手机上正文只有 350px 左右宽，图表截图里的字根本看不清，
+   点一下出全屏。零依赖，自己建 div。
+
+   ⚠️ 底色固定是黑的，**不读主题变量** —— 图片查看器都这么干，
+      浅色主题下用米白底反而会让图片边界糊掉。
+   ⚠️ z-index 比长图浮层（100）高：万一两个都开着，大图在上面。
+   ⚠️ 长按保存走系统菜单、不触发 click，所以「点开 → 长按 → 保存」不会被误关。 */
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .92);
+  cursor: zoom-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.img-lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+  /* 图片本身不显示「缩小」光标，免得像是点图不关 —— 点哪儿都关 */
+  cursor: default;
+}
+/* 浮层铺满屏时锁住背后页面的滚动，否则手指一划背景跟着动 */
+body.lb-open { overflow: hidden; }
 
 /* ---------- 保存长图：结果浮层 ----------
    ⚠️ 这里跟随主题没问题；主人要统一的是「导出的那张图」（longimage.js 里

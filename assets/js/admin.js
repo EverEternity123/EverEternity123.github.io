@@ -2186,12 +2186,21 @@
      插入图片
      ----------------------------------------------------------------------
      选图（或直接粘贴截图）→ 在浏览器里重压 → 走 Contents API 传到
-     assets/img/post/ → 在光标处插入 ![](assets/img/post/xxx.jpg)。
+     assets/img/post/ → 在光标处插入 ![](assets/img/post/xxx.webp)。
      图片和文章是**两次独立提交**：图先传，文章要等点「保存并发布」。
      所以传完图但没保存就离开，仓库里会留下一张没人引用的图 —— 不致命。
      ====================================================================== */
 
-  /* 压到长边 IMG_MAX_EDGE 以内。PNG 可能有透明，继续存 PNG；其余一律 JPEG。 */
+  /* 压到长边 IMG_MAX_EDGE 以内，**统一存 WebP**。
+
+     ⚠️ 2026-12-12 改的。以前是「PNG 继续存 PNG、其余一律 JPEG」，结果是：
+        截图（PNG）一张 1600px 就能到 500~800KB，正文里四张 = 2.6MB，
+        手机上白下两遍流量（`_preview/_perf-audit2-1212.py` 实测过）。
+        WebP 同样支持透明（PNG 的透明不会丢），实测同一张图只要 1/8 体积。
+     ⚠️ 老浏览器（iOS 13 一类）不支持 WebP **编码**，`toBlob('image/webp')`
+        会**静默**退回 PNG —— 所以扩展名必须看 `blob.type` 的真实值，
+        不能信我们传进去的 type，否则会存出「.webp 名字 + PNG 内容」的破图。
+     ⚠️ 解码这一端不用管：WebP 在现代浏览器和微信里都能直接显示。 */
   function compressImage(file) {
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file);
@@ -2213,12 +2222,14 @@
         var ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, tw, th);
 
-        var isPng = /png/i.test(file.type);
-        var type = isPng ? 'image/png' : 'image/jpeg';
         canvas.toBlob(function (blob) {
           if (!blob) { reject(new Error('浏览器没能把这张图转出来')); return; }
-          resolve({ blob: blob, ext: isPng ? 'png' : 'jpg', w: tw, h: th });
-        }, type, IMG_QUALITY);
+          /* 以浏览器**实际**给出的格式为准（不支持 WebP 时这里会是 png）。 */
+          var actual = String(blob.type || '').toLowerCase();
+          var ext = actual.indexOf('webp') >= 0 ? 'webp'
+                  : actual.indexOf('png') >= 0 ? 'png' : 'jpg';
+          resolve({ blob: blob, ext: ext, w: tw, h: th });
+        }, 'image/webp', IMG_QUALITY);
       };
 
       // iPhone 的 HEIC 在 Safari 里能解开、在别的浏览器里解不开，

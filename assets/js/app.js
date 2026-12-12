@@ -1023,6 +1023,62 @@
     box.hidden = false;
   }
 
+  /* ---------- 正文图片点击放大（灯箱） ----------
+
+     2026-12-12 主人要求。手机上正文宽度只有 350px 左右，图表截图里的字
+     根本看不清，点了也没反应 —— 现在点一下出全屏大图。
+
+     零依赖：自己建一个 div 浮层，不引任何库。
+     ⚠️ 浮层里的 <img> 用**同一个 src** —— 浏览器已经缓存过这张图，不会多下一次。
+     ⚠️ 图片是 loading="lazy" 的：没滚到的图 src 也在，点开时浏览器按需去取，
+        不需要额外处理（不要提前 new Image() 预载，那是白下流量）。
+     ⚠️ 长按保存走的是系统菜单，**不触发 click** —— 所以浮层不会被误关，
+        手机上「点开 → 长按 → 保存」这条路是通的。
+     ⚠️ 绑在 bodyEl 上做事件委托，且用 dataset 防重复绑：initPost 万一被调两次
+        （比如写作台预览复用），也不会叠出两个监听。 */
+  function initLightbox(bodyEl) {
+    if (!bodyEl || bodyEl.dataset.lbBound) return;
+    bodyEl.dataset.lbBound = '1';
+
+    var box = null;
+
+    function onKey(e) { if (e.key === 'Escape') close(); }
+
+    function close() {
+      if (!box) return;
+      box.remove();
+      box = null;
+      document.body.classList.remove('lb-open');
+      document.removeEventListener('keydown', onKey);
+    }
+
+    function open(src, alt) {
+      if (!src) return;
+      close();
+      box = document.createElement('div');
+      box.className = 'img-lightbox';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', alt || '查看大图');
+      var im = document.createElement('img');
+      im.src = src;
+      im.alt = alt || '';
+      box.appendChild(im);
+      document.body.appendChild(box);
+      // 浮层铺满屏时锁住背后页面的滚动，否则手指一划背景跟着动
+      document.body.classList.add('lb-open');
+      box.addEventListener('click', close);
+      document.addEventListener('keydown', onKey);
+    }
+
+    bodyEl.addEventListener('click', function (e) {
+      var t = e.target;
+      var img = t && t.closest ? t.closest('img.md-img') : null;
+      if (!img) return;
+      open(img.getAttribute('src'), img.getAttribute('alt') || '');
+    });
+  }
+
   function initPost() {
     var bodyEl = $('#post-body');
     if (!bodyEl) return;
@@ -1109,6 +1165,9 @@
 
     bodyEl.innerHTML = MD.render(post.content);
 
+    // 正文图片点开看大图（手机上图表截图只有 350px 宽，字看不清）
+    initLightbox(bodyEl);
+
     // 「保存长图」：读的就是上面渲染好的正文 DOM，所以必须放在这里
     initLongImage(post);
 
@@ -1155,85 +1214,167 @@
 
     var stat = $('#archive-stat');
     var all = visiblePosts();
+    var cloud = $('#tag-cloud');
+    var searchEl = $('#archive-search');
 
     /* 归档页的标签**留在归档页**：archive.html?tag=xxx
        （2026-09-21 用户要求）原来点标签是跳 index.html?tag=xxx，
        于是从「只有标题的年份列表」一下子跳到「带摘要的卡片流」，
        观感完全换了一套。归档就该一直长归档的样子。
-       用查询参数而不是纯 JS 过滤：链接能分享、能刷新、能后退。 */
-    var tag = param('tag') || '';
-    var shown = tag
-      ? all.filter(function (p) { return (p.tags || []).indexOf(tag) >= 0; })
-      : all;
+       用查询参数而不是纯 JS 过滤：链接能分享、能刷新、能后退。
+
+       2026-12-12 补了搜索（?q=）。标签和搜索是**叠加**关系不是互斥：
+       搜到一半点个标签，是在搜索结果里再按标签收窄，不是把搜的字丢掉。
+       URL 里两个都带着，刷新 / 分享 / 后退都对得上。 */
+    var state = { tag: param('tag') || '', q: (param('q') || '').trim() };
+
+    function syncUrl() {
+      var qs = [];
+      if (state.tag) qs.push('tag=' + encodeURIComponent(state.tag));
+      if (state.q) qs.push('q=' + encodeURIComponent(state.q));
+      var url = location.pathname + (qs.length ? '?' + qs.join('&') : '');
+      /* 用 replaceState 不用 pushState —— 跟首页 syncUrl() 同一个理由：
+         每敲一个字都 push 的话，「返回」得按几十次才回得到文章。 */
+      try { history.replaceState(null, '', url); } catch (e) { /* file:// 下可能受限 */ }
+    }
+
+    /* ⚠️ 判据必须跟首页的 match() 逐字一致（标题 / 摘要 / 标签 / 作者 / 正文）。
+       两边不一样的话，同一个词在首页搜得出、在归档页搜不出，那是 bug 不是特性。 */
+    function match(p) {
+      if (state.tag && (p.tags || []).indexOf(state.tag) === -1) return false;
+      if (!state.q) return true;
+      var hay = [p.title, p.lede || '', (p.tags || []).join(' '),
+                 p.author || '', p.content || '']
+                  .join(' ').toLowerCase();
+      return hay.indexOf(state.q.toLowerCase()) !== -1;
+    }
 
     /* 标签云**始终按全部可见文章**统计 —— 否则点进某个标签之后，
-       云里只剩那一个标签，就再也换不了别的了。 */
-    var cloud = $('#tag-cloud');
-    if (cloud) {
+       云里只剩那一个标签，就再也换不了别的了。
+       chip 的 href 带上当前搜索词：搜到一半点个标签，不该把搜的字弄丢。 */
+    function renderCloud() {
+      if (!cloud) return;
       var t = allTags(all);
-      var chips = '<a class="chip' + (tag ? '' : ' on') + '" href="archive.html">全部' +
+      var qOnly = state.q ? '?q=' + encodeURIComponent(state.q) : '';
+      var qAnd = state.q ? '&q=' + encodeURIComponent(state.q) : '';
+      var chips = '<a class="chip' + (state.tag ? '' : ' on') +
+                  '" href="archive.html' + qOnly + '">全部' +
                   '<span class="count">' + all.length + '</span></a>';
       chips += t.list.map(function (x) {
-        return '<a class="chip' + (x === tag ? ' on' : '') +
-               '" href="archive.html?tag=' + encodeURIComponent(x) + '">' +
+        return '<a class="chip' + (x === state.tag ? ' on' : '') +
+               '" href="archive.html?tag=' + encodeURIComponent(x) + qAnd + '">' +
                MD.escape(x) + '<span class="count">' + t.count[x] + '</span></a>';
       }).join('');
       cloud.innerHTML = chips;
     }
 
-    if (!shown.length) {
-      el.innerHTML = '<div class="empty">' +
-        (tag ? '没有标签是「' + MD.escape(tag) + '」的文章。' : '还没有文章。') +
-        '</div>';
-      if (stat) {
-        stat.textContent = tag ? '标签：' + tag + ' · 共 0 篇' : '共 0 篇';
+    /* 筛选状态那行小字。搜索 / 标签时只报篇数 —— 字数统计是给「整站有多少」用的，
+       筛过之后意义不大（跟原来按标签筛选时的处理保持一致）。 */
+    function statText(n) {
+      if (state.q) {
+        return '搜索「' + state.q + '」' +
+               (state.tag ? ' · 标签：' + state.tag : '') +
+               ' · 共 ' + n + ' 篇';
       }
-      return;
+      if (state.tag) return '标签：' + state.tag + ' · 共 ' + n + ' 篇';
+      return '';
     }
 
-    var groups = {}, order = [];
-    shown.forEach(function (p) {
-      var y = String(p.date).slice(0, 4);
-      if (!groups[y]) { groups[y] = []; order.push(y); }
-      groups[y].push(p);
-    });
-    order.sort(function (a, b) { return b.localeCompare(a); });
+    function render() {
+      syncUrl();
+      renderCloud();
 
-    el.innerHTML = order.map(function (y) {
-      var items = groups[y].map(function (p) {
-        /* 作者 2026-10-04 加的（主人要求「每篇文章后面加上作者」）。
-           ⚠️ 这里跟首页卡片**不一样**：卡片是「跟默认署名不一样才显示作者」，
-              归档是**每篇都显示** —— 主人要的就是每行都能看到署名。
-              所以直接用 authorOf()（它自己会兜底默认作者），别用 isOriginal() 过滤。 */
-        /* 「值得阅读程度」的打分（只有书籍类文章有，2026-10-05 主人要求）。
-           ⚠️ 放在标题和作者之间：`.s` 自己吃 `margin-left:auto` 把这一行剩下的
-              空间全占掉，于是「作者」还在最右边、分数紧挨着它 —— 一列扫下来
-              能直接比大小。没有分数的行不受影响（`.s + .a` 那条 CSS 只在有分数时生效）。 */
-        var sc = scoreOf(p);
-        return '<a class="arch-item" href="' + postUrl(p.id) + '">' +
-                 '<time datetime="' + p.date + '">' + fmtDate(p.date) + '</time>' +
-                 '<span class="t">' + MD.escape(p.title) + '</span>' +
-                 (sc === null ? '' :
-                   '<span class="s" title="' + SCORE_HINT + '">' +
-                   SCORE_LABEL + ' ' + sc + '</span>') +
-                 '<span class="a">' + MD.escape(authorOf(p)) + '</span>' +
-               '</a>';
+      var shown = all.filter(match);
+
+      if (!shown.length) {
+        /* 正在取全文时多说一句：不然用户会以为「就是没有」，其实正文还没到
+           （跟首页 render() 用的是同一句提示）。 */
+        var pending = state.q && !FULL_TEXT_DONE ? '（正文正在加载，好了会自动再搜一遍）' : '';
+        el.innerHTML = '<div class="empty">' +
+          (state.q ? '没有找到相关的文章。' + pending
+                   : state.tag ? '没有标签是「' + MD.escape(state.tag) + '」的文章。'
+                               : '还没有文章。') +
+          '</div>';
+        if (stat) stat.textContent = statText(0) || '共 0 篇';
+        return;
+      }
+
+      var groups = {}, order = [];
+      shown.forEach(function (p) {
+        var y = String(p.date).slice(0, 4);
+        if (!groups[y]) { groups[y] = []; order.push(y); }
+        groups[y].push(p);
+      });
+      order.sort(function (a, b) { return b.localeCompare(a); });
+
+      el.innerHTML = order.map(function (y) {
+        var items = groups[y].map(function (p) {
+          /* 作者 2026-10-04 加的（主人要求「每篇文章后面加上作者」）。
+             ⚠️ 这里跟首页卡片**不一样**：卡片是「跟默认署名不一样才显示作者」，
+                归档是**每篇都显示** —— 主人要的就是每行都能看到署名。
+                所以直接用 authorOf()（它自己会兜底默认作者），别用 isOriginal() 过滤。 */
+          /* 「值得阅读程度」的打分（只有书籍类文章有，2026-10-05 主人要求）。
+             ⚠️ 放在标题和作者之间：`.s` 自己吃 `margin-left:auto` 把这一行剩下的
+                空间全占掉，于是「作者」还在最右边、分数紧挨着它 —— 一列扫下来
+                能直接比大小。没有分数的行不受影响（`.s + .a` 那条 CSS 只在有分数时生效）。 */
+          var sc = scoreOf(p);
+          return '<a class="arch-item" href="' + postUrl(p.id) + '">' +
+                   '<time datetime="' + p.date + '">' + fmtDate(p.date) + '</time>' +
+                   '<span class="t">' + MD.escape(p.title) + '</span>' +
+                   (sc === null ? '' :
+                     '<span class="s" title="' + SCORE_HINT + '">' +
+                     SCORE_LABEL + ' ' + sc + '</span>') +
+                   '<span class="a">' + MD.escape(authorOf(p)) + '</span>' +
+                 '</a>';
+        }).join('');
+        return '<section class="year-group">' +
+                 '<h2 class="year-head">' + y + '</h2>' + items +
+               '</section>';
       }).join('');
-      return '<section class="year-group">' +
-               '<h2 class="year-head">' + y + '</h2>' + items +
-             '</section>';
-    }).join('');
 
-    if (stat) {
-      if (tag) {
-        // 按标签筛选时只报篇数：字数统计是给「整站有多少」用的，这里意义不大
-        stat.textContent = '标签：' + tag + ' · 共 ' + shown.length + ' 篇';
-      } else {
-        var words = shown.reduce(function (n, p) { return n + wordsOf(p); }, 0);
-        stat.textContent = '共 ' + shown.length + ' 篇 · 约 ' +
-                           (words / 1000).toFixed(1) + ' 千字';
+      if (stat) {
+        if (state.q || state.tag) {
+          stat.textContent = statText(shown.length);
+        } else {
+          var words = shown.reduce(function (n, p) { return n + wordsOf(p); }, 0);
+          stat.textContent = '共 ' + shown.length + ' 篇 · 约 ' +
+                             (words / 1000).toFixed(1) + ' 千字';
+        }
       }
     }
+
+    /* 搜索框：懒加载全文 + 输入法保护 —— 整套跟首页 initIndex() 同一个套路。
+       ⚠️ 中文/日文输入法打字时，`input` 在拼音上屏**之前**就一直触发，
+          不挡住的话列表会拿半截拼音去搜，满屏「没有找到」
+          （主人 2026-10-07 报过这个，首页那边有详细注释）。 */
+    if (searchEl) {
+      if (state.q) searchEl.value = state.q;
+      searchEl.addEventListener('focus', startFullText);
+
+      var composing = false;
+      var lastQ = null;
+      function runSearch() {
+        var q = searchEl.value.trim();
+        if (q === lastQ) return;
+        lastQ = q;
+        state.q = q;
+        render();
+        if (state.q && !FULL_TEXT_DONE) {
+          startFullText().then(function (ok) { if (ok) render(); });
+        }
+      }
+      searchEl.addEventListener('compositionstart', function () { composing = true; });
+      searchEl.addEventListener('compositionend', function () {
+        composing = false;
+        runSearch();
+      });
+      searchEl.addEventListener('input', function (e) {
+        if (composing || e.isComposing) return;
+        runSearch();
+      });
+    }
+
+    render();
   }
 
   /* ---------- 导航高亮 ---------- */

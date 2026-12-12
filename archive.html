@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/archive.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/style.css?v=dee3c9d4">
+<link rel="stylesheet" href="assets/css/style.css?v=27bba873">
 <script>
 (function () {
   try {
@@ -73,6 +73,15 @@
     <p class="sub" id="archive-stat"></p>
   </div>
 
+  <!-- 2026-12-12：首页早就有搜索，这个页面 133 篇反而只有标签筛选 —— 补上。
+       搜索框的 id 是 #archive-search（**不是** #search）：
+       两个页面各有各的初始化函数，id 撞了将来一定会有人接错。
+       行为在 app.js 的 initArchive() 里，判据跟首页 match() 逐字一致。 -->
+  <div class="search-box archive-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="archive-search" type="search" placeholder="搜索标题、标签、作者或正文…" aria-label="搜索文章">
+  </div>
+
   <div class="tag-cloud" id="tag-cloud"></div>
 
   <div id="archive-list"></div>
@@ -89,10 +98,10 @@
   </div>
 </footer>
 
-<script src="assets/js/markdown.js?v=2e9ab1cd"></script>
+<script src="assets/js/markdown.js?v=9103ca92"></script>
 <script src="assets/js/site.js?v=2ff99437"></script>
 <script src="assets/js/order.js?v=39a74233"></script>
 <script src="assets/js/theme.js?v=a24d0a87"></script>
-<script src="assets/js/app.js?v=9b06a370"></script>
+<script src="assets/js/app.js?v=228a0d0e"></script>
 </body>
 </html>

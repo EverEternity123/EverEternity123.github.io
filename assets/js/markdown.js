@@ -31,8 +31,11 @@
 
     /* 图片和 markdown 链接**整段**存成占位符 —— 这样下面「裸网址自动变链接」
        就不会去动 href 里的地址（否则会套出 <a href="<a href=…"> 那种鬼东西）。 */
+    /* 2026-12-12：加了 class="md-img" —— app.js 的 initLightbox() 靠它认出
+       「正文里可以被点开放大的图」。手机上正文宽度只有 350px 左右，图表截图
+       字看不清，点一下看全屏。（写作台预览也走这里，同样能点开，不是坏事。） */
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, src) {
-      return hold('<img src="' + src + '" alt="' + alt + '" loading="lazy">');
+      return hold('<img class="md-img" src="' + src + '" alt="' + alt + '" loading="lazy">');
     });
 
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, txt, url) {
