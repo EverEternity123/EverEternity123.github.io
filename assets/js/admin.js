@@ -31,6 +31,7 @@
     token: '',
     user: '',
     sha: null,        // 当前 posts.json 的 blob sha，提交时必须带上
+    cacheHit: false,  // 这次登录是不是直接用了本地缓存（没下 2.2MB 全文）
     posts: [],        // 按**显示顺序**排好的文章（自定义顺序 + 新文章按日期插入）
     editing: null,
     original: null,
@@ -210,13 +211,31 @@
         看着像令牌坏了，其实是文件越过了 1MB 这道坎。
      ⚠️ 这不是「偶发故障」，别靠重试解决 —— 文件一旦过线，每次都会这样。
      ⚠️ raw 不返回 sha，所以 sha 仍然要从 Contents API 拿（见 ghTextFile）。 */
+  /* 单次全文下载的超时上限。2.2MB @ 22KB/s ≈ 100 秒，留一半余量。
+     ⚠️ 慢链路上最难受的不是「明确断开」，而是「连接挂着不动」——
+        断开还能重试，挂着就一直停在「正在自动登录…」，主人只能以为登不上。
+        AbortController 会把 fetch 和 body 读取一起掐掉。 */
+  var RAW_TIMEOUT_MS = 150000;
+
   function ghRaw(path, ref, attempt) {
     var headers = { 'Accept': 'application/vnd.github.raw' };
     if (state.token) headers['Authorization'] = 'Bearer ' + state.token;
     var url = API + path;
     if (ref) url += (url.indexOf('?') >= 0 ? '&' : '?') + 'ref=' + encodeURIComponent(ref);
 
-    return fetch(url, { headers: headers, cache: 'no-store' }).then(function (res) {
+    var ctrl = null, timer = null;
+    try {
+      ctrl = new AbortController();
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) { /* ignore */ } },
+                         RAW_TIMEOUT_MS);
+    } catch (e) { ctrl = null; }
+    function stopTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+
+    return fetch(url, {
+      headers: headers,
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
       return res.text().then(function (text) {
         if (res.ok) return text;
         var data = null;
@@ -231,11 +250,13 @@
          Python 侧两个脚本早就对大响应重试，前端一直没有 —— 断一次就一直停在
          「连接中…」。这里只重试**网络层**错误：401/403/404/409 这类 HTTP 错误
          重试也没用，直接抛出去让人看见真正的原因。间隔别长，慢链路耗不起。 */
+      stopTimer();
       if (err && err.status) throw err;
       if ((attempt || 0) >= 2) throw err;
       return new Promise(function (resolve) { setTimeout(resolve, 400); })
         .then(function () { return ghRaw(path, ref, (attempt || 0) + 1); });
-    });
+    }).then(function (v) { stopTimer(); return v; },
+            function (e) { stopTimer(); throw e; });
   }
 
   /* 读仓库里的一个文本文件 → { sha, text }。
@@ -261,6 +282,236 @@
           return { sha: data.sha, text: text };
         });
       });
+  }
+
+  /* ======================================================================
+     本地缓存：把 posts.json 的全文存在本机
+     ----------------------------------------------------------------------
+     ⚠️ 为什么必须缓存：posts.json 已经 **2.2MB**，而实测这台机器到 GitHub
+        的下行只有 **~22KB/s** —— 全文一次要 **30 秒（Pages CDN）到 90 秒
+        （API raw）**，中途断一次还要再重试两轮，等于四分半。
+        主人 2026-12-13 报「登不上、经常卡很久」就是这个，**不是令牌问题**。
+        而「这个文件有没有变过」只要一个 sha：1KB，1 秒就到。
+        所以：拿 sha 跟缓存比，一样就直接用缓存，那 2.2MB 一秒都不用下。
+     ⚠️ 判「缓存能不能用」**只认 sha** —— 别看时间、别看字节数：
+        别处改个错字，字节数照样一样，那就把旧内容当新的用了。
+        sha 是 Git 自己算的内容指纹，改一个字节都会变。
+     ⚠️ 只缓存**原文文本**，不缓存 JSON.parse 后的对象：文本能原样交给
+        parseFileJson()，解析报错的行为和报错文案都跟以前完全一致。
+     ⚠️ IndexedDB 在 `file://` 下有的浏览器不给用 —— 所有失败都吞掉当「没缓存」，
+        绝不能因为缓存坏了就让写作台打不开。
+     ====================================================================== */
+  var CACHE_DB = 'ee-write-cache';
+  var CACHE_STORE = 'files';
+  var CACHE_KEY_POSTS = 'posts';
+  var cacheDB = null;
+  var cacheBroken = false;
+
+  function cacheOpen() {
+    if (cacheDB) return Promise.resolve(cacheDB);
+    if (cacheBroken) return Promise.reject(new Error('本地缓存不可用'));
+    return new Promise(function (resolve, reject) {
+      var idb = window.indexedDB;
+      if (!idb) { cacheBroken = true; reject(new Error('浏览器不支持 IndexedDB')); return; }
+      var req;
+      try { req = idb.open(CACHE_DB, 1); }
+      catch (e) { cacheBroken = true; reject(e); return; }
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(CACHE_STORE)) db.createObjectStore(CACHE_STORE);
+      };
+      req.onsuccess = function () { cacheDB = req.result; resolve(cacheDB); };
+      req.onerror = function () {
+        cacheBroken = true;
+        reject(req.error || new Error('打不开本地缓存'));
+      };
+      req.onblocked = function () {
+        cacheBroken = true;
+        reject(new Error('本地缓存被别的窗口占着'));
+      };
+    });
+  }
+
+  /* 读缓存。任何异常都返回 null（= 没缓存），绝不往上抛。
+     ⚠️⚠️ 必须带超时：IndexedDB 在有些浏览器 / 隐私模式 / 全新 profile 下
+        `open()` 会**一直不回调**（既不 success 也不 error，连 onblocked 都不来）。
+        而 cacheGet 是挂在登录的 Promise.all 里的 —— 它一卡，整个登录就永远停在
+        「正在自动登录…」，看着跟网络卡死一模一样。
+        2026-12-13 就踩到了：3 次里挂 1 次，而且请求日志显示数据早就拿到了。
+        **缓存只是加速手段，绝不能成为单点故障。** */
+  function cacheGet(key) {
+    var timeout = new Promise(function (resolve) {
+      setTimeout(function () { resolve(null); }, 3000);
+    });
+    return Promise.race([cacheGetRaw(key), timeout]);
+  }
+
+  function cacheGetRaw(key) {
+    return cacheOpen().then(function (db) {
+      return new Promise(function (resolve) {
+        var rq;
+        try {
+          rq = db.transaction(CACHE_STORE, 'readonly').objectStore(CACHE_STORE).get(key);
+        } catch (e) { resolve(null); return; }
+        rq.onsuccess = function () { resolve(rq.result || null); };
+        rq.onerror = function () { resolve(null); };
+      });
+    }).catch(function () { return null; });
+  }
+
+  /* 写缓存。失败只是下次要多下一次全文，不算错，所以也不往上抛。 */
+  function cacheSet(key, val) {
+    return cacheOpen().then(function (db) {
+      return new Promise(function (resolve) {
+        var rq;
+        try {
+          rq = db.transaction(CACHE_STORE, 'readwrite').objectStore(CACHE_STORE).put(val, key);
+        } catch (e) { resolve(false); return; }
+        rq.onsuccess = function () { resolve(true); };
+        rq.onerror = function () { resolve(false); };
+      });
+    }).catch(function () { return false; });
+  }
+
+  function cacheDel(key) {
+    return cacheOpen().then(function (db) {
+      return new Promise(function (resolve) {
+        var rq;
+        try {
+          rq = db.transaction(CACHE_STORE, 'readwrite').objectStore(CACHE_STORE).delete(key);
+        } catch (e) { resolve(false); return; }
+        rq.onsuccess = function () { resolve(true); };
+        rq.onerror = function () { resolve(false); };
+      });
+    }).catch(function () { return false; });
+  }
+
+  /* 只问「这个文件现在的 sha 是多少」，不要内容。
+     响应约 1KB，实测 1 秒 —— 用来判断本地缓存还能不能用。 */
+  function ghContentsMeta(path, ref) {
+    var branch = ref || CFG.branch || 'main';
+    return gh(contentsPathOf(path) + '?ref=' + encodeURIComponent(branch))
+      .then(function (data) {
+        if (!data) throw new Error('文件读取失败：仓库没有返回内容');
+        return data;
+      });
+  }
+
+  /* ======================================================================
+     快路径：从站点自己的 Pages CDN 分块并行拿 posts.json
+     ----------------------------------------------------------------------
+     ⚠️ 为什么不用 api.github.com：同一个 2.2MB 文件，实测
+          API raw   约 90 秒（而且中途会断，断了要重试三轮）
+          Pages     约 30 秒
+        而且 api.github.com 是**跨域**，浏览器里发 `Range` 会被 CORS 预检拦掉
+        （实测直接 `TypeError: Failed to fetch`）；Pages 是**同源**，
+        Range 能正常发（实测 206 Partial Content）。
+     ⚠️ 分块**串行**下载：2.2MB 拆成 6 块依次下，哪块断了只重传那一块，
+        不用整个 2.2MB 从头再来。（并行实测更慢，见下面 fetchPostsViaPages）
+     ⚠️ 必须**先拼字节再统一解码**，绝不能逐块 `res.text()` ——
+        UTF-8 一个汉字占 3 字节，正好跨在块边界上就会被切成乱码。
+     ⚠️ Pages 有 10 分钟 CDN 缓存，可能拿到旧版本。所以下完要算
+        Git blob sha（`sha1("blob <字节数>\0<内容>")`）跟 API 给的 sha 比对，
+        不一致就整份作废、回退 API 全文。宁可慢一点，不能把旧内容当新的用。
+     ⚠️ `crypto.subtle` 只在安全上下文（https / localhost）可用，
+        `file://` 双击打开时没有它 —— 那就直接不走这条快路径。
+     ====================================================================== */
+  var CHUNK_BYTES = 400 * 1024;
+
+  function pagesFastPathUsable() {
+    if (!/^https?:$/.test(location.protocol)) return false;      // file:// 没有 crypto.subtle
+    if (!window.crypto || !window.crypto.subtle) return false;
+    if (typeof TextDecoder !== 'function' || typeof TextEncoder !== 'function') return false;
+    return true;
+  }
+
+  function gitBlobSha(u8) {
+    var head = new TextEncoder().encode('blob ' + u8.length + '\u0000');
+    var buf = new Uint8Array(head.length + u8.length);
+    buf.set(head, 0);
+    buf.set(u8, head.length);
+    return crypto.subtle.digest('SHA-1', buf).then(function (h) {
+      var b = new Uint8Array(h), s = '';
+      for (var i = 0; i < b.length; i++) s += ('0' + b[i].toString(16)).slice(-2);
+      return s;
+    });
+  }
+
+  /* 取一段字节。返回 { u8, whole }：
+     whole = true 表示**服务器不认 Range、直接把整份文件回来了**（HTTP 200）——
+     那就别再要后面几块了，这一份就是全部。
+     ⚠️ 这不是理论情况：本地 `node .tools/preview.js` 那个静态服务就不支持 Range，
+        2026-12-13 的验证脚本就栽在这（每块都收到整份 2.2MB，被当成「块大小不对」）。 */
+  function fetchRange(url, from, to, attempt) {
+    return fetch(url, {
+      cache: 'no-store',
+      headers: { 'Range': 'bytes=' + from + '-' + to }
+    }).then(function (res) {
+      if (!res.ok) {
+        var err = new Error('下载文章数据失败（HTTP ' + res.status + '）');
+        err.status = res.status;
+        throw err;
+      }
+      var whole = res.status === 200;   // 206 才是真的按 Range 给的
+      return res.arrayBuffer().then(function (buf) {
+        var u8 = new Uint8Array(buf);
+        if (!whole) {
+          var want = to - from + 1;
+          if (u8.length !== want) {
+            throw new Error('这一块没收全（' + u8.length + '/' + want + ' 字节）');
+          }
+        }
+        return { u8: u8, whole: whole };
+      });
+    }).catch(function (err) {
+      if (err && err.status) throw err;
+      if ((attempt || 0) >= 3) throw err;
+      return new Promise(function (r) { setTimeout(r, 600); })
+        .then(function () { return fetchRange(url, from, to, (attempt || 0) + 1); });
+    });
+  }
+
+  /* 拿到 posts.json 原文文本；sha 对不上就 reject，让调用方回退 API 全文。
+     ⚠️⚠️ 分块**必须串行**，别并行。2026-12-13 实测同一条链路：
+          单请求整份 2.2MB      29.5 秒
+          6 块**并行**           66.5 秒   ← 慢了一倍多
+        这条链路的总带宽是固定的，多开连接只会互相抢，还可能触发限流。
+        分块的意义从来不是「更快」，而是「断了只重传一块」——
+        400KB 一块大约 5 秒，断了重来 5 秒，而不是整个 2.2MB 从头再来。 */
+  function fetchPostsViaPages(size, expectSha, onProgress) {
+    if (!pagesFastPathUsable() || !size) return Promise.reject(new Error('快路径不可用'));
+
+    var url = 'data/posts.json';
+    var n = Math.max(1, Math.ceil(size / CHUNK_BYTES));
+    var parts = new Array(n);
+
+    function finish(all) {
+      return gitBlobSha(all).then(function (sha) {
+        if (sha !== expectSha) throw new Error('站点缓存还是旧的');
+        return new TextDecoder('utf-8').decode(all);
+      });
+    }
+
+    function step(i) {
+      if (i >= n) {
+        var all = new Uint8Array(size), off = 0;
+        for (var k = 0; k < n; k++) { all.set(parts[k], off); off += parts[k].length; }
+        return finish(all);
+      }
+      var from = i * CHUNK_BYTES;
+      var to = Math.min(from + CHUNK_BYTES, size) - 1;
+      return fetchRange(url, from, to, 0).then(function (r) {
+        // 服务器不认 Range，回了整份 → 这就是全部，不用再要后面的块
+        if (r.whole) {
+          if (onProgress) onProgress(1);
+          return finish(r.u8);
+        }
+        parts[i] = r.u8;
+        if (onProgress) onProgress((i + 1) / n);
+        return step(i + 1);
+      });
+    }
+    return step(0);
   }
 
   function contentsPath() {
@@ -329,25 +580,76 @@
     return c.order || c.tagOrder || c.tags.length > 0 || c.hidden.length > 0;
   }
 
-  function loadPosts() {
+  /* 读 posts.json + order.json。
+     ⚠️ 2026-12-13 起**不再无条件下载 2.2MB 全文**：
+        先花 1 秒问一个 sha，跟本地缓存比 —— 一样就直接用缓存。
+        远端真变了才去下全文（这时才慢，但也就这一次）。
+        「远端有没有变」每次都会真的问一遍，所以缓存不会让主人看到旧数据。 */
+  function loadPosts(opts) {
     var ref = CFG.branch || 'main';
+    var force = !!(opts && opts.force);   // 跳过缓存（缓存内容解析不出来时用）
+
     return Promise.all([
-      /* ⚠️ 走 ghTextFile 而不是 gh：posts.json 一旦超过 1MB，Contents API 就不给
-         内联内容了，必须由它自动补一次 raw 请求（2026-10-05 踩到）。 */
-      ghTextFile(CFG.path, ref),
+      /* ⚠️ 只要 sha，不要内容 —— ghTextFile 那种「顺手把内容也拿回来」的做法
+         在 2.2MB 上等于每次都强制下载全文，正是卡死的原因。 */
+      ghContentsMeta(CFG.path, ref),
       // order.json 是后加的文件，老仓库里可能还没有 —— 404 当成「没排过序」
       ghTextFile(orderPath(), ref).catch(function (e) {
         if (e.status === 404) return null;
         throw e;
-      })
+      }),
+      force ? Promise.resolve(null) : cacheGet(CACHE_KEY_POSTS)
     ]).then(function (both) {
-      var data = both[0], odata = both[1];
-      state.sha = data.sha;
-      var list = parseFileJson(data.text, 'posts.json');
-      if (!Array.isArray(list)) throw new Error('posts.json 格式不对：顶层应该是数组');
-
+      var meta = both[0], odata = both[1], cached = both[2];
       state.orderSha = odata ? odata.sha : null;
       state.order = odata ? parseOrder(odata.text) : { ids: [], tags: [] };
+
+      /* 文件 ≤1MB 时 Contents API **会把内容一起内联返回**（base64）。
+         既然内容已经在手上了，就没必要再去下载一遍 —— 直接用。
+         ⚠️ 这同时让所有「把仓库 mock 成内联内容」的验证脚本继续有效：
+            .tools/verify-*.py 里那 12 个假 GitHub 只实现了内联这一条路。
+         ⚠️ >1MB 时 GitHub 返回的是 `"content": ""`（空字符串，不是 null），
+            所以判据必须是「长度 > 0」，不能只看 typeof。 */
+      var inline = typeof meta.content === 'string' && meta.content.length > 0 &&
+                   meta.encoding !== 'none';
+      if (inline) {
+        state.cacheHit = false;
+        return { sha: meta.sha, text: b64decode(meta.content) };
+      }
+
+      var hit = !!cached && !!cached.text && !!meta.sha && cached.sha === meta.sha;
+      if (hit) {
+        state.cacheHit = true;
+        return { sha: meta.sha, text: cached.text };
+      }
+
+      // 没命中（第一次用 / 远端改过 / 缓存坏了）：这次真要下 2.2MB 了
+      state.cacheHit = false;
+      var onProgress = (opts && opts.onProgress) || null;
+      return fetchPostsViaPages(meta.size, meta.sha, onProgress)
+        .catch(function () {
+          /* 快路径不通（file:// 没有 crypto.subtle / CDN 还是旧缓存 / 分块失败）
+             → 老实走 API 全文。这条最慢，但它是唯一「一定正确」的路。 */
+          if (onProgress) onProgress(-1);
+          return ghRaw(contentsPathOf(CFG.path), ref);
+        })
+        .then(function (text) {
+          cacheSet(CACHE_KEY_POSTS, { sha: meta.sha, text: text, ts: Date.now() });
+          return { sha: meta.sha, text: text };
+        });
+    }).then(function (data) {
+      state.sha = data.sha;
+      var list;
+      try {
+        list = parseFileJson(data.text, 'posts.json');
+      } catch (e) {
+        /* 缓存里的文本坏了（极少见：写 IndexedDB 时被打断）。清掉它，
+           下一次就会重新下载 —— 不然会一直卡在同一份坏数据上。 */
+        cacheDel(CACHE_KEY_POSTS);
+        throw e;
+      }
+      if (!Array.isArray(list)) throw new Error('posts.json 格式不对：顶层应该是数组');
+
       state.tagOrder = state.order.tags.slice();
       state.posts = applyOrder(list);
     }).catch(function (err) {
@@ -372,6 +674,11 @@
 
     return gh(contentsPath(), { method: 'PUT', body: body }).then(function (data) {
       if (data && data.content && data.content.sha) state.sha = data.content.sha;
+      /* ⚠️ 保存成功后**立刻把刚提交的这份文本写回缓存**：它就是远端此刻的原文，
+         下次打开写作台可以直接命中，不用再下 2.2MB。
+         不写的话，每次保存完、下次登录都要重下一遍全文（一分钟起步），
+         等于缓存只帮了「只读不改」的场景 —— 而那恰恰是最不需要快的场景。 */
+      cacheSet(CACHE_KEY_POSTS, { sha: state.sha, text: json, ts: Date.now() });
       // 写进仓库的永远是「按日期降序」（posts.json 只管内容）；
       // 内存里这份要恢复成显示顺序 —— 新文章没进 order.json，会自动排到最前面
       state.posts = applyOrder(state.posts);
@@ -563,8 +870,9 @@
     if (authorEl) authorEl.placeholder = '留空 = ' + defaultAuthor();
   }
 
-  /* 真正去连仓库：先验令牌，再看仓库写权限，最后读一遍文章 */
-  function connect(token) {
+  /* 真正去连仓库：先验令牌，再看仓库写权限，最后读一遍文章。
+     onProgress(ratio)：下载全文时的进度，0~1；-1 表示「换到慢路径了」。 */
+  function connect(token, onProgress) {
     state.token = token;
     return gh('/user').then(function (me) {
       state.user = me.login;
@@ -573,13 +881,14 @@
       if (repo && repo.permissions && repo.permissions.push === false) {
         throw new Error('这个令牌没有该仓库的写入权限：请把 Contents 权限设为 Read and write');
       }
-      return loadPosts();
+      return loadPosts({ onProgress: onProgress });
     }).then(function () {
       setToken(token);
       $('#f-token').value = '';
       renderList();
       show('list');
-      toast('已连接 ' + CFG.owner + '/' + CFG.repo);
+      toast('已连接 ' + CFG.owner + '/' + CFG.repo +
+            (state.cacheHit ? '（远端没变，用的是本机缓存）' : ''));
     });
   }
 
@@ -3016,13 +3325,32 @@
     btn.disabled = true;
     btn.textContent = '正在自动登录…';
     var slowHint = setTimeout(function () {
-      btn.textContent = '正在自动登录…（文章较多，约需 1 分钟）';
+      btn.textContent = '正在自动登录…（首次会慢一点）';
     }, 8000);
 
-    connect(saved).catch(function (err) {
-      setToken('');
+    connect(saved, function (p) {
+      /* 有进度就报进度 —— 慢链路上一分多钟没有任何反馈，人只会以为「登不上」。
+         p = -1 表示快路径不通、正在改用 GitHub API 全文（这条更慢）。 */
+      if (p === -1) {
+        btn.textContent = '正在从 GitHub 取数据…（较慢）';
+      } else if (p > 0) {
+        btn.textContent = '正在下载文章数据… ' + Math.round(p * 100) + '%';
+      }
+    }).catch(function (err) {
+      /* ⚠️⚠️ 只在**令牌真的失效**时才清掉它。
+         网络断连 / 超时 / 5xx 跟令牌一点关系都没有，清了等于逼主人重贴一次，
+         而重贴之后照样要再等一轮全文下载 —— 于是「怎么贴都登不上」。
+         2026-12-13 主人报「登不上」就是这条链：
+           posts.json 涨到 2.2MB → 慢链路上传不完/超时 → 这里把令牌清掉 →
+           主人重贴令牌 → 又超时 → 再被清掉。看着像令牌坏了，其实是文件太大。
+         ✅ 判据用 HTTP 状态：401/403 才是令牌的问题（403 也可能是没权限，
+            但重贴一次令牌是唯一能自救的动作）。 */
+      var authFail = !!err && (err.status === 401 || err.status === 403);
+      if (authFail) setToken('');
       show('connect');
-      toast('自动登录失败：' + err.message + '，请重新贴一次令牌', true);
+      toast((authFail ? '令牌失效了' : '这次没连上') + '：' + err.message +
+            (authFail ? '，请重新贴一次令牌'
+                      : '。令牌还留着，点「连接」再试一次就行（不用重贴）'), true);
     }).then(function () {
       clearTimeout(slowHint);
       btn.disabled = false;
