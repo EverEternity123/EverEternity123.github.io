@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://evereternity123.github.io/write.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/css/style.css?v=27bba873">
-<link rel="stylesheet" href="assets/css/admin.css?v=8d500438">
+<link rel="stylesheet" href="assets/css/admin.css?v=cb663c72">
 <script>
 (function () {
   try {
@@ -77,6 +77,11 @@
                  placeholder="github_pat_… 或 ghp_…" spellcheck="false">
         </label>
         <button class="btn btn-primary btn-block" id="btn-connect">连接</button>
+        <!-- 2026-12-15 主人说「打开慢而且没有进度条」：给登录过程一个看得见的进度条 -->
+        <div class="login-prog" id="login-prog" hidden>
+          <div class="login-prog-bar"><i id="login-prog-fill"></i></div>
+          <p class="login-prog-text" id="login-prog-text"></p>
+        </div>
 
         <details class="howto">
           <summary>怎么拿到这个令牌？</summary>
@@ -546,6 +551,6 @@
 <script src="assets/js/order.js?v=39a74233"></script>
 <script src="assets/js/theme.js?v=a24d0a87"></script>
 <script src="write.config.js?v=896594e1"></script>
-<script src="assets/js/admin.js?v=a70d8e7e"></script>
+<script src="assets/js/admin.js?v=12bc3504"></script>
 </body>
 </html>

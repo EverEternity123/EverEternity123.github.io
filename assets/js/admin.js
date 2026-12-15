@@ -338,10 +338,13 @@
         而 cacheGet 是挂在登录的 Promise.all 里的 —— 它一卡，整个登录就永远停在
         「正在自动登录…」，看着跟网络卡死一模一样。
         2026-12-13 就踩到了：3 次里挂 1 次，而且请求日志显示数据早就拿到了。
-        **缓存只是加速手段，绝不能成为单点故障。** */
+        **缓存只是加速手段，绝不能成为单点故障。**
+        ⚠️ 2026-12-15：超时从 3 秒放宽到 5 秒 —— 低端手机上第一次打开
+        IndexedDB、读出 2.2MB 记录可能要几秒，3 秒会把「有缓存」误判成
+        「没缓存」→ 又去下全文。 */
   function cacheGet(key) {
     var timeout = new Promise(function (resolve) {
-      setTimeout(function () { resolve(null); }, 3000);
+      setTimeout(function () { resolve(null); }, 5000);
     });
     return Promise.race([cacheGetRaw(key), timeout]);
   }
@@ -398,26 +401,27 @@
   }
 
   /* ======================================================================
-     快路径：从站点自己的 Pages CDN 分块并行拿 posts.json
+     快路径：从站点自己的 Pages CDN 整份 GET 拿 posts.json（让浏览器走 gzip）
      ----------------------------------------------------------------------
-     ⚠️ 为什么不用 api.github.com：同一个 2.2MB 文件，实测
-          API raw   约 90 秒（而且中途会断，断了要重试三轮）
-          Pages     约 30 秒
-        而且 api.github.com 是**跨域**，浏览器里发 `Range` 会被 CORS 预检拦掉
-        （实测直接 `TypeError: Failed to fetch`）；Pages 是**同源**，
-        Range 能正常发（实测 206 Partial Content）。
-     ⚠️ 分块**串行**下载：2.2MB 拆成 6 块依次下，哪块断了只重传那一块，
-        不用整个 2.2MB 从头再来。（并行实测更慢，见下面 fetchPostsViaPages）
-     ⚠️ 必须**先拼字节再统一解码**，绝不能逐块 `res.text()` ——
-        UTF-8 一个汉字占 3 字节，正好跨在块边界上就会被切成乱码。
+     ⚠️⚠️ 2026-12-15 推翻「Range 分块」：Pages 对 posts.json 会 gzip
+        （2.3MB → 997KB），但请求里**一加 Range 头，服务器就按未压缩字节切片**
+        （实测 Content-Range 是 2316655 而不是 996870），等于把压缩关掉了。
+        线上手机模拟器实测同一条链路：
+          整份 GET（gzip，997KB）    14.7 秒
+          Range 分块（2.3MB）        49 秒
+        所以现在就是**一次整份 GET**，让浏览器自动 gzip；断了整份重来
+        （997KB 重来一次也比 2.3MB 快）。
+     ⚠️ 为什么不用 api.github.com：同一个文件 API raw 约 90 秒，而且中途会断。
+        Pages 是站点自己的同源 CDN，快得多。
+     ⚠️ 用 ReadableStream 边收边报进度（`res.body.getReader()`）——
+        百分比 = 已收的**解压后字节数** / meta.size（meta.size 就是文件原大小）。
+     ⚠️ 必须**收完再统一解码**，不能逐段 decode —— 流式解码会把跨块的汉字切坏。
      ⚠️ Pages 有 10 分钟 CDN 缓存，可能拿到旧版本。所以下完要算
         Git blob sha（`sha1("blob <字节数>\0<内容>")`）跟 API 给的 sha 比对，
         不一致就整份作废、回退 API 全文。宁可慢一点，不能把旧内容当新的用。
      ⚠️ `crypto.subtle` 只在安全上下文（https / localhost）可用，
         `file://` 双击打开时没有它 —— 那就直接不走这条快路径。
      ====================================================================== */
-  var CHUNK_BYTES = 400 * 1024;
-
   function pagesFastPathUsable() {
     if (!/^https?:$/.test(location.protocol)) return false;      // file:// 没有 crypto.subtle
     if (!window.crypto || !window.crypto.subtle) return false;
@@ -437,81 +441,73 @@
     });
   }
 
-  /* 取一段字节。返回 { u8, whole }：
-     whole = true 表示**服务器不认 Range、直接把整份文件回来了**（HTTP 200）——
-     那就别再要后面几块了，这一份就是全部。
-     ⚠️ 这不是理论情况：本地 `node .tools/preview.js` 那个静态服务就不支持 Range，
-        2026-12-13 的验证脚本就栽在这（每块都收到整份 2.2MB，被当成「块大小不对」）。 */
-  function fetchRange(url, from, to, attempt) {
-    return fetch(url, {
-      cache: 'no-store',
-      headers: { 'Range': 'bytes=' + from + '-' + to }
-    }).then(function (res) {
-      if (!res.ok) {
-        var err = new Error('下载文章数据失败（HTTP ' + res.status + '）');
-        err.status = res.status;
-        throw err;
-      }
-      var whole = res.status === 200;   // 206 才是真的按 Range 给的
-      return res.arrayBuffer().then(function (buf) {
-        var u8 = new Uint8Array(buf);
-        if (!whole) {
-          var want = to - from + 1;
-          if (u8.length !== want) {
-            throw new Error('这一块没收全（' + u8.length + '/' + want + ' 字节）');
-          }
-        }
-        return { u8: u8, whole: whole };
-      });
-    }).catch(function (err) {
-      if (err && err.status) throw err;
-      if ((attempt || 0) >= 3) throw err;
-      return new Promise(function (r) { setTimeout(r, 600); })
-        .then(function () { return fetchRange(url, from, to, (attempt || 0) + 1); });
-    });
-  }
-
   /* 拿到 posts.json 原文文本；sha 对不上就 reject，让调用方回退 API 全文。
-     ⚠️⚠️ 分块**必须串行**，别并行。2026-12-13 实测同一条链路：
-          单请求整份 2.2MB      29.5 秒
-          6 块**并行**           66.5 秒   ← 慢了一倍多
-        这条链路的总带宽是固定的，多开连接只会互相抢，还可能触发限流。
-        分块的意义从来不是「更快」，而是「断了只重传一块」——
-        400KB 一块大约 5 秒，断了重来 5 秒，而不是整个 2.2MB 从头再来。 */
+     onProgress：0~1 = 下载进度；'fallback' 表示快路径失败、改走 API。
+     ⚠️ 一次整份 GET（别加 Range）—— 加了 Range 服务器就不 gzip 了，
+        实测慢 3 倍多（14.7 秒 vs 49 秒），详见上面注释。 */
   function fetchPostsViaPages(size, expectSha, onProgress) {
     if (!pagesFastPathUsable() || !size) return Promise.reject(new Error('快路径不可用'));
 
     var url = 'data/posts.json';
-    var n = Math.max(1, Math.ceil(size / CHUNK_BYTES));
-    var parts = new Array(n);
 
     function finish(all) {
       return gitBlobSha(all).then(function (sha) {
-        if (sha !== expectSha) throw new Error('站点缓存还是旧的');
+        if (sha !== expectSha) {
+          var stale = new Error('站点缓存还是旧的');
+          stale.stale = true;
+          throw stale;
+        }
         return new TextDecoder('utf-8').decode(all);
       });
     }
 
-    function step(i) {
-      if (i >= n) {
-        var all = new Uint8Array(size), off = 0;
-        for (var k = 0; k < n; k++) { all.set(parts[k], off); off += parts[k].length; }
-        return finish(all);
-      }
-      var from = i * CHUNK_BYTES;
-      var to = Math.min(from + CHUNK_BYTES, size) - 1;
-      return fetchRange(url, from, to, 0).then(function (r) {
-        // 服务器不认 Range，回了整份 → 这就是全部，不用再要后面的块
-        if (r.whole) {
-          if (onProgress) onProgress(1);
-          return finish(r.u8);
+    function attempt(n) {
+      return fetch(url, { cache: 'no-store' }).then(function (res) {
+        if (!res.ok) {
+          var err = new Error('下载文章数据失败（HTTP ' + res.status + '）');
+          err.status = res.status;
+          throw err;
         }
-        parts[i] = r.u8;
-        if (onProgress) onProgress((i + 1) / n);
-        return step(i + 1);
+        // 有流就用流：边收边报进度（百分比 = 已收解压后字节 / 文件原大小）
+        if (res.body && typeof res.body.getReader === 'function') {
+          var reader = res.body.getReader();
+          var chunks = [], got = 0;
+          function pump() {
+            return reader.read().then(function (r) {
+              if (r.done) {
+                var all = new Uint8Array(got), off = 0;
+                for (var i = 0; i < chunks.length; i++) {
+                  all.set(chunks[i], off); off += chunks[i].length;
+                }
+                if (onProgress) onProgress(1);
+                return finish(all);
+              }
+              chunks.push(r.value);
+              got += r.value.length;
+              if (onProgress) onProgress(Math.min(1, got / size));
+              return pump();
+            });
+          }
+          return pump();
+        }
+        // 老浏览器没有 ReadableStream：一次性收完，至少报个「完成」
+        return res.arrayBuffer().then(function (buf) {
+          if (onProgress) onProgress(1);
+          return finish(new Uint8Array(buf));
+        });
+      }).catch(function (err) {
+        /* 断线/超时才重试；HTTP 错误、sha 对不上（CDN 还是旧缓存）不重试 ——
+           重试也没用，直接交给上层回退 API 全文。 */
+        if (err && (err.status || err.stale)) throw err;
+        if ((n || 0) >= 2) throw err;
+        return new Promise(function (r) { setTimeout(r, 500); })
+          .then(function () {
+            if (onProgress) onProgress(0);
+            return attempt((n || 0) + 1);
+          });
       });
     }
-    return step(0);
+    return attempt(0);
   }
 
   function contentsPath() {
@@ -588,6 +584,8 @@
   function loadPosts(opts) {
     var ref = CFG.branch || 'main';
     var force = !!(opts && opts.force);   // 跳过缓存（缓存内容解析不出来时用）
+    var onProgress = (opts && opts.onProgress) || null;
+    if (onProgress) onProgress('check');
 
     return Promise.all([
       /* ⚠️ 只要 sha，不要内容 —— ghTextFile 那种「顺手把内容也拿回来」的做法
@@ -623,14 +621,13 @@
         return { sha: meta.sha, text: cached.text };
       }
 
-      // 没命中（第一次用 / 远端改过 / 缓存坏了）：这次真要下 2.2MB 了
+      // 没命中（第一次用 / 远端改过 / 缓存坏了）：这次真要下全文了
       state.cacheHit = false;
-      var onProgress = (opts && opts.onProgress) || null;
       return fetchPostsViaPages(meta.size, meta.sha, onProgress)
         .catch(function () {
-          /* 快路径不通（file:// 没有 crypto.subtle / CDN 还是旧缓存 / 分块失败）
+          /* 快路径不通（file:// 没有 crypto.subtle / CDN 还是旧缓存 / 下载失败）
              → 老实走 API 全文。这条最慢，但它是唯一「一定正确」的路。 */
-          if (onProgress) onProgress(-1);
+          if (onProgress) onProgress('fallback');
           return ghRaw(contentsPathOf(CFG.path), ref);
         })
         .then(function (text) {
@@ -638,6 +635,7 @@
           return { sha: meta.sha, text: text };
         });
     }).then(function (data) {
+      if (onProgress) onProgress('parse');
       state.sha = data.sha;
       var list;
       try {
@@ -870,19 +868,57 @@
     if (authorEl) authorEl.placeholder = '留空 = ' + defaultAuthor();
   }
 
-  /* 真正去连仓库：先验令牌，再看仓库写权限，最后读一遍文章。
-     onProgress(ratio)：下载全文时的进度，0~1；-1 表示「换到慢路径了」。 */
+  /* 登录进度条（2026-12-15 主人说「打开非常慢而且没有进度条」）。
+     以前只在按钮上改几个字，手机上太不显眼，看着像卡死。
+     stage：阶段文字；pct：0~1 的百分比，不传 = 不确定进度（条来回滑）。 */
+  function loginProgress(stage, pct) {
+    var box = $('#login-prog');
+    if (!box) return;
+    box.hidden = false;
+    var fill = $('#login-prog-fill');
+    var text = $('#login-prog-text');
+    var known = typeof pct === 'number' && pct >= 0;
+    box.classList.toggle('is-indet', !known);
+    if (known && fill) fill.style.width = Math.round(Math.min(1, pct) * 100) + '%';
+    if (text) text.textContent = stage || '';
+  }
+
+  function loginProgressDone() {
+    var box = $('#login-prog');
+    if (!box) return;
+    box.hidden = true;
+    box.classList.remove('is-indet');
+    var fill = $('#login-prog-fill');
+    if (fill) fill.style.width = '0';
+  }
+
+  /* 把 loadPosts 的 onProgress 映射成进度条文字。
+     'check' = 正在问远端有没有更新；'fallback' = 改走 API 全文（慢）；
+     'parse' = 正在整理列表；数字 = 下载百分比。 */
+  function onLoginProgress(p) {
+    if (p === 'check') loginProgress('正在检查文章有没有更新…');
+    else if (p === 'fallback') loginProgress('正在从 GitHub 取数据…（较慢）');
+    else if (p === 'parse') loginProgress('正在整理文章列表…');
+    else if (typeof p === 'number') {
+      loginProgress('正在下载文章数据… ' + Math.round(Math.max(0, Math.min(1, p)) * 100) + '%', p);
+    }
+  }
+
+  /* 真正去连仓库：验令牌、查写权限、读文章。
+     ⚠️ 2026-12-15：这三件事**并行**发，别再串行等。
+        以前是 /user → /repos → 问 sha → 读 order.json 四串，光排队就 6~9 秒
+        （手机网络更久），还没开始下载进度条就已经等了半天。 */
   function connect(token, onProgress) {
     state.token = token;
-    return gh('/user').then(function (me) {
-      state.user = me.login;
-      return gh('/repos/' + encodeURIComponent(CFG.owner) + '/' + encodeURIComponent(CFG.repo));
-    }).then(function (repo) {
+    var userP = gh('/user').then(function (me) { state.user = me.login; });
+    var repoP = gh('/repos/' + encodeURIComponent(CFG.owner) + '/' +
+                   encodeURIComponent(CFG.repo)).then(function (repo) {
       if (repo && repo.permissions && repo.permissions.push === false) {
         throw new Error('这个令牌没有该仓库的写入权限：请把 Contents 权限设为 Read and write');
       }
-      return loadPosts({ onProgress: onProgress });
-    }).then(function () {
+    });
+    var postsP = loadPosts({ onProgress: onProgress });
+    return Promise.all([userP, repoP, postsP]).then(function () {
       setToken(token);
       $('#f-token').value = '';
       renderList();
@@ -3037,16 +3073,12 @@
 
       btn.disabled = true;
       btn.textContent = '连接中…';
-      /* 文章数据 2MB 出头，慢网络上要一分钟左右。8 秒还没好就说明白在等什么，
-         别让主人以为页面死在「连接中…」。 */
-      var slowHint = setTimeout(function () {
-        btn.textContent = '连接中…（文章较多，约需 1 分钟）';
-      }, 8000);
-      connect(token).catch(function (err) {
+      loginProgress('正在验证令牌…');
+      connect(token, onLoginProgress).catch(function (err) {
         state.token = '';
         toast(err.message, true);
       }).then(function () {
-        clearTimeout(slowHint);
+        loginProgressDone();
         btn.disabled = false;
         btn.textContent = '连接';
       });
@@ -3324,19 +3356,10 @@
     var btn = $('#btn-connect');
     btn.disabled = true;
     btn.textContent = '正在自动登录…';
-    var slowHint = setTimeout(function () {
-      btn.textContent = '正在自动登录…（首次会慢一点）';
-    }, 8000);
+    loginProgress('正在验证令牌…');
 
-    connect(saved, function (p) {
-      /* 有进度就报进度 —— 慢链路上一分多钟没有任何反馈，人只会以为「登不上」。
-         p = -1 表示快路径不通、正在改用 GitHub API 全文（这条更慢）。 */
-      if (p === -1) {
-        btn.textContent = '正在从 GitHub 取数据…（较慢）';
-      } else if (p > 0) {
-        btn.textContent = '正在下载文章数据… ' + Math.round(p * 100) + '%';
-      }
-    }).catch(function (err) {
+    connect(saved, onLoginProgress).catch(function (err) {
+      loginProgressDone();
       /* ⚠️⚠️ 只在**令牌真的失效**时才清掉它。
          网络断连 / 超时 / 5xx 跟令牌一点关系都没有，清了等于逼主人重贴一次，
          而重贴之后照样要再等一轮全文下载 —— 于是「怎么贴都登不上」。
@@ -3352,7 +3375,7 @@
             (authFail ? '，请重新贴一次令牌'
                       : '。令牌还留着，点「连接」再试一次就行（不用重贴）'), true);
     }).then(function () {
-      clearTimeout(slowHint);
+      loginProgressDone();
       btn.disabled = false;
       btn.textContent = '连接';
     });
