@@ -1004,8 +1004,10 @@
         srcEl.remove();          // 既没链接、也没「已删除」标记 → 按钮不出现
       } else {
         srcEl.hidden = false;    // HTML 里默认 hidden，确认有内容才放出来
+        src = (src && /^https?:\/\//i.test(src) && window.MD && MD.safeUrl)
+          ? MD.safeUrl(src, { allowMailto: false }) : '';
         if (src) srcEl.href = src;
-        else srcEl.removeAttribute('href');   // 地址都没了：按钮只负责弹提示
+        else srcEl.removeAttribute('href');   // 无效协议或地址都没了：不跳转
         /* 原文已经删掉的那些：按钮照样显示（好让人知道这篇是有出处的），
            但点了不跳转 —— 与其让人跳过去看一个 404，不如当场说清楚。
            提示用的就是「已复制标题和链接」那条 toast，样式一致。 */
@@ -1077,6 +1079,51 @@
       if (!img) return;
       open(img.getAttribute('src'), img.getAttribute('alt') || '');
     });
+  }
+
+  /* ---------- 代码块一键复制 ---------- */
+  function initCodeCopy(bodyEl) {
+    if (!bodyEl) return;
+    var pres = bodyEl.querySelectorAll('.md-pre');
+    for (var i = 0; i < pres.length; i++) {
+      (function (pre) {
+        if (pre.querySelector('.code-copy-btn')) return;
+        var code = pre.querySelector('code');
+        if (!code) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = '复制';
+        btn.setAttribute('aria-label', '复制代码');
+        btn.addEventListener('click', function () {
+          var text = code.textContent || '';
+          var done = function (ok) {
+            btn.textContent = ok ? '已复制' : '失败';
+            btn.classList.toggle('is-copied', ok);
+            setTimeout(function () {
+              btn.textContent = '复制';
+              btn.classList.remove('is-copied');
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+          } else {
+            try {
+              var ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              var ok = document.execCommand('copy');
+              document.body.removeChild(ta);
+              done(!!ok);
+            } catch (e) { done(false); }
+          }
+        });
+        pre.appendChild(btn);
+      })(pres[i]);
+    }
   }
 
   function initPost() {
@@ -1167,6 +1214,9 @@
 
     // 正文图片点开看大图（手机上图表截图只有 350px 宽，字看不清）
     initLightbox(bodyEl);
+
+    // 代码块右上角一键复制
+    initCodeCopy(bodyEl);
 
     // 「保存长图」：读的就是上面渲染好的正文 DOM，所以必须放在这里
     initLongImage(post);

@@ -59,7 +59,8 @@
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   var toastTimer = null;
@@ -793,7 +794,7 @@
         （提交历史可见：10:13 那轮只落了 index，10:14 那轮只落了 c/，10:15 两个都没落。） */
   function syncArtifacts(post, opts) {
     opts = opts || {};
-    var ordered = state.posts.slice().sort(byDateDesc);
+    var ordered = state.posts.filter(function (p) { return !p.hidden; }).sort(byDateDesc);
     var id = post.id;
     var errs = [];
 
@@ -803,9 +804,8 @@
     }
 
     return step(function () {
-      // 被删掉的那篇：它的单篇文件留着也无害（index.json 不再引用它，
-      // 永远不会被请求；build-index.py 下次发布会清掉），这里不单独删。
-      if (opts.deleted) return Promise.resolve();
+      // 被删掉或隐藏的那篇：不写入公开的单篇正文缓存 data/c/<id>.json。
+      if (opts.deleted || post.hidden) return Promise.resolve();
       return putWithRetry('data/c/' + id + '.json', jsonText(postBodyOf(post)),
                           '更新正文缓存：' + post.title);
     }).then(function () {

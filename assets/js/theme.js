@@ -12,12 +12,18 @@
     return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
+  function syncThemeColor(theme) {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#141312' : '#faf7f2');
+  }
+
   function apply(theme, animate) {
     if (animate) {
       root.classList.add('theme-anim');
       window.setTimeout(function () { root.classList.remove('theme-anim'); }, 360);
     }
     root.setAttribute('data-theme', theme);
+    syncThemeColor(theme);
     try { localStorage.setItem(KEY, theme); } catch (e) { /* 隐私模式忽略 */ }
 
     var btn = document.querySelector('.theme-toggle');
@@ -32,6 +38,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    syncThemeColor(current());
     var btn = document.querySelector('.theme-toggle');
     if (btn) {
       btn.addEventListener('click', toggle);

@@ -13,7 +13,36 @@
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /* 安全 URL 校验：拦截 javascript: / vbscript: / data: 等危险协议，
+     放行 http(s): / 可选 mailto: / 站内相对路径（拒绝 // 协议相对路径）。
+     注意：调用时 raw 可能已经被 esc() 处理过，这里先剥掉空白和控制字符再判协议。 */
+  function safeUrl(raw, opts) {
+    var allowMailto = !(opts && opts.allowMailto === false);
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return '';
+    // 去掉空白与 ASCII 控制字符，防止 "java\nscript:" 绕过
+    var probe = s.replace(/[\u0000-\u0020\u007f]+/g, '');
+    // 如果文本已经过 esc()，把 &#39; / &amp; 还原一下仅用于协议判定（不改变返回值）
+    var decoded = probe.replace(/&amp;/gi, '&').replace(/&#0*58;?/gi, ':').replace(/&#x0*3a;?/gi, ':');
+    // 显式相对路径 / 锚点 / 查询串
+    if (decoded.charAt(0) === '#' || decoded.charAt(0) === '?') return s;
+    if (/^\/(?!\/)/.test(decoded) || /^\.\.?\//.test(decoded)) return s;
+    // 带协议的 URL：只放行白名单
+    var scheme = decoded.match(/^([a-z][a-z0-9+.-]*):/i);
+    if (scheme) {
+      var proto = scheme[1].toLowerCase();
+      if (proto === 'http' || proto === 'https') return s;
+      if (allowMailto && proto === 'mailto') return s;
+      return '';
+    }
+    // 拒绝协议相对路径 //evil.com
+    if (/^\/\//.test(decoded)) return '';
+    // 无协议的普通相对路径（例如 assets/img/post/foo.webp）
+    return s;
   }
 
   /* 行内元素：先把行内代码 / 图片 / 链接抽成占位符，避免其中的符号被二次解析 */
@@ -35,11 +64,15 @@
        「正文里可以被点开放大的图」。手机上正文宽度只有 350px 左右，图表截图
        字看不清，点一下看全屏。（写作台预览也走这里，同样能点开，不是坏事。） */
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, src) {
-      return hold('<img class="md-img" src="' + src + '" alt="' + alt + '" loading="lazy">');
+      var safe = safeUrl(src, { allowMailto: false });
+      if (!safe) return hold(alt);
+      return hold('<img class="md-img" src="' + safe + '" alt="' + alt + '" loading="lazy">');
     });
 
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, txt, url) {
-      return hold('<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + txt + '</a>');
+      var safe = safeUrl(url, { allowMailto: true });
+      if (!safe) return hold(txt);
+      return hold('<a href="' + safe + '" target="_blank" rel="noopener noreferrer">' + txt + '</a>');
     });
 
     /* 裸网址自动变链接：正文里**直接贴一个网址**也能点，不用写成 [文字](网址)。
@@ -349,6 +382,7 @@
   global.MD = {
     render: render, excerpt: excerpt, readingTime: readingTime,
     readingTimeFromChars: readingTimeFromChars,
-    charCount: charCount, readingLabel: readingLabel, escape: esc
+    charCount: charCount, readingLabel: readingLabel, escape: esc,
+    safeUrl: safeUrl
   };
 })(window);

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /write.html
+Disallow: /.tools/
+Disallow: /_preview/
+
+Sitemap: https://evereternity123.github.io/sitemap.xml
