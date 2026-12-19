@@ -446,7 +446,7 @@ html[data-palette="dusk"] .palette-orb {
 .ee-site-pending #footer-note { visibility: hidden; }
 
 /* ---------- 首页 Hero ---------- */
-.hero { padding: 30px 0 18px; }
+.hero { padding: 30px 24px 18px; }
 
 .hero-inner {
   display: flex;
@@ -1186,7 +1186,7 @@ html[data-theme="dark"] [data-tag="Test"], html[data-theme="dark"] [data-primary
 .post-body .md-pre {
   position: relative;
   margin: 1.8em 0;
-  padding: 18px 20px;
+  padding: 36px 18px 16px;
   overflow-x: auto;
   background: var(--bg-code);
   border: 1px solid var(--border);
@@ -1595,9 +1595,13 @@ html[data-theme="dark"] .toast { background: #efe9e0; color: #1b1917; }
 /* ---------- 响应式 ---------- */
 @media (max-width: 760px) {
   .wrap, .wrap-narrow { padding: 0 20px; }
-  .hero { padding: 30px 0 22px; }
-  .hero-inner { flex-direction: column; gap: 16px; padding: 22px 20px; border-radius: 18px; }
-  .avatar { width: 66px; height: 66px; }
+  .hero { padding: 18px 16px 16px; }
+  .hero-inner { flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 18px; border-radius: 18px; }
+  .avatar { width: 62px; height: 62px; }
+  .header-inner { gap: 8px; padding: 0 14px; }
+  .nav { gap: 2px; }
+  .nav a { padding: 5px 8px; font-size: 13.5px; }
+  .palette-toggle, .sync-btn, .theme-toggle { width: 32px; height: 32px; }
   .toolbar { flex-direction: column; align-items: flex-start; gap: 14px; }
   .search-box, .search-box input { width: 100%; }
   .post-card { padding: 18px 14px 18px 16px; }
