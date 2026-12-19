@@ -2263,16 +2263,26 @@ html.is-immersive .post-body {
   right: 0;
   transform: translateX(0) translateY(4px);
 }
+.ee-mascot-actions::before {
+  content: "";
+  position: absolute;
+  left: -8px; right: -8px;
+  top: -12px; bottom: -12px;
+  z-index: -1;
+}
 .ee-mascot:hover .ee-mascot-actions,
-.ee-mascot:focus-within .ee-mascot-actions {
+.ee-mascot:focus-within .ee-mascot-actions,
+.ee-mascot.actions-open .ee-mascot-actions {
   opacity: 1;
   pointer-events: auto;
   transform: translateX(-50%) translateY(0);
 }
 .ee-mascot.actions-left:hover .ee-mascot-actions,
 .ee-mascot.actions-left:focus-within .ee-mascot-actions,
+.ee-mascot.actions-left.actions-open .ee-mascot-actions,
 .ee-mascot.actions-right:hover .ee-mascot-actions,
-.ee-mascot.actions-right:focus-within .ee-mascot-actions {
+.ee-mascot.actions-right:focus-within .ee-mascot-actions,
+.ee-mascot.actions-right.actions-open .ee-mascot-actions {
   transform: translateX(0) translateY(0);
 }
 .ee-mascot-actions button {

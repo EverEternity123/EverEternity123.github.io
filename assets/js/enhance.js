@@ -684,6 +684,22 @@
       }
     });
 
+    var actionsHideTimer = 0;
+    function showActions() {
+      clearTimeout(actionsHideTimer);
+      root.classList.add('actions-open');
+    }
+    function hideActionsSoon() {
+      clearTimeout(actionsHideTimer);
+      actionsHideTimer = setTimeout(function () {
+        root.classList.remove('actions-open');
+      }, 450);
+    }
+    root.addEventListener('pointerenter', showActions);
+    root.addEventListener('pointerleave', hideActionsSoon);
+    actions.addEventListener('pointerenter', showActions);
+    actions.addEventListener('pointerleave', hideActionsSoon);
+
     // 动作按钮
     actions.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
