@@ -1316,10 +1316,100 @@
                   '<span class="count">' + all.length + '</span></a>';
       chips += t.list.map(function (x) {
         return '<a class="chip' + (x === state.tag ? ' on' : '') +
+               '" data-tag="' + MD.escape(x) +
                '" href="archive.html?tag=' + encodeURIComponent(x) + qAnd + '">' +
                MD.escape(x) + '<span class="count">' + t.count[x] + '</span></a>';
       }).join('');
       cloud.innerHTML = chips;
+    }
+
+    function renderStatsDashboard() {
+      var head = document.querySelector('.page-head');
+      if (!head) return;
+      var box = head.querySelector('.archive-stats');
+      if (!box) {
+        box = document.createElement('div');
+        box.className = 'archive-stats';
+        head.appendChild(box);
+      }
+      var years = {};
+      var totalWords = 0;
+      var origCount = 0;
+      all.forEach(function (p) {
+        var y = String(p.date || '').slice(0, 4);
+        if (y) years[y] = true;
+        totalWords += Number(p.words || 0);
+        if (p.original === true || (!p.author || p.author === DEFAULT_AUTHOR)) origCount++;
+      });
+      var yList = Object.keys(years).sort();
+      var span = yList.length ? (yList.length === 1 ? yList[0] : (yList[0] + '–' + yList[yList.length - 1])) : '—';
+      var wordsText = totalWords >= 10000 ? (totalWords / 10000).toFixed(1) + ' 万' : String(totalWords);
+      box.innerHTML =
+        '<div class="stat-card"><span class="stat-num">' + all.length + '</span><span class="stat-lbl">公开文章</span></div>' +
+        '<div class="stat-card"><span class="stat-num">' + wordsText + '</span><span class="stat-lbl">总字数</span></div>' +
+        '<div class="stat-card"><span class="stat-num">' + span + '</span><span class="stat-lbl">跨越年份</span></div>' +
+        '<div class="stat-card"><span class="stat-num">' + origCount + '</span><span class="stat-lbl">原创随笔</span></div>';
+
+      // 数据洞察面板：历年发文热力格 + 高频标签 Top 6 分布
+      var ins = head.querySelector('.archive-insights');
+      if (!ins) {
+        ins = document.createElement('div');
+        ins.className = 'archive-insights';
+        head.appendChild(ins);
+      }
+      var yCounts = {};
+      all.forEach(function (p) {
+        var y = String(p.date || '').slice(0, 4);
+        if (y) yCounts[y] = (yCounts[y] || 0) + 1;
+      });
+      var sortedYears = Object.keys(yCounts).sort();
+      var maxYC = 1;
+      sortedYears.forEach(function (y) { if (yCounts[y] > maxYC) maxYC = yCounts[y]; });
+      var cells = sortedYears.map(function (y) {
+        var c = yCounts[y];
+        var lv = c === 0 ? 0 : Math.min(4, Math.ceil((c / maxYC) * 4));
+        return '<button type="button" class="hm-cell lv-' + lv + '" data-year="' + y +
+               '" title="' + y + ' 年 · ' + c + ' 篇" aria-label="' + y + ' 年 ' + c + ' 篇">' +
+               '<span>' + y.slice(2) + '</span></button>';
+      }).join('');
+
+      var tg = allTags(all);
+      var topTags = tg.list.slice().sort(function (a, b) {
+        return (tg.count[b] || 0) - (tg.count[a] || 0);
+      }).slice(0, 6);
+      var maxTC = topTags.length ? (tg.count[topTags[0]] || 1) : 1;
+      var bars = topTags.map(function (t) {
+        var cnt = tg.count[t] || 0;
+        var pct = Math.max(8, Math.round((cnt / maxTC) * 100));
+        return '<a class="ins-bar-row" data-tag="' + MD.escape(t) +
+               '" href="archive.html?tag=' + encodeURIComponent(t) + '">' +
+               '<span class="ins-bar-lbl">' + MD.escape(t) + '</span>' +
+               '<span class="ins-bar-track"><i style="width:' + pct + '%"></i></span>' +
+               '<span class="ins-bar-num">' + cnt + '</span></a>';
+      }).join('');
+
+      ins.innerHTML =
+        '<div class="ins-panel">' +
+          '<div class="ins-title">历年发文热力分布<span>点击年份直达</span></div>' +
+          '<div class="hm-grid">' + cells + '</div>' +
+        '</div>' +
+        '<div class="ins-panel">' +
+          '<div class="ins-title">高频标签 Top 6<span>按篇数</span></div>' +
+          '<div class="ins-bars">' + bars + '</div>' +
+        '</div>';
+
+      Array.prototype.forEach.call(ins.querySelectorAll('.hm-cell'), function (btn) {
+        btn.addEventListener('click', function () {
+          var targetY = btn.getAttribute('data-year');
+          var heads = document.querySelectorAll('.year-head');
+          for (var i = 0; i < heads.length; i++) {
+            if (heads[i].textContent.indexOf(targetY) === 0) {
+              heads[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+              break;
+            }
+          }
+        });
+      });
     }
 
     /* 筛选状态那行小字。搜索 / 标签时只报篇数 —— 字数统计是给「整站有多少」用的，
@@ -1336,6 +1426,7 @@
 
     function render() {
       syncUrl();
+      renderStatsDashboard();
       renderCloud();
 
       var shown = all.filter(match);
@@ -1382,7 +1473,8 @@
                  '</a>';
         }).join('');
         return '<section class="year-group">' +
-                 '<h2 class="year-head">' + y + '</h2>' + items +
+                 '<h2 class="year-head"><span class="year-dot"></span>' + y +
+                 '<span class="year-count">' + groups[y].length + ' 篇</span></h2>' + items +
                '</section>';
       }).join('');
 

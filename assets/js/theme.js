@@ -9,13 +9,15 @@
   var PAL_KEY = 'ee-blog-palette';
   var PALETTES = [
     { id: 'warm', label: '暖纸书房' },
-    { id: 'mist', label: '青岚雾蓝' },
-    { id: 'dusk', label: '暮霞玫瑰' }
+    { id: 'aurora', label: '极光星野' },
+    { id: 'mist', label: '翡翠青岚' },
+    { id: 'dusk', label: '暮霞黑金' }
   ];
   var THEME_COLORS = {
     warm: { light: '#faf6ef', dark: '#151210' },
-    mist: { light: '#f2f7f7', dark: '#101517' },
-    dusk: { light: '#faf4f5', dark: '#161114' }
+    aurora: { light: '#f2f5ff', dark: '#0b0f1a' },
+    mist: { light: '#f2f7f7', dark: '#0f1617' },
+    dusk: { light: '#faf4f5', dark: '#141013' }
   };
   var root = document.documentElement;
 
@@ -25,13 +27,13 @@
 
   function currentPalette() {
     var p = root.getAttribute('data-palette');
-    return (p === 'mist' || p === 'dusk') ? p : 'warm';
+    return (p === 'aurora' || p === 'mist' || p === 'dusk') ? p : 'warm';
   }
 
   // 尽量早地挂上保存的色系，减少首帧切换闪烁
   try {
     var savedPal = localStorage.getItem(PAL_KEY);
-    if (savedPal === 'warm' || savedPal === 'mist' || savedPal === 'dusk') {
+    if (savedPal === 'warm' || savedPal === 'aurora' || savedPal === 'mist' || savedPal === 'dusk') {
       root.setAttribute('data-palette', savedPal);
     } else {
       root.setAttribute('data-palette', 'warm');
