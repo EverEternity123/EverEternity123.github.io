@@ -2243,7 +2243,10 @@ html.is-immersive .post-body {
   cursor: grab;
   filter: drop-shadow(0 8px 18px rgba(43, 39, 35, .2));
   animation: ee-float 3.6s ease-in-out infinite;
-  transition: transform .18s ease, filter .2s ease;
+  transition: width .32s cubic-bezier(.22, 1, .36, 1),
+              height .32s cubic-bezier(.22, 1, .36, 1),
+              transform .18s cubic-bezier(.22, 1, .36, 1),
+              filter .22s ease;
 }
 .ee-mascot-wrap:active { cursor: grabbing; }
 .ee-mascot-img,
@@ -2609,4 +2612,132 @@ html.is-immersive .post-body {
 .reveal.in {
   transition: opacity .52s cubic-bezier(.22, 1, .36, 1),
               transform .58s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ==========================================================================
+   2026-12-19 连续 12 月活跃格 + 年代柱状分布图 + 猫娘按下/拖动倾斜/松手回弹动效
+   ========================================================================== */
+.ins-sub-title { margin-top: 14px; }
+
+.m-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.m-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 2px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  background: var(--bg-soft);
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), border-color .18s ease;
+}
+.m-cell:hover { transform: translateY(-2px) scale(1.04); border-color: var(--accent); }
+.m-cnt {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-3);
+  line-height: 1.2;
+}
+.m-lbl {
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 1px;
+}
+.m-cell.lv-1 { background: color-mix(in srgb, var(--accent) 18%, var(--bg-elev)); }
+.m-cell.lv-1 .m-cnt { color: var(--text-2); }
+.m-cell.lv-2 { background: color-mix(in srgb, var(--accent) 36%, var(--bg-elev)); }
+.m-cell.lv-2 .m-cnt, .m-cell.lv-2 .m-lbl { color: var(--text); }
+.m-cell.lv-3 { background: color-mix(in srgb, var(--accent) 64%, var(--bg-elev)); border-color: transparent; }
+.m-cell.lv-3 .m-cnt, .m-cell.lv-3 .m-lbl { color: #fff; }
+.m-cell.lv-4 { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; }
+.m-cell.lv-4 .m-cnt, .m-cell.lv-4 .m-lbl { color: #fff; }
+
+.dec-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 92px;
+  padding-top: 4px;
+}
+.dec-col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.dec-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  line-height: 1;
+  min-height: 10px;
+}
+.dec-track {
+  width: 100%;
+  max-width: 26px;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--border) 35%, transparent);
+  overflow: hidden;
+}
+.dec-track i {
+  display: block;
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  transition: height .45s cubic-bezier(.22, 1, .36, 1), filter .2s ease;
+}
+.dec-col.is-empty .dec-track i {
+  background: color-mix(in srgb, var(--border) 70%, transparent);
+}
+.dec-col:hover .dec-track i { filter: brightness(1.12); }
+.dec-col:hover .dec-num { color: var(--accent); font-weight: 600; }
+.dec-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  line-height: 1;
+}
+
+/* 猫娘按下 / 拖拽倾斜 / 松手弹性回弹 */
+.ee-mascot-wrap.is-press {
+  animation: none !important;
+  transform: translateY(4px) scale(1.08, .86);
+  filter: drop-shadow(0 4px 10px rgba(43, 39, 35, .24));
+  transition: transform .12s cubic-bezier(.22, 1, .36, 1), filter .12s ease;
+}
+.ee-mascot-wrap.is-drag {
+  animation: none !important;
+  transform: scale(1.09) rotate(var(--ee-tilt, 0deg));
+  filter: drop-shadow(0 18px 28px rgba(43, 39, 35, .28));
+  transition: transform .08s linear, filter .16s ease;
+}
+.ee-mascot-wrap.is-release {
+  animation: ee-spring-release .52s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes ee-spring-release {
+  0%   { transform: scale(1.08, .88); }
+  28%  { transform: translateY(-10px) scale(.92, 1.12); }
+  55%  { transform: translateY(2px) scale(1.04, .95); }
+  78%  { transform: translateY(-3px) scale(.98, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@media (max-width: 760px) {
+  .m-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

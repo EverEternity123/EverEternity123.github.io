@@ -1473,29 +1473,67 @@
         '<div class="stat-card"><span class="stat-num">' + span + '</span><span class="stat-lbl">跨越年份</span></div>' +
         '<div class="stat-card"><span class="stat-num">' + origCount + '</span><span class="stat-lbl">原创随笔</span></div>';
 
-      // 数据洞察面板：历年发文热力格 + 高频标签 Top 6 分布
+      // 数据洞察面板：近 12 个月热力格 + 连续年代分布柱状图（无缺口） + 高频标签 Top 6
       var ins = head.querySelector('.archive-insights');
       if (!ins) {
         ins = document.createElement('div');
         ins.className = 'archive-insights';
         head.appendChild(ins);
       }
-      var yCounts = {};
+
+      // 1) 连续年代柱状分布（从最早十年到当前十年，中间不跳空）
+      var decCounts = {};
+      var minDec = 9999, maxDec = 0;
+      var recentYearCounts = {};
       all.forEach(function (p) {
-        var y = String(p.date || '').slice(0, 4);
-        if (y) yCounts[y] = (yCounts[y] || 0) + 1;
+        var yr = parseInt(String(p.date || '').slice(0, 4), 10);
+        if (!yr || isNaN(yr)) return;
+        var dec = Math.floor(yr / 10) * 10;
+        decCounts[dec] = (decCounts[dec] || 0) + 1;
+        if (dec < minDec) minDec = dec;
+        if (dec > maxDec) maxDec = dec;
+        recentYearCounts[yr] = (recentYearCounts[yr] || 0) + 1;
       });
-      var sortedYears = Object.keys(yCounts).sort();
-      var maxYC = 1;
-      sortedYears.forEach(function (y) { if (yCounts[y] > maxYC) maxYC = yCounts[y]; });
-      var cells = sortedYears.map(function (y) {
-        var c = yCounts[y];
-        var lv = c === 0 ? 0 : Math.min(4, Math.ceil((c / maxYC) * 4));
-        return '<button type="button" class="hm-cell lv-' + lv + '" data-year="' + y +
-               '" title="' + y + ' 年 · ' + c + ' 篇" aria-label="' + y + ' 年 ' + c + ' 篇">' +
-               '<span>' + y.slice(2) + '</span></button>';
+      var decList = [];
+      if (minDec <= maxDec) {
+        for (var d = minDec; d <= maxDec; d += 10) decList.push(d);
+      }
+      var maxDC = 1;
+      decList.forEach(function (d) { if ((decCounts[d] || 0) > maxDC) maxDC = decCounts[d]; });
+      var decBars = decList.map(function (d) {
+        var c = decCounts[d] || 0;
+        var pct = c ? Math.max(10, Math.round((c / maxDC) * 100)) : 3;
+        return '<button type="button" class="dec-col' + (c ? '' : ' is-empty') + '" data-dec="' + d +
+               '" title="' + d + 's · ' + c + ' 篇">' +
+               '<span class="dec-num">' + (c || '') + '</span>' +
+               '<span class="dec-track"><i style="height:' + pct + '%"></i></span>' +
+               '<span class="dec-lbl">' + String(d).slice(2) + 's</span></button>';
       }).join('');
 
+      // 2) 近 12 个月发文热力格（连续 12 格，含 0 篇月份）
+      var now = new Date();
+      var mCounts = {};
+      all.forEach(function (p) {
+        var ym = String(p.date || '').slice(0, 7);
+        if (/^\d{4}-\d{2}$/.test(ym)) mCounts[ym] = (mCounts[ym] || 0) + 1;
+      });
+      var monthList = [];
+      var maxMC = 1;
+      for (var mi = 11; mi >= 0; mi--) {
+        var md = new Date(now.getFullYear(), now.getMonth() - mi, 1);
+        var ymKey = md.getFullYear() + '-' + String(md.getMonth() + 1).padStart(2, '0');
+        var mc = mCounts[ymKey] || 0;
+        if (mc > maxMC) maxMC = mc;
+        monthList.push({ ym: ymKey, m: (md.getMonth() + 1) + '月', c: mc });
+      }
+      var mCells = monthList.map(function (it) {
+        var lv = it.c === 0 ? 0 : Math.min(4, Math.ceil((it.c / maxMC) * 4));
+        return '<div class="m-cell lv-' + lv + '" title="' + it.ym + ' · ' + it.c + ' 篇">' +
+               '<span class="m-cnt">' + (it.c || '·') + '</span>' +
+               '<span class="m-lbl">' + it.m + '</span></div>';
+      }).join('');
+
+      // 3) 高频标签 Top 6
       var tg = allTags(all);
       var topTags = tg.list.slice().sort(function (a, b) {
         return (tg.count[b] || 0) - (tg.count[a] || 0);
@@ -1513,20 +1551,23 @@
 
       ins.innerHTML =
         '<div class="ins-panel">' +
-          '<div class="ins-title">历年发文热力分布<span>点击年份直达</span></div>' +
-          '<div class="hm-grid">' + cells + '</div>' +
+          '<div class="ins-title">近 12 个月活跃度<span>连续无缺口</span></div>' +
+          '<div class="m-grid">' + mCells + '</div>' +
+          '<div class="ins-title ins-sub-title">全站年代分布（1920s–2020s）<span>点击直达</span></div>' +
+          '<div class="dec-chart">' + decBars + '</div>' +
         '</div>' +
         '<div class="ins-panel">' +
           '<div class="ins-title">高频标签 Top 6<span>按篇数</span></div>' +
           '<div class="ins-bars">' + bars + '</div>' +
         '</div>';
 
-      Array.prototype.forEach.call(ins.querySelectorAll('.hm-cell'), function (btn) {
+      Array.prototype.forEach.call(ins.querySelectorAll('.dec-col'), function (btn) {
         btn.addEventListener('click', function () {
-          var targetY = btn.getAttribute('data-year');
+          var dec = parseInt(btn.getAttribute('data-dec'), 10);
           var heads = document.querySelectorAll('.year-head');
           for (var i = 0; i < heads.length; i++) {
-            if (heads[i].textContent.indexOf(targetY) === 0) {
+            var y = parseInt(heads[i].textContent.trim(), 10);
+            if (y >= dec && y < dec + 10) {
               heads[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
               break;
             }

@@ -657,28 +657,46 @@
       adjustScale(e.deltaY < 0 ? 0.1 : -0.1);
     }, { passive: false });
 
-    // 拖拽 + 点击摸头
-    var dragging = false, moved = false, sx = 0, sy = 0, sl = 0, st = 0;
+    // 拖拽 + Q弹按下/倾斜拖动/松手回弹 + 点击摸头
+    var dragging = false, moved = false, sx = 0, sy = 0, sl = 0, st = 0, lastX = 0;
     wrap.addEventListener('pointerdown', function (e) {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       dragging = true;
       moved = false;
       sx = e.clientX;
       sy = e.clientY;
+      lastX = e.clientX;
       var r = wrap.getBoundingClientRect();
       sl = r.left;
       st = r.top;
+      wrap.classList.remove('is-hop', 'is-release');
+      wrap.classList.add('is-press');
       wrap.setPointerCapture && wrap.setPointerCapture(e.pointerId);
     });
     wrap.addEventListener('pointermove', function (e) {
       if (!dragging) return;
       var dx = e.clientX - sx, dy = e.clientY - sy;
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        moved = true;
+        wrap.classList.remove('is-press');
+        wrap.classList.add('is-drag');
+        var vx = e.clientX - lastX;
+        lastX = e.clientX;
+        var tilt = Math.max(-14, Math.min(14, vx * 1.1));
+        wrap.style.setProperty('--ee-tilt', tilt.toFixed(1) + 'deg');
+      }
       if (moved) clampPos(sl + dx, st + dy);
     });
-    wrap.addEventListener('pointerup', function () {
+    function endPointer() {
       if (!dragging) return;
       dragging = false;
+      wrap.classList.remove('is-press', 'is-drag');
+      wrap.style.removeProperty('--ee-tilt');
+      // 松手弹性回弹动画
+      wrap.classList.remove('is-release');
+      void wrap.offsetWidth;
+      wrap.classList.add('is-release');
+      setTimeout(function () { wrap.classList.remove('is-release'); }, 520);
       if (!moved) {
         isSleeping = false;
         wrap.classList.remove('pet-sleep');
@@ -690,8 +708,12 @@
         }
         spawnParticle(Math.random() > 0.5 ? '💖' : '✨');
         say(QUIPS[Math.floor(Math.random() * QUIPS.length)]);
+      } else {
+        spawnParticle('💫');
       }
-    });
+    }
+    wrap.addEventListener('pointerup', endPointer);
+    wrap.addEventListener('pointercancel', endPointer);
 
     var actionsHideTimer = 0;
     function showActions() {
