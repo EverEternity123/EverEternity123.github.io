@@ -2974,3 +2974,52 @@ html.is-immersive .post-body {
               visibility .24s var(--ease-apple),
               transform .32s var(--ease-spring);
 }
+
+/* 猫娘隐藏 / 开启平滑过渡 + 左下角召唤按钮 */
+.ee-mascot.is-hidden {
+  opacity: 0 !important;
+  transform: scale(.86) translateY(10px);
+  pointer-events: none !important;
+}
+.ee-mascot-summon {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 46;
+  height: 36px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px) scale(.92);
+  transition: opacity .26s var(--ease-apple),
+              transform .32s var(--ease-spring),
+              border-color .2s ease,
+              color .2s ease;
+}
+.ee-mascot-summon.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.ee-mascot-summon:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+}
+.ee-mascot-summon:active {
+  transform: scale(.94);
+}
+@media (max-width: 760px) {
+  .ee-mascot-summon { left: 12px; bottom: 14px; height: 34px; font-size: 12px; }
+}

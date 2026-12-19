@@ -395,6 +395,7 @@
     var MODE_KEY = 'ee-pet-mode';
     var SCALE_KEY = 'ee-pet-scale';
     var POS_KEY = 'ee-pet-pos';
+    var HIDE_KEY = 'ee-pet-hidden';
 
     var QUIPS = [
       '喵呜~ 今天也要慢慢读、慢慢想哦 ✨',
@@ -442,7 +443,9 @@
 
     var root = document.createElement('div');
     root.id = 'ee-mascot';
-    root.className = 'ee-mascot';
+    var startHidden = false;
+    try { startHidden = localStorage.getItem(HIDE_KEY) === '1'; } catch (e) {}
+    root.className = 'ee-mascot' + (startHidden ? ' is-hidden' : '');
 
     var bubble = document.createElement('div');
     bubble.className = 'ee-mascot-bubble';
@@ -475,8 +478,25 @@
       '<button type="button" data-act="dance" title="摇摆">💃<span>摇摆</span></button>' +
       '<button type="button" data-act="mode" title="切换形态">🔄<span>形态</span></button>' +
       '<button type="button" data-act="shrink" title="缩小">−<span>缩小</span></button>' +
-      '<button type="button" data-act="grow" title="放大">+<span>放大</span></button>';
+      '<button type="button" data-act="grow" title="放大">+<span>放大</span></button>' +
+      '<button type="button" data-act="hide" title="隐藏猫娘">🙈<span>隐藏</span></button>';
     root.appendChild(actions);
+
+    var summon = document.createElement('button');
+    summon.type = 'button';
+    summon.id = 'ee-mascot-summon';
+    summon.className = 'ee-mascot-summon';
+    summon.setAttribute('aria-label', '开启猫娘');
+    summon.title = '开启猫娘';
+    summon.innerHTML = '<span>🐾</span><span class="lbl">猫娘</span>';
+    summon.addEventListener('click', function () {
+      root.classList.remove('is-hidden');
+      summon.classList.remove('show');
+      try { localStorage.removeItem(HIDE_KEY); } catch (e) {}
+      say('喵～我回来啦！✨');
+    });
+    document.body.appendChild(summon);
+    summon.classList.toggle('show', startHidden);
 
     document.body.appendChild(root);
 
@@ -760,6 +780,12 @@
         adjustScale(-0.14, btn);
       } else if (act === 'grow') {
         adjustScale(0.14, btn);
+      } else if (act === 'hide') {
+        root.classList.remove('actions-open');
+        root.classList.add('is-hidden');
+        summon.classList.add('show');
+        try { localStorage.setItem(HIDE_KEY, '1'); } catch (e) {}
+        showToast('猫娘已隐藏，点左下角 🐾 可随时开启');
       }
     });
   }
