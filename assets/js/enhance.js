@@ -380,47 +380,8 @@
      5. 首页 & 归档页：我的收藏快捷入口（有收藏才出现）
      ---------------------------------------------------------------------- */
   function initBookmarkBar() {
-    var list = document.getElementById('post-list');
-    var bar = document.getElementById('tagbar');
-    if (!list || !bar) return;
-
-    function inject() {
-      var bms = readBookmarks();
-      if (!bms.length || document.getElementById('ee-bm-btn')) return;
-      var btn = document.createElement('button');
-      btn.id = 'ee-bm-btn';
-      btn.type = 'button';
-      btn.className = 'tag-btn ee-bm-filter';
-      btn.setAttribute('data-tag', '__bm__');
-      btn.innerHTML = '★ 我的收藏<span class="count">' + bms.length + '</span>';
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var active = btn.classList.toggle('on');
-        var cards = list.querySelectorAll('.post-card');
-        if (active) {
-          Array.prototype.forEach.call(bar.querySelectorAll('.tag-btn'), function (b) {
-            if (b !== btn) b.classList.remove('on');
-          });
-        }
-        var set = {};
-        readBookmarks().forEach(function (id) { set[id] = true; });
-        var shown = 0;
-        for (var i = 0; i < cards.length; i++) {
-          var href = cards[i].getAttribute('href') || '';
-          var m = /[?&]p=([^&]+)/.exec(href) || /\/p\/([^.\/]+)\.html/.exec(href);
-          var id = m ? decodeURIComponent(m[1]) : '';
-          var ok = !active || !!set[id];
-          cards[i].style.display = ok ? '' : 'none';
-          if (ok) shown++;
-        }
-        if (active && !shown) showToast('当前列表里还没有收藏的文章');
-      });
-      bar.appendChild(btn);
-    }
-
-    var obs = new MutationObserver(inject);
-    obs.observe(bar, { childList: true });
-    inject();
+    // 收藏筛选已迁移到 app.js 的 match() 中与分页/搜索统一处理，
+    // 避免只过滤首屏 36 张 DOM 卡片导致数量对不上。
   }
 
   /* ----------------------------------------------------------------------

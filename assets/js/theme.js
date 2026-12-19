@@ -111,7 +111,7 @@
     pBtn.className = 'palette-toggle';
     pBtn.setAttribute('aria-haspopup', 'menu');
     pBtn.setAttribute('aria-expanded', 'false');
-    pBtn.innerHTML = '<span class="palette-orb" aria-hidden="true"></span>';
+    pBtn.innerHTML = '<span class="palette-orb" aria-hidden="true"></span><span class="palette-btn-lbl">配色</span>';
 
     var menu = document.createElement('div');
     menu.className = 'palette-menu';

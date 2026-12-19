@@ -807,6 +807,25 @@
     var searchEl = $('#search');
     var state = { tag: '', q: '' };
 
+    function readBookmarkMap() {
+      var map = {};
+      try {
+        var raw = JSON.parse(localStorage.getItem('ee-bookmarks') || '[]');
+        if (Array.isArray(raw)) {
+          raw.forEach(function (id) { if (id) map[String(id)] = true; });
+        }
+      } catch (e) { /* ignore */ }
+      return map;
+    }
+
+    function countValidBookmarks(map) {
+      var n = 0;
+      for (var i = 0; i < shown.length; i++) {
+        if (map[shown[i].id]) n++;
+      }
+      return n;
+    }
+
     if (tagbarEl) {
       var html = '<button class="tag-btn on" data-tag="">全部<span class="count">' +
                  shown.length + '</span></button>';
@@ -814,6 +833,11 @@
         html += '<button class="tag-btn" data-tag="' + MD.escape(t) + '">' +
                 MD.escape(t) + '<span class="count">' + tags.count[t] + '</span></button>';
       });
+      var bmCount = countValidBookmarks(readBookmarkMap());
+      if (bmCount > 0) {
+        html += '<button class="tag-btn ee-bm-filter" data-tag="__bm__">★ 我的收藏<span class="count">' +
+                bmCount + '</span></button>';
+      }
       tagbarEl.innerHTML = html;
 
       tagbarEl.addEventListener('click', function (e) {
@@ -893,7 +917,11 @@
     }
 
     function match(p) {
-      if (state.tag && (p.tags || []).indexOf(state.tag) === -1) return false;
+      if (state.tag === '__bm__') {
+        if (!readBookmarkMap()[p.id]) return false;
+      } else if (state.tag && (p.tags || []).indexOf(state.tag) === -1) {
+        return false;
+      }
       if (!state.q) return true;
       var hay = [p.title, p.lede || '', (p.tags || []).join(' '),
                  p.author || '', p.content || '']
