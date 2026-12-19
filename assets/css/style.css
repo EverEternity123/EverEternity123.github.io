@@ -1994,9 +1994,39 @@ html.is-immersive .post-body {
   .archive-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-head { margin: 20px 0 16px; padding: 20px 18px; border-radius: 18px; }
   .year-group { padding: 14px 14px 8px; }
+  .year-group .arch-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 10px 6px;
+    margin: 0;
+  }
+  .year-group .arch-item:hover { padding-left: 8px; }
+  .year-group .arch-item .t {
+    order: 1;
+    flex: 1 0 100%;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .year-group .arch-item time {
+    order: 2;
+    font-size: 11.5px;
+  }
+  .year-group .arch-item .s {
+    order: 3;
+    margin-left: 0;
+    padding-left: 0;
+    font-size: 11.5px;
+  }
+  .year-group .arch-item .a {
+    order: 4;
+    margin-left: auto;
+    padding-left: 0;
+    font-size: 11.5px;
+  }
   .ee-mascot { left: 10px; bottom: 12px; }
-  .ee-mascot-avatar { width: 52px; height: 52px; }
-  .ee-mascot-close { opacity: .8; }
+  .ee-mascot-wrap { width: 78px; height: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ee-mascot-avatar { animation: none; }
