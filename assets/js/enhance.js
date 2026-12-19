@@ -682,7 +682,7 @@
         wrap.classList.add('is-drag');
         var vx = e.clientX - lastX;
         lastX = e.clientX;
-        var tilt = Math.max(-14, Math.min(14, vx * 1.1));
+        var tilt = Math.max(-6, Math.min(6, vx * 0.45));
         wrap.style.setProperty('--ee-tilt', tilt.toFixed(1) + 'deg');
       }
       if (moved) clampPos(sl + dx, st + dy);
