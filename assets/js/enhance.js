@@ -508,13 +508,13 @@
     var actions = document.createElement('div');
     actions.className = 'ee-mascot-actions';
     actions.innerHTML =
-      '<button type="button" data-act="wave" title="挥手">👋</button>' +
-      '<button type="button" data-act="jump" title="跳跃">⬆️</button>' +
-      '<button type="button" data-act="sleep" title="睡觉">💤</button>' +
-      '<button type="button" data-act="dance" title="摇摆">💃</button>' +
-      '<button type="button" data-act="mode" title="切换形态">🔄</button>' +
-      '<button type="button" data-act="shrink" title="缩小">−</button>' +
-      '<button type="button" data-act="grow" title="放大">+</button>';
+      '<button type="button" data-act="wave" title="挥手">👋<span>挥手</span></button>' +
+      '<button type="button" data-act="jump" title="跳跃">⬆️<span>跳跃</span></button>' +
+      '<button type="button" data-act="sleep" title="睡觉">💤<span>睡觉</span></button>' +
+      '<button type="button" data-act="dance" title="摇摆">💃<span>摇摆</span></button>' +
+      '<button type="button" data-act="mode" title="切换形态">🔄<span>形态</span></button>' +
+      '<button type="button" data-act="shrink" title="缩小">−<span>缩小</span></button>' +
+      '<button type="button" data-act="grow" title="放大">+<span>放大</span></button>';
     root.appendChild(actions);
 
     document.body.appendChild(root);
@@ -589,7 +589,9 @@
     }
 
     function updateDirs(left, top, width, height) {
-      root.classList.toggle('actions-above', top + height > window.innerHeight - 70);
+      root.classList.toggle('actions-above', top + height > window.innerHeight - 76);
+      root.classList.toggle('actions-left', left < 180);
+      root.classList.toggle('actions-right', left + width > window.innerWidth - 180);
       root.classList.toggle('bubble-right', left < 140);
     }
 
