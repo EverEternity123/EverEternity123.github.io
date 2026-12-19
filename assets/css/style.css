@@ -2762,3 +2762,68 @@ html.is-immersive .post-body {
 @media (max-width: 760px) {
   .m-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* ==========================================================================
+   2026-12-19 收藏/沉浸/雨声 + 沉浸模式淡入淡出 + 猫娘按钮/气泡丝滑动效补全
+   ========================================================================== */
+.site-header,
+.site-footer,
+.back-link,
+.post-nav,
+#ee-mascot {
+  transition: opacity .36s cubic-bezier(.22, 1, .36, 1),
+              transform .36s cubic-bezier(.22, 1, .36, 1);
+}
+
+.ee-tool-pill {
+  transition: background-color .24s cubic-bezier(.22, 1, .36, 1),
+              border-color .24s cubic-bezier(.22, 1, .36, 1),
+              color .24s cubic-bezier(.22, 1, .36, 1),
+              box-shadow .24s cubic-bezier(.22, 1, .36, 1),
+              transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+.ee-tool-pill:hover { transform: translateY(-1px); }
+.ee-tool-pill:active { transform: scale(.93); }
+.ee-tool-pill.is-on {
+  animation: ee-pill-pop .34s cubic-bezier(.34, 1.56, .64, 1);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+@keyframes ee-pill-pop {
+  0%   { transform: scale(.92); }
+  55%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* 猫娘动作栏与对话框丝滑显隐 */
+.ee-mascot-actions {
+  transform: translateX(-50%) translateY(8px) scale(.94);
+  transition: opacity .24s cubic-bezier(.22, 1, .36, 1),
+              transform .32s cubic-bezier(.22, 1, .36, 1);
+}
+.ee-mascot.actions-left .ee-mascot-actions,
+.ee-mascot.actions-right .ee-mascot-actions {
+  transform: translateY(8px) scale(.94);
+}
+.ee-mascot:hover .ee-mascot-actions,
+.ee-mascot:focus-within .ee-mascot-actions,
+.ee-mascot.actions-open .ee-mascot-actions {
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+.ee-mascot.actions-left:hover .ee-mascot-actions,
+.ee-mascot.actions-left:focus-within .ee-mascot-actions,
+.ee-mascot.actions-left.actions-open .ee-mascot-actions,
+.ee-mascot.actions-right:hover .ee-mascot-actions,
+.ee-mascot.actions-right:focus-within .ee-mascot-actions,
+.ee-mascot.actions-right.actions-open .ee-mascot-actions {
+  transform: translateY(0) scale(1);
+}
+.ee-mascot-actions button {
+  transition: background-color .18s cubic-bezier(.22, 1, .36, 1),
+              color .18s cubic-bezier(.22, 1, .36, 1),
+              transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+.ee-mascot-bubble {
+  transition: opacity .28s cubic-bezier(.22, 1, .36, 1),
+              transform .34s cubic-bezier(.22, 1, .36, 1),
+              bottom .28s cubic-bezier(.22, 1, .36, 1);
+}
