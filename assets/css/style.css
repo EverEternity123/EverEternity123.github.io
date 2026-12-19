@@ -2236,6 +2236,10 @@ html.is-immersive .post-body {
   user-select: none;
   touch-action: none;
 }
+.ee-mascot.is-resizing {
+  transition: left .32s cubic-bezier(.22, 1, .36, 1),
+              top .32s cubic-bezier(.22, 1, .36, 1);
+}
 .ee-mascot-wrap {
   position: relative;
   width: 104px;

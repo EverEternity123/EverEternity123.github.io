@@ -623,17 +623,39 @@
       updateDirs(cl, ct, rect.width, rect.height);
     }
 
-    function applyScale(silent) {
+    function applyScale(silent, anchorBtn) {
+      var oldW = wrap.offsetWidth || Math.round(118 * petScale);
+      var oldH = wrap.offsetHeight || Math.round(128 * petScale);
+      var newW = Math.round(118 * petScale);
+      var newH = Math.round(128 * petScale);
       try { localStorage.setItem(SCALE_KEY, petScale.toFixed(2)); } catch (e) {}
-      wrap.style.width = Math.round(118 * petScale) + 'px';
-      wrap.style.height = Math.round(128 * petScale) + 'px';
+
+      if (anchorBtn) {
+        var r = root.getBoundingClientRect();
+        var dw = newW - oldW;
+        var dh = newH - oldH;
+        // 计算锚点补偿：让正在按的「− / +」按钮在平滑缩放期间位置保持不动
+        var dx = root.classList.contains('actions-left') ? 0
+               : root.classList.contains('actions-right') ? -dw
+               : -dw / 2;
+        var dy = root.classList.contains('actions-above') ? 0 : -dh;
+        root.classList.add('is-resizing');
+        clampPos(r.left + dx, r.top + dy);
+        clearTimeout(applyScale._rt);
+        applyScale._rt = setTimeout(function () { root.classList.remove('is-resizing'); }, 350);
+      }
+
+      wrap.style.width = newW + 'px';
+      wrap.style.height = newH + 'px';
       if (!silent) showToast('猫娘大小：' + Math.round(petScale * 100) + '%');
-      clampPos(null, null);
+      if (!anchorBtn) clampPos(null, null);
     }
 
-    function adjustScale(delta) {
-      petScale = Math.max(0.45, Math.min(2.0, +(petScale + delta).toFixed(2)));
-      applyScale(false);
+    function adjustScale(delta, anchorBtn) {
+      var next = Math.max(0.45, Math.min(2.0, +(petScale + delta).toFixed(2)));
+      if (next === petScale) return;
+      petScale = next;
+      applyScale(false, anchorBtn);
     }
 
     // 恢复上次位置
@@ -774,9 +796,9 @@
         spawnParticle('🔄');
         say('已切换为：' + MODES[modeIdx].name + ' ✨');
       } else if (act === 'shrink') {
-        adjustScale(-0.14);
+        adjustScale(-0.14, btn);
       } else if (act === 'grow') {
-        adjustScale(0.14);
+        adjustScale(0.14, btn);
       }
     });
   }
