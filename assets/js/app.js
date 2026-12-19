@@ -905,9 +905,54 @@
     var PAGE_SIZE = 36;
     var visibleLimit = PAGE_SIZE;
 
-    function applyView(mode) {
-      if (mode !== 'grid2' && mode !== 'list') mode = 'grid3';
+    function flipSwitchView(mode) {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var cards = Array.prototype.slice.call(listEl.querySelectorAll('.post-card')).slice(0, 36);
+      var first = new Map();
+      if (!reduced) {
+        cards.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.width && r.height && r.bottom > -120 && r.top < window.innerHeight + 240) {
+            first.set(el, r);
+          }
+        });
+      }
       listEl.setAttribute('data-view', mode);
+      if (reduced || !first.size) return;
+      first.forEach(function (fr, el) {
+        var lr = el.getBoundingClientRect();
+        var dx = fr.left - lr.left;
+        var dy = fr.top - lr.top;
+        var sx = lr.width ? fr.width / lr.width : 1;
+        var sy = lr.height ? fr.height / lr.height : 1;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.02 && Math.abs(sy - 1) < 0.02) return;
+        el.style.transition = 'none';
+        el.style.transformOrigin = 'top left';
+        el.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + sx + ',' + sy + ')';
+        el.offsetHeight; // force reflow
+        el.style.transition = 'transform .46s cubic-bezier(.22, 1, .36, 1)';
+        el.style.transform = 'translate3d(0,0,0) scale(1,1)';
+        setTimeout(function () {
+          el.style.transition = '';
+          el.style.transform = '';
+          el.style.transformOrigin = '';
+        }, 490);
+      });
+    }
+
+    function moveSwitchThumb(sw) {
+      if (!sw) return;
+      var thumb = sw.querySelector('.vs-thumb');
+      var active = sw.querySelector('button.on');
+      if (!thumb || !active) return;
+      thumb.style.width = active.offsetWidth + 'px';
+      thumb.style.transform = 'translate3d(' + active.offsetLeft + 'px, 0, 0)';
+    }
+
+    function applyView(mode, animate) {
+      if (mode !== 'grid2' && mode !== 'list') mode = 'grid3';
+      if (animate) flipSwitchView(mode);
+      else listEl.setAttribute('data-view', mode);
       try { localStorage.setItem(VIEW_KEY, mode); } catch (e) { /* ignore */ }
       var sw = document.getElementById('ee-view-switch');
       if (sw) {
@@ -916,6 +961,7 @@
           b.classList.toggle('on', on);
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        moveSwitchThumb(sw);
       }
     }
 
@@ -929,13 +975,14 @@
       sw.setAttribute('role', 'group');
       sw.setAttribute('aria-label', '切换列表布局');
       sw.innerHTML =
+        '<span class="vs-thumb" aria-hidden="true"></span>' +
         '<button type="button" data-view="grid3" title="三列网格">三列</button>' +
         '<button type="button" data-view="grid2" title="两列网格">两列</button>' +
         '<button type="button" data-view="list" title="单列列表">列表</button>';
       sw.addEventListener('click', function (e) {
         var btn = e.target.closest ? e.target.closest('button[data-view]') : null;
         if (!btn) return;
-        applyView(btn.getAttribute('data-view'));
+        applyView(btn.getAttribute('data-view'), true);
       });
       var searchBox = toolbar.querySelector('.search-box');
       if (searchBox && searchBox.parentNode === toolbar) {
@@ -947,7 +994,9 @@
       }
       var saved = 'grid3';
       try { saved = localStorage.getItem(VIEW_KEY) || 'grid3'; } catch (e) { /* ignore */ }
-      applyView(saved);
+      applyView(saved, false);
+      requestAnimationFrame(function () { moveSwitchThumb(sw); });
+      window.addEventListener('resize', function () { moveSwitchThumb(sw); }, { passive: true });
     })();
 
     function render(keepLimit) {

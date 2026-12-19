@@ -520,8 +520,17 @@
     document.body.appendChild(root);
 
     var sayTimer = 0;
+    function syncBubbleOffset() {
+      if (root.classList.contains('actions-above') && root.classList.contains('actions-open')) {
+        var h = actions.offsetHeight || 42;
+        root.style.setProperty('--ee-bubble-gap', (h + 16) + 'px');
+      } else {
+        root.style.setProperty('--ee-bubble-gap', '12px');
+      }
+    }
     function say(text, ms) {
       bubble.textContent = text;
+      syncBubbleOffset();
       bubble.classList.add('show');
       clearTimeout(sayTimer);
       sayTimer = setTimeout(function () { bubble.classList.remove('show'); }, ms || 3200);
@@ -688,11 +697,13 @@
     function showActions() {
       clearTimeout(actionsHideTimer);
       root.classList.add('actions-open');
+      syncBubbleOffset();
     }
     function hideActionsSoon() {
       clearTimeout(actionsHideTimer);
       actionsHideTimer = setTimeout(function () {
         root.classList.remove('actions-open');
+        syncBubbleOffset();
       }, 450);
     }
     root.addEventListener('pointerenter', showActions);

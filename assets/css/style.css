@@ -2320,15 +2320,18 @@ html.is-immersive .post-body {
 
 .ee-mascot-bubble {
   position: absolute;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + var(--ee-bubble-gap, 12px));
   left: 50%;
-  transform: translateX(-50%) translateY(6px) scale(.95);
+  transform: translateX(-50%) translateY(8px) scale(.94);
   width: max-content;
-  max-width: 220px;
+  max-width: min(220px, calc(100vw - 32px));
+  transition: opacity .26s cubic-bezier(.22, 1, .36, 1),
+              transform .32s cubic-bezier(.34, 1.4, .64, 1),
+              bottom .24s cubic-bezier(.22, 1, .36, 1);
 }
 .ee-mascot.bubble-right .ee-mascot-bubble {
   left: 0;
-  transform: translateY(6px) scale(.95);
+  transform: translateY(8px) scale(.94);
 }
 .ee-mascot-bubble.show {
   opacity: 1;
@@ -2338,7 +2341,7 @@ html.is-immersive .post-body {
   transform: translateY(0) scale(1);
 }
 .ee-mascot.actions-above .ee-mascot-bubble {
-  bottom: calc(100% + 44px);
+  bottom: calc(100% + var(--ee-bubble-gap, 12px));
 }
 
 .ee-pet-heart {
@@ -2358,6 +2361,7 @@ html.is-immersive .post-body {
    2026-12-19 首页多列高密度网格（默认 PC 3列 / 手机 2列 + 自由切换）
    ========================================================================== */
 .view-switch {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -2366,9 +2370,26 @@ html.is-immersive .post-body {
   border-radius: 999px;
   background: var(--card-glass);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.view-switch .vs-thumb {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-line) 75%, transparent);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 12%, transparent);
+  transition: transform .36s cubic-bezier(.22, 1, .36, 1),
+              width .36s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+  z-index: 0;
 }
 .view-switch button {
-  padding: 4px 10px;
+  position: relative;
+  z-index: 1;
+  padding: 4px 11px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -2376,11 +2397,12 @@ html.is-immersive .post-body {
   font-family: inherit;
   font-size: 12px;
   cursor: pointer;
-  transition: background-color .15s ease, color .15s ease;
+  transition: color .2s ease, transform .14s ease;
 }
 .view-switch button:hover { color: var(--text); }
+.view-switch button:active { transform: scale(.94); }
 .view-switch button.on {
-  background: var(--accent-soft);
+  background: transparent;
   color: var(--accent);
   font-weight: 600;
 }
@@ -2438,43 +2460,119 @@ html.is-immersive .post-body {
   transform: translateY(-2px);
 }
 
-/* 手机端默认 2 列紧凑卡片（选「列表」时切回 1 列） */
+/* 手机端：三列 / 两列 / 列表 均可真实切换 */
 @media (max-width: 760px) {
   .view-switch { margin-left: 0; }
   .post-list,
-  .post-list[data-view="grid3"],
+  .post-list[data-view="grid3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
   .post-list[data-view="grid2"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
   }
   .post-list[data-view="list"] {
     grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
   }
-  .post-list:not([data-view="list"]) .post-card {
+  .post-list[data-view="grid3"] .post-card {
+    padding: 10px 8px 9px;
+    border-radius: 11px;
+  }
+  .post-list[data-view="grid3"] .post-card h3 {
+    font-size: 12.5px;
+    line-height: 1.32;
+    margin-bottom: 5px;
+    -webkit-line-clamp: 3;
+  }
+  .post-list[data-view="grid3"] .post-card .excerpt {
+    display: none;
+  }
+  .post-list[data-view="grid3"] .post-card .post-meta {
+    font-size: 10px;
+    gap: 3px;
+  }
+  .post-list[data-view="grid3"] .post-card .post-meta .dot,
+  .post-list[data-view="grid3"] .post-card .post-meta .tag {
+    display: none;
+  }
+  .post-list[data-view="grid3"] .post-card .post-meta .badge-score,
+  .post-list[data-view="grid3"] .post-card .post-meta .badge-original {
+    font-size: 9.5px;
+    padding: 0 5px;
+  }
+  .post-list[data-view="grid2"] .post-card {
     padding: 12px 11px 10px;
     border-radius: 12px;
   }
-  .post-list:not([data-view="list"]) .post-card h3 {
+  .post-list[data-view="grid2"] .post-card h3 {
     font-size: 14.5px;
     line-height: 1.35;
     margin-bottom: 5px;
   }
-  .post-list:not([data-view="list"]) .post-card .excerpt {
+  .post-list[data-view="grid2"] .post-card .excerpt {
     font-size: 12px;
     line-height: 1.5;
     margin-bottom: 8px;
     -webkit-line-clamp: 2;
   }
-  .post-list:not([data-view="list"]) .post-card .post-meta {
+  .post-list[data-view="grid2"] .post-card .post-meta {
     font-size: 11px;
     gap: 4px;
   }
-  .post-list:not([data-view="list"]) .post-card .post-meta .dot {
+  .post-list[data-view="grid2"] .post-card .post-meta .dot {
     display: none;
   }
-  .post-list:not([data-view="list"]) .post-card .post-meta .badge-score,
-  .post-list:not([data-view="list"]) .post-card .post-meta .badge-original {
+  .post-list[data-view="grid2"] .post-card .post-meta .badge-score,
+  .post-list[data-view="grid2"] .post-card .post-meta .badge-original {
     font-size: 10.5px;
     padding: 1px 6px;
   }
+}
+
+/* ---------- Apple 级丝滑微动效 & 触感反馈 ---------- */
+.palette-menu {
+  transform-origin: top right;
+  animation: ee-pop-in .22s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes ee-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.nav a,
+.chip,
+.tag-btn,
+.load-more-btn,
+.theme-toggle,
+.sync-btn,
+.palette-toggle,
+.to-top,
+.ee-tool-pill {
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.nav a:active,
+.chip:active,
+.tag-btn:active,
+.load-more-btn:active,
+.theme-toggle:active,
+.sync-btn:active,
+.palette-toggle:active,
+.to-top:active,
+.ee-mascot-actions button:active {
+  transform: scale(.94);
+}
+.post-card {
+  transition: background-color .24s cubic-bezier(.22, 1, .36, 1),
+              border-color .24s cubic-bezier(.22, 1, .36, 1),
+              box-shadow .28s cubic-bezier(.22, 1, .36, 1),
+              transform .28s cubic-bezier(.22, 1, .36, 1);
+}
+.ee-mascot-actions {
+  transition: opacity .22s cubic-bezier(.22, 1, .36, 1),
+              transform .28s cubic-bezier(.22, 1, .36, 1);
+}
+.reveal.in {
+  transition: opacity .52s cubic-bezier(.22, 1, .36, 1),
+              transform .58s cubic-bezier(.22, 1, .36, 1);
 }
