@@ -99,17 +99,74 @@
 
   function mountPaletteButton() {
     var nav = document.querySelector('.site-header .nav');
-    if (!nav || nav.querySelector('.palette-toggle')) return;
+    if (!nav || nav.querySelector('.palette-wrap')) return;
     // 在写作台（admin.js 页面）保持顶栏简洁，仅在前台公开页挂载色系按钮
     if (document.querySelector('main.admin')) return;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'palette-wrap';
+
     var pBtn = document.createElement('button');
     pBtn.type = 'button';
     pBtn.className = 'palette-toggle';
+    pBtn.setAttribute('aria-haspopup', 'menu');
+    pBtn.setAttribute('aria-expanded', 'false');
     pBtn.innerHTML = '<span class="palette-orb" aria-hidden="true"></span>';
-    pBtn.addEventListener('click', cyclePalette);
+
+    var menu = document.createElement('div');
+    menu.className = 'palette-menu';
+    menu.setAttribute('role', 'menu');
+    menu.hidden = true;
+
+    function renderMenu() {
+      var cur = currentPalette();
+      menu.innerHTML = PALETTES.map(function (p) {
+        var on = p.id === cur;
+        return '<button type="button" class="palette-opt' + (on ? ' on' : '') +
+               '" role="menuitemradio" aria-checked="' + (on ? 'true' : 'false') +
+               '" data-pal="' + p.id + '">' +
+               '<span class="palette-swatch sw-' + p.id + '"></span>' +
+               '<span class="palette-name">' + p.label + '</span>' +
+               (on ? '<span class="palette-check">✓</span>' : '') +
+               '</button>';
+      }).join('');
+    }
+
+    function openMenu(open) {
+      menu.hidden = !open;
+      pBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) renderMenu();
+    }
+
+    pBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openMenu(menu.hidden);
+    });
+
+    menu.addEventListener('click', function (e) {
+      var opt = e.target.closest ? e.target.closest('.palette-opt') : null;
+      if (!opt) return;
+      var id = opt.getAttribute('data-pal');
+      if (id) {
+        applyPalette(id, true);
+        renderMenu();
+        openMenu(false);
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && !wrap.contains(e.target)) openMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) openMenu(false);
+    });
+
+    wrap.appendChild(pBtn);
+    wrap.appendChild(menu);
+
     var anchor = nav.querySelector('.sync-btn') || nav.querySelector('.theme-toggle');
-    if (anchor) nav.insertBefore(pBtn, anchor);
-    else nav.appendChild(pBtn);
+    if (anchor) nav.insertBefore(wrap, anchor);
+    else nav.appendChild(wrap);
     applyPalette(currentPalette(), false);
   }
 

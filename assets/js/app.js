@@ -901,8 +901,12 @@
       return hay.indexOf(state.q) !== -1;
     }
 
-    function render() {
+    var PAGE_SIZE = 20;
+    var visibleLimit = PAGE_SIZE;
+
+    function render(keepLimit) {
       syncUrl();
+      if (!keepLimit) visibleLimit = PAGE_SIZE;
       var result = shown.filter(match);
       if (!result.length) {
         // 正在取全文时多说一句：不然用户会以为「就是没有」，其实正文还没到
@@ -913,7 +917,31 @@
             'style="color:var(--accent)">写作台</a> 写第一篇吧。</div>';
         return;
       }
-      listEl.innerHTML = result.map(cardHTML).join('');
+      var slice = result.slice(0, visibleLimit);
+      var rest = result.length - slice.length;
+      listEl.innerHTML = slice.map(cardHTML).join('') +
+        (rest > 0
+          ? '<div class="load-more-wrap">' +
+              '<button type="button" class="load-more-btn" id="btn-load-more">' +
+                '展开更多文章（还有 ' + rest + ' 篇）' +
+              '</button>' +
+              '<button type="button" class="load-more-btn is-ghost" id="btn-load-all">显示全部</button>' +
+            '</div>'
+          : '');
+      var moreBtn = document.getElementById('btn-load-more');
+      if (moreBtn) {
+        moreBtn.addEventListener('click', function () {
+          visibleLimit += PAGE_SIZE;
+          render(true);
+        });
+      }
+      var allBtn = document.getElementById('btn-load-all');
+      if (allBtn) {
+        allBtn.addEventListener('click', function () {
+          visibleLimit = result.length;
+          render(true);
+        });
+      }
       observeReveal();
     }
 

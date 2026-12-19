@@ -424,88 +424,310 @@
   }
 
   /* ----------------------------------------------------------------------
-     6. 同款 Q 版猫娘陪伴挂件（左下角，可收起，不挡正文）
+     6. 同款常驻 Q 版猫娘陪伴挂件（参考 2612 工作台：3形态/9动作/拖拽/滚轮缩放）
      ---------------------------------------------------------------------- */
   function initMascot() {
     if (document.getElementById('ee-mascot')) return;
-    // 文章页/首页/归档/关于都有，写作台不挂
     if (document.querySelector('main.admin')) return;
 
-    var lines = [
-      '慢慢读，慢慢想～ ✨',
-      '今天也来逛博客啦？给你倒杯热茶 🍵',
-      '点击右上角小圆球可以换 4 套氛围配色哦 🎨',
+    var basePrefix = location.pathname.indexOf('/p/') >= 0 ? '../' : '';
+    var MODE_KEY = 'ee-pet-mode';
+    var SCALE_KEY = 'ee-pet-scale';
+    var POS_KEY = 'ee-pet-pos';
+
+    var QUIPS = [
+      '喵呜~ 今天也要慢慢读、慢慢想哦 ✨',
+      '摸摸头好舒服呀，紫蓝猫耳都要竖起来啦 💖',
+      '点右上角小圆球可以展开 4 套氛围配色哦 🎨',
       '长文记得试试「沉浸阅读」+「轻雨声」🌧️',
-      '摸摸头～遇到喜欢的文章别忘了点收藏 ★',
-      '累了就伸个懒腰，远眺一下吧 💖'
+      '遇到喜欢的文章别忘了点「☆ 收藏」★',
+      '累了就伸个懒腰，远眺一下窗外吧 🍵',
+      '鼠标滚轮或者点 +/- 可以调我的大小哦~',
+      '按住我就能拖到屏幕任意角落啦！',
+      '点 🔄 可以切换 Q 版、正比和 9 动作帧动画精灵 ✨'
     ];
 
-    var hidden = false;
-    try { hidden = localStorage.getItem(MASCOT_KEY) === '1'; } catch (e) { /* ignore */ }
+    var CELL_W = 192, CELL_H = 208;
+    var ANIMS = {
+      idle:     { row: 0, frames: 6, fps: 5 },
+      runRight: { row: 1, frames: 8, fps: 10 },
+      runLeft:  { row: 2, frames: 8, fps: 10 },
+      wave:     { row: 3, frames: 4, fps: 6 },
+      jump:     { row: 4, frames: 5, fps: 8 },
+      sleep:    { row: 5, frames: 8, fps: 3 },
+      cheer:    { row: 6, frames: 6, fps: 7 },
+      dance:    { row: 7, frames: 6, fps: 8 },
+      wink:     { row: 8, frames: 6, fps: 6 }
+    };
+
+    var MODES = [
+      { type: 'img', url: basePrefix + 'assets/img/mascot-chibi.png', name: 'Q 版猫娘' },
+      { type: 'img', url: basePrefix + 'assets/img/gemini/02_gemini_adult.png', name: '正比猫娘' },
+      { type: 'sheet', url: basePrefix + 'assets/img/gemini/spritesheet.webp', name: '9 动作精灵' }
+    ];
+
+    var modeIdx = 0;
+    try { modeIdx = Math.max(0, Number(localStorage.getItem(MODE_KEY) || 0)) % MODES.length; } catch (e) {}
+    var defaultScale = window.innerWidth <= 760 ? 0.66 : 0.88;
+    var petScale = defaultScale;
+    try {
+      var ss = Number(localStorage.getItem(SCALE_KEY) || 0);
+      if (ss >= 0.45 && ss <= 2.0) petScale = ss;
+    } catch (e) {}
+
+    var isSleeping = false, isVibing = false;
+    var currAnim = 'idle', frameIdx = 0, lastFrameTs = 0, tempAnimTimer = 0;
+    var sheetImg = null, sheetReady = false, rafId = 0;
 
     var root = document.createElement('div');
     root.id = 'ee-mascot';
-    root.className = 'ee-mascot' + (hidden ? ' is-hidden' : '');
+    root.className = 'ee-mascot';
 
     var bubble = document.createElement('div');
     bubble.className = 'ee-mascot-bubble';
     root.appendChild(bubble);
 
-    var closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'ee-mascot-close';
-    closeBtn.setAttribute('aria-label', '收起猫娘');
-    closeBtn.textContent = '×';
-    closeBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      root.classList.add('is-hidden');
-      try { localStorage.setItem(MASCOT_KEY, '1'); } catch (err) { /* ignore */ }
-    });
-    root.appendChild(closeBtn);
+    var wrap = document.createElement('div');
+    wrap.className = 'ee-mascot-wrap';
 
-    var avatar = document.createElement('button');
-    avatar.type = 'button';
-    avatar.className = 'ee-mascot-avatar';
-    avatar.setAttribute('aria-label', '戳一戳猫娘');
     var img = document.createElement('img');
-    img.src = (location.pathname.indexOf('/p/') >= 0 ? '../' : '') + 'assets/img/mascot-chibi.png';
+    img.className = 'ee-mascot-img';
     img.alt = '猫娘陪伴';
-    img.width = 68;
-    img.height = 68;
-    avatar.appendChild(img);
+    img.draggable = false;
+
+    var canvas = document.createElement('canvas');
+    canvas.className = 'ee-mascot-canvas';
+    canvas.width = CELL_W;
+    canvas.height = CELL_H;
+    var ctx = canvas.getContext && canvas.getContext('2d');
+
+    wrap.appendChild(img);
+    wrap.appendChild(canvas);
+    root.appendChild(wrap);
+
+    var actions = document.createElement('div');
+    actions.className = 'ee-mascot-actions';
+    actions.innerHTML =
+      '<button type="button" data-act="wave" title="挥手">👋</button>' +
+      '<button type="button" data-act="jump" title="跳跃">⬆️</button>' +
+      '<button type="button" data-act="sleep" title="睡觉">💤</button>' +
+      '<button type="button" data-act="dance" title="摇摆">💃</button>' +
+      '<button type="button" data-act="mode" title="切换形态">🔄</button>' +
+      '<button type="button" data-act="shrink" title="缩小">−</button>' +
+      '<button type="button" data-act="grow" title="放大">+</button>';
+    root.appendChild(actions);
+
+    document.body.appendChild(root);
 
     var sayTimer = 0;
-    function say(text) {
+    function say(text, ms) {
       bubble.textContent = text;
       bubble.classList.add('show');
       clearTimeout(sayTimer);
-      sayTimer = setTimeout(function () { bubble.classList.remove('show'); }, 3200);
+      sayTimer = setTimeout(function () { bubble.classList.remove('show'); }, ms || 3200);
     }
 
-    var idx = Math.floor(Math.random() * lines.length);
-    avatar.addEventListener('click', function () {
-      avatar.classList.remove('is-hop');
-      void avatar.offsetWidth;
-      avatar.classList.add('is-hop');
-      say(lines[idx % lines.length]);
-      idx++;
-    });
-    root.appendChild(avatar);
+    function spawnParticle(emoji) {
+      var el = document.createElement('div');
+      el.className = 'ee-pet-heart';
+      el.textContent = emoji;
+      wrap.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 950);
+    }
 
-    var summon = document.createElement('button');
-    summon.type = 'button';
-    summon.className = 'ee-mascot-summon';
-    summon.setAttribute('aria-label', '召唤猫娘');
-    summon.title = '召唤猫娘';
-    summon.textContent = '🐾';
-    summon.addEventListener('click', function () {
-      root.classList.remove('is-hidden');
-      try { localStorage.removeItem(MASCOT_KEY); } catch (err) { /* ignore */ }
-      say('喵～我回来啦！');
-    });
-    root.appendChild(summon);
+    function ensureSheet() {
+      if (sheetImg) return;
+      sheetImg = new Image();
+      sheetImg.onload = function () { sheetReady = true; };
+      sheetImg.src = MODES[2].url;
+      say('正在加载 9 动作精灵形态…', 2200);
+    }
 
-    document.body.appendChild(root);
+    function renderLoop(ts) {
+      if (MODES[modeIdx].type === 'sheet' && sheetReady && ctx) {
+        var cfg = ANIMS[currAnim] || ANIMS.idle;
+        if (ts - lastFrameTs >= 1000 / cfg.fps) {
+          lastFrameTs = ts;
+          ctx.clearRect(0, 0, CELL_W, CELL_H);
+          ctx.drawImage(sheetImg, frameIdx * CELL_W, cfg.row * CELL_H, CELL_W, CELL_H, 0, 0, CELL_W, CELL_H);
+          frameIdx = (frameIdx + 1) % cfg.frames;
+        }
+      }
+      if (MODES[modeIdx].type === 'sheet') rafId = window.requestAnimationFrame(renderLoop);
+      else rafId = 0;
+    }
+
+    function applyMode() {
+      var m = MODES[modeIdx];
+      try { localStorage.setItem(MODE_KEY, String(modeIdx)); } catch (e) {}
+      if (m.type === 'sheet') {
+        ensureSheet();
+        img.style.display = 'none';
+        canvas.style.display = 'block';
+        if (!rafId) rafId = window.requestAnimationFrame(renderLoop);
+      } else {
+        img.src = m.url;
+        img.style.display = 'block';
+        canvas.style.display = 'none';
+        if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
+      }
+    }
+
+    function setAnim(name, durationMs) {
+      if (!ANIMS[name]) return;
+      currAnim = name;
+      frameIdx = 0;
+      clearTimeout(tempAnimTimer);
+      if (durationMs > 0) {
+        tempAnimTimer = setTimeout(function () {
+          if (isSleeping) currAnim = 'sleep';
+          else if (isVibing) currAnim = 'dance';
+          else currAnim = 'idle';
+          frameIdx = 0;
+        }, durationMs);
+      }
+    }
+
+    function updateDirs(left, top, width, height) {
+      root.classList.toggle('actions-above', top + height > window.innerHeight - 70);
+      root.classList.toggle('bubble-right', left < 140);
+    }
+
+    function clampPos(targetL, targetT) {
+      var rect = wrap.getBoundingClientRect();
+      var pad = 6;
+      var maxL = Math.max(pad, window.innerWidth - rect.width - pad);
+      var maxT = Math.max(pad, window.innerHeight - rect.height - pad);
+      var curL = targetL !== null ? targetL : rect.left;
+      var curT = targetT !== null ? targetT : rect.top;
+      var cl = Math.max(pad, Math.min(maxL, curL));
+      var ct = Math.max(pad, Math.min(maxT, curT));
+      if (targetL !== null || targetT !== null || Math.abs(cl - rect.left) > 1 || Math.abs(ct - rect.top) > 1) {
+        root.style.right = 'auto';
+        root.style.bottom = 'auto';
+        root.style.left = Math.round(cl) + 'px';
+        root.style.top = Math.round(ct) + 'px';
+        try { localStorage.setItem(POS_KEY, JSON.stringify({ left: Math.round(cl), top: Math.round(ct) })); } catch (e) {}
+      }
+      updateDirs(cl, ct, rect.width, rect.height);
+    }
+
+    function applyScale(silent) {
+      try { localStorage.setItem(SCALE_KEY, petScale.toFixed(2)); } catch (e) {}
+      wrap.style.width = Math.round(118 * petScale) + 'px';
+      wrap.style.height = Math.round(128 * petScale) + 'px';
+      if (!silent) showToast('猫娘大小：' + Math.round(petScale * 100) + '%');
+      clampPos(null, null);
+    }
+
+    function adjustScale(delta) {
+      petScale = Math.max(0.45, Math.min(2.0, +(petScale + delta).toFixed(2)));
+      applyScale(false);
+    }
+
+    // 恢复上次位置
+    try {
+      var savedPos = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+      if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
+        root.style.right = 'auto';
+        root.style.bottom = 'auto';
+        root.style.left = savedPos.left + 'px';
+        root.style.top = savedPos.top + 'px';
+      }
+    } catch (e) {}
+
+    applyMode();
+    applyScale(true);
+    window.addEventListener('resize', function () { clampPos(null, null); }, { passive: true });
+
+    // 滚轮调大小
+    wrap.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      adjustScale(e.deltaY < 0 ? 0.1 : -0.1);
+    }, { passive: false });
+
+    // 拖拽 + 点击摸头
+    var dragging = false, moved = false, sx = 0, sy = 0, sl = 0, st = 0;
+    wrap.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      dragging = true;
+      moved = false;
+      sx = e.clientX;
+      sy = e.clientY;
+      var r = wrap.getBoundingClientRect();
+      sl = r.left;
+      st = r.top;
+      wrap.setPointerCapture && wrap.setPointerCapture(e.pointerId);
+    });
+    wrap.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      if (moved) clampPos(sl + dx, st + dy);
+    });
+    wrap.addEventListener('pointerup', function () {
+      if (!dragging) return;
+      dragging = false;
+      if (!moved) {
+        isSleeping = false;
+        wrap.classList.remove('pet-sleep');
+        if (MODES[modeIdx].type === 'sheet') setAnim('cheer', 1800);
+        else {
+          wrap.classList.remove('is-hop');
+          void wrap.offsetWidth;
+          wrap.classList.add('is-hop');
+        }
+        spawnParticle(Math.random() > 0.5 ? '💖' : '✨');
+        say(QUIPS[Math.floor(Math.random() * QUIPS.length)]);
+      }
+    });
+
+    // 动作按钮
+    actions.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
+      if (!btn) return;
+      var act = btn.getAttribute('data-act');
+      if (act === 'wave') {
+        isSleeping = false;
+        wrap.classList.remove('pet-sleep');
+        if (MODES[modeIdx].type === 'sheet') setAnim('wave', 1800);
+        else { wrap.classList.add('pet-vibe'); setTimeout(function () { if (!isVibing) wrap.classList.remove('pet-vibe'); }, 1400); }
+        spawnParticle('👋');
+        say('嗨嗨！我一直陪着你呢~ ✨');
+      } else if (act === 'jump') {
+        isSleeping = false;
+        wrap.classList.remove('pet-sleep', 'is-hop');
+        void wrap.offsetWidth;
+        wrap.classList.add('is-hop');
+        if (MODES[modeIdx].type === 'sheet') setAnim('jump', 1200);
+        spawnParticle('🌟');
+        say('起飞喵~！');
+      } else if (act === 'sleep') {
+        isSleeping = !isSleeping;
+        isVibing = false;
+        wrap.classList.toggle('pet-sleep', isSleeping);
+        wrap.classList.remove('pet-vibe');
+        if (MODES[modeIdx].type === 'sheet') setAnim(isSleeping ? 'sleep' : 'idle', 0);
+        say(isSleeping ? '呼噜呼噜…小睡一会儿 💤' : '伸个懒腰，睡醒啦！☀️');
+      } else if (act === 'dance') {
+        isVibing = !isVibing;
+        isSleeping = false;
+        wrap.classList.remove('pet-sleep');
+        wrap.classList.toggle('pet-vibe', isVibing);
+        if (MODES[modeIdx].type === 'sheet') setAnim(isVibing ? 'dance' : 'idle', 0);
+        spawnParticle('🎵');
+        say(isVibing ? '跟着节奏一起摇摆喵~ 🎶' : '好啦，歇一会儿~');
+      } else if (act === 'mode') {
+        modeIdx = (modeIdx + 1) % MODES.length;
+        applyMode();
+        spawnParticle('🔄');
+        say('已切换为：' + MODES[modeIdx].name + ' ✨');
+      } else if (act === 'shrink') {
+        adjustScale(-0.14);
+      } else if (act === 'grow') {
+        adjustScale(0.14);
+      }
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
