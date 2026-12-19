@@ -1,20 +1,49 @@
 /* ==========================================================================
-   theme.js — 明暗主题切换
+   theme.js — 明暗主题 & 氛围色系切换（暖纸 / 青岚 / 暮霞）
    优先级：localStorage > 系统偏好
    ========================================================================== */
 (function () {
   'use strict';
 
   var KEY = 'ee-blog-theme';
+  var PAL_KEY = 'ee-blog-palette';
+  var PALETTES = [
+    { id: 'warm', label: '暖纸书房' },
+    { id: 'mist', label: '青岚雾蓝' },
+    { id: 'dusk', label: '暮霞玫瑰' }
+  ];
+  var THEME_COLORS = {
+    warm: { light: '#faf6ef', dark: '#151210' },
+    mist: { light: '#f2f7f7', dark: '#101517' },
+    dusk: { light: '#faf4f5', dark: '#161114' }
+  };
   var root = document.documentElement;
 
   function current() {
     return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
+  function currentPalette() {
+    var p = root.getAttribute('data-palette');
+    return (p === 'mist' || p === 'dusk') ? p : 'warm';
+  }
+
+  // 尽量早地挂上保存的色系，减少首帧切换闪烁
+  try {
+    var savedPal = localStorage.getItem(PAL_KEY);
+    if (savedPal === 'warm' || savedPal === 'mist' || savedPal === 'dusk') {
+      root.setAttribute('data-palette', savedPal);
+    } else {
+      root.setAttribute('data-palette', 'warm');
+    }
+  } catch (e) {
+    root.setAttribute('data-palette', 'warm');
+  }
+
   function syncThemeColor(theme) {
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#141312' : '#faf7f2');
+    var pal = THEME_COLORS[currentPalette()] || THEME_COLORS.warm;
+    if (meta) meta.setAttribute('content', pal[theme] || pal.light);
   }
 
   function apply(theme, animate) {
@@ -33,11 +62,57 @@
     }
   }
 
+  function applyPalette(id, animate) {
+    if (animate) {
+      root.classList.add('theme-anim');
+      window.setTimeout(function () { root.classList.remove('theme-anim'); }, 360);
+    }
+    root.setAttribute('data-palette', id);
+    syncThemeColor(current());
+    try { localStorage.setItem(PAL_KEY, id); } catch (e) { /* ignore */ }
+    var pBtn = document.querySelector('.palette-toggle');
+    if (pBtn) {
+      var info = PALETTES[0];
+      for (var i = 0; i < PALETTES.length; i++) {
+        if (PALETTES[i].id === id) { info = PALETTES[i]; break; }
+      }
+      var tip = '切换配色（当前：' + info.label + '）';
+      pBtn.setAttribute('aria-label', tip);
+      pBtn.setAttribute('title', tip);
+    }
+  }
+
   function toggle() {
     apply(current() === 'dark' ? 'light' : 'dark', true);
   }
 
+  function cyclePalette() {
+    var cur = currentPalette();
+    var idx = 0;
+    for (var i = 0; i < PALETTES.length; i++) {
+      if (PALETTES[i].id === cur) { idx = i; break; }
+    }
+    applyPalette(PALETTES[(idx + 1) % PALETTES.length].id, true);
+  }
+
+  function mountPaletteButton() {
+    var nav = document.querySelector('.site-header .nav');
+    if (!nav || nav.querySelector('.palette-toggle')) return;
+    // 在写作台（admin.js 页面）保持顶栏简洁，仅在前台公开页挂载色系按钮
+    if (document.querySelector('main.admin')) return;
+    var pBtn = document.createElement('button');
+    pBtn.type = 'button';
+    pBtn.className = 'palette-toggle';
+    pBtn.innerHTML = '<span class="palette-orb" aria-hidden="true"></span>';
+    pBtn.addEventListener('click', cyclePalette);
+    var anchor = nav.querySelector('.sync-btn') || nav.querySelector('.theme-toggle');
+    if (anchor) nav.insertBefore(pBtn, anchor);
+    else nav.appendChild(pBtn);
+    applyPalette(currentPalette(), false);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    mountPaletteButton();
     syncThemeColor(current());
     var btn = document.querySelector('.theme-toggle');
     if (btn) {

@@ -417,8 +417,10 @@
 
   function cardHTML(p) {
     var tags = (p.tags || []).map(function (t) {
-      return '<span class="tag">' + MD.escape(t) + '</span>';
+      return '<span class="tag" data-tag="' + MD.escape(t) + '">' + MD.escape(t) + '</span>';
     }).join('');
+    var isFeatured = (p.tags || []).indexOf('站长推荐') >= 0 || Number(p.score) >= 90;
+    var primaryTag = (p.tags && p.tags.length) ? MD.escape(p.tags[0]) : '';
 
     /* 作者：只有不是站主时才显示，免得每张卡片重复同一个名字。
        站主自己写的改标「原创」—— 两者互斥，卡片上不会同时出现。 */
@@ -441,7 +443,9 @@
     if (score) bits.push(score);
 
     return '' +
-      '<a class="post-card reveal" href="' + postUrl(p.id) + '">' +
+      '<a class="post-card reveal' + (isFeatured ? ' is-featured' : '') + '"' +
+         (primaryTag ? ' data-primary-tag="' + primaryTag + '"' : '') +
+         ' href="' + postUrl(p.id) + '">' +
         '<h3>' + MD.escape(p.title) + '</h3>' +
         '<p class="excerpt">' + MD.escape(p.lede || p.excerpt || '') + '</p>' +
         '<div class="post-meta">' + bits.join('<span class="dot"></span>') + '</div>' +
@@ -1167,7 +1171,7 @@
     var tagsWrap = $('#post-meta-tags-wrap');
     if (tagsWrap) {
       var tagHtml = (post.tags || []).map(function (t) {
-        return '<span class="tag">' + MD.escape(t) + '</span>';
+        return '<span class="tag" data-tag="' + MD.escape(t) + '">' + MD.escape(t) + '</span>';
       }).join('');
       tagsWrap.hidden = !tagHtml;
       $('#post-meta-tags').innerHTML = tagHtml;
