@@ -901,8 +901,54 @@
       return hay.indexOf(state.q) !== -1;
     }
 
-    var PAGE_SIZE = 20;
+    var VIEW_KEY = 'ee-home-view';
+    var PAGE_SIZE = 36;
     var visibleLimit = PAGE_SIZE;
+
+    function applyView(mode) {
+      if (mode !== 'grid2' && mode !== 'list') mode = 'grid3';
+      listEl.setAttribute('data-view', mode);
+      try { localStorage.setItem(VIEW_KEY, mode); } catch (e) { /* ignore */ }
+      var sw = document.getElementById('ee-view-switch');
+      if (sw) {
+        Array.prototype.forEach.call(sw.querySelectorAll('button[data-view]'), function (b) {
+          var on = b.getAttribute('data-view') === mode;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+    }
+
+    (function mountViewSwitch() {
+      var toolbar = document.querySelector('.toolbar');
+      if (!toolbar || document.getElementById('ee-view-switch')) return;
+      var right = toolbar.querySelector('.toolbar-right');
+      var sw = document.createElement('div');
+      sw.id = 'ee-view-switch';
+      sw.className = 'view-switch';
+      sw.setAttribute('role', 'group');
+      sw.setAttribute('aria-label', '切换列表布局');
+      sw.innerHTML =
+        '<button type="button" data-view="grid3" title="三列网格">三列</button>' +
+        '<button type="button" data-view="grid2" title="两列网格">两列</button>' +
+        '<button type="button" data-view="list" title="单列列表">列表</button>';
+      sw.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('button[data-view]') : null;
+        if (!btn) return;
+        applyView(btn.getAttribute('data-view'));
+      });
+      var searchBox = toolbar.querySelector('.search-box');
+      if (searchBox && searchBox.parentNode === toolbar) {
+        toolbar.insertBefore(sw, searchBox);
+      } else if (right) {
+        right.appendChild(sw);
+      } else {
+        toolbar.appendChild(sw);
+      }
+      var saved = 'grid3';
+      try { saved = localStorage.getItem(VIEW_KEY) || 'grid3'; } catch (e) { /* ignore */ }
+      applyView(saved);
+    })();
 
     function render(keepLimit) {
       syncUrl();
