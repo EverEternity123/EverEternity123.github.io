@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://evereternity123.github.io/404.html">
 <meta name="twitter:card" content="summary_large_image">
 <!-- 404 页可能出现在任意层级，所以这里一律用绝对路径 -->
-<link rel="stylesheet" href="/assets/css/style.css?v=4cd1b2e3">
+<link rel="stylesheet" href="/assets/css/style.css?v=da0f5e30">
 <script>
 (function () {
   try {
@@ -69,22 +69,21 @@
 </header>
 
 <main class="wrap-narrow about-page">
-  <h1>走丢了</h1>
-  <p class="sub">这个地址上没有东西</p>
-
-  <div class="about-body">
-    <p>
-      可能是链接拼错了，也可能是这篇文章被我删掉了。
-    </p>
-    <p>
-      回到 <a href="/index.html">首页</a>，或者翻翻 <a href="/archive.html">全部文章</a>。
-    </p>
+  <div class="notfound-card">
+    <div class="notfound-code">404</div>
+    <h1>走丢了</h1>
+    <p class="sub">这个地址上没有东西，可能是链接拼错了，或者文章已经被移除了。</p>
+    <div class="notfound-acts">
+      <a class="nf-btn nf-primary" href="/index.html">返回首页</a>
+      <a class="nf-btn" href="/archive.html">全部文章</a>
+      <button class="nf-btn" type="button" id="nf-random">随便逛一篇</button>
+    </div>
   </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>© 2026 Ever Eternity · 慢慢写，慢慢活</div>
+    <div>© 2026 Ever Eternity · 从何时你也学会不要离群</div>
     <div class="footer-links">
       <a href="/index.html">首页</a>
       <a href="/archive.html">全部文章</a>
@@ -93,7 +92,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/theme.js?v=cc4043c6"></script>
+<script src="/assets/js/theme.js?v=3fdeba11"></script>
 <script>
 (function () {
   var btn = document.querySelector('.sync-btn');
@@ -108,6 +107,14 @@
     } else {
       location.reload();
     }
+  });
+})();
+(function () {
+  var rb = document.getElementById('nf-random');
+  if (!rb) return;
+  rb.addEventListener('click', function () {
+    if (window.EE_AMBIENCE && window.EE_AMBIENCE.goRandomPost) window.EE_AMBIENCE.goRandomPost();
+    else location.href = '/index.html';
   });
 })();
 </script>

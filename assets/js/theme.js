@@ -248,8 +248,7 @@
   function mountPaletteButton() {
     var nav = document.querySelector('.site-header .nav');
     if (!nav || nav.querySelector('.palette-wrap')) return;
-    // 在写作台（admin.js 页面）保持顶栏简洁，仅在前台公开页挂载色系按钮
-    if (document.querySelector('main.admin')) return;
+    var isAdmin = !!document.querySelector('main.admin');
 
     var wrap = document.createElement('div');
     wrap.className = 'palette-wrap';
@@ -317,7 +316,7 @@
                  '<span class="palette-check">✓</span>' +
                  '</button>';
         }).join('');
-        var ambHtml =
+        var ambHtml = isAdmin ? '' : (
           '<div class="palette-sep"></div>' +
           '<div class="palette-sec">阅读氛围</div>' +
           '<div class="palette-font-row" role="group" aria-label="阅读字号">' +
@@ -344,7 +343,7 @@
           '<span class="palette-icon">🎲</span>' +
           '<span class="palette-name">随便逛逛</span>' +
           '<span class="palette-pill">随机</span>' +
-          '</button>';
+          '</button>');
         menu.innerHTML = palHtml + ambHtml;
       }
       syncMenuState();

@@ -474,16 +474,19 @@
 
     var sayTimer = 0;
     function syncBubbleOffset() {
-      if (root.classList.contains('actions-above') && root.classList.contains('actions-open')) {
-        var h = actions.offsetHeight || 42;
-        root.style.setProperty('--ee-bubble-gap', (h + 16) + 'px');
+      var above = root.classList.contains('actions-above');
+      var open = root.classList.contains('actions-open') || root.matches(':hover') || root.matches(':focus-within');
+      if (above && open) {
+        var ah = actions.getBoundingClientRect().height || actions.offsetHeight || 42;
+        root.style.setProperty('--ee-bubble-gap', Math.ceil(ah + 16) + 'px');
       } else {
-        root.style.setProperty('--ee-bubble-gap', '12px');
+        root.style.setProperty('--ee-bubble-gap', '14px');
       }
     }
     function say(text, ms) {
       bubble.textContent = text;
       syncBubbleOffset();
+      requestAnimationFrame(syncBubbleOffset);
       bubble.classList.add('show');
       clearTimeout(sayTimer);
       sayTimer = setTimeout(function () { bubble.classList.remove('show'); }, ms || 3200);
@@ -557,15 +560,21 @@
       root.classList.toggle('bubble-right', left < 140);
     }
 
-    function clampPos(targetL, targetT) {
+    var logicalLeft = null, logicalTop = null;
+
+    function clampPos(targetL, targetT, lockDir) {
+      var w = Math.round(118 * petScale);
+      var h = Math.round(128 * petScale);
       var rect = wrap.getBoundingClientRect();
       var pad = 6;
-      var maxL = Math.max(pad, window.innerWidth - rect.width - pad);
-      var maxT = Math.max(pad, window.innerHeight - rect.height - pad);
-      var curL = targetL !== null ? targetL : rect.left;
-      var curT = targetT !== null ? targetT : rect.top;
+      var maxL = Math.max(pad, window.innerWidth - w - pad);
+      var maxT = Math.max(pad, window.innerHeight - h - pad);
+      var curL = targetL !== null ? targetL : (logicalLeft !== null ? logicalLeft : rect.left);
+      var curT = targetT !== null ? targetT : (logicalTop !== null ? logicalTop : rect.top);
       var cl = Math.max(pad, Math.min(maxL, curL));
       var ct = Math.max(pad, Math.min(maxT, curT));
+      logicalLeft = cl;
+      logicalTop = ct;
       if (targetL !== null || targetT !== null || Math.abs(cl - rect.left) > 1 || Math.abs(ct - rect.top) > 1) {
         root.style.right = 'auto';
         root.style.bottom = 'auto';
@@ -573,27 +582,33 @@
         root.style.top = Math.round(ct) + 'px';
         try { localStorage.setItem(POS_KEY, JSON.stringify({ left: Math.round(cl), top: Math.round(ct) })); } catch (e) {}
       }
-      updateDirs(cl, ct, rect.width, rect.height);
+      if (!lockDir) updateDirs(cl, ct, w, h);
+      syncBubbleOffset();
     }
 
-    function applyScale(silent, anchorBtn) {
-      var oldW = wrap.offsetWidth || Math.round(118 * petScale);
-      var oldH = wrap.offsetHeight || Math.round(128 * petScale);
+    function applyScale(silent, anchorBtn, prevScale) {
+      var oldScale = (typeof prevScale === 'number') ? prevScale : petScale;
+      var oldW = Math.round(118 * oldScale);
+      var oldH = Math.round(128 * oldScale);
       var newW = Math.round(118 * petScale);
       var newH = Math.round(128 * petScale);
       try { localStorage.setItem(SCALE_KEY, petScale.toFixed(2)); } catch (e) {}
 
       if (anchorBtn) {
-        var r = root.getBoundingClientRect();
+        // 用逻辑目标坐标 + 锁定动作栏方向，连续狂点 +/- 按钮也绝对不飘移
+        if (logicalLeft === null || logicalTop === null) {
+          var r = root.getBoundingClientRect();
+          logicalLeft = r.left;
+          logicalTop = r.top;
+        }
         var dw = newW - oldW;
         var dh = newH - oldH;
-        // 计算锚点补偿：让正在按的「− / +」按钮在平滑缩放期间位置保持不动
         var dx = root.classList.contains('actions-left') ? 0
                : root.classList.contains('actions-right') ? -dw
                : -dw / 2;
         var dy = root.classList.contains('actions-above') ? 0 : -dh;
         root.classList.add('is-resizing');
-        clampPos(r.left + dx, r.top + dy);
+        clampPos(logicalLeft + dx, logicalTop + dy, true);
         clearTimeout(applyScale._rt);
         applyScale._rt = setTimeout(function () { root.classList.remove('is-resizing'); }, 350);
       }
@@ -601,14 +616,15 @@
       wrap.style.width = newW + 'px';
       wrap.style.height = newH + 'px';
       if (!silent) showToast('猫娘大小：' + Math.round(petScale * 100) + '%');
-      if (!anchorBtn) clampPos(null, null);
+      if (!anchorBtn) clampPos(null, null, false);
     }
 
     function adjustScale(delta, anchorBtn) {
+      var prev = petScale;
       var next = Math.max(0.45, Math.min(2.0, +(petScale + delta).toFixed(2)));
-      if (next === petScale) return;
+      if (next === prev) return;
       petScale = next;
-      applyScale(false, anchorBtn);
+      applyScale(false, anchorBtn, prev);
     }
 
     // 恢复上次位置
