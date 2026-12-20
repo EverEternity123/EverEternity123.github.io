@@ -78,7 +78,7 @@
       for (var i = 0; i < PALETTES.length; i++) {
         if (PALETTES[i].id === id) { info = PALETTES[i]; break; }
       }
-      var tip = '切换配色（当前：' + info.label + '）';
+      var tip = '切换主题（当前：' + info.label + '）';
       pBtn.setAttribute('aria-label', tip);
       pBtn.setAttribute('title', tip);
     }
@@ -111,7 +111,7 @@
     pBtn.className = 'palette-toggle';
     pBtn.setAttribute('aria-haspopup', 'menu');
     pBtn.setAttribute('aria-expanded', 'false');
-    pBtn.innerHTML = '<span class="palette-orb" aria-hidden="true"></span><span class="palette-btn-lbl">配色</span>';
+    pBtn.innerHTML = '<span class="palette-orb" aria-hidden="true"></span><span class="palette-btn-lbl">主题</span>';
 
     var menu = document.createElement('div');
     menu.className = 'palette-menu';
