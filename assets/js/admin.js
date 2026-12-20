@@ -88,8 +88,16 @@
       state.listScroll = window.pageYOffset || 0;
     }
     ['connect', 'list', 'edit', 'site', 'tags', 'drafts'].forEach(function (v) {
-      $('#view-' + v).hidden = (v !== view);
+      var sec = $('#view-' + v);
+      var showIt = (v === view);
+      sec.hidden = !showIt;
+      if (showIt) {
+        sec.classList.remove('ee-view-enter');
+        void sec.offsetWidth;
+        sec.classList.add('ee-view-enter');
+      }
     });
+    document.body.classList.toggle('ee-admin-wide', view === 'list');
     currentView = view;
 
     if (view !== 'list') { window.scrollTo(0, 0); return; }
@@ -1019,6 +1027,102 @@
     bar.hidden = false;
   }
 
+  /* ---------- 写作台列表布局切换（三列 / 两列 / 列表 + FLIP 丝滑动效） ---------- */
+  var ADMIN_VIEW_KEY = 'ee-admin-view';
+
+  function moveAdminThumb(sw) {
+    if (!sw) return;
+    var thumb = sw.querySelector('.vs-thumb');
+    var active = sw.querySelector('button.on');
+    if (!thumb || !active) return;
+    thumb.style.width = active.offsetWidth + 'px';
+    thumb.style.transform = 'translate3d(' + active.offsetLeft + 'px, 0, 0)';
+  }
+
+  function applyAdminView(ul, mode, animate) {
+    if (!ul) return;
+    if (mode !== 'grid2' && mode !== 'list') mode = 'grid3';
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var first = null;
+    if (animate && !reduced) {
+      first = new Map();
+      var items = ul.querySelectorAll('li[data-id]');
+      for (var i = 0; i < Math.min(items.length, 40); i++) {
+        var r = items[i].getBoundingClientRect();
+        if (r.width && r.height && r.bottom > -120 && r.top < window.innerHeight + 240) {
+          first.set(items[i], r);
+        }
+      }
+    }
+    ul.setAttribute('data-view', mode);
+    if (first && first.size) {
+      first.forEach(function (fr, el) {
+        var lr = el.getBoundingClientRect();
+        var dx = fr.left - lr.left;
+        var dy = fr.top - lr.top;
+        var sx = lr.width ? fr.width / lr.width : 1;
+        var sy = lr.height ? fr.height / lr.height : 1;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.02 && Math.abs(sy - 1) < 0.02) return;
+        el.style.transition = 'none';
+        el.style.transformOrigin = 'top left';
+        el.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + sx + ',' + sy + ')';
+        el.offsetHeight;
+        el.style.transition = 'transform .44s cubic-bezier(.22, 1, .36, 1)';
+        el.style.transform = 'translate3d(0,0,0) scale(1,1)';
+        setTimeout(function () {
+          el.style.transition = '';
+          el.style.transform = '';
+          el.style.transformOrigin = '';
+        }, 470);
+      });
+    }
+    var sw = $('#ee-admin-view-switch');
+    if (sw) {
+      Array.prototype.forEach.call(sw.querySelectorAll('button[data-view]'), function (b) {
+        var on = b.getAttribute('data-view') === mode;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      moveAdminThumb(sw);
+    }
+  }
+
+  function mountAdminViewSwitch(ul, batch) {
+    var sw = $('#ee-admin-view-switch');
+    if (!sw && ul && ul.parentNode) {
+      var bar = document.createElement('div');
+      bar.className = 'admin-view-bar';
+      sw = document.createElement('div');
+      sw.id = 'ee-admin-view-switch';
+      sw.className = 'view-switch';
+      sw.setAttribute('role', 'group');
+      sw.setAttribute('aria-label', '切换文章列表布局');
+      sw.innerHTML =
+        '<span class="vs-thumb" aria-hidden="true"></span>' +
+        '<button type="button" data-view="grid3" title="三列网格">三列</button>' +
+        '<button type="button" data-view="grid2" title="两列网格">两列</button>' +
+        '<button type="button" data-view="list" title="单列列表">列表</button>';
+      sw.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('button[data-view]') : null;
+        if (!btn) return;
+        var mode = btn.getAttribute('data-view');
+        try { localStorage.setItem(ADMIN_VIEW_KEY, mode); } catch (err) {}
+        applyAdminView($('#list'), mode, true);
+      });
+      bar.appendChild(sw);
+      ul.parentNode.insertBefore(bar, ul);
+      window.addEventListener('resize', function () { moveAdminThumb(sw); }, { passive: true });
+    }
+    if (sw && sw.parentNode) sw.parentNode.hidden = !!batch;
+    if (batch) {
+      ul.setAttribute('data-view', 'list');
+    } else {
+      var saved = 'grid3';
+      try { saved = localStorage.getItem(ADMIN_VIEW_KEY) || 'grid3'; } catch (e) {}
+      applyAdminView(ul, saved, false);
+    }
+  }
+
   function renderList() {
     var ul = $('#list');
     var batch = state.batch === true;
@@ -1061,6 +1165,7 @@
     // 批量编辑在 body 上挂个类：CSS 靠它把「电脑端整行可拖」的光标、
     // 「收起 ↑↓ 按钮」这些规则限定在批量编辑模式内（平时列表要能正常选中文字）
     document.body.classList.toggle('ee-batch', batch);
+    mountAdminViewSwitch(ul, batch);
 
     var batchBar = $('#batch-bar');
     if (batchBar) batchBar.hidden = !batch;

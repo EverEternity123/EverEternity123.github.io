@@ -7,6 +7,8 @@
 
   var KEY = 'ee-blog-theme';
   var PAL_KEY = 'ee-blog-palette';
+  var IMM_KEY = 'ee-immersive';
+  var RAIN_KEY = 'ee-rain-on';
   var PALETTES = [
     { id: 'warm', label: '暖纸书房' },
     { id: 'aurora', label: '极光星野' },
@@ -20,6 +22,120 @@
     dusk: { light: '#faf4f5', dark: '#141013' }
   };
   var root = document.documentElement;
+
+  /* ---------- 全局沉浸阅读 ---------- */
+  function isImmersive() {
+    return root.classList.contains('is-immersive');
+  }
+  function showThemeToast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('err');
+    el.classList.add('show');
+    clearTimeout(showThemeToast._t);
+    showThemeToast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+  function syncExitPill() {
+    var pill = document.getElementById('ee-imm-exit');
+    if (isImmersive()) {
+      if (!pill) {
+        pill = document.createElement('button');
+        pill.id = 'ee-imm-exit';
+        pill.type = 'button';
+        pill.className = 'ee-imm-exit';
+        pill.textContent = '退出沉浸';
+        pill.addEventListener('click', function () { setImmersive(false); });
+        document.body.appendChild(pill);
+      }
+      pill.classList.add('show');
+    } else if (pill) {
+      pill.classList.remove('show');
+    }
+  }
+  function setImmersive(on, silent) {
+    root.classList.toggle('is-immersive', !!on);
+    try {
+      if (on) localStorage.setItem(IMM_KEY, '1');
+      else localStorage.removeItem(IMM_KEY);
+    } catch (e) { /* ignore */ }
+    if (document.body) syncExitPill();
+    if (!silent) showThemeToast(on ? '已开启全局沉浸阅读（按 Esc 退出）' : '已退出沉浸阅读');
+  }
+  // 尽量早地恢复全局沉浸状态
+  try {
+    if (localStorage.getItem(IMM_KEY) === '1' && !document.querySelector('main.admin')) {
+      root.classList.add('is-immersive');
+    }
+  } catch (e) { /* ignore */ }
+
+  /* ---------- 全局轻雨声（WebAudio 零依赖合成） ---------- */
+  var audioCtx = null, rainNode = null, rainGain = null, rainPlaying = false;
+  function rainPref() {
+    try { return localStorage.getItem(RAIN_KEY) === '1'; } catch (e) { return false; }
+  }
+  function startRainAudio() {
+    if (rainPlaying) return true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var bufSize = audioCtx.sampleRate * 2;
+      var buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      var b0 = 0, b1 = 0, b2 = 0;
+      for (var i = 0; i < bufSize; i++) {
+        var white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        data[i] = (b0 + b1 + b2 + white * 0.08) * 0.4;
+      }
+      var src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      var filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 1100;
+      rainGain = audioCtx.createGain();
+      rainGain.gain.value = 0.001;
+      src.connect(filter);
+      filter.connect(rainGain);
+      rainGain.connect(audioCtx.destination);
+      src.start();
+      rainGain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 0.6);
+      rainNode = src;
+      rainPlaying = true;
+      return true;
+    } catch (e) { return false; }
+  }
+  function stopRainAudio() {
+    if (!rainPlaying) return;
+    try {
+      if (rainGain && audioCtx) {
+        rainGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+      }
+      var old = rainNode;
+      rainNode = null;
+      setTimeout(function () { try { if (old) old.stop(); } catch (e) {} }, 340);
+    } catch (e) {}
+    rainPlaying = false;
+  }
+  function setRain(on, silent) {
+    try {
+      if (on) localStorage.setItem(RAIN_KEY, '1');
+      else localStorage.removeItem(RAIN_KEY);
+    } catch (e) {}
+    if (on) {
+      var ok = startRainAudio();
+      if (!silent) showThemeToast(ok ? '已开启全局轻雨声 🌧️' : '当前浏览器不支持轻声景');
+    } else {
+      stopRainAudio();
+      if (!silent) showThemeToast('已关闭轻雨声');
+    }
+  }
+  window.EE_AMBIENCE = { setImmersive: setImmersive, setRain: setRain, isImmersive: isImmersive, rainPref: rainPref };
 
   function current() {
     return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -120,7 +236,9 @@
 
     function renderMenu() {
       var cur = currentPalette();
-      menu.innerHTML = PALETTES.map(function (p) {
+      var immOn = isImmersive();
+      var rOn = rainPref();
+      var palHtml = PALETTES.map(function (p) {
         var on = p.id === cur;
         return '<button type="button" class="palette-opt' + (on ? ' on' : '') +
                '" role="menuitemradio" aria-checked="' + (on ? 'true' : 'false') +
@@ -130,6 +248,24 @@
                (on ? '<span class="palette-check">✓</span>' : '') +
                '</button>';
       }).join('');
+      var ambHtml =
+        '<div class="palette-sep"></div>' +
+        '<div class="palette-sec">阅读氛围</div>' +
+        '<button type="button" class="palette-opt' + (immOn ? ' on' : '') +
+        '" role="menuitemcheckbox" aria-checked="' + (immOn ? 'true' : 'false') +
+        '" data-toggle="immersive">' +
+        '<span class="palette-icon">📖</span>' +
+        '<span class="palette-name">沉浸阅读</span>' +
+        '<span class="palette-pill">' + (immOn ? '开' : '关') + '</span>' +
+        '</button>' +
+        '<button type="button" class="palette-opt' + (rOn ? ' on' : '') +
+        '" role="menuitemcheckbox" aria-checked="' + (rOn ? 'true' : 'false') +
+        '" data-toggle="rain">' +
+        '<span class="palette-icon">🌧️</span>' +
+        '<span class="palette-name">轻雨声</span>' +
+        '<span class="palette-pill">' + (rOn ? '开' : '关') + '</span>' +
+        '</button>';
+      menu.innerHTML = palHtml + ambHtml;
     }
 
     function openMenu(open) {
@@ -146,6 +282,17 @@
     menu.addEventListener('click', function (e) {
       var opt = e.target.closest ? e.target.closest('.palette-opt') : null;
       if (!opt) return;
+      var tog = opt.getAttribute('data-toggle');
+      if (tog === 'immersive') {
+        setImmersive(!isImmersive());
+        renderMenu();
+        return;
+      }
+      if (tog === 'rain') {
+        setRain(!rainPref());
+        renderMenu();
+        return;
+      }
       var id = opt.getAttribute('data-pal');
       if (id) {
         applyPalette(id, true);
@@ -158,7 +305,10 @@
       if (!menu.hidden && !wrap.contains(e.target)) openMenu(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !menu.hidden) openMenu(false);
+      if (e.key === 'Escape') {
+        if (!menu.hidden) openMenu(false);
+        else if (isImmersive()) setImmersive(false);
+      }
     });
 
     wrap.appendChild(pBtn);
@@ -172,7 +322,18 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     mountPaletteButton();
+    syncExitPill();
     syncThemeColor(current());
+    // 若用户开启了全局轻雨声，页面跳转后在首次交互时自动续播（兼容浏览器自动播放限制）
+    if (rainPref() && !document.querySelector('main.admin')) {
+      var resumeRain = function () {
+        if (rainPref() && !rainPlaying) startRainAudio();
+        document.removeEventListener('pointerdown', resumeRain);
+        document.removeEventListener('keydown', resumeRain);
+      };
+      document.addEventListener('pointerdown', resumeRain, { once: true, passive: true });
+      document.addEventListener('keydown', resumeRain, { once: true, passive: true });
+    }
     var btn = document.querySelector('.theme-toggle');
     if (btn) {
       btn.addEventListener('click', toggle);

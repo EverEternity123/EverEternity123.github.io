@@ -292,35 +292,6 @@
           });
           tools.appendChild(bm);
         }
-
-        var imm = document.createElement('button');
-        imm.id = 'btn-immersive';
-        imm.type = 'button';
-        imm.className = 'ai-share ee-tool-pill';
-        imm.innerHTML = '<span class="lbl">沉浸阅读</span>';
-        imm.addEventListener('click', function () {
-          var on = document.documentElement.classList.toggle('is-immersive');
-          imm.classList.toggle('is-on', on);
-          imm.querySelector('.lbl').textContent = on ? '退出沉浸' : '沉浸阅读';
-          if (on) showToast('已进入沉浸阅读（按 Esc 退出）');
-        });
-        tools.appendChild(imm);
-
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && document.documentElement.classList.contains('is-immersive')) {
-            document.documentElement.classList.remove('is-immersive');
-            imm.classList.remove('is-on');
-            imm.querySelector('.lbl').textContent = '沉浸阅读';
-          }
-        });
-
-        var rain = document.createElement('button');
-        rain.id = 'btn-rain';
-        rain.type = 'button';
-        rain.className = 'ai-share ee-tool-pill';
-        rain.innerHTML = '<span class="lbl">轻雨声</span>';
-        rain.addEventListener('click', function () { toggleRain(rain); });
-        tools.appendChild(rain);
       }
 
       // 记忆并恢复长文阅读进度
@@ -790,7 +761,36 @@
     });
   }
 
+  function initPageTransitions() {
+    if (reduceMotion()) return;
+    // 浏览器后退/前进缓存（bfcache）恢复时务必清掉离场标记
+    window.addEventListener('pageshow', function () {
+      document.documentElement.classList.remove('ee-page-leaving');
+    });
+    // 支持原生跨文档 View Transitions API 时交给浏览器处理，避免双层动画
+    if (window.CSS && CSS.supports && CSS.supports('view-transition-name', 'root')) {
+      return;
+    }
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      if (a.target && a.target !== '_self') return;
+      if (a.hasAttribute('download')) return;
+      var raw = a.getAttribute('href') || '';
+      if (!raw || raw.charAt(0) === '#' || /^javascript:|^mailto:|^tel:/i.test(raw)) return;
+      var url;
+      try { url = new URL(a.href, location.href); } catch (err) { return; }
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      e.preventDefault();
+      document.documentElement.classList.add('ee-page-leaving');
+      setTimeout(function () { location.href = url.href; }, 165);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initPageTransitions();
     initParticles();
     initSpotlight();
     initPostTools();

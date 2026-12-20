@@ -1088,3 +1088,129 @@ html[data-theme="dark"] .chip-x:hover { background: rgba(255, 255, 255, .13); }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ==========================================================================
+   2026-12-20 写作台同步：三列/两列/列表切换 + 全视图 Apple 级丝滑动效
+   ========================================================================== */
+:root {
+  --ease-apple: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+/* 列表视图下宽屏自动放宽容器，三列卡片舒展不拥挤 */
+body.ee-admin-wide .admin {
+  max-width: 1120px;
+  transition: max-width .32s var(--ease-apple);
+}
+
+/* 视图切换丝滑入场 */
+.ee-view-enter {
+  animation: ee-admin-view-in .32s var(--ease-apple) both;
+}
+@keyframes ee-admin-view-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 全局按钮/输入框/卡片丝滑过渡与触感反馈 */
+.admin .btn,
+.admin .pill,
+.admin .tag-btn,
+.admin .banner,
+.admin-card,
+.admin input,
+.admin textarea {
+  transition: background-color .22s var(--ease-apple),
+              border-color .22s var(--ease-apple),
+              color .22s var(--ease-apple),
+              box-shadow .24s var(--ease-apple),
+              transform .18s var(--ease-apple);
+}
+.admin .btn:active,
+.admin .tag-btn:active {
+  transform: scale(.95);
+}
+
+.admin-view-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 10px;
+}
+.admin-view-bar[hidden] { display: none !important; }
+
+/* 写作台文章列表：PC 默认三列 / 手机默认两列 / 可切两列或单列列表 */
+body:not(.ee-batch) .admin-list[data-view="grid3"],
+body:not(.ee-batch) .admin-list[data-view="grid2"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+body:not(.ee-batch) .admin-list[data-view="grid2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+body:not(.ee-batch) .admin-list[data-view="grid3"] > li,
+body:not(.ee-batch) .admin-list[data-view="grid2"] > li {
+  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+  border-radius: 14px;
+  background: var(--card-glass, var(--bg-elev));
+  padding: 13px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+  transition: background-color .22s var(--ease-apple),
+              border-color .22s var(--ease-apple),
+              box-shadow .26s var(--ease-apple),
+              transform .26s var(--ease-apple);
+}
+body:not(.ee-batch) .admin-list[data-view="grid3"] > li:hover,
+body:not(.ee-batch) .admin-list[data-view="grid2"] > li:hover {
+  background: var(--card-glass-hover, var(--bg-elev));
+  border-color: var(--accent-line);
+  box-shadow: 0 8px 24px rgba(43, 39, 35, .07);
+  transform: translateY(-2px);
+}
+body:not(.ee-batch) .admin-list[data-view="list"] > li {
+  transition: background-color .2s var(--ease-apple),
+              border-color .2s var(--ease-apple),
+              transform .2s var(--ease-apple);
+}
+body:not(.ee-batch) .admin-list[data-view="list"] > li:hover {
+  transform: translateX(2px);
+}
+
+@media (max-width: 760px) {
+  body:not(.ee-batch) .admin-list[data-view="grid3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  body:not(.ee-batch) .admin-list[data-view="grid2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body:not(.ee-batch) .admin-list[data-view="grid3"] > li {
+    padding: 9px 8px;
+    border-radius: 11px;
+  }
+  body:not(.ee-batch) .admin-list[data-view="grid2"] > li {
+    padding: 11px 10px;
+    border-radius: 12px;
+  }
+  body:not(.ee-batch) .admin-list[data-view="grid3"] .item-title,
+  body:not(.ee-batch) .admin-list[data-view="grid3"] li a,
+  body:not(.ee-batch) .admin-list[data-view="grid3"] .row-title {
+    font-size: 12.5px;
+    line-height: 1.32;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ee-view-enter { animation: none; }
+}
