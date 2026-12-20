@@ -62,6 +62,191 @@
     }
   };
 
+  /* 4 套主题色板（暖纸 / 极光 / 青岚 / 暮霞）× 白天/黑夜 */
+  var PALETTES = {
+    warm: {
+      label: '暖纸',
+      light: Object.assign({}, THEMES.light, { glow1: 'rgba(245,190,128,0.28)', glow2: 'rgba(176,218,188,0.22)' }),
+      dark:  Object.assign({}, THEMES.dark,  { glow1: 'rgba(217,136,62,0.16)',  glow2: 'rgba(72,132,118,0.12)' })
+    },
+    aurora: {
+      label: '极光',
+      light: { bg:'#f2f5ff', elev:'#ffffff', soft:'#e6ecfc', codeBg:'#ebf0fd', text:'#1d2438', text2:'#515d7a', text3:'#808dab', border:'#d4ddf5', accent:'#4f46e5', glow1:'rgba(99,102,241,0.22)', glow2:'rgba(56,189,248,0.20)' },
+      dark:  { bg:'#0e1322', elev:'#151c30', soft:'#1b243d', codeBg:'#161f36', text:'#e8eefb', text2:'#a3b2cc', text3:'#7182a1', border:'#273556', accent:'#818cf8', glow1:'rgba(99,102,241,0.22)', glow2:'rgba(56,189,248,0.16)' }
+    },
+    mist: {
+      label: '青岚',
+      light: { bg:'#f2f7f7', elev:'#ffffff', soft:'#e5efef', codeBg:'#eaf2f2', text:'#1c2b2d', text2:'#4b6164', text3:'#7b9396', border:'#d4e3e3', accent:'#1d6f7a', glow1:'rgba(130,200,210,0.26)', glow2:'rgba(170,215,198,0.22)' },
+      dark:  { bg:'#11181a', elev:'#182225', soft:'#1e2a2e', codeBg:'#1a2529', text:'#e2ebec', text2:'#a3b5b8', text3:'#758a8e', border:'#28373d', accent:'#67c2cd', glow1:'rgba(62,162,178,0.18)', glow2:'rgba(72,150,128,0.14)' }
+    },
+    dusk: {
+      label: '暮霞',
+      light: { bg:'#faf4f5', elev:'#fffdfd', soft:'#f2e6e8', codeBg:'#f5ecee', text:'#2d2225', text2:'#665459', text3:'#968288', border:'#e7d6d9', accent:'#a84b5c', glow1:'rgba(242,182,194,0.28)', glow2:'rgba(246,212,176,0.22)' },
+      dark:  { bg:'#171215', elev:'#211a1e', soft:'#292025', codeBg:'#241b20', text:'#efe4e7', text2:'#bda9b0', text3:'#917c83', border:'#3a2b32', accent:'#ea8ea0', glow1:'rgba(218,108,132,0.18)', glow2:'rgba(216,152,92,0.14)' }
+    }
+  };
+  var PAL_KEYS = ['warm', 'aurora', 'mist', 'dusk'];
+
+  /* ---------- 零依赖迷你 QR 码编码器（Byte 模式，EC Level L，支持任意文章短链） ---------- */
+  var QR = (function () {
+    var EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+    for (var i = 0, v = 1; i < 255; i++) {
+      EXP[i] = EXP[i + 255] = v;
+      LOG[v] = i;
+      v = (v << 1) ^ (v & 128 ? 0x11d : 0);
+    }
+    function gfMul(a, b) { return (a && b) ? EXP[LOG[a] + LOG[b]] : 0; }
+    function rsGen(deg) {
+      var poly = [1];
+      for (var i = 0; i < deg; i++) {
+        var next = new Array(poly.length + 1).fill(0);
+        for (var j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], EXP[i]);
+        }
+        poly = next;
+      }
+      return poly;
+    }
+    function rsEncode(data, ecLen) {
+      var gen = rsGen(ecLen);
+      var res = new Uint8Array(ecLen);
+      for (var i = 0; i < data.length; i++) {
+        var factor = data[i] ^ res[0];
+        for (var j = 0; j < ecLen - 1; j++) res[j] = res[j + 1];
+        res[ecLen - 1] = 0;
+        if (factor) {
+          for (var k = 0; k < ecLen; k++) res[k] ^= gfMul(gen[k + 1], factor);
+        }
+      }
+      return res;
+    }
+    // Version 2..7 EC-L 单块/双块参数：[ver, size, dataCodewords, ecPerBlock, blocks, alignPos]
+    var VERS = [
+      [2, 25, 34, 10, 1, [6, 18]],
+      [3, 29, 55, 15, 1, [6, 22]],
+      [4, 33, 80, 20, 1, [6, 26]],
+      [5, 37, 108, 26, 1, [6, 30]],
+      [6, 41, 136, 18, 2, [6, 34]],
+      [7, 45, 156, 20, 2, [6, 22, 38]]
+    ];
+    function encode(text) {
+      var bytes = [];
+      var s = unescape(encodeURIComponent(String(text || '')));
+      for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i));
+      var cfg = null;
+      for (var vi = 0; vi < VERS.length; vi++) {
+        if (bytes.length + 2 <= VERS[vi][2]) { cfg = VERS[vi]; break; }
+      }
+      if (!cfg) return null;
+      var ver = cfg[0], N = cfg[1], dcw = cfg[2], ecpb = cfg[3], nb = cfg[4], aligns = cfg[5];
+
+      var bits = [];
+      function pushBits(val, len) {
+        for (var b = len - 1; b >= 0; b--) bits.push((val >> b) & 1);
+      }
+      pushBits(4, 4);               // Byte mode
+      pushBits(bytes.length, 8);    // Length (v1-9 = 8 bits)
+      for (var bi = 0; bi < bytes.length; bi++) pushBits(bytes[bi], 8);
+      pushBits(0, Math.min(4, dcw * 8 - bits.length));
+      while (bits.length % 8) bits.push(0);
+      var pad = [0xec, 0x11], pi = 0;
+      while (bits.length < dcw * 8) { pushBits(pad[pi++ & 1], 8); }
+
+      var cw = new Uint8Array(dcw);
+      for (var c = 0; c < dcw; c++) {
+        var val = 0;
+        for (var b = 0; b < 8; b++) val = (val << 1) | bits[c * 8 + b];
+        cw[c] = val;
+      }
+
+      var bSize = Math.floor(dcw / nb);
+      var dBlocks = [], eBlocks = [];
+      for (var bk = 0; bk < nb; bk++) {
+        var slice = cw.slice(bk * bSize, (bk + 1) * bSize);
+        dBlocks.push(slice);
+        eBlocks.push(rsEncode(slice, ecpb));
+      }
+      var finalBits = [];
+      for (var x = 0; x < bSize; x++) {
+        for (var bk2 = 0; bk2 < nb; bk2++) {
+          var v2 = dBlocks[bk2][x];
+          for (var b2 = 7; b2 >= 0; b2--) finalBits.push((v2 >> b2) & 1);
+        }
+      }
+      for (var x2 = 0; x2 < ecpb; x2++) {
+        for (var bk3 = 0; bk3 < nb; bk3++) {
+          var v3 = eBlocks[bk3][x2];
+          for (var b3 = 7; b3 >= 0; b3--) finalBits.push((v3 >> b3) & 1);
+        }
+      }
+
+      var grid = Array.from({ length: N }, function () { return new Int8Array(N).fill(-1); });
+      var func = Array.from({ length: N }, function () { return new Uint8Array(N); });
+      function setF(r, c2, v4) {
+        if (r >= 0 && r < N && c2 >= 0 && c2 < N) { grid[r][c2] = v4 ? 1 : 0; func[r][c2] = 1; }
+      }
+      function finder(r0, c0) {
+        for (var dr = -1; dr <= 7; dr++) {
+          for (var dc = -1; dc <= 7; dc++) {
+            var inB = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            var on = inB && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            setF(r0 + dr, c0 + dc, on ? 1 : 0);
+          }
+        }
+      }
+      finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+      for (var t = 8; t < N - 8; t++) { setF(6, t, t % 2 === 0); setF(t, 6, t % 2 === 0); }
+      for (var ai = 0; ai < aligns.length; ai++) {
+        for (var aj = 0; aj < aligns.length; aj++) {
+          var ar = aligns[ai], ac = aligns[aj];
+          if (func[ar][ac]) continue;
+          for (var dr2 = -2; dr2 <= 2; dr2++) {
+            for (var dc2 = -2; dc2 <= 2; dc2++) {
+              setF(ar + dr2, ac + dc2, Math.max(Math.abs(dr2), Math.abs(dc2)) !== 1);
+            }
+          }
+        }
+      }
+      // Format info reserved (mask 0, EC L => 0x77c4)
+      var FMT = 0x77c4;
+      for (var fi = 0; fi < 6; fi++) { setF(8, fi, (FMT >> (14 - fi)) & 1); setF(N - 1 - fi, 8, (FMT >> (14 - fi)) & 1); }
+      setF(8, 7, (FMT >> 8) & 1); setF(8, 8, (FMT >> 7) & 1); setF(7, 8, (FMT >> 6) & 1);
+      for (var fi2 = 9; fi2 < 15; fi2++) setF(14 - fi2, 8, (FMT >> (14 - fi2)) & 1);
+      setF(N - 7, 8, (FMT >> 8) & 1);
+      for (var fi3 = 0; fi3 < 8; fi3++) setF(8, N - 8 + fi3, (FMT >> (7 - fi3)) & 1);
+      setF(N - 8, 8, 1); // dark module
+      // Version 7 version info
+      if (ver === 7) {
+        var VINF = 0x07c94;
+        for (var vi2 = 0; vi2 < 18; vi2++) {
+          var bit = (VINF >> vi2) & 1;
+          setF(Math.floor(vi2 / 3), N - 11 + (vi2 % 3), bit);
+          setF(N - 11 + (vi2 % 3), Math.floor(vi2 / 3), bit);
+        }
+      }
+
+      // Place data with mask 0: (r + c) % 2 === 0
+      var bitPos = 0, up = true;
+      for (var col = N - 1; col >= 1; col -= 2) {
+        if (col === 6) col--;
+        for (var step = 0; step < N; step++) {
+          var row = up ? (N - 1 - step) : step;
+          for (var dx = 0; dx < 2; dx++) {
+            var cc = col - dx;
+            if (!func[row][cc]) {
+              var bit2 = bitPos < finalBits.length ? finalBits[bitPos++] : 0;
+              grid[row][cc] = ((row + cc) % 2 === 0) ? (bit2 ^ 1) : bit2;
+            }
+          }
+        }
+        up = !up;
+      }
+      return grid;
+    }
+    return { encode: encode };
+  })();
+
   var C = THEMES.light;     // 当前色板，make() 时按 opts.theme 选
   var pages = [], pageH = [], cv = null, ctx = null, y = 0;
   var imgMap = {};
@@ -80,6 +265,21 @@
     ctx = cv.getContext('2d');
     ctx.fillStyle = C.bg;
     ctx.fillRect(0, 0, W, MAX_H);
+    // 顶部杂志感氛围柔光（仅铺在顶栏，不影响正文阅读对比度）
+    if (C.glow1) {
+      var g1 = ctx.createRadialGradient(W * 0.14, 0, 10, W * 0.14, 0, 360);
+      g1.addColorStop(0, C.glow1);
+      g1.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, 380);
+    }
+    if (C.glow2) {
+      var g2 = ctx.createRadialGradient(W * 0.88, 30, 10, W * 0.88, 30, 320);
+      g2.addColorStop(0, C.glow2);
+      g2.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, 360);
+    }
     ctx.textBaseline = 'top';
     y = PAD;
     pages.push(cv);
@@ -438,6 +638,10 @@
        两条并存的办法是「主题由浮层按钮显式传进来」——同一主题下两台设备
        出来的图还是一模一样，页面本身是亮是暗都不影响。 */
     C = THEMES[String(opt.theme) === 'dark' ? 'dark' : 'light'];
+    var palId = opt.palette || (document.documentElement.getAttribute('data-palette') || 'warm');
+    if (PALETTES[palId]) {
+      C = PALETTES[palId][String(opt.theme) === 'dark' ? 'dark' : 'light'];
+    }
 
     var imgs = root.querySelectorAll('img');
     imgMap = {};
@@ -470,6 +674,12 @@
       y = 0;
       newPage();
 
+      // 杂志感顶部小抬头
+      ctx.fillStyle = C.accent;
+      ctx.font = font(600, 18, SANS);
+      ctx.fillText('EVER ETERNITY', PAD, y - 14);
+      y += 24;
+
       var title = String(opt.title || '');
       drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: title }] },
                { size: 50, lh: 72, weight: 600 });
@@ -488,17 +698,62 @@
       /* 不写死落款：由 app.js longImageFooter() 按当前站点信息传进来。
          没传就不画这一行，也绝不在模块里塞旧文案（2026-12-02 主人要求）。 */
       var footer = String(opt.footer || '');
-      space(32);
-      drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: footer }] },
-               { size: 21, lh: 35, weight: 400, color: C.text3, family: SANS });
+      var showQr = opt.qr !== false;
+      var qrGrid = showQr ? QR.encode(opt.url || location.href) : null;
+      space(36);
+      if (qrGrid) {
+        need(128);
+        var qn = qrGrid.length;
+        var cell = Math.floor(104 / qn);
+        var qPx = cell * qn;
+        var qBox = qPx + 14;
+        var qx = W - PAD - qBox;
+        var qy = y;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(qx, qy, qBox, qBox);
+        ctx.strokeStyle = C.border;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(qx, qy, qBox, qBox);
+        ctx.fillStyle = '#18181b';
+        for (var qrR = 0; qrR < qn; qrR++) {
+          for (var qrC = 0; qrC < qn; qrC++) {
+            if (qrGrid[qrR][qrC]) ctx.fillRect(qx + 7 + qrC * cell, qy + 7 + qrR * cell, cell, cell);
+          }
+        }
+        var oldY = y;
+        if (footer) {
+          ctx.fillStyle = C.text2;
+          ctx.font = font(500, 22, SANS);
+          ctx.fillText(footer, PAD, qy + 22);
+        }
+        ctx.fillStyle = C.text3;
+        ctx.font = font(400, 19, SANS);
+        ctx.fillText('长按或扫码阅读原文', PAD, qy + 58);
+        y = Math.max(oldY + qBox + 12, y);
+      } else if (footer) {
+        drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: footer }] },
+                 { size: 21, lh: 35, weight: 400, color: C.text3, family: SANS });
+      }
       pageH.push(Math.min(y + PAD, MAX_H));
 
-      /* 裁掉每张末尾的空白 */
+      /* 裁掉每张末尾的空白；多张时右下角印上精致页码（1 / N） */
+      var totalP = pages.length;
       return pages.map(function (src, i) {
+        var hOut = pageH[i] + (totalP > 1 ? 26 : 0);
         var out = document.createElement('canvas');
         out.width = W;
-        out.height = pageH[i];
-        out.getContext('2d').drawImage(src, 0, 0, W, pageH[i], 0, 0, W, pageH[i]);
+        out.height = hOut;
+        var octx = out.getContext('2d');
+        octx.fillStyle = C.bg;
+        octx.fillRect(0, 0, W, hOut);
+        octx.drawImage(src, 0, 0, W, pageH[i], 0, 0, W, pageH[i]);
+        if (totalP > 1) {
+          octx.fillStyle = C.text3;
+          octx.font = font(500, 19, MONO);
+          octx.textAlign = 'right';
+          octx.textBaseline = 'bottom';
+          octx.fillText((i + 1) + ' / ' + totalP, W - PAD, hOut - 18);
+        }
         return out;
       });
     });
@@ -606,6 +861,11 @@
     if (old && old.parentNode) old.parentNode.removeChild(old);
 
     var theme = (makeOpts && String(makeOpts.theme) === 'dark') ? 'dark' : 'light';
+    var palette = (makeOpts && makeOpts.palette && PALETTES[makeOpts.palette])
+      ? makeOpts.palette
+      : (document.documentElement.getAttribute('data-palette') || 'warm');
+    if (!PALETTES[palette]) palette = 'warm';
+    var withQr = !(makeOpts && makeOpts.qr === false);
     var urls = [], blobs = [];
     var overlay = document.createElement('div');
     overlay.className = 'li-overlay';
@@ -615,13 +875,19 @@
       '  <div class="li-head">' +
       '    <strong>长图已生成 · <span class="li-count"></span></strong>' +
       '    <div class="li-acts">' +
-      /* 2026-12-02 主人：下载按钮放「夜间模式」左边，多张打包成一个 zip，
-         不再每张图下面挂「下载第 N 张」。 */
       '      <button class="li-btn" type="button" data-act="dl" hidden></button>' +
+      '      <button class="li-btn" type="button" data-act="copy" hidden>复制图片</button>' +
       '      <button class="li-btn" type="button" data-act="theme"></button>' +
+      '      <button class="li-btn" type="button" data-act="qr"></button>' +
       '      <button class="li-btn" type="button" data-act="share" hidden>系统分享</button>' +
       '      <button class="li-btn" type="button" data-act="close">关闭</button>' +
       '    </div>' +
+      '  </div>' +
+      '  <div class="li-palbar" id="li-palbar">' +
+           PAL_KEYS.map(function (k) {
+             return '<button type="button" class="li-pal-chip' + (k === palette ? ' on' : '') +
+                    '" data-pal="' + k + '">' + PALETTES[k].label + '</button>';
+           }).join('') +
       '  </div>' +
       '  <p class="li-hint">点右上角的下载把长图存下来（分成几张的话会打包成' +
       '     一个压缩包）。手机存不下来的话，长按图片转发到 QQ / 微信，' +
@@ -633,13 +899,33 @@
 
     var box = overlay.querySelector('.li-imgs');
     var themeBtn = overlay.querySelector('[data-act="theme"]');
+    var qrBtn = overlay.querySelector('[data-act="qr"]');
     var dlBtn = overlay.querySelector('[data-act="dl"]');
+    var copyBtn = overlay.querySelector('[data-act="copy"]');
     var shareBtn = overlay.querySelector('[data-act="share"]');
+    var palBar = overlay.querySelector('#li-palbar');
     var msg = overlay.querySelector('.li-msg');
 
     function showMsg(text) {
       msg.textContent = text;
       msg.hidden = false;
+    }
+
+    function copyBlob(blob, btnEl) {
+      if (!blob || !navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === 'undefined') {
+        showMsg('当前浏览器不支持直接复制图片，请点下载或右键/长按保存。');
+        return;
+      }
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
+        if (btnEl) {
+          var prev = btnEl.textContent;
+          btnEl.textContent = '已复制 ✓';
+          setTimeout(function () { btnEl.textContent = prev; }, 1800);
+        }
+        showMsg('图片已复制到剪贴板，可直接 Ctrl+V 粘贴发送。');
+      }).catch(function () {
+        showMsg('复制图片失败，请点下载或右键保存。');
+      });
     }
 
     function close() {
@@ -654,14 +940,19 @@
     overlay.querySelector('[data-act="close"]').addEventListener('click', close);
     document.addEventListener('keydown', onKey);
 
-    function syncThemeBtn() {
+    function syncControls() {
       themeBtn.textContent = theme === 'light' ? '夜间模式' : '白天模式';
       themeBtn.setAttribute('aria-label',
         theme === 'light' ? '切换成夜间模式的长图' : '切换成白天模式的长图');
+      qrBtn.textContent = withQr ? '二维码：开' : '二维码：关';
+      qrBtn.classList.toggle('on', withQr);
+      if (palBar) {
+        Array.prototype.forEach.call(palBar.querySelectorAll('.li-pal-chip'), function (b) {
+          b.classList.toggle('on', b.getAttribute('data-pal') === palette);
+        });
+      }
     }
 
-    /* 重画前先收走上一批：blob URL 不 revoke，连着切几次会堆内存。
-       share 按钮用 onclick 赋值而不是 addEventListener —— 重画时不会重复绑。 */
     function clear() {
       urls.forEach(function (u) { URL.revokeObjectURL(u); });
       urls = [];
@@ -669,6 +960,8 @@
       box.innerHTML = '';
       dlBtn.hidden = true;
       dlBtn.onclick = null;
+      copyBtn.hidden = true;
+      copyBtn.onclick = null;
       shareBtn.hidden = true;
       shareBtn.onclick = null;
       msg.hidden = true;
@@ -683,11 +976,9 @@
       document.body.appendChild(a);
       a.click();
       if (a.parentNode) a.parentNode.removeChild(a);
-      /* 立刻 revoke 会让部分浏览器下载中断，等一会儿再收 */
       setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
     }
 
-    /* 一张就直接存 PNG；多张打包成一个 zip（省得手机上点十几次）。 */
     function download() {
       var list = blobs.filter(Boolean);
       if (!list.length) return;
@@ -717,9 +1008,10 @@
 
     function render(list) {
       clear();
-      /* 按页序占位，不用 push —— toBlob 是并行的，回调顺序不定，
-         用 push 会让 zip 里的「第 1 张」变成随机某一页。 */
+      /* ⚠️ 严格按页序占位并按顺序挂载 DOM（修复多张长图因 toBlob 完成顺序随机导致的页面乱序 bug） */
       blobs = new Array(list.length);
+      var items = new Array(list.length);
+      var canCopyImg = !!(navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined');
       overlay.querySelector('.li-count').textContent = '共 ' + list.length + ' 张';
       var jobs = list.map(function (cv, i) {
         return new Promise(function (resolve) {
@@ -728,25 +1020,43 @@
             blobs[i] = blob;
             var item = document.createElement('div');
             item.className = 'li-item';
+            if (list.length > 1) {
+              var bar = document.createElement('div');
+              bar.className = 'li-item-bar';
+              bar.innerHTML = '<span>第 ' + (i + 1) + ' / ' + list.length + ' 张</span>';
+              if (canCopyImg) {
+                var cb = document.createElement('button');
+                cb.type = 'button';
+                cb.className = 'li-btn li-btn-xs';
+                cb.textContent = '复制这张';
+                cb.addEventListener('click', function () { copyBlob(blob, cb); });
+                bar.appendChild(cb);
+              }
+              item.appendChild(bar);
+            }
             var img = document.createElement('img');
-            /* ⚠️ 2026-11-30 主人实测：手机长按 blob: 图片只弹「开始保存」然后
-               没下文；系统分享也没反应。改成 data: URL —— 它在手机浏览器眼里
-               就是一张普通图片，长按菜单正常。 */
             img.src = cv.toDataURL('image/png');
             img.alt = '长图第 ' + (i + 1) + ' 张';
             item.appendChild(img);
-            box.appendChild(item);
+            items[i] = item;
             resolve();
           }, 'image/png');
         });
       });
 
       return Promise.all(jobs).then(function () {
+        for (var k = 0; k < items.length; k++) {
+          if (items[k]) box.appendChild(items[k]);
+        }
         var n = blobs.filter(Boolean).length;
         if (n) {
           dlBtn.textContent = n > 1 ? '下载全部（' + n + ' 张）' : '下载长图';
           dlBtn.hidden = false;
           dlBtn.onclick = download;
+          if (n === 1 && canCopyImg) {
+            copyBtn.hidden = false;
+            copyBtn.onclick = function () { copyBlob(blobs[0], copyBtn); };
+          }
         }
         if (!navigator.share || !navigator.canShare || !n) return;
         var files = blobs.filter(Boolean).map(function (b, i) {
@@ -757,7 +1067,6 @@
         shareBtn.hidden = false;
         shareBtn.onclick = function () {
           navigator.share({ files: files, title: title }).catch(function (e) {
-            /* 别静默吞 —— 点了没反应比报错更让人以为功能坏了。 */
             showMsg('系统分享没成功（' + (e && e.name ? e.name : '浏览器不支持') +
                     '），可以长按图片转发到 QQ / 微信，再从聊天里保存。');
           });
@@ -765,33 +1074,50 @@
       });
     }
 
-    /* 2026-12-02 主人：浮层里加白天/黑夜切换。重新 make 而不是给 canvas 套
-       CSS 滤镜 —— 滤镜不会改变导出的 PNG，而且会把纸质的配色一起毁掉。 */
-    themeBtn.addEventListener('click', function () {
+    function remake(nextTheme, nextPal, nextQr) {
       if (!makeOpts || !makeOpts.body) return;
       themeBtn.disabled = true;
-      var oldText = themeBtn.textContent;
-      themeBtn.textContent = '切换中…';
-      var next = theme === 'light' ? 'dark' : 'light';
+      qrBtn.disabled = true;
       var opts = {};
       for (var k in makeOpts) opts[k] = makeOpts[k];
-      opts.theme = next;
+      opts.theme = nextTheme;
+      opts.palette = nextPal;
+      opts.qr = nextQr;
       make(opts).then(function (list) {
-        theme = next;
-        syncThemeBtn();
+        theme = nextTheme;
+        palette = nextPal;
+        withQr = nextQr;
+        syncControls();
         return render(list);
+      }).catch(function (err) {
+        showMsg('重绘失败：' + (err && err.message ? err.message : '未知错误'));
       }).then(function () {
         themeBtn.disabled = false;
-      }).catch(function (err) {
-        themeBtn.textContent = oldText;
-        themeBtn.disabled = false;
-        msg.textContent = '切换失败：' + (err && err.message ? err.message : '未知错误');
-        msg.hidden = false;
+        qrBtn.disabled = false;
       });
-    });
+    }
 
-    if (!makeOpts || !makeOpts.body) themeBtn.hidden = true;
-    syncThemeBtn();
+    themeBtn.addEventListener('click', function () {
+      remake(theme === 'light' ? 'dark' : 'light', palette, withQr);
+    });
+    qrBtn.addEventListener('click', function () {
+      remake(theme, palette, !withQr);
+    });
+    if (palBar) {
+      palBar.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.li-pal-chip') : null;
+        if (!b) return;
+        var p = b.getAttribute('data-pal');
+        if (p && p !== palette) remake(theme, p, withQr);
+      });
+    }
+
+    if (!makeOpts || !makeOpts.body) {
+      themeBtn.hidden = true;
+      qrBtn.hidden = true;
+      if (palBar) palBar.hidden = true;
+    }
+    syncControls();
     render(canvases);
   }
 

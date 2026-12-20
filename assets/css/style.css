@@ -3391,3 +3391,45 @@ html[data-font="lg"] .post-body { font-size: 19px; line-height: 2.05; }
   border-color: var(--accent);
   color: #fff;
 }
+
+/* ---------- 长图浮层：4套色板选择条 + 每页复制栏 ---------- */
+.li-palbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 2px 10px;
+}
+.li-pal-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color .18s var(--ease-apple), color .18s var(--ease-apple), border-color .18s var(--ease-apple);
+}
+.li-pal-chip.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-line);
+  font-weight: 600;
+}
+.li-btn.on {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.li-item-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.li-btn-xs {
+  padding: 3px 10px !important;
+  font-size: 11.5px !important;
+}
