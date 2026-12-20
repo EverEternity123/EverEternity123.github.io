@@ -330,55 +330,122 @@
     return (r.s.italic ? 'italic ' : '') + font(weight, size, family);
   }
 
-  /* 按可用宽度折行。逐字符量宽（中文按字、英文也逐字，长英文单词可能被拆，
-     但本站正文以中文为主，这样最稳，不会出现整行溢出）。连续同一样式合并
-     成一段，避免每个字都发一次 fillText。 */
-  /* 行首禁则标点：这些字不能落在行首。 */
-  var NO_START = '，。？！；：、）》」』】〉·…%,.!?:;)';
+  /* ---------- 专业中文/混排折行与禁则处理 ----------
+     1. 英文单词、数字、小数、百分比、连字符词（如 2026、GPT-6.3、OpenAI、12.5%）
+        整体作为一个不可拆分的排版单元（仅当单个超长词/URL 超过整行宽时才被迫折断）。
+     2. 完整中英文行首禁则（NO_START）与行尾禁则（NO_END），标点绝不落在行首，
+        左引号/左括号绝不孤零零挂在行尾。
+     3. 按 Unicode 码点（Array.from）切分，Emoji 代理对绝不劈成乱码。
+     4. 两端对齐按「排版单元」匀间距，绝不把 2026 拉成「2 0 2 6」或把 OpenAI 拉散。 */
+  var NO_START = '，。？！；：、）》」』】〉〕〗”’—…～·%,.!?:;)]}°℃‰';
+  var NO_END   = '（《「『【〈〔〖“‘([{￥$';
+  var WORD_RE  = /[A-Za-z0-9]+(?:[._'’\/-][A-Za-z0-9]+)*%?/;
+
+  function tokenizeText(str) {
+    var out = [];
+    var s = String(str || '');
+    var i = 0;
+    while (i < s.length) {
+      var ch = s.charAt(i);
+      if (ch === '\n') { out.push('\n'); i++; continue; }
+      if (ch === ' ' || ch === '\t') { out.push(' '); i++; continue; }
+      if (/[A-Za-z0-9]/.test(ch)) {
+        var m = WORD_RE.exec(s.slice(i));
+        if (m && m.index === 0) {
+          out.push(m[0]);
+          i += m[0].length;
+          continue;
+        }
+      }
+      // 完整读取一个 Unicode 码点（保护 Emoji 代理对）
+      var cp = s.codePointAt(i);
+      var unit = String.fromCodePoint(cp);
+      out.push(unit);
+      i += unit.length;
+    }
+    return out;
+  }
 
   function layout(runs, maxW) {
-    var lines = [[]];
+    var lines = [[]];   // 每行是 [{ text, r, w }] 排版单元数组
     var width = 0;
-    runs.forEach(function (r) {
+
+    function measureUnit(txt, r) {
       ctx.font = runFont(r);
-      var text = String(r.text);
-      for (var i = 0; i < text.length; i++) {
-        var ch = text.charAt(i);
-        if (ch === '\n') {
-          /* 2026-12-02 主人指出：评论里「折木爱吃蛋挞」被拉成「折 木 爱 吃 蛋 挞」。
-             这一行是被**硬换行**结束的，本来就短，不是「排满才折」的，不能
-             两端对齐。打个 hard 标记，drawRich() 里跳过。 */
+      return ctx.measureText(txt).width;
+    }
+
+    function pushUnit(txt, r, w) {
+      lines[lines.length - 1].push({ text: txt, r: r, w: w });
+      width += w;
+    }
+
+    function breakLine(carry) {
+      // 若上一行结尾挂着行尾禁则字符（左引号/左括号），一并带到下一行
+      var prev = lines[lines.length - 1];
+      while (prev.length > 1) {
+        var tail = prev[prev.length - 1];
+        if (tail.text.length === 1 && NO_END.indexOf(tail.text) >= 0) {
+          carry.unshift(prev.pop());
+        } else {
+          break;
+        }
+      }
+      // 去掉行尾多余空格
+      while (prev.length && prev[prev.length - 1].text === ' ') prev.pop();
+      lines.push([]);
+      width = 0;
+      for (var k = 0; k < carry.length; k++) {
+        pushUnit(carry[k].text, carry[k].r, carry[k].w);
+      }
+    }
+
+    runs.forEach(function (r) {
+      var tokens = tokenizeText(r.text);
+      for (var ti = 0; ti < tokens.length; ti++) {
+        var tok = tokens[ti];
+        if (tok === '\n') {
           lines[lines.length - 1].hard = true;
           lines.push([]);
           width = 0;
           continue;
         }
-        var cw = ctx.measureText(ch).width;
-        if (width + cw > maxW && width > 0 && lines[lines.length - 1].length) {
-          /* 2026-11-30 主人：不用严格 20 字，但标点别放第一格。
-             折行时就预判：下一个字是禁则标点，就把上一行最后一个字一起
-             带到新行，让「字+标点」作伴。⚠️ 不能事后把字挪走——那样新行
-             会多一个字、两头对齐时直接顶出边界；带字过来后重新量宽即可。 */
-          var prevLine = lines[lines.length - 1];
-          if (NO_START.indexOf(ch) >= 0 && prevLine.length) {
-            var lastSeg = prevLine[prevLine.length - 1];
-            var lastCh = lastSeg.text.slice(-1);
-            if (lastSeg.text.length === 1) prevLine.pop();
-            else lastSeg.text = lastSeg.text.slice(0, -1);
-            lines.push([{ text: lastCh, r: lastSeg.r }]);
-            ctx.font = runFont(lastSeg.r);
-            width = ctx.measureText(lastCh).width;
-            ctx.font = runFont(r);   /* 同一 run 后面的字还得按自己的字体量 */
-          } else {
-            lines.push([]);
-            width = 0;
+        // 新行开头忽略孤立空格
+        if (tok === ' ' && width === 0) continue;
+
+        var tw = measureUnit(tok, r);
+
+        // 超长英文词/URL 单个宽度超过整行时，才按字符安全折断
+        if (tw > maxW && tok.length > 1) {
+          var subChars = Array.from(tok);
+          for (var si = 0; si < subChars.length; si++) {
+            var sc = subChars[si];
+            var sw = measureUnit(sc, r);
+            if (width + sw > maxW && width > 0) breakLine([]);
+            pushUnit(sc, r, sw);
           }
+          continue;
         }
-        var line = lines[lines.length - 1];
-        var last = line[line.length - 1];
-        if (last && last.r === r) last.text += ch;
-        else line.push({ text: ch, r: r });
-        width += cw;
+
+        if (width + tw > maxW && width > 0 && lines[lines.length - 1].length) {
+          var prevLine = lines[lines.length - 1];
+          var isNoStart = tok.length === 1 && NO_START.indexOf(tok) >= 0;
+          if (isNoStart && prevLine.length > 1) {
+            // 把上一行最后一个非禁则单元带到新行，让「字/词 + 标点」作伴
+            var carry = [];
+            while (prevLine.length > 1) {
+              var popped = prevLine.pop();
+              carry.unshift(popped);
+              if (!(popped.text.length === 1 && NO_START.indexOf(popped.text) >= 0)) break;
+            }
+            breakLine(carry);
+          } else {
+            breakLine([]);
+          }
+          if (tok === ' ') continue;
+        }
+
+        pushUnit(tok, r, tw);
       }
     });
     return lines;
@@ -409,49 +476,29 @@
       var cx = baseX;
       var top = y + Math.max(0, (lh - size) / 2);
 
-      /* 两端对齐要按「字」而不是按「片段」加间距，所以先把片段拆回单字。
-         连续同样式文字会被 layout() 合并成一整段，直接在段尾补空白只会
-         把段与段之间拉出大缝，看起来像断句。 */
-      var chars = [];
-      line.forEach(function (seg) {
-        for (var ci = 0; ci < seg.text.length; ci++) {
-          chars.push({ ch: seg.text.charAt(ci), r: seg.r });
-        }
-      });
       var usedW = 0;
-      chars.forEach(function (c) {
-        ctx.font = runFont(c.r);
-        c.w = ctx.measureText(c.ch).width;
-        usedW += c.w;
-      });
+      for (var ui = 0; ui < line.length; ui++) usedW += line[ui].w;
 
-      /* 2026-11-30 主人要求正文两端对齐：除最后一行外，把剩下的宽度匀到
-         字间距里。⚠️ 只对正文/列表/引用开（调用处传 justify:true），
-         标题、副标题和页脚保持左对齐 —— 那些被拉开会很难看。
-         ⚠️⚠️ 2026-12-02 补两条「不拉」的例外，都是短行被硬拉丑了：
-           ① 被硬换行（`<br>` / 源码换行）结束的行 —— 评论署名、短句、
-              时间戳这种一行就几个字，拉成「折 木 爱 吃 蛋 挞」很难看；
-           ② 内容不到行宽六成的行 —— 本来就没排满，硬匀开只会字字飞散。
-              正常折行的中文行都排到 95% 以上，这条不会误伤正文。 */
+      // 两端对齐按排版单元匀开（英文词/数字作为整体不拉散）
       var gap = 0;
       if (o.justify && li < lines.length - 1 && !line.hard &&
-          chars.length > 1 && usedW >= availW * 0.6 &&
+          line.length > 1 && usedW >= availW * 0.6 &&
           usedW < availW - 1) {
-        gap = (availW - usedW) / (chars.length - 1);
+        gap = (availW - usedW) / (line.length - 1);
       }
-      chars.forEach(function (c) {
-        ctx.font = runFont(c.r);
-        if (c.r.s.code) {
+      line.forEach(function (u) {
+        ctx.font = runFont(u.r);
+        if (u.r.s.code) {
           ctx.fillStyle = C.codeBg;
-          ctx.fillRect(cx - 2, top - 2, c.w + 4, size + 6);
+          ctx.fillRect(cx - 2, top - 2, u.w + 4, size + 6);
           ctx.fillStyle = C.accent;
-        } else if (c.r.s.link) {
+        } else if (u.r.s.link) {
           ctx.fillStyle = C.accent;
         } else {
-          ctx.fillStyle = c.r.s.color || C.text;
+          ctx.fillStyle = u.r.s.color || C.text;
         }
-        ctx.fillText(c.ch, cx, top);
-        cx += c.w + gap;
+        ctx.fillText(u.text, cx, top);
+        cx += u.w + gap;
       });
       y += lh;
     });
@@ -464,13 +511,13 @@
     for (var i = 0; i < items.length; i++) {
       if (items[i].tagName !== 'LI') continue;
       var marker = ordered ? (n++) + '.' : '•';
+      need(LH);
       var before = y;
-      drawRich(items[i], { x: PAD + 42, maxW: CW - 42, size: FS, lh: LH,
-                           justify: true });
-      /* 列表符号画在这一项第一行的位置；中途翻页就画在上一页，没关系 */
       ctx.font = font(500, FS, SANS);
       ctx.fillStyle = C.accent;
       ctx.fillText(marker, PAD, before + Math.max(0, (LH - FS) / 2));
+      drawRich(items[i], { x: PAD + 42, maxW: CW - 42, size: FS, lh: LH,
+                           justify: true });
       space(8);
     }
   }
@@ -526,9 +573,27 @@
   }
 
   function drawCode(el) {
-    var text = el.textContent.replace(/\n$/, '');
-    var lines = text.split('\n');
-    var size = 22, lh = 37, pad = 20;
+    // ⚠️ 只读 <code> 内部文本，避免把右上角「复制」按钮的文字画进长图！
+    var codeEl = el.querySelector && el.querySelector('code');
+    var rawText = (codeEl ? codeEl.textContent : el.textContent).replace(/\n$/, '');
+    var rawLines = rawText.split('\n');
+    var size = 22, lh = 36, pad = 20;
+    var maxW = CW - pad * 2;
+    ctx.font = font(500, size, MONO);
+    var lines = [];
+    rawLines.forEach(function (ln) {
+      if (!ln) { lines.push(''); return; }
+      var cur = '', chars = Array.from(ln);
+      for (var i = 0; i < chars.length; i++) {
+        if (ctx.measureText(cur + chars[i]).width > maxW && cur) {
+          lines.push(cur);
+          cur = chars[i];
+        } else {
+          cur += chars[i];
+        }
+      }
+      if (cur) lines.push(cur);
+    });
     var h = lines.length * lh + pad * 2;
     need(h);
     var top = y;
@@ -549,16 +614,21 @@
     var src = el.getAttribute('src') || '';
     var im = imgMap[src];
     var maxW = CW;
-    var h = 200;
-    if (im && im.complete && im.naturalWidth) {
-      h = Math.min(620, Math.round(im.naturalHeight * maxW / im.naturalWidth));
+    var drawW = maxW, h = 200;
+    if (im && im.complete && im.naturalWidth && im.naturalHeight) {
+      h = Math.round(im.naturalHeight * maxW / im.naturalWidth);
+      if (h > 620) {
+        h = 620;
+        drawW = Math.max(120, Math.round(im.naturalWidth * h / im.naturalHeight));
+      }
     }
+    var drawX = PAD + Math.round((maxW - drawW) / 2);
     need(h + 28);
     ctx.fillStyle = C.soft;
-    ctx.fillRect(PAD, y, maxW, h);
+    ctx.fillRect(drawX, y, drawW, h);
     if (im && im.complete && im.naturalWidth) {
       try {
-        ctx.drawImage(im, PAD, y, maxW, h);
+        ctx.drawImage(im, drawX, y, drawW, h);
       } catch (e) {
         /* 图片跨域把 canvas 弄脏也别让整张图失败，留个占位就行 */
       }
