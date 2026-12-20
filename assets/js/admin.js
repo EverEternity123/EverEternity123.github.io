@@ -2480,6 +2480,7 @@
       ? state.posts.filter(function (p) { return p.id === realId; })[0]
       : null;
     openEditor(base || null);
+    state.openedDraftKey = key;
     // 用户点的是「继续写」—— 直接接着写，不再弹一次「要恢复吗」
     state.editing = shallowCopy(draft.post);
     state.editing.tags = (draft.post.tags || []).slice();
@@ -2795,6 +2796,10 @@
       .then(function (data) {
         clearDraft(post.id);
         clearDraft('');
+        if (state.openedDraftKey) {
+          try { localStorage.removeItem(state.openedDraftKey); } catch (e) {}
+          state.openedDraftKey = '';
+        }
         state.original = JSON.parse(JSON.stringify(post));
         state.editing = post;
         renderList();

@@ -1676,11 +1676,11 @@ body.lb-open { overflow: hidden; }
   transition: opacity .22s var(--ease-apple), filter .22s var(--ease-apple);
 }
 .li-item.li-swap-in {
-  animation: ee-li-swap .32s var(--ease-apple) both;
+  animation: ee-li-swap .32s var(--ease-apple);
 }
 @keyframes ee-li-swap {
   from { opacity: .15; transform: translateY(8px) scale(.985); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 1; transform: none; }
 }
 .li-item img {
   display: block;
@@ -3313,13 +3313,13 @@ html.is-immersive .post-body {
   .ee-mascot-summon { left: 12px; bottom: 14px; width: 36px; height: 36px; font-size: 16px; }
 }
 
-/* 切换标签时列表平滑过渡 */
+/* 切换标签时列表平滑过渡（结束归零 transform:none，避免影响内部定位） */
 .ee-list-fade {
-  animation: ee-list-fade-in .28s var(--ease-apple) both;
+  animation: ee-list-fade-in .28s var(--ease-apple);
 }
 @keyframes ee-list-fade-in {
   from { opacity: .2; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: none; }
 }
 
 /* ==========================================================================

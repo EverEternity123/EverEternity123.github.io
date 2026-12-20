@@ -1103,13 +1103,18 @@ body.ee-admin-wide .admin {
   transition: max-width .32s var(--ease-apple);
 }
 
-/* 视图切换丝滑入场 */
+/* 视图切换丝滑入场（仅做 opacity 淡入，绝不挂 transform，否则会破坏内部 fixed 底部操作栏与 sticky 顶栏） */
 .ee-view-enter {
-  animation: ee-admin-view-in .32s var(--ease-apple) both;
+  animation: ee-admin-view-in .26s var(--ease-apple);
 }
 @keyframes ee-admin-view-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+/* 编辑页与站点信息页底部留足安全距离，避免 fixed 的保存/预览操作栏遮挡正文末行 */
+#view-edit,
+#view-site {
+  padding-bottom: 96px;
 }
 
 /* 全局按钮/输入框/卡片丝滑过渡与触感反馈 */
