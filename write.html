@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://evereternity123.github.io/write.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/css/style.css?v=da0f5e30">
-<link rel="stylesheet" href="assets/css/admin.css?v=b358b6a1">
+<link rel="stylesheet" href="assets/css/admin.css?v=1282593a">
 <script>
 (function () {
   try {
@@ -130,6 +130,7 @@
     </p>
 
     <div class="repo-strip" id="repo-strip"></div>
+    <div class="banner banner-warn" id="token-exp-banner" hidden></div>
 
     <!-- 搜索：跟站外首页同一个口径（标题 / 摘要 / 正文 / 标签），
          外加「作者」—— 写作台里常要按作者找（2026-10-07 主人要求）。 -->
@@ -538,8 +539,15 @@
         <span class="pill" id="drafts-count">草稿箱</span>
       </div>
     </div>
-    <p class="lead">写作台每次编辑都会在这台设备的浏览器里留一份草稿（<b>不会</b>上传到仓库）。
-      这里能看到所有还没清掉的草稿 —— 点「继续写」把它调回编辑器，或者「删除」清掉。</p>
+    <p class="lead">写作台只在内容有实际改动时在当前浏览器保留草稿（<b>不会</b>上传到仓库）。
+      已发布且未修改的旧草稿会自动清理；这里支持勾选批量删除或一键清空。</p>
+    <div class="drafts-batch-bar" id="drafts-batch-bar" hidden>
+      <label class="draft-all-chk"><input type="checkbox" id="draft-check-all"> 全选</label>
+      <div class="group">
+        <button class="btn btn-danger" id="btn-drafts-del-sel" disabled>删除所选</button>
+        <button class="btn btn-ghost" id="btn-drafts-clear">清空全部</button>
+      </div>
+    </div>
     <ul class="draft-list" id="draft-list"></ul>
     <div class="empty-note" id="drafts-empty" hidden>还没有草稿。</div>
   </section>
@@ -553,6 +561,6 @@
 <script src="assets/js/order.js?v=11e7041a"></script>
 <script src="assets/js/theme.js?v=3fdeba11"></script>
 <script src="write.config.js?v=afeedfa0"></script>
-<script src="assets/js/admin.js?v=c26e1bcb"></script>
+<script src="assets/js/admin.js?v=51cd57be"></script>
 </body>
 </html>

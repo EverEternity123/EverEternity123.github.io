@@ -1307,3 +1307,33 @@ body:not(.ee-batch) .admin-list[data-view="list"] > li:hover {
 @media (prefers-reduced-motion: reduce) {
   .ee-view-enter { animation: none; }
 }
+
+/* 草稿箱批量删除工具条 */
+.drafts-batch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--card-glass, var(--bg-elev));
+  border: 1px solid var(--border);
+}
+.drafts-batch-bar[hidden] { display: none !important; }
+.draft-all-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.draft-chk,
+.draft-all-chk input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex: none;
+}

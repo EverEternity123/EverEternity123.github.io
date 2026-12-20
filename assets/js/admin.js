@@ -179,6 +179,8 @@
       body: options.body ? JSON.stringify(options.body) : undefined,
       cache: 'no-store'
     }).then(function (res) {
+      var expHdr = res.headers && res.headers.get && res.headers.get('github-authentication-token-expiration');
+      if (expHdr) checkTokenExpiration(expHdr);
       return res.text().then(function (text) {
         var data = null;
         try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
@@ -667,6 +669,142 @@
         return;
       }
       throw err;
+    });
+  }
+
+  var tokenExpChecked = false;
+  function checkTokenExpiration(hdr) {
+    if (tokenExpChecked || !hdr) return;
+    tokenExpChecked = true;
+    var iso = String(hdr).replace(' UTC', 'Z').replace(' ', 'T');
+    var expMs = Date.parse(iso);
+    if (!expMs || isNaN(expMs)) return;
+    var days = Math.ceil((expMs - Date.now()) / (24 * 3600 * 1000));
+    var banner = $('#token-exp-banner');
+    if (!banner) return;
+    if (days <= 14) {
+      var dStr = new Date(expMs).toISOString().slice(0, 10);
+      banner.textContent = days <= 0
+        ? '⚠️ 当前 GitHub 访问令牌已过期（' + dStr + '），请尽快到 GitHub 重新生成并替换。'
+        : '⚠️ 提醒：当前 GitHub 访问令牌将于 ' + dStr + ' 过期（还剩 ' + days + ' 天），建议提前续期。';
+      banner.hidden = false;
+    } else {
+      banner.hidden = true;
+    }
+  }
+
+  function buildSitemapXml(pubPosts) {
+    var base = (CFG.siteUrl || 'https://evereternity123.github.io').replace(/\/+$/, '');
+    var xesc = function (s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    };
+    var urls = [base + '/', base + '/archive.html', base + '/about.html'].map(function (u) {
+      return '  <url><loc>' + xesc(u) + '</loc></url>';
+    });
+    pubPosts.forEach(function (p) {
+      var loc = base + '/p/' + encodeURIComponent(p.id) + '.html';
+      var mod = p.date && /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? '<lastmod>' + p.date + '</lastmod>' : '';
+      urls.push('  <url><loc>' + xesc(loc) + '</loc>' + mod + '</url>');
+    });
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+           urls.join('\n') + '\n</urlset>\n';
+  }
+
+  function buildFeedXml(pubPosts) {
+    var base = (CFG.siteUrl || 'https://evereternity123.github.io').replace(/\/+$/, '');
+    var xesc = function (s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    };
+    var items = pubPosts.slice(0, 40).map(function (p) {
+      var link = base + '/p/' + encodeURIComponent(p.id) + '.html';
+      var desc = p.lede || MD.excerpt(p.content || '', 160);
+      var dt = (p.date && /^\d{4}-\d{2}-\d{2}$/.test(p.date))
+        ? new Date(p.date + 'T00:00:00Z').toUTCString()
+        : new Date().toUTCString();
+      return '    <item>\n' +
+             '      <title>' + xesc(p.title) + '</title>\n' +
+             '      <link>' + xesc(link) + '</link>\n' +
+             '      <guid isPermaLink="true">' + xesc(link) + '</guid>\n' +
+             '      <pubDate>' + dt + '</pubDate>\n' +
+             '      <description>' + xesc(desc) + '</description>\n' +
+             '    </item>';
+    }).join('\n');
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+           '<rss version="2.0">\n  <channel>\n' +
+           '    <title>Ever Eternity</title>\n' +
+           '    <link>' + base + '/</link>\n' +
+           '    <description>Ever Eternity 的个人博客</description>\n' +
+           '    <language>zh-CN</language>\n' +
+           items + '\n  </channel>\n</rss>\n';
+  }
+
+  /* 单次原子提交（Git Data API）：一次 commit 同时写入 posts.json + index.json +
+     c/<id>.json（隐藏/删除时顺手移除）+ sitemap.xml + feed.xml，彻底告别 3 次 commit 与 409 冲突。 */
+  function commitAtomic(message, targetPost, opts) {
+    opts = opts || {};
+    var branch = CFG.branch || 'main';
+    var repoBase = '/repos/' + CFG.owner + '/' + CFG.repo;
+    var sortedAll = state.posts.slice().sort(byDateDesc);
+    var pubPosts = sortedAll.filter(function (p) { return !p.hidden; });
+
+    var postsJson = jsonText(sortedAll);
+    var indexJson = jsonText(pubPosts.map(indexRowOf));
+    var sitemapXml = buildSitemapXml(pubPosts);
+    var feedXml = buildFeedXml(pubPosts);
+
+    var filesToWrite = [
+      { path: CFG.path || 'data/posts.json', text: postsJson, isPosts: true },
+      { path: 'data/index.json', text: indexJson },
+      { path: 'sitemap.xml', text: sitemapXml },
+      { path: 'feed.xml', text: feedXml }
+    ];
+    var delPaths = [];
+    if (targetPost && targetPost.id) {
+      var cPath = 'data/c/' + targetPost.id + '.json';
+      if (opts.deleted || targetPost.hidden) delPaths.push(cPath);
+      else filesToWrite.push({ path: cPath, text: jsonText(postBodyOf(targetPost)) });
+    }
+
+    var parentSha = '', newPostsSha = '';
+    return gh(repoBase + '/git/ref/heads/' + encodeURIComponent(branch)).then(function (ref) {
+      parentSha = ref.object.sha;
+      return gh(repoBase + '/git/commits/' + parentSha);
+    }).then(function (parentCommit) {
+      var baseTree = parentCommit.tree.sha;
+      // 串行/并行创建 blob（创建 blob 无 ref 竞争，安全并发）
+      return Promise.all(filesToWrite.map(function (f) {
+        return gh(repoBase + '/git/blobs', {
+          method: 'POST',
+          body: { content: b64encode(f.text), encoding: 'base64' }
+        }).then(function (b) {
+          if (f.isPosts) newPostsSha = b.sha;
+          return { path: f.path, mode: '100644', type: 'blob', sha: b.sha };
+        });
+      })).then(function (entries) {
+        delPaths.forEach(function (dp) {
+          entries.push({ path: dp, mode: '100644', type: 'blob', sha: null });
+        });
+        return gh(repoBase + '/git/trees', {
+          method: 'POST',
+          body: { base_tree: baseTree, tree: entries }
+        });
+      });
+    }).then(function (newTree) {
+      return gh(repoBase + '/git/commits', {
+        method: 'POST',
+        body: { message: message, tree: newTree.sha, parents: [parentSha] }
+      });
+    }).then(function (newCommit) {
+      return gh(repoBase + '/git/refs/heads/' + encodeURIComponent(branch), {
+        method: 'PATCH',
+        body: { sha: newCommit.sha, force: false }
+      }).then(function () {
+        if (newPostsSha) state.sha = newPostsSha;
+        cacheSet(CACHE_KEY_POSTS, { sha: state.sha, text: postsJson, ts: Date.now() });
+        state.posts = applyOrder(state.posts);
+        return { commit: { sha: newCommit.sha } };
+      });
     });
   }
 
@@ -2205,6 +2343,16 @@
 
   function saveDraft() {
     if (!state.editing) return;
+    // 无实质改动时直接清掉旧草稿，绝不把未修改的已发布文章存进草稿箱
+    if (!isDirty()) {
+      clearDraft(state.editing.id);
+      return;
+    }
+    var hasAny = String(state.editing.title || '').trim() || String(state.editing.content || '').trim();
+    if (!hasAny) {
+      clearDraft(state.editing.id);
+      return;
+    }
     try {
       localStorage.setItem(draftKey(state.editing.id),
         JSON.stringify({ post: state.editing, at: Date.now() }));
@@ -2227,7 +2375,10 @@
      但以前只有「正好打开那一篇」时才看得到，很容易忘。这里把它们全列出来。 */
   function listDrafts() {
     var out = [];
+    var liveMap = {};
+    (state.posts || []).forEach(function (p) { if (p && p.id) liveMap[p.id] = p; });
     try {
+      var staleKeys = [];
       for (var i = 0; i < localStorage.length; i++) {
         var key = localStorage.key(i);
         if (!key || key.indexOf(DRAFT_PREFIX) !== 0) continue;
@@ -2235,9 +2386,24 @@
         if (!raw) continue;
         var obj = null;
         try { obj = JSON.parse(raw); } catch (e) { obj = null; }
-        if (!obj || !obj.post) continue;
-        out.push({ key: key, post: obj.post, at: obj.at || 0 });
+        if (!obj || !obj.post) { staleKeys.push(key); continue; }
+        var p = obj.post;
+        var emptyNew = !p.id && !String(p.title || '').trim() && !String(p.content || '').trim();
+        if (emptyNew) { staleKeys.push(key); continue; }
+        // 若草稿内容与线上文章完全一致（历史幽灵草稿），自动剔除
+        if (p.id && liveMap[p.id] && !obj.deletedBackup) {
+          var live = liveMap[p.id];
+          var same = (live.title || '') === (p.title || '') &&
+                     (live.content || '') === (p.content || '') &&
+                     (live.lede || '') === (p.lede || '') &&
+                     (live.ai || '') === (p.ai || '') &&
+                     (live.date || '') === (p.date || '') &&
+                     Boolean(live.hidden) === Boolean(p.hidden);
+          if (same) { staleKeys.push(key); continue; }
+        }
+        out.push({ key: key, post: p, at: obj.at || 0, deletedBackup: !!obj.deletedBackup });
       }
+      staleKeys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
     } catch (e) { /* localStorage 不可用就当没有 */ }
     out.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });   // 最近改的在前
     return out;
@@ -2251,22 +2417,39 @@
            p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
+  function syncDraftsBatchBar() {
+    var ul = $('#draft-list');
+    var delBtn = $('#btn-drafts-del-sel');
+    var allChk = $('#draft-check-all');
+    if (!ul || !delBtn || !allChk) return;
+    var chks = ul.querySelectorAll('.draft-chk');
+    var checked = ul.querySelectorAll('.draft-chk:checked');
+    delBtn.disabled = checked.length === 0;
+    delBtn.textContent = checked.length ? ('删除所选（' + checked.length + '）') : '删除所选';
+    allChk.checked = chks.length > 0 && checked.length === chks.length;
+    allChk.indeterminate = checked.length > 0 && checked.length < chks.length;
+  }
+
   function renderDrafts() {
     var ul = $('#draft-list');
     if (!ul) return;
     var list = listDrafts();
     $('#drafts-count').textContent = list.length ? (list.length + ' 份草稿') : '草稿箱';
     $('#drafts-empty').hidden = list.length > 0;
+    var bar = $('#drafts-batch-bar');
+    if (bar) bar.hidden = list.length === 0;
     ul.innerHTML = list.map(function (d) {
       var p = d.post || {};
       var isNew = !p.id;
       var title = String(p.title || '').trim() || '（还没写标题）';
+      var kind = d.deletedBackup ? '已删除备份' : (isNew ? '新文章' : ('改自 ' + p.id));
       var meta = [
-        isNew ? '新文章' : ('改自 ' + p.id),
+        kind,
         fmtWhen(d.at),
         MD.charCount(p.content || '') + ' 字'
       ].join(' · ');
       return '<li>' +
+        '<input type="checkbox" class="draft-chk" data-draft="' + esc(d.key) + '" aria-label="勾选草稿">' +
         '<div class="info">' +
           '<div class="ttl">' + esc(title) + '</div>' +
           '<div class="meta"><span>' + esc(meta) + '</span></div>' +
@@ -2277,6 +2460,7 @@
         '</div>' +
       '</li>';
     }).join('');
+    syncDraftsBatchBar();
   }
 
   function openDrafts() {
@@ -2607,7 +2791,7 @@
     btn.disabled = true;
     btn.textContent = '提交中…';
 
-    commit((created ? '新文章：' : '更新：') + post.title)
+    commitAtomic((created ? '新文章：' : '更新：') + post.title, post)
       .then(function (data) {
         clearDraft(post.id);
         clearDraft('');
@@ -2616,19 +2800,8 @@
         renderList();
         show('list', post.id);   // 停在刚保存的这一篇，别跳回列表顶部
         var sha = data && data.commit && data.commit.sha ? data.commit.sha.slice(0, 7) : '';
-        // ⚠️ 这两句 toast 是**故意分两段**的：
-        //    第一段在 posts.json 提交成功时弹，第二段在**产物也写完之后**才弹。
-        //    合起来的话主人会以为「已提交」= 全好了，然后马上关掉页面 ——
-        //    而产物还在飞，手机浏览器一切后台/关页就**掐断 fetch**，
-        //    文章页于是又停在旧内容上（2026-10-06 那两次保存就有这个嫌疑）。
-        toast('已提交' + (sha ? '（' + sha + '）' : '') +
-              (post.hidden ? '，这篇是隐藏的' : '') + '，正在更新页面数据…');
-        // ⚠️ 顺手重建两个产物 —— 不重建的话文章页 / 列表页读到的还是旧数据，
-        //    而且「刷新」永远刷不出来（数据源本身是旧的，不是缓存问题）。
-        //    失败也不影响这次保存，所以走 quietly 版本（见它的注释）。
-        return syncArtifactsQuietly(post).then(function (ok) {
-          if (ok) toast('页面数据已更新' + (sha ? '（' + sha + '）' : '') + '，稍后即可看到');
-        });
+        toast('已原子发布' + (sha ? '（' + sha + '）' : '') +
+              (post.hidden ? '（已隐藏）' : '，页面数据/RSS/站点地图已同步更新'));
       })
       .catch(function (err) {
         // 提交失败：回滚内存状态，避免界面与远端不一致
@@ -2643,19 +2816,25 @@
   }
 
   function doDelete(id, title) {
-    if (!confirm('确定删掉《' + title + '》吗？\n会向仓库提交一次删除。')) return;
+    if (!confirm('确定删掉《' + title + '》吗？\n删除前会在本地草稿箱留一份备份，防止手滑误删。')) return;
 
     var removed = state.posts.filter(function (p) { return p.id === id; })[0];
+    // 删除前自动留一份本地备份到草稿箱
+    if (removed) {
+      try {
+        var bak = shallowCopy(removed);
+        bak.id = '';
+        localStorage.setItem(DRAFT_PREFIX + 'del-' + id + '-' + Date.now(),
+          JSON.stringify({ post: bak, at: Date.now(), deletedBackup: true }));
+      } catch (e) { /* ignore */ }
+    }
     state.posts = state.posts.filter(function (p) { return p.id !== id; });
 
-    commit('删除：' + title)
+    commitAtomic('删除：' + title, removed || { id: id, title: title }, { deleted: true })
       .then(function () {
         clearDraft(id);
         renderList();
-        toast('已删除，正在更新页面数据…');
-        // 列表页读的是产物 —— 不重建的话那张卡片还会留在首页上
-        return syncArtifactsQuietly(removed || { id: id, title: title }, { deleted: true })
-          .then(function (ok) { if (ok) toast('页面数据已更新，稍后即可看到'); });
+        toast('已删除并同步清理线上缓存（草稿箱已留本地备份）');
       })
       .catch(function (err) {
         if (removed) state.posts.push(removed);
@@ -3407,6 +3586,77 @@
       }
       return deleteDraft(btn.getAttribute('data-draft'));
     });
+    $('#draft-list').addEventListener('change', function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains('draft-chk')) {
+        syncDraftsBatchBar();
+      }
+    });
+    var chkAll = $('#draft-check-all');
+    if (chkAll) {
+      chkAll.addEventListener('change', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('#draft-list .draft-chk'), function (c) {
+          c.checked = chkAll.checked;
+        });
+        syncDraftsBatchBar();
+      });
+    }
+    var btnDelSel = $('#btn-drafts-del-sel');
+    if (btnDelSel) {
+      btnDelSel.addEventListener('click', function () {
+        var chks = document.querySelectorAll('#draft-list .draft-chk:checked');
+        if (!chks.length) return;
+        if (!confirm('确定删除勾选的 ' + chks.length + ' 份草稿？删了就找不回来了。')) return;
+        Array.prototype.forEach.call(chks, function (c) {
+          try { localStorage.removeItem(c.getAttribute('data-draft')); } catch (err) {}
+        });
+        renderDrafts();
+        toast('已删除 ' + chks.length + ' 份草稿');
+      });
+    }
+    var btnClearAll = $('#btn-drafts-clear');
+    if (btnClearAll) {
+      btnClearAll.addEventListener('click', function () {
+        var list = listDrafts();
+        if (!list.length) return;
+        if (!confirm('确定清空全部 ' + list.length + ' 份草稿？删了就找不回来了。')) return;
+        list.forEach(function (d) { try { localStorage.removeItem(d.key); } catch (err) {} });
+        renderDrafts();
+        toast('草稿箱已清空');
+      });
+    }
+
+    /* ---------- 快捷键保存（Ctrl+S / Cmd+S）& 剪贴板粘贴图片自动上传 ---------- */
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 's') {
+        if (currentView === 'edit') {
+          e.preventDefault();
+          var saveBtn = $('#btn-save');
+          if (saveBtn && !saveBtn.disabled) doSave();
+        } else if (currentView === 'site') {
+          e.preventDefault();
+          var sBtn = $('#btn-site-save');
+          if (sBtn && !sBtn.disabled) saveSite();
+        }
+      }
+    });
+    var contentTa = $('#f-content');
+    if (contentTa) {
+      contentTa.addEventListener('paste', function (e) {
+        var items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        var imgFiles = [];
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].kind === 'file' && /^image\//i.test(items[i].type)) {
+            var f = items[i].getAsFile();
+            if (f) imgFiles.push(f);
+          }
+        }
+        if (imgFiles.length) {
+          e.preventDefault();
+          insertImages(imgFiles);
+        }
+      });
+    }
 
     /* ---------- 搜索（口径跟站外首页一致，另加「作者」） ---------- */
     var searchBox = $('#admin-search');
