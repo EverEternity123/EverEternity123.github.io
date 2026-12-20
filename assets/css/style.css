@@ -1866,10 +1866,9 @@ html[data-theme="dark"] .page-head {
   .post-toc { display: none; }
 }
 
-/* ---------- 沉浸阅读模式 ---------- */
+/* ---------- 沉浸阅读模式（保留返回键） ---------- */
 html.is-immersive .site-header,
 html.is-immersive .site-footer,
-html.is-immersive .back-link,
 html.is-immersive .post-nav,
 html.is-immersive #ee-mascot {
   opacity: 0;
