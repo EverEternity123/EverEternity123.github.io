@@ -33,7 +33,7 @@
   }
 
   /* ----------------------------------------------------------------------
-     1. 氛围漂浮微粒画布（浅色暖光浮尘 / 深色星空微粒）
+     1. 层次氛围微粒画布（3层景深 + 滚动惯性加速拖尾 + 指针微风连线 + 4套双色和声）
      ---------------------------------------------------------------------- */
   function initParticles() {
     if (reduceMotion() || document.getElementById('ee-ambient-canvas')) return;
@@ -46,8 +46,12 @@
 
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = 0, h = 0, raf = 0;
-    var count = window.innerWidth < 760 ? 22 : 42;
+    var isMobile = window.innerWidth < 760;
+    var count = isMobile ? 26 : 52;
     var pts = [];
+    var mouse = { x: -9999, y: -9999, active: false };
+    var lastY = window.scrollY || 0;
+    var scrollVel = 0;
 
     function resize() {
       w = window.innerWidth;
@@ -62,45 +66,126 @@
     function spawn() {
       pts = [];
       for (var i = 0; i < count; i++) {
+        var z = 0.35 + Math.random() * 0.65; // 景深：近大快、远小慢
         pts.push({
           x: Math.random() * (w || 1200),
           y: Math.random() * (h || 800),
-          r: 0.9 + Math.random() * 2.1,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: -0.08 - Math.random() * 0.22,
-          a: 0.16 + Math.random() * 0.34,
-          p: Math.random() * Math.PI * 2
+          z: z,
+          r: (0.8 + Math.random() * 1.8) * (0.65 + z * 0.55),
+          vx: (Math.random() - 0.5) * 0.24 * z,
+          vy: (-0.08 - Math.random() * 0.22) * z,
+          a: (0.16 + Math.random() * 0.36) * (0.6 + z * 0.5),
+          p: Math.random() * Math.PI * 2,
+          tone: i % 2 // 双色和声交替
         });
       }
     }
 
-    function paletteTint() {
+    function paletteTints() {
       var dark = document.documentElement.getAttribute('data-theme') === 'dark';
       var pal = document.documentElement.getAttribute('data-palette') || 'warm';
-      if (pal === 'aurora') return dark ? '138, 180, 255' : '99, 102, 241';
-      if (pal === 'mist')   return dark ? '110, 210, 218' : '29, 111, 122';
-      if (pal === 'dusk')   return dark ? '242, 160, 178' : '168, 75, 92';
-      return dark ? '238, 184, 118' : '180, 110, 40';
+      if (pal === 'aurora') return dark ? ['138, 180, 255', '88, 214, 255'] : ['99, 102, 241', '56, 189, 248'];
+      if (pal === 'mist')   return dark ? ['103, 194, 205', '132, 214, 180'] : ['29, 111, 122', '61, 145, 132'];
+      if (pal === 'dusk')   return dark ? ['238, 152, 174', '194, 158, 240'] : ['168, 75, 92', '156, 112, 188'];
+      return dark ? ['238, 184, 118', '138, 196, 165'] : ['180, 110, 40', '88, 148, 118'];
+    }
+
+    window.addEventListener('scroll', function () {
+      var curY = window.scrollY || 0;
+      var dy = curY - lastY;
+      lastY = curY;
+      // 限制最大瞬时加速度，避免瞬跳太剧烈
+      scrollVel = Math.max(-42, Math.min(42, scrollVel + dy * 0.16));
+    }, { passive: true });
+
+    if (!isMobile) {
+      window.addEventListener('pointermove', function (e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+      }, { passive: true });
+      window.addEventListener('pointerleave', function () {
+        mouse.active = false;
+      });
     }
 
     function tick() {
       ctx.clearRect(0, 0, w, h);
-      var rgb = paletteTint();
+      var tints = paletteTints();
       var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var scale = dark ? 1 : 0.6;
+      var scale = dark ? 1 : 0.68;
+
+      // 阅读进度（0~1）：越往下读，粒子微光略微增强一点点
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var progress = Math.max(0, Math.min(1, (window.scrollY || 0) / maxScroll));
+      var progBoost = 1 + progress * 0.28;
+
+      // 惯性阻尼衰减
+      scrollVel *= 0.88;
+      if (Math.abs(scrollVel) < 0.04) scrollVel = 0;
+      var speedMag = Math.abs(scrollVel);
+
       for (var i = 0; i < pts.length; i++) {
         var pt = pts[i];
+        var boostY = -scrollVel * pt.z * 0.45;
+
+        // 桌面端鼠标轻柔微风推斥
+        if (mouse.active) {
+          var dx = pt.x - mouse.x;
+          var dy = pt.y - mouse.y;
+          var d2 = dx * dx + dy * dy;
+          if (d2 > 1 && d2 < 12100) { // 110px 内
+            var dist = Math.sqrt(d2);
+            var force = (1 - dist / 110) * 0.55 * pt.z;
+            pt.x += (dx / dist) * force;
+            pt.y += (dy / dist) * force;
+          }
+        }
+
         pt.x += pt.vx;
-        pt.y += pt.vy;
-        pt.p += 0.015;
-        if (pt.y < -10) { pt.y = h + 10; pt.x = Math.random() * w; }
-        if (pt.x < -10) pt.x = w + 10;
-        if (pt.x > w + 10) pt.x = -10;
-        var alpha = pt.a * (0.65 + 0.35 * Math.sin(pt.p)) * scale;
+        pt.y += pt.vy + boostY;
+        pt.p += 0.016 + speedMag * 0.002;
+
+        if (pt.y < -20) { pt.y = h + 20; pt.x = Math.random() * w; }
+        if (pt.y > h + 20) { pt.y = -20; pt.x = Math.random() * w; }
+        if (pt.x < -16) pt.x = w + 16;
+        if (pt.x > w + 16) pt.x = -16;
+
+        var rgb = tints[pt.tone];
+        var alpha = Math.min(0.75, pt.a * (0.68 + 0.32 * Math.sin(pt.p)) * scale * progBoost);
+
+        // 快速滚动时拉出优雅的纵向微光速度线（星移感）
+        if (speedMag > 1.2) {
+          var streak = Math.min(26, speedMag * pt.z * 1.15);
+          var dir = scrollVel > 0 ? 1 : -1;
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(pt.x, pt.y + dir * streak);
+          ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.55).toFixed(3) + ')';
+          ctx.lineWidth = Math.max(0.9, pt.r * 0.9);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
         ctx.fill();
+
+        // 鼠标附近的极淡星光连线（仅 95px 内，克制不乱）
+        if (mouse.active && pt.z > 0.55) {
+          var mdx = pt.x - mouse.x;
+          var mdy = pt.y - mouse.y;
+          var md = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (md < 95) {
+            ctx.beginPath();
+            ctx.moveTo(pt.x, pt.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = 'rgba(' + rgb + ',' + ((1 - md / 95) * (dark ? 0.14 : 0.09)).toFixed(3) + ')';
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
       }
       raf = window.requestAnimationFrame(tick);
     }
