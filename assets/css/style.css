@@ -2164,7 +2164,7 @@ html.is-immersive .post-body {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
-  min-width: 152px;
+  min-width: 196px;
   padding: 6px;
   border-radius: 14px;
   background: var(--bg-elev);
@@ -3180,7 +3180,7 @@ html.is-immersive .post-page .back-link {
   .ee-imm-exit { top: 14px; right: 12px; padding: 5px 11px; font-size: 12px; }
 }
 
-/* ---------- 主题菜单内字号分段开关 ---------- */
+/* ---------- 主题菜单内字号分段开关（含丝滑滑块 + 正文字号平滑过渡） ---------- */
 .palette-font-row {
   display: flex;
   align-items: center;
@@ -3188,8 +3188,15 @@ html.is-immersive .post-page .back-link {
   padding: 5px 10px;
   font-size: 13px;
   color: var(--text-2);
+  white-space: nowrap;
+}
+.palette-font-row .palette-name {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .font-seg {
+  position: relative;
+  margin-left: auto;
   display: inline-flex;
   gap: 2px;
   padding: 2px;
@@ -3197,8 +3204,22 @@ html.is-immersive .post-page .back-link {
   background: var(--bg-soft);
   border: 1px solid var(--border);
 }
+.font-seg .font-thumb {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  height: calc(100% - 4px);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+  transition: transform .32s var(--ease-apple), width .32s var(--ease-apple);
+  pointer-events: none;
+  z-index: 0;
+}
 .font-seg button {
-  padding: 2px 8px;
+  position: relative;
+  z-index: 1;
+  padding: 2px 9px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -3206,15 +3227,18 @@ html.is-immersive .post-page .back-link {
   font-family: inherit;
   font-size: 11.5px;
   cursor: pointer;
-  transition: background-color .18s var(--ease-apple), color .18s var(--ease-apple);
+  transition: color .2s var(--ease-apple), transform .14s ease;
 }
+.font-seg button:active { transform: scale(.92); }
 .font-seg button.on {
-  background: var(--bg-elev);
+  background: transparent;
   color: var(--accent);
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
 }
 
+.post-body {
+  transition: font-size .26s var(--ease-apple), line-height .26s var(--ease-apple);
+}
 html[data-font="sm"] .post-body { font-size: 15px; line-height: 1.85; }
 html[data-font="lg"] .post-body { font-size: 19px; line-height: 2.05; }
 @media (max-width: 760px) {

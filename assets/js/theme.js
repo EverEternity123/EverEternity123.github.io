@@ -266,53 +266,89 @@
     menu.setAttribute('role', 'menu');
     menu.hidden = true;
 
-    function renderMenu() {
+    function syncMenuState() {
       var cur = currentPalette();
       var immOn = isImmersive();
       var rOn = rainPref();
-      var palHtml = PALETTES.map(function (p) {
-        var on = p.id === cur;
-        return '<button type="button" class="palette-opt' + (on ? ' on' : '') +
-               '" role="menuitemradio" aria-checked="' + (on ? 'true' : 'false') +
-               '" data-pal="' + p.id + '">' +
-               '<span class="palette-swatch sw-' + p.id + '"></span>' +
-               '<span class="palette-name">' + p.label + '</span>' +
-               (on ? '<span class="palette-check">✓</span>' : '') +
-               '</button>';
-      }).join('');
       var fs = currentFont();
-      var ambHtml =
-        '<div class="palette-sep"></div>' +
-        '<div class="palette-sec">阅读氛围</div>' +
-        '<div class="palette-font-row" role="group" aria-label="阅读字号">' +
-          '<span class="palette-icon">🅰️</span>' +
-          '<span class="palette-name">字号</span>' +
-          '<div class="font-seg">' +
-            '<button type="button" data-font="sm" class="' + (fs === 'sm' ? 'on' : '') + '">小</button>' +
-            '<button type="button" data-font="md" class="' + (fs === 'md' ? 'on' : '') + '">中</button>' +
-            '<button type="button" data-font="lg" class="' + (fs === 'lg' ? 'on' : '') + '">大</button>' +
+      Array.prototype.forEach.call(menu.querySelectorAll('.palette-opt[data-pal]'), function (b) {
+        var on = b.getAttribute('data-pal') === cur;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+        var ck = b.querySelector('.palette-check');
+        if (ck) ck.style.opacity = on ? '1' : '0';
+      });
+      var immBtn = menu.querySelector('.palette-opt[data-toggle="immersive"]');
+      if (immBtn) {
+        immBtn.classList.toggle('on', immOn);
+        immBtn.setAttribute('aria-checked', immOn ? 'true' : 'false');
+        var ip = immBtn.querySelector('.palette-pill');
+        if (ip) ip.textContent = immOn ? '开' : '关';
+      }
+      var rBtn = menu.querySelector('.palette-opt[data-toggle="rain"]');
+      if (rBtn) {
+        rBtn.classList.toggle('on', rOn);
+        rBtn.setAttribute('aria-checked', rOn ? 'true' : 'false');
+        var rp = rBtn.querySelector('.palette-pill');
+        if (rp) rp.textContent = rOn ? '开' : '关';
+      }
+      var seg = menu.querySelector('.font-seg');
+      if (seg) {
+        var activeBtn = null;
+        Array.prototype.forEach.call(seg.querySelectorAll('button[data-font]'), function (b) {
+          var on = b.getAttribute('data-font') === fs;
+          b.classList.toggle('on', on);
+          if (on) activeBtn = b;
+        });
+        var thumb = seg.querySelector('.font-thumb');
+        if (thumb && activeBtn) {
+          thumb.style.width = activeBtn.offsetWidth + 'px';
+          thumb.style.transform = 'translate3d(' + activeBtn.offsetLeft + 'px, 0, 0)';
+        }
+      }
+    }
+
+    function renderMenu() {
+      if (!menu.childElementCount) {
+        var palHtml = PALETTES.map(function (p) {
+          return '<button type="button" class="palette-opt" role="menuitemradio" data-pal="' + p.id + '">' +
+                 '<span class="palette-swatch sw-' + p.id + '"></span>' +
+                 '<span class="palette-name">' + p.label + '</span>' +
+                 '<span class="palette-check">✓</span>' +
+                 '</button>';
+        }).join('');
+        var ambHtml =
+          '<div class="palette-sep"></div>' +
+          '<div class="palette-sec">阅读氛围</div>' +
+          '<div class="palette-font-row" role="group" aria-label="阅读字号">' +
+            '<span class="palette-icon">🅰️</span>' +
+            '<span class="palette-name">字号</span>' +
+            '<div class="font-seg">' +
+              '<span class="font-thumb" aria-hidden="true"></span>' +
+              '<button type="button" data-font="sm">小</button>' +
+              '<button type="button" data-font="md">中</button>' +
+              '<button type="button" data-font="lg">大</button>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<button type="button" class="palette-opt' + (immOn ? ' on' : '') +
-        '" role="menuitemcheckbox" aria-checked="' + (immOn ? 'true' : 'false') +
-        '" data-toggle="immersive">' +
-        '<span class="palette-icon">📖</span>' +
-        '<span class="palette-name">沉浸阅读</span>' +
-        '<span class="palette-pill">' + (immOn ? '开' : '关') + '</span>' +
-        '</button>' +
-        '<button type="button" class="palette-opt' + (rOn ? ' on' : '') +
-        '" role="menuitemcheckbox" aria-checked="' + (rOn ? 'true' : 'false') +
-        '" data-toggle="rain">' +
-        '<span class="palette-icon">🌧️</span>' +
-        '<span class="palette-name">轻雨声</span>' +
-        '<span class="palette-pill">' + (rOn ? '开' : '关') + '</span>' +
-        '</button>' +
-        '<button type="button" class="palette-opt" data-toggle="random">' +
-        '<span class="palette-icon">🎲</span>' +
-        '<span class="palette-name">随便逛逛</span>' +
-        '<span class="palette-pill">随机</span>' +
-        '</button>';
-      menu.innerHTML = palHtml + ambHtml;
+          '<button type="button" class="palette-opt" role="menuitemcheckbox" data-toggle="immersive">' +
+          '<span class="palette-icon">📖</span>' +
+          '<span class="palette-name">沉浸阅读</span>' +
+          '<span class="palette-pill">关</span>' +
+          '</button>' +
+          '<button type="button" class="palette-opt" role="menuitemcheckbox" data-toggle="rain">' +
+          '<span class="palette-icon">🌧️</span>' +
+          '<span class="palette-name">轻雨声</span>' +
+          '<span class="palette-pill">关</span>' +
+          '</button>' +
+          '<button type="button" class="palette-opt" data-toggle="random">' +
+          '<span class="palette-icon">🎲</span>' +
+          '<span class="palette-name">随便逛逛</span>' +
+          '<span class="palette-pill">随机</span>' +
+          '</button>';
+        menu.innerHTML = palHtml + ambHtml;
+      }
+      syncMenuState();
+      requestAnimationFrame(syncMenuState);
     }
 
     function openMenu(open) {
@@ -327,10 +363,11 @@
     });
 
     menu.addEventListener('click', function (e) {
+      e.stopPropagation();
       var fBtn = e.target.closest ? e.target.closest('button[data-font]') : null;
       if (fBtn) {
         applyFont(fBtn.getAttribute('data-font'));
-        renderMenu();
+        syncMenuState();
         return;
       }
       var opt = e.target.closest ? e.target.closest('.palette-opt') : null;
@@ -338,12 +375,12 @@
       var tog = opt.getAttribute('data-toggle');
       if (tog === 'immersive') {
         setImmersive(!isImmersive());
-        renderMenu();
+        syncMenuState();
         return;
       }
       if (tog === 'rain') {
         setRain(!rainPref());
-        renderMenu();
+        syncMenuState();
         return;
       }
       if (tog === 'random') {
@@ -354,7 +391,7 @@
       var id = opt.getAttribute('data-pal');
       if (id) {
         applyPalette(id, true);
-        renderMenu();
+        syncMenuState();
       }
     });
 
