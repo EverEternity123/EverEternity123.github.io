@@ -3136,3 +3136,34 @@ html.ee-page-leaving body {
   @view-transition { navigation: none; }
   html.ee-page-leaving body { opacity: 1; transform: none; }
 }
+
+/* ---------- 文章页返回键全局跟随（像退出沉浸一样随时可点） ---------- */
+.post-page .back-link {
+  position: sticky;
+  top: 74px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elev) 84%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  transition: top .32s var(--ease-apple),
+              color .18s var(--ease-apple),
+              border-color .18s var(--ease-apple),
+              box-shadow .22s var(--ease-apple),
+              transform .2s var(--ease-apple);
+}
+.post-page .back-link:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.post-page .back-link:active { transform: scale(.94); }
+html.is-immersive .post-page .back-link {
+  top: 16px;
+}

@@ -1240,12 +1240,11 @@ body:not(.ee-batch) .admin-list[data-view="list"] > li:hover {
 
 /* 就地预览展开动效 & 切换标签动效 */
 .row-preview {
-  animation: ee-preview-open .32s var(--ease-apple) both;
-  transform-origin: top center;
+  transition: max-height .36s var(--ease-apple),
+              opacity .28s var(--ease-apple);
 }
-@keyframes ee-preview-open {
-  from { opacity: 0; transform: translateY(-8px) scaleY(.96); }
-  to   { opacity: 1; transform: translateY(0) scaleY(1); }
+.row-preview.is-expanding {
+  overflow: hidden;
 }
 .admin-tagbar .tag-btn {
   transition: background-color .2s var(--ease-apple),

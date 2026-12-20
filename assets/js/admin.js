@@ -1123,6 +1123,95 @@
     }
   }
 
+  /* 就地平滑展开/收起预览：不重建整张 <ul>，相邻卡片用 FLIP 平滑让位 */
+  function togglePreviewSmooth(id) {
+    var ul = $('#list');
+    if (!ul) return;
+    var prevId = state.previewId;
+    var nextId = (prevId === id) ? '' : id;
+    state.previewId = nextId;
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var first = new Map();
+    if (!reduced) {
+      var rows = ul.querySelectorAll('li[data-id]');
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i].getBoundingClientRect();
+        if (r.width && r.height && r.bottom > -160 && r.top < window.innerHeight + 280) {
+          first.set(rows[i], r);
+        }
+      }
+    }
+
+    function runFlip() {
+      if (reduced || !first.size) return;
+      first.forEach(function (fr, el) {
+        var lr = el.getBoundingClientRect();
+        var dx = fr.left - lr.left;
+        var dy = fr.top - lr.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+        el.style.transition = 'none';
+        el.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)';
+        el.offsetHeight;
+        el.style.transition = 'transform .42s cubic-bezier(.22, 1, .36, 1)';
+        el.style.transform = 'translate3d(0,0,0)';
+        setTimeout(function () {
+          el.style.transition = '';
+          el.style.transform = '';
+        }, 450);
+      });
+    }
+
+    // 1) 收起旧的预览
+    if (prevId) {
+      var oldLi = ul.querySelector('li[data-id="' + prevId.replace(/"/g, '\\"') + '"]');
+      if (oldLi) {
+        oldLi.classList.remove('has-preview');
+        var oldBtn = oldLi.querySelector('button[data-act="preview"]');
+        if (oldBtn) { oldBtn.classList.remove('on'); oldBtn.textContent = '预览'; }
+        var oldPv = oldLi.querySelector('.row-preview');
+        if (oldPv) oldPv.remove();
+      }
+    }
+
+    // 2) 展开新的预览
+    if (nextId) {
+      var newLi = ul.querySelector('li[data-id="' + nextId.replace(/"/g, '\\"') + '"]');
+      var post = null;
+      for (var k = 0; k < state.posts.length; k++) {
+        if (state.posts[k].id === nextId) { post = state.posts[k]; break; }
+      }
+      if (newLi && post) {
+        newLi.classList.add('has-preview');
+        var newBtn = newLi.querySelector('button[data-act="preview"]');
+        if (newBtn) { newBtn.classList.add('on'); newBtn.textContent = '收起'; }
+        var pv = document.createElement('div');
+        pv.className = 'row-preview is-expanding';
+        pv.innerHTML =
+          '<div class="row-preview-inner post-body">' +
+            (post.content ? MD.render(post.content)
+                          : '<p class="row-preview-empty">（这篇还没有正文）</p>') +
+          '</div>';
+        newLi.appendChild(pv);
+        if (!reduced) {
+          pv.style.maxHeight = '0px';
+          pv.style.opacity = '0';
+          pv.offsetHeight;
+          var targetH = Math.min(pv.scrollHeight + 16, Math.round(window.innerHeight * 0.6));
+          pv.style.maxHeight = targetH + 'px';
+          pv.style.opacity = '1';
+          setTimeout(function () {
+            pv.classList.remove('is-expanding');
+            pv.style.maxHeight = '';
+            pv.style.opacity = '';
+          }, 380);
+        }
+      }
+    }
+
+    runFlip();
+  }
+
   function renderList() {
     var ul = $('#list');
     var batch = state.batch === true;
@@ -3257,9 +3346,7 @@
       if (act === 'top') return movePost(id, 'top');
 
       if (act === 'preview') {
-        // 再点同一篇 = 收起；点别的篇 = 换成展开那一篇
-        state.previewId = (state.previewId === id) ? '' : id;
-        renderList();
+        togglePreviewSmooth(id);
         return;
       }
 
