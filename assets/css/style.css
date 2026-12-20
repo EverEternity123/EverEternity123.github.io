@@ -3918,11 +3918,11 @@ html[data-theme="dark"] .about-hero {
   opacity: .35;
 }
 .ee-content-ready {
-  animation: ee-content-in .42s var(--ease-apple) both;
+  animation: ee-content-in .42s var(--ease-apple);
 }
 @keyframes ee-content-in {
   from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: none; }
 }
 
 /* 3) 正文图片灯箱 (.img-lightbox) 丝滑开合 */

@@ -1403,12 +1403,17 @@
 
     bodyEl.innerHTML = MD.render(post.content);
 
-    // 消除「加载中…」到正文的闪切：丝滑淡入轻抬
+    // 消除「加载中…」到正文的闪切：只对标题区与正文区做淡入轻抬，
+    // 绝不给外层 #post-main 挂 transform（否则会破坏 position:fixed 返回胶囊的视口定位）
     if (wrap) {
       wrap.classList.remove('is-loading');
-      wrap.classList.remove('ee-content-ready');
-      void wrap.offsetWidth;
-      wrap.classList.add('ee-content-ready');
+      var hdr = $('.post-header', wrap);
+      [hdr, bodyEl].forEach(function (el) {
+        if (!el) return;
+        el.classList.remove('ee-content-ready');
+        void el.offsetWidth;
+        el.classList.add('ee-content-ready');
+      });
     }
 
     // 正文图片点开看大图（手机上图表截图只有 350px 宽，字看不清）
