@@ -3853,3 +3853,93 @@ html[data-theme="dark"] .about-hero {
   .about-hero { flex-direction: column; align-items: flex-start; padding: 18px; gap: 14px; }
   .about-card { padding: 18px; border-radius: 16px; }
 }
+
+/* ==========================================================================
+   2026-12-20 消除全站「加载中 → 内容」闪切：骨架屏 + 丝滑淡入 + 灯箱动效
+   ========================================================================== */
+
+/* 1) site.js 遮罩摘除时平滑淡入（不再瞬间蹦出来） */
+#hero-title,
+#hero-tagline,
+#hero-chips,
+#about-sub,
+#about-body,
+#footer-note {
+  transition: opacity .34s var(--ease-apple);
+}
+.ee-site-pending #hero-title,
+.ee-site-pending #hero-tagline,
+.ee-site-pending #hero-chips,
+.ee-site-pending #about-sub,
+.ee-site-pending #about-body,
+.ee-site-pending #footer-note {
+  opacity: 0;
+}
+
+/* 2) 骨架屏微光 */
+.ee-skel-card {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--card-glass);
+  border: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ee-skel-article {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 0;
+}
+.ee-skel-line {
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--border) 48%, transparent) 25%,
+    color-mix(in srgb, var(--border) 82%, transparent) 50%,
+    color-mix(in srgb, var(--border) 48%, transparent) 75%);
+  background-size: 200% 100%;
+  animation: ee-shimmer 1.4s ease-in-out infinite;
+}
+.ee-skel-line.w-40  { width: 40%; }
+.ee-skel-line.w-50  { width: 50%; }
+.ee-skel-line.w-60  { width: 60%; }
+.ee-skel-line.w-75  { width: 75%; }
+.ee-skel-line.w-90  { width: 90%; }
+.ee-skel-line.w-100 { width: 100%; }
+@keyframes ee-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 文章页加载中柔和隐藏原始「加载中…」字样，就绪后整体丝滑浮现 */
+#post-main.is-loading .post-header h1 {
+  opacity: .35;
+}
+.ee-content-ready {
+  animation: ee-content-in .42s var(--ease-apple) both;
+}
+@keyframes ee-content-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 3) 正文图片灯箱 (.img-lightbox) 丝滑开合 */
+.img-lightbox {
+  opacity: 0;
+  transition: opacity .22s var(--ease-apple);
+}
+.img-lightbox img {
+  transform: scale(.93);
+  transition: transform .28s var(--ease-spring);
+}
+.img-lightbox.is-open { opacity: 1; }
+.img-lightbox.is-open img { transform: scale(1); }
+.img-lightbox.is-closing { opacity: 0; pointer-events: none; }
+.img-lightbox.is-closing img { transform: scale(.94); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ee-skel-line { animation: none; }
+  .ee-content-ready { animation: none; }
+}

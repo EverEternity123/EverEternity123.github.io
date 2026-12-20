@@ -391,9 +391,38 @@
 
   function setLoading() {
     var list = $('#post-list');
-    if (list) list.innerHTML = '<div class="empty">正在加载文章…</div>';
+    if (list) {
+      var sk = '';
+      for (var i = 0; i < 6; i++) {
+        sk += '<div class="ee-skel-card" aria-hidden="true">' +
+                '<div class="ee-skel-line w-75"></div>' +
+                '<div class="ee-skel-line w-100"></div>' +
+                '<div class="ee-skel-line w-50"></div>' +
+              '</div>';
+      }
+      list.innerHTML = sk;
+    }
     var arch = $('#archive-list');
-    if (arch) arch.innerHTML = '<div class="empty">正在加载…</div>';
+    if (arch) {
+      arch.innerHTML =
+        '<div class="ee-skel-card" aria-hidden="true"><div class="ee-skel-line w-40"></div><div class="ee-skel-line w-100"></div><div class="ee-skel-line w-75"></div></div>' +
+        '<div class="ee-skel-card" aria-hidden="true"><div class="ee-skel-line w-40"></div><div class="ee-skel-line w-100"></div><div class="ee-skel-line w-60"></div></div>';
+    }
+    var postMain = $('#post-main');
+    if (postMain && !postMain.classList.contains('ee-content-ready')) {
+      postMain.classList.add('is-loading');
+      var body = $('#post-body');
+      if (body && !body.children.length) {
+        body.innerHTML =
+          '<div class="ee-skel-article" aria-hidden="true">' +
+            '<div class="ee-skel-line w-100"></div>' +
+            '<div class="ee-skel-line w-90"></div>' +
+            '<div class="ee-skel-line w-75"></div>' +
+            '<div class="ee-skel-line w-100"></div>' +
+            '<div class="ee-skel-line w-60"></div>' +
+          '</div>';
+      }
+    }
   }
 
   function showLoadError(err) {
@@ -1206,10 +1235,13 @@
 
     function close() {
       if (!box) return;
-      box.remove();
+      var cur = box;
       box = null;
+      cur.classList.remove('is-open');
+      cur.classList.add('is-closing');
       document.body.classList.remove('lb-open');
       document.removeEventListener('keydown', onKey);
+      setTimeout(function () { if (cur.parentNode) cur.remove(); }, 220);
     }
 
     function open(src, alt) {
@@ -1225,6 +1257,7 @@
       im.alt = alt || '';
       box.appendChild(im);
       document.body.appendChild(box);
+      requestAnimationFrame(function () { if (box) box.classList.add('is-open'); });
       // 浮层铺满屏时锁住背后页面的滚动，否则手指一划背景跟着动
       document.body.classList.add('lb-open');
       box.addEventListener('click', close);
@@ -1369,6 +1402,14 @@
     initShare(post);
 
     bodyEl.innerHTML = MD.render(post.content);
+
+    // 消除「加载中…」到正文的闪切：丝滑淡入轻抬
+    if (wrap) {
+      wrap.classList.remove('is-loading');
+      wrap.classList.remove('ee-content-ready');
+      void wrap.offsetWidth;
+      wrap.classList.add('ee-content-ready');
+    }
 
     // 正文图片点开看大图（手机上图表截图只有 350px 宽，字看不清）
     initLightbox(bodyEl);
@@ -1708,6 +1749,9 @@
                  '<span class="year-count">' + groups[y].length + ' 篇</span></h2>' + items +
                '</section>';
       }).join('');
+      el.classList.remove('ee-content-ready');
+      void el.offsetWidth;
+      el.classList.add('ee-content-ready');
 
       if (stat) {
         if (state.q || state.tag) {
