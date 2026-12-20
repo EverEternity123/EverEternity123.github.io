@@ -1128,8 +1128,8 @@
     var ul = $('#list');
     if (!ul) return;
     var prevId = state.previewId;
-    var nextId = (prevId === id) ? '' : id;
-    state.previewId = nextId;
+    state.previewId = (state.previewId === id) ? '' : id;
+    var nextId = state.previewId;
 
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var first = new Map();

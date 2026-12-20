@@ -3137,20 +3137,25 @@ html.ee-page-leaving body {
   html.ee-page-leaving body { opacity: 1; transform: none; }
 }
 
-/* ---------- 文章页返回键全局跟随（像退出沉浸一样随时可点） ---------- */
+/* ---------- 文章页返回键：同「退出沉浸」大小的胶囊，固定在左上角不遮挡正文 ---------- */
 .post-page .back-link {
-  position: sticky;
+  position: fixed;
   top: 74px;
-  z-index: 35;
+  left: 16px;
+  z-index: 88;
+  margin: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
+  gap: 5px;
+  padding: 6px 13px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg-elev) 84%, transparent);
+  background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
   border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
   box-shadow: var(--shadow-sm);
   transition: top .32s var(--ease-apple),
               color .18s var(--ease-apple),
@@ -3158,6 +3163,7 @@ html.ee-page-leaving body {
               box-shadow .22s var(--ease-apple),
               transform .2s var(--ease-apple);
 }
+.post-page .back-link svg { width: 13px; height: 13px; }
 .post-page .back-link:hover {
   color: var(--accent);
   border-color: var(--accent-line);
@@ -3166,4 +3172,198 @@ html.ee-page-leaving body {
 .post-page .back-link:active { transform: scale(.94); }
 html.is-immersive .post-page .back-link {
   top: 16px;
+}
+@media (max-width: 760px) {
+  .post-page { padding-top: 56px; }
+  .post-page .back-link { top: 68px; left: 12px; padding: 5px 11px; font-size: 12px; }
+  html.is-immersive .post-page .back-link { top: 14px; left: 12px; }
+  .ee-imm-exit { top: 14px; right: 12px; padding: 5px 11px; font-size: 12px; }
+}
+
+/* ---------- 主题菜单内字号分段开关 ---------- */
+.palette-font-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.font-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+.font-seg button {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-3);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background-color .18s var(--ease-apple), color .18s var(--ease-apple);
+}
+.font-seg button.on {
+  background: var(--bg-elev);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+html[data-font="sm"] .post-body { font-size: 15px; line-height: 1.85; }
+html[data-font="lg"] .post-body { font-size: 19px; line-height: 2.05; }
+@media (max-width: 760px) {
+  html[data-font="sm"] .post-body { font-size: 15px; }
+  html[data-font="lg"] .post-body { font-size: 18.5px; }
+}
+
+/* ---------- 相似文章 / 延伸阅读推荐 ---------- */
+.post-related {
+  margin: 34px 0 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.related-head {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: var(--card-glass);
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  box-shadow: var(--shadow-sm);
+  transition: transform .22s var(--ease-apple), border-color .22s var(--ease-apple), box-shadow .22s var(--ease-apple);
+}
+.related-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
+  box-shadow: 0 8px 22px rgba(43, 39, 35, .07);
+}
+.related-ttl {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.related-meta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+.related-meta .tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  color: var(--tag-fg, var(--accent));
+  background: var(--tag-bg, var(--accent-soft));
+}
+@media (max-width: 760px) {
+  .related-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- 划词金句浮层 & 金句图预览弹窗 ---------- */
+.ee-quote-bar {
+  position: fixed;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--accent-line);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .16);
+  animation: ee-pop-in .2s var(--ease-spring);
+}
+.ee-quote-bar[hidden] { display: none !important; }
+.ee-quote-bar button {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .16s var(--ease-apple), color .16s var(--ease-apple);
+}
+.ee-quote-bar button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ee-quote-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(12, 12, 16, .62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: ee-lb-in .22s var(--ease-apple);
+}
+.ee-quote-sheet {
+  max-width: 520px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, .3);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: ee-lb-img .28s var(--ease-apple);
+}
+.ee-quote-sheet img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.ee-quote-ops {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.ee-quote-ops .btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.ee-quote-ops .btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }

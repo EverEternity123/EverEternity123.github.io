@@ -448,6 +448,7 @@
       '<button type="button" data-act="sleep" title="睡觉">💤<span>睡觉</span></button>' +
       '<button type="button" data-act="dance" title="摇摆">💃<span>摇摆</span></button>' +
       '<button type="button" data-act="mode" title="切换形态">🔄<span>形态</span></button>' +
+      '<button type="button" data-act="random" title="随便推荐一篇">🎲<span>推荐</span></button>' +
       '<button type="button" data-act="shrink" title="缩小">−<span>缩小</span></button>' +
       '<button type="button" data-act="grow" title="放大">+<span>放大</span></button>' +
       '<button type="button" data-act="hide" title="隐藏猫娘">🙈<span>隐藏</span></button>';
@@ -747,6 +748,12 @@
         applyMode();
         spawnParticle('🔄');
         say('已切换为：' + MODES[modeIdx].name + ' ✨');
+      } else if (act === 'random') {
+        spawnParticle('🎲');
+        say('带你去逛一篇旧文喵~');
+        setTimeout(function () {
+          if (window.EE_AMBIENCE && window.EE_AMBIENCE.goRandomPost) window.EE_AMBIENCE.goRandomPost();
+        }, 280);
       } else if (act === 'shrink') {
         adjustScale(-0.14, btn);
       } else if (act === 'grow') {
@@ -789,6 +796,156 @@
     });
   }
 
+  /* ----------------------------------------------------------------------
+     7. 划词金句浮层（复制金句 / Canvas 一键生成金句图）
+     ---------------------------------------------------------------------- */
+  function initQuoteTools() {
+    var bodyEl = document.getElementById('post-body');
+    if (!bodyEl) return;
+
+    var bar = document.createElement('div');
+    bar.id = 'ee-quote-bar';
+    bar.className = 'ee-quote-bar';
+    bar.hidden = true;
+    bar.innerHTML =
+      '<button type="button" data-q="copy">📋 复制金句</button>' +
+      '<button type="button" data-q="card">🖼️ 生成金句图</button>';
+    document.body.appendChild(bar);
+
+    var curText = '';
+    function hideBar() { bar.hidden = true; curText = ''; }
+
+    function checkSel() {
+      var sel = window.getSelection && window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) { hideBar(); return; }
+      var range = sel.getRangeAt(0);
+      if (!bodyEl.contains(range.commonAncestorContainer)) { hideBar(); return; }
+      var txt = sel.toString().replace(/\s+/g, ' ').trim();
+      if (txt.length < 6 || txt.length > 360) { hideBar(); return; }
+      curText = txt;
+      var rect = range.getBoundingClientRect();
+      bar.hidden = false;
+      var bw = bar.offsetWidth || 200;
+      var left = Math.max(12, Math.min(window.innerWidth - bw - 12, rect.left + rect.width / 2 - bw / 2));
+      var top = Math.max(14, rect.top - 48);
+      bar.style.left = Math.round(left) + 'px';
+      bar.style.top = Math.round(top) + 'px';
+    }
+
+    document.addEventListener('mouseup', function () { setTimeout(checkSel, 20); });
+    document.addEventListener('touchend', function () { setTimeout(checkSel, 80); });
+    document.addEventListener('mousedown', function (e) {
+      if (!bar.hidden && !bar.contains(e.target)) hideBar();
+    });
+    window.addEventListener('scroll', hideBar, { passive: true });
+
+    function renderQuoteCard(quote) {
+      var title = (document.getElementById('post-title') && document.getElementById('post-title').textContent) || 'Ever Eternity';
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var W = 900, pad = 72;
+      var c = document.createElement('canvas');
+      var ctx = c.getContext('2d');
+      ctx.font = '500 32px Georgia, "Songti SC", "Noto Serif SC", serif';
+
+      // 按像素宽度自动断行（兼容中英文）
+      var maxW = W - pad * 2;
+      var lines = [], line = '';
+      for (var i = 0; i < quote.length; i++) {
+        var ch = quote[i];
+        var test = line + ch;
+        if (ctx.measureText(test).width > maxW && line) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+
+      var lineH = 54;
+      var H = Math.max(420, 210 + lines.length * lineH + 110);
+      c.width = W;
+      c.height = H;
+
+      var grad = ctx.createLinearGradient(0, 0, W, H);
+      if (dark) {
+        grad.addColorStop(0, '#18151c');
+        grad.addColorStop(1, '#121826');
+      } else {
+        grad.addColorStop(0, '#fdf8f0');
+        grad.addColorStop(1, '#f2f6f8');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 内边框
+      ctx.strokeStyle = dark ? 'rgba(232,165,94,0.28)' : 'rgba(180,83,9,0.22)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+
+      // 引号装饰
+      ctx.fillStyle = dark ? 'rgba(232,165,94,0.45)' : 'rgba(180,83,9,0.32)';
+      ctx.font = '700 84px Georgia, serif';
+      ctx.fillText('“', pad - 8, 126);
+
+      // 正文金句
+      ctx.fillStyle = dark ? '#eee8df' : '#2b2723';
+      ctx.font = '500 32px Georgia, "Songti SC", "Noto Serif SC", serif';
+      for (var k = 0; k < lines.length; k++) {
+        ctx.fillText(lines[k], pad, 186 + k * lineH);
+      }
+
+      // 分割线 + 出处
+      var footY = H - 86;
+      ctx.fillStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(43,39,35,0.12)';
+      ctx.fillRect(pad, footY - 28, 72, 2);
+
+      ctx.fillStyle = dark ? '#b8b0a5' : '#6b6258';
+      ctx.font = '500 22px -apple-system, "PingFang SC", sans-serif';
+      var shortT = title.length > 26 ? title.slice(0, 25) + '…' : title;
+      ctx.fillText('——《' + shortT + '》', pad, footY + 6);
+
+      ctx.fillStyle = dark ? '#8a8278' : '#968b7e';
+      ctx.font = '400 18px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText('Ever Eternity · evereternity123.github.io', pad, footY + 38);
+
+      var dataUrl = c.toDataURL('image/png');
+      var modal = document.createElement('div');
+      modal.className = 'ee-quote-modal';
+      modal.innerHTML =
+        '<div class="ee-quote-sheet">' +
+          '<img src="' + dataUrl + '" alt="金句卡片">' +
+          '<div class="ee-quote-ops">' +
+            '<a class="btn btn-primary" download="quote-' + Date.now() + '.png" href="' + dataUrl + '">保存金句图</a>' +
+            '<button type="button" class="btn" data-close>关闭</button>' +
+          '</div>' +
+        '</div>';
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal || (ev.target.hasAttribute && ev.target.hasAttribute('data-close'))) {
+          modal.remove();
+        }
+      });
+      document.body.appendChild(modal);
+    }
+
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button[data-q]') : null;
+      if (!btn || !curText) return;
+      var q = btn.getAttribute('data-q');
+      var text = curText;
+      hideBar();
+      if (q === 'copy') {
+        var title = (document.getElementById('post-title') && document.getElementById('post-title').textContent) || '';
+        var clip = '「' + text + '」\n——《' + title + '》 ' + location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(clip).then(function () { showToast('已复制金句 📋'); });
+        }
+      } else if (q === 'card') {
+        renderQuoteCard(text);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initPageTransitions();
     initParticles();
@@ -796,5 +953,6 @@
     initPostTools();
     initBookmarkBar();
     initMascot();
+    initQuoteTools();
   });
 })();

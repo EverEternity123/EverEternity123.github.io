@@ -9,6 +9,7 @@
   var PAL_KEY = 'ee-blog-palette';
   var IMM_KEY = 'ee-immersive';
   var RAIN_KEY = 'ee-rain-on';
+  var FONT_KEY = 'ee-font-scale';
   var PALETTES = [
     { id: 'warm', label: '暖纸书房' },
     { id: 'aurora', label: '极光星野' },
@@ -135,7 +136,38 @@
       if (!silent) showThemeToast('已关闭轻雨声');
     }
   }
-  window.EE_AMBIENCE = { setImmersive: setImmersive, setRain: setRain, isImmersive: isImmersive, rainPref: rainPref };
+  function currentFont() {
+    var f = root.getAttribute('data-font');
+    return (f === 'sm' || f === 'lg') ? f : 'md';
+  }
+  function applyFont(sz) {
+    if (sz !== 'sm' && sz !== 'lg') sz = 'md';
+    root.setAttribute('data-font', sz);
+    try { localStorage.setItem(FONT_KEY, sz); } catch (e) {}
+  }
+  try {
+    var savedF = localStorage.getItem(FONT_KEY);
+    if (savedF === 'sm' || savedF === 'md' || savedF === 'lg') root.setAttribute('data-font', savedF);
+  } catch (e) {}
+
+  function goRandomPost() {
+    var prefix = location.pathname.indexOf('/p/') >= 0 ? '../' : '';
+    fetch(prefix + 'data/index.json').then(function (r) { return r.json(); }).then(function (list) {
+      if (!Array.isArray(list) || !list.length) return;
+      var curId = window.EE_POST_ID || '';
+      try {
+        var m = /[?&]p=([^&]+)/.exec(location.search);
+        if (m) curId = decodeURIComponent(m[1]);
+      } catch (e) {}
+      var pool = list.filter(function (p) { return p && p.id && !p.hidden && p.id !== curId; });
+      if (!pool.length) pool = list;
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick && pick.id) location.href = prefix + 'post.html?p=' + encodeURIComponent(pick.id);
+    }).catch(function () {
+      showThemeToast('随机漫游加载失败，请稍后再试');
+    });
+  }
+  window.EE_AMBIENCE = { setImmersive: setImmersive, setRain: setRain, isImmersive: isImmersive, rainPref: rainPref, goRandomPost: goRandomPost };
 
   function current() {
     return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -248,9 +280,19 @@
                (on ? '<span class="palette-check">✓</span>' : '') +
                '</button>';
       }).join('');
+      var fs = currentFont();
       var ambHtml =
         '<div class="palette-sep"></div>' +
         '<div class="palette-sec">阅读氛围</div>' +
+        '<div class="palette-font-row" role="group" aria-label="阅读字号">' +
+          '<span class="palette-icon">🅰️</span>' +
+          '<span class="palette-name">字号</span>' +
+          '<div class="font-seg">' +
+            '<button type="button" data-font="sm" class="' + (fs === 'sm' ? 'on' : '') + '">小</button>' +
+            '<button type="button" data-font="md" class="' + (fs === 'md' ? 'on' : '') + '">中</button>' +
+            '<button type="button" data-font="lg" class="' + (fs === 'lg' ? 'on' : '') + '">大</button>' +
+          '</div>' +
+        '</div>' +
         '<button type="button" class="palette-opt' + (immOn ? ' on' : '') +
         '" role="menuitemcheckbox" aria-checked="' + (immOn ? 'true' : 'false') +
         '" data-toggle="immersive">' +
@@ -264,6 +306,11 @@
         '<span class="palette-icon">🌧️</span>' +
         '<span class="palette-name">轻雨声</span>' +
         '<span class="palette-pill">' + (rOn ? '开' : '关') + '</span>' +
+        '</button>' +
+        '<button type="button" class="palette-opt" data-toggle="random">' +
+        '<span class="palette-icon">🎲</span>' +
+        '<span class="palette-name">随便逛逛</span>' +
+        '<span class="palette-pill">随机</span>' +
         '</button>';
       menu.innerHTML = palHtml + ambHtml;
     }
@@ -280,6 +327,12 @@
     });
 
     menu.addEventListener('click', function (e) {
+      var fBtn = e.target.closest ? e.target.closest('button[data-font]') : null;
+      if (fBtn) {
+        applyFont(fBtn.getAttribute('data-font'));
+        renderMenu();
+        return;
+      }
       var opt = e.target.closest ? e.target.closest('.palette-opt') : null;
       if (!opt) return;
       var tog = opt.getAttribute('data-toggle');
@@ -293,11 +346,15 @@
         renderMenu();
         return;
       }
+      if (tog === 'random') {
+        openMenu(false);
+        goRandomPost();
+        return;
+      }
       var id = opt.getAttribute('data-pal');
       if (id) {
         applyPalette(id, true);
         renderMenu();
-        openMenu(false);
       }
     });
 

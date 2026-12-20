@@ -1379,8 +1379,44 @@
     // 「保存长图」：读的就是上面渲染好的正文 DOM，所以必须放在这里
     initLongImage(post);
 
-    // 上一篇 / 下一篇。只在公开的文章之间走，免得把隐藏的标题漏出去
+    // 相似文章 / 延伸阅读推荐（按共同标签 + 同作者 + 评分打分，取前 3 篇）
     var navEl = $('#post-nav');
+    if (navEl && !$('#post-related')) {
+      var myTags = {};
+      (post.tags || []).forEach(function (t) { myTags[t] = true; });
+      var cands = shown.filter(function (p) { return p.id !== post.id; }).map(function (p) {
+        var pts = 0;
+        (p.tags || []).forEach(function (t) { if (myTags[t]) pts += 3; });
+        if (p.author && p.author === post.author) pts += 1;
+        if (Number(p.score) >= 85) pts += 0.5;
+        return { p: p, pts: pts };
+      }).filter(function (x) { return x.pts > 0; }).sort(function (a, b) {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        return String(b.p.date || '').localeCompare(String(a.p.date || ''));
+      }).slice(0, 3);
+      if (cands.length) {
+        var rel = document.createElement('section');
+        rel.id = 'post-related';
+        rel.className = 'post-related';
+        rel.innerHTML =
+          '<h2 class="related-head">延伸阅读</h2>' +
+          '<div class="related-grid">' +
+            cands.map(function (x) {
+              var p = x.p;
+              var tgs = (p.tags || []).slice(0, 2).map(function (t) {
+                return '<span class="tag" data-tag="' + MD.escape(t) + '">' + MD.escape(t) + '</span>';
+              }).join('');
+              return '<a class="related-card" href="' + postUrl(p.id) + '">' +
+                '<div class="related-ttl">' + MD.escape(p.title) + '</div>' +
+                '<div class="related-meta"><time>' + fmtDate(p.date) + '</time>' + tgs + '</div>' +
+              '</a>';
+            }).join('') +
+          '</div>';
+        navEl.parentNode.insertBefore(rel, navEl);
+      }
+    }
+
+    // 上一篇 / 下一篇。只在公开的文章之间走，免得把隐藏的标题漏出去
     if (navEl) {
       var idx = shown.indexOf(post);
       if (idx < 0) {
