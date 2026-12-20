@@ -845,6 +845,9 @@
         if (!btn) return;
         setTag(btn.getAttribute('data-tag'));
         render();
+        listEl.classList.remove('ee-list-fade');
+        void listEl.offsetWidth;
+        listEl.classList.add('ee-list-fade');
       });
     }
 

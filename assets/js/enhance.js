@@ -459,7 +459,7 @@
     summon.className = 'ee-mascot-summon';
     summon.setAttribute('aria-label', '开启猫娘');
     summon.title = '开启猫娘';
-    summon.innerHTML = '<span>🐾</span><span class="lbl">猫娘</span>';
+    summon.innerHTML = '🐾';
     summon.addEventListener('click', function () {
       root.classList.remove('is-hidden');
       summon.classList.remove('show');

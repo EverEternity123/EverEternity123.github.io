@@ -2986,26 +2986,26 @@ html.is-immersive .post-body {
   left: 16px;
   bottom: 16px;
   z-index: 46;
-  height: 36px;
-  padding: 0 12px 0 10px;
-  border-radius: 999px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--bg-elev);
   color: var(--text-2);
-  font-family: inherit;
-  font-size: 12.5px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  font-size: 17px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
   box-shadow: var(--shadow-sm);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(10px) scale(.92);
+  transform: translateY(10px) scale(.9);
   transition: opacity .26s var(--ease-apple),
               transform .32s var(--ease-spring),
               border-color .2s ease,
-              color .2s ease;
+              box-shadow .2s ease;
 }
 .ee-mascot-summon.show {
   opacity: 1;
@@ -3013,15 +3013,24 @@ html.is-immersive .post-body {
   transform: translateY(0) scale(1);
 }
 .ee-mascot-summon:hover {
-  color: var(--accent);
   border-color: var(--accent-line);
-  transform: translateY(-2px);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 18%, transparent);
+  transform: translateY(-2px) scale(1.06);
 }
 .ee-mascot-summon:active {
-  transform: scale(.94);
+  transform: scale(.92);
 }
 @media (max-width: 760px) {
-  .ee-mascot-summon { left: 12px; bottom: 14px; height: 34px; font-size: 12px; }
+  .ee-mascot-summon { left: 12px; bottom: 14px; width: 36px; height: 36px; font-size: 16px; }
+}
+
+/* 切换标签时列表平滑过渡 */
+.ee-list-fade {
+  animation: ee-list-fade-in .28s var(--ease-apple) both;
+}
+@keyframes ee-list-fade-in {
+  from { opacity: .2; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* ==========================================================================

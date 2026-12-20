@@ -3367,6 +3367,12 @@
         if (!btn) return;
         state.filterTag = btn.getAttribute('data-tag') || '';
         renderList();
+        var ul = $('#list');
+        if (ul) {
+          ul.classList.remove('ee-list-fade');
+          void ul.offsetWidth;
+          ul.classList.add('ee-list-fade');
+        }
       });
     }
 
