@@ -267,21 +267,21 @@
     ctx.fillRect(0, 0, W, MAX_H);
     // 顶部杂志感氛围柔光（仅铺在顶栏，不影响正文阅读对比度）
     if (C.glow1) {
-      var g1 = ctx.createRadialGradient(W * 0.14, 0, 10, W * 0.14, 0, 360);
+      var g1 = ctx.createRadialGradient(W * 0.14, 0, 10, W * 0.14, 0, 380);
       g1.addColorStop(0, C.glow1);
       g1.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g1;
-      ctx.fillRect(0, 0, W, 380);
+      ctx.fillRect(0, 0, W, 400);
     }
     if (C.glow2) {
-      var g2 = ctx.createRadialGradient(W * 0.88, 30, 10, W * 0.88, 30, 320);
+      var g2 = ctx.createRadialGradient(W * 0.88, 30, 10, W * 0.88, 30, 340);
       g2.addColorStop(0, C.glow2);
       g2.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g2;
-      ctx.fillRect(0, 0, W, 360);
+      ctx.fillRect(0, 0, W, 380);
     }
     ctx.textBaseline = 'top';
-    y = PAD;
+    y = PAD + 10;
     pages.push(cv);
   }
 
@@ -736,10 +736,10 @@
       }
       pageH.push(Math.min(y + PAD, MAX_H));
 
-      /* 裁掉每张末尾的空白；多张时右下角印上精致页码（1 / N） */
+      /* 裁掉每张末尾的空白；加上精致杂志内框线 + 多张右下角页码（01 / 03） */
       var totalP = pages.length;
       return pages.map(function (src, i) {
-        var hOut = pageH[i] + (totalP > 1 ? 26 : 0);
+        var hOut = pageH[i] + (totalP > 1 ? 34 : 10);
         var out = document.createElement('canvas');
         out.width = W;
         out.height = hOut;
@@ -747,12 +747,32 @@
         octx.fillStyle = C.bg;
         octx.fillRect(0, 0, W, hOut);
         octx.drawImage(src, 0, 0, W, pageH[i], 0, 0, W, pageH[i]);
+        // 极细圆角杂志画框
+        octx.save();
+        octx.strokeStyle = C.border;
+        octx.lineWidth = 1.5;
+        var r = 18, m = 20, rw = W - m * 2, rh = hOut - m * 2;
+        octx.beginPath();
+        octx.moveTo(m + r, m);
+        octx.lineTo(m + rw - r, m);
+        octx.quadraticCurveTo(m + rw, m, m + rw, m + r);
+        octx.lineTo(m + rw, m + rh - r);
+        octx.quadraticCurveTo(m + rw, m + rh, m + rw - r, m + rh);
+        octx.lineTo(m + r, m + rh);
+        octx.quadraticCurveTo(m, m + rh, m, m + rh - r);
+        octx.lineTo(m, m + r);
+        octx.quadraticCurveTo(m, m, m + r, m);
+        octx.closePath();
+        octx.stroke();
+        octx.restore();
         if (totalP > 1) {
           octx.fillStyle = C.text3;
           octx.font = font(500, 19, MONO);
           octx.textAlign = 'right';
           octx.textBaseline = 'bottom';
-          octx.fillText((i + 1) + ' / ' + totalP, W - PAD, hOut - 18);
+          var pNum = String(i + 1).padStart(2, '0');
+          var pTot = String(totalP).padStart(2, '0');
+          octx.fillText(pNum + ' / ' + pTot, W - PAD, hOut - 30);
         }
         return out;
       });
@@ -866,41 +886,73 @@
       : (document.documentElement.getAttribute('data-palette') || 'warm');
     if (!PALETTES[palette]) palette = 'warm';
     var withQr = !(makeOpts && makeOpts.qr === false);
-    var urls = [], blobs = [];
+    var activePage = 0;
+    var showAllMode = false;
+    var blobs = [], dataUrls = [];
+    var canCopyImg = !!(navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined');
+
     var overlay = document.createElement('div');
     overlay.className = 'li-overlay';
     overlay.id = 'li-overlay';
     overlay.innerHTML =
-      '<div class="li-panel" role="dialog" aria-modal="true" aria-label="保存长图">' +
+      '<div class="li-panel" role="dialog" aria-modal="true" aria-label="长图工坊">' +
       '  <div class="li-head">' +
-      '    <strong>长图已生成 · <span class="li-count"></span></strong>' +
-      '    <div class="li-acts">' +
-      '      <button class="li-btn" type="button" data-act="dl" hidden></button>' +
-      '      <button class="li-btn" type="button" data-act="copy" hidden>复制图片</button>' +
-      '      <button class="li-btn" type="button" data-act="theme"></button>' +
+      '    <div class="li-title-wrap">' +
+      '      <strong>长图工坊</strong>' +
+      '      <span class="li-count-pill li-count"></span>' +
+      '    </div>' +
+      '    <button class="li-close-x" type="button" data-act="close" aria-label="关闭">×</button>' +
+      '  </div>' +
+      '  <div class="li-studio-bar">' +
+      '    <div class="li-palbar" id="li-palbar">' +
+             PAL_KEYS.map(function (k) {
+               return '<button type="button" class="li-pal-chip' + (k === palette ? ' on' : '') +
+                      '" data-pal="' + k + '"><i class="li-dot li-dot-' + k + '"></i>' + PALETTES[k].label + '</button>';
+             }).join('') +
+      '    </div>' +
+      '    <div class="li-toggles">' +
+      '      <div class="li-seg" id="li-theme-seg" role="group" aria-label="明暗模式">' +
+      '        <span class="li-seg-thumb" aria-hidden="true"></span>' +
+      '        <button type="button" data-theme="light">☀️ 白天</button>' +
+      '        <button type="button" data-theme="dark">🌙 黑夜</button>' +
+      '      </div>' +
       '      <button class="li-btn" type="button" data-act="qr"></button>' +
-      '      <button class="li-btn" type="button" data-act="share" hidden>系统分享</button>' +
-      '      <button class="li-btn" type="button" data-act="close">关闭</button>' +
       '    </div>' +
       '  </div>' +
-      '  <div class="li-palbar" id="li-palbar">' +
-           PAL_KEYS.map(function (k) {
-             return '<button type="button" class="li-pal-chip' + (k === palette ? ' on' : '') +
-                    '" data-pal="' + k + '">' + PALETTES[k].label + '</button>';
-           }).join('') +
+      '  <div class="li-pager" id="li-pager" hidden>' +
+      '    <button type="button" class="li-pg-nav" data-pg="prev" aria-label="上一张">‹</button>' +
+      '    <div class="li-pg-tabs" id="li-pg-tabs"></div>' +
+      '    <button type="button" class="li-pg-nav" data-pg="next" aria-label="下一张">›</button>' +
+      '    <button type="button" class="li-pg-all" id="li-pg-all">全部</button>' +
       '  </div>' +
-      '  <p class="li-hint">点右上角的下载把长图存下来（分成几张的话会打包成' +
-      '     一个压缩包）。手机存不下来的话，长按图片转发到 QQ / 微信，' +
-      '     再从聊天里保存。</p>' +
       '  <div class="li-msg" hidden></div>' +
-      '  <div class="li-imgs"></div>' +
+      '  <div class="li-stage" id="li-stage">' +
+      '    <div class="li-busy-badge" id="li-busy" hidden>正在重绘…</div>' +
+      '    <div class="li-imgs"></div>' +
+      '  </div>' +
+      '  <div class="li-foot">' +
+      '    <div class="li-foot-hint">手机可长按图片保存或转发</div>' +
+      '    <div class="li-acts">' +
+      '      <button class="li-btn" type="button" data-act="copy" hidden>复制当前张</button>' +
+      '      <button class="li-btn" type="button" data-act="dl-one" hidden>下载当前张</button>' +
+      '      <button class="li-btn li-btn-primary" type="button" data-act="dl" hidden></button>' +
+      '      <button class="li-btn" type="button" data-act="share" hidden>系统分享</button>' +
+      '    </div>' +
+      '  </div>' +
       '</div>';
     document.body.appendChild(overlay);
+    requestAnimationFrame(function () { overlay.classList.add('is-open'); });
 
+    var stage = overlay.querySelector('#li-stage');
+    var busyBadge = overlay.querySelector('#li-busy');
     var box = overlay.querySelector('.li-imgs');
-    var themeBtn = overlay.querySelector('[data-act="theme"]');
+    var pager = overlay.querySelector('#li-pager');
+    var pgTabs = overlay.querySelector('#li-pg-tabs');
+    var pgAllBtn = overlay.querySelector('#li-pg-all');
+    var themeSeg = overlay.querySelector('#li-theme-seg');
     var qrBtn = overlay.querySelector('[data-act="qr"]');
     var dlBtn = overlay.querySelector('[data-act="dl"]');
+    var dlOneBtn = overlay.querySelector('[data-act="dl-one"]');
     var copyBtn = overlay.querySelector('[data-act="copy"]');
     var shareBtn = overlay.querySelector('[data-act="share"]');
     var palBar = overlay.querySelector('#li-palbar');
@@ -909,62 +961,71 @@
     function showMsg(text) {
       msg.textContent = text;
       msg.hidden = false;
+      clearTimeout(showMsg._t);
+      showMsg._t = setTimeout(function () { msg.hidden = true; }, 3200);
     }
 
     function copyBlob(blob, btnEl) {
-      if (!blob || !navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === 'undefined') {
-        showMsg('当前浏览器不支持直接复制图片，请点下载或右键/长按保存。');
+      if (!blob || !canCopyImg) {
+        showMsg('当前浏览器不支持直接复制图片，请点下载或长按保存。');
         return;
       }
       navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
         if (btnEl) {
           var prev = btnEl.textContent;
           btnEl.textContent = '已复制 ✓';
-          setTimeout(function () { btnEl.textContent = prev; }, 1800);
+          setTimeout(function () { btnEl.textContent = prev; }, 1600);
         }
         showMsg('图片已复制到剪贴板，可直接 Ctrl+V 粘贴发送。');
       }).catch(function () {
-        showMsg('复制图片失败，请点下载或右键保存。');
+        showMsg('复制失败，请点下载或长按保存。');
       });
     }
 
     function close() {
-      urls.forEach(function (u) { URL.revokeObjectURL(u); });
-      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      overlay.classList.remove('is-open');
+      overlay.classList.add('is-closing');
       document.removeEventListener('keydown', onKey);
-      if (onClose) onClose();
+      setTimeout(function () {
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        if (onClose) onClose();
+      }, 220);
     }
-    function onKey(e) { if (e.key === 'Escape') close(); }
+    function onKey(e) {
+      if (e.key === 'Escape') close();
+      else if (!showAllMode && blobs.length > 1) {
+        if (e.key === 'ArrowLeft') switchPage(activePage - 1);
+        else if (e.key === 'ArrowRight') switchPage(activePage + 1);
+      }
+    }
 
     overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
     overlay.querySelector('[data-act="close"]').addEventListener('click', close);
     document.addEventListener('keydown', onKey);
 
+    function syncSegThumb() {
+      var thumb = themeSeg && themeSeg.querySelector('.li-seg-thumb');
+      var active = themeSeg && themeSeg.querySelector('button.on');
+      if (!thumb || !active) return;
+      thumb.style.width = active.offsetWidth + 'px';
+      thumb.style.transform = 'translate3d(' + active.offsetLeft + 'px, 0, 0)';
+    }
+
     function syncControls() {
-      themeBtn.textContent = theme === 'light' ? '夜间模式' : '白天模式';
-      themeBtn.setAttribute('aria-label',
-        theme === 'light' ? '切换成夜间模式的长图' : '切换成白天模式的长图');
-      qrBtn.textContent = withQr ? '二维码：开' : '二维码：关';
+      if (themeSeg) {
+        Array.prototype.forEach.call(themeSeg.querySelectorAll('button[data-theme]'), function (b) {
+          b.classList.toggle('on', b.getAttribute('data-theme') === theme);
+        });
+        syncSegThumb();
+        requestAnimationFrame(syncSegThumb);
+      }
+      qrBtn.textContent = withQr ? '二维码 · 开' : '二维码 · 关';
       qrBtn.classList.toggle('on', withQr);
       if (palBar) {
         Array.prototype.forEach.call(palBar.querySelectorAll('.li-pal-chip'), function (b) {
           b.classList.toggle('on', b.getAttribute('data-pal') === palette);
         });
       }
-    }
-
-    function clear() {
-      urls.forEach(function (u) { URL.revokeObjectURL(u); });
-      urls = [];
-      blobs = [];
-      box.innerHTML = '';
-      dlBtn.hidden = true;
-      dlBtn.onclick = null;
-      copyBtn.hidden = true;
-      copyBtn.onclick = null;
-      shareBtn.hidden = true;
-      shareBtn.onclick = null;
-      msg.hidden = true;
     }
 
     function triggerDownload(blob, name) {
@@ -979,7 +1040,7 @@
       setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
     }
 
-    function download() {
+    function downloadAll() {
       var list = blobs.filter(Boolean);
       if (!list.length) return;
       var name = safeName(title);
@@ -998,7 +1059,7 @@
           triggerDownload(makeZip(files), name + '-长图.zip');
         })
         .catch(function () {
-          showMsg('打包失败，可以长按图片转发到 QQ / 微信保存。');
+          showMsg('打包失败，可以点「下载当前张」逐张保存。');
         })
         .then(function () {
           dlBtn.disabled = false;
@@ -1006,69 +1067,125 @@
         });
     }
 
-    function render(list) {
-      clear();
-      /* ⚠️ 严格按页序占位并按顺序挂载 DOM（修复多张长图因 toBlob 完成顺序随机导致的页面乱序 bug） */
+    function paintVisibleView(animate) {
+      var total = dataUrls.length;
+      if (!total) return;
+      if (activePage >= total) activePage = total - 1;
+      if (activePage < 0) activePage = 0;
+
+      // 更新顶部翻页栏
+      if (total > 1) {
+        pager.hidden = false;
+        pgTabs.innerHTML = dataUrls.map(function (_, idx) {
+          var on = !showAllMode && idx === activePage;
+          return '<button type="button" class="li-pg-tab' + (on ? ' on' : '') +
+                 '" data-idx="' + idx + '">第 ' + (idx + 1) + ' 张</button>';
+        }).join('');
+        pgAllBtn.classList.toggle('on', showAllMode);
+        pager.querySelector('[data-pg="prev"]').disabled = showAllMode || activePage === 0;
+        pager.querySelector('[data-pg="next"]').disabled = showAllMode || activePage === total - 1;
+      } else {
+        pager.hidden = true;
+      }
+
+      // 更新底部操作按钮
+      var n = blobs.filter(Boolean).length;
+      if (n > 1) {
+        dlOneBtn.hidden = showAllMode;
+        dlOneBtn.textContent = '下载第 ' + (activePage + 1) + ' 张';
+        dlOneBtn.onclick = function () {
+          if (blobs[activePage]) triggerDownload(blobs[activePage], safeName(title) + '-长图-' + (activePage + 1) + '.png');
+        };
+        dlBtn.textContent = '打包全部（' + n + ' 张）';
+        dlBtn.hidden = false;
+        dlBtn.onclick = downloadAll;
+        if (canCopyImg) {
+          copyBtn.hidden = showAllMode;
+          copyBtn.textContent = '复制第 ' + (activePage + 1) + ' 张';
+          copyBtn.onclick = function () { copyBlob(blobs[activePage], copyBtn); };
+        }
+      } else if (n === 1) {
+        dlOneBtn.hidden = true;
+        dlBtn.textContent = '下载长图';
+        dlBtn.hidden = false;
+        dlBtn.onclick = downloadAll;
+        if (canCopyImg) {
+          copyBtn.hidden = false;
+          copyBtn.textContent = '复制图片';
+          copyBtn.onclick = function () { copyBlob(blobs[0], copyBtn); };
+        }
+      }
+
+      // 渲染预览区（单页视图丝滑切换 / 全部平铺）
+      box.innerHTML = '';
+      var indices = showAllMode ? dataUrls.map(function (_, i) { return i; }) : [activePage];
+      indices.forEach(function (i) {
+        var item = document.createElement('div');
+        item.className = 'li-item' + (animate ? ' li-swap-in' : '');
+        if (showAllMode && total > 1) {
+          var bar = document.createElement('div');
+          bar.className = 'li-item-bar';
+          bar.innerHTML = '<span>第 ' + (i + 1) + ' / ' + total + ' 张</span>';
+          item.appendChild(bar);
+        }
+        var img = document.createElement('img');
+        img.src = dataUrls[i];
+        img.alt = '长图第 ' + (i + 1) + ' 张';
+        item.appendChild(img);
+        box.appendChild(item);
+      });
+      stage.scrollTop = 0;
+    }
+
+    function switchPage(idx) {
+      if (idx < 0 || idx >= dataUrls.length) return;
+      showAllMode = false;
+      activePage = idx;
+      paintVisibleView(true);
+    }
+
+    pager.addEventListener('click', function (e) {
+      var tab = e.target.closest ? e.target.closest('.li-pg-tab') : null;
+      if (tab) { switchPage(Number(tab.getAttribute('data-idx'))); return; }
+      var nav = e.target.closest ? e.target.closest('.li-pg-nav') : null;
+      if (nav) {
+        var dir = nav.getAttribute('data-pg');
+        switchPage(activePage + (dir === 'prev' ? -1 : 1));
+        return;
+      }
+      if (e.target === pgAllBtn) {
+        showAllMode = !showAllMode;
+        paintVisibleView(true);
+      }
+    });
+
+    function render(list, animateSwap) {
       blobs = new Array(list.length);
-      var items = new Array(list.length);
-      var canCopyImg = !!(navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined');
+      dataUrls = new Array(list.length);
       overlay.querySelector('.li-count').textContent = '共 ' + list.length + ' 张';
       var jobs = list.map(function (cv, i) {
         return new Promise(function (resolve) {
+          dataUrls[i] = cv.toDataURL('image/png');
           cv.toBlob(function (blob) {
-            if (!blob) return resolve();
-            blobs[i] = blob;
-            var item = document.createElement('div');
-            item.className = 'li-item';
-            if (list.length > 1) {
-              var bar = document.createElement('div');
-              bar.className = 'li-item-bar';
-              bar.innerHTML = '<span>第 ' + (i + 1) + ' / ' + list.length + ' 张</span>';
-              if (canCopyImg) {
-                var cb = document.createElement('button');
-                cb.type = 'button';
-                cb.className = 'li-btn li-btn-xs';
-                cb.textContent = '复制这张';
-                cb.addEventListener('click', function () { copyBlob(blob, cb); });
-                bar.appendChild(cb);
-              }
-              item.appendChild(bar);
-            }
-            var img = document.createElement('img');
-            img.src = cv.toDataURL('image/png');
-            img.alt = '长图第 ' + (i + 1) + ' 张';
-            item.appendChild(img);
-            items[i] = item;
+            if (blob) blobs[i] = blob;
             resolve();
           }, 'image/png');
         });
       });
 
       return Promise.all(jobs).then(function () {
-        for (var k = 0; k < items.length; k++) {
-          if (items[k]) box.appendChild(items[k]);
-        }
+        paintVisibleView(animateSwap);
         var n = blobs.filter(Boolean).length;
-        if (n) {
-          dlBtn.textContent = n > 1 ? '下载全部（' + n + ' 张）' : '下载长图';
-          dlBtn.hidden = false;
-          dlBtn.onclick = download;
-          if (n === 1 && canCopyImg) {
-            copyBtn.hidden = false;
-            copyBtn.onclick = function () { copyBlob(blobs[0], copyBtn); };
-          }
-        }
+        shareBtn.hidden = true;
         if (!navigator.share || !navigator.canShare || !n) return;
         var files = blobs.filter(Boolean).map(function (b, i) {
-          return new File([b], safeName(title) + '-长图-' + (i + 1) + '.png',
-                          { type: 'image/png' });
+          return new File([b], safeName(title) + '-长图-' + (i + 1) + '.png', { type: 'image/png' });
         });
         if (!navigator.canShare({ files: files })) return;
         shareBtn.hidden = false;
         shareBtn.onclick = function () {
           navigator.share({ files: files, title: title }).catch(function (e) {
-            showMsg('系统分享没成功（' + (e && e.name ? e.name : '浏览器不支持') +
-                    '），可以长按图片转发到 QQ / 微信，再从聊天里保存。');
+            showMsg('系统分享未完成（' + (e && e.name ? e.name : '不支持') + '），可长按图片保存。');
           });
         };
       });
@@ -1076,8 +1193,8 @@
 
     function remake(nextTheme, nextPal, nextQr) {
       if (!makeOpts || !makeOpts.body) return;
-      themeBtn.disabled = true;
-      qrBtn.disabled = true;
+      stage.classList.add('is-busy');
+      busyBadge.hidden = false;
       var opts = {};
       for (var k in makeOpts) opts[k] = makeOpts[k];
       opts.theme = nextTheme;
@@ -1088,18 +1205,23 @@
         palette = nextPal;
         withQr = nextQr;
         syncControls();
-        return render(list);
+        return render(list, true);
       }).catch(function (err) {
         showMsg('重绘失败：' + (err && err.message ? err.message : '未知错误'));
       }).then(function () {
-        themeBtn.disabled = false;
-        qrBtn.disabled = false;
+        stage.classList.remove('is-busy');
+        busyBadge.hidden = true;
       });
     }
 
-    themeBtn.addEventListener('click', function () {
-      remake(theme === 'light' ? 'dark' : 'light', palette, withQr);
-    });
+    if (themeSeg) {
+      themeSeg.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('button[data-theme]') : null;
+        if (!b) return;
+        var next = b.getAttribute('data-theme');
+        if (next && next !== theme) remake(next, palette, withQr);
+      });
+    }
     qrBtn.addEventListener('click', function () {
       remake(theme, palette, !withQr);
     });
@@ -1113,12 +1235,12 @@
     }
 
     if (!makeOpts || !makeOpts.body) {
-      themeBtn.hidden = true;
+      if (themeSeg) themeSeg.hidden = true;
       qrBtn.hidden = true;
       if (palBar) palBar.hidden = true;
     }
     syncControls();
-    render(canvases);
+    render(canvases, false);
   }
 
   window.LongImage = { make: make, show: show, MAX_H: MAX_H };
