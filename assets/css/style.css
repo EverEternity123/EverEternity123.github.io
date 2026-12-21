@@ -3359,25 +3359,40 @@ html.is-immersive .post-body {
   border-color: var(--accent-line);
 }
 
-/* 顶栏「沉浸阅读」按钮（与 .nav a 视觉完全一致） */
+/* 顶栏「沉浸阅读」按钮（改成与「主题」完全一致的胶囊按钮样式） */
 .nav .nav-imm-btn {
-  padding: 7px 12px;
-  border: 0;
+  height: 34px;
+  padding: 0 11px 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: transparent;
+  background: var(--bg-elev);
   color: var(--text-2);
   font-family: inherit;
-  font-size: 14.5px;
-  line-height: inherit;
+  font-size: 12.5px;
+  line-height: 1;
   cursor: pointer;
   white-space: nowrap;
-  transition: color .18s var(--ease-apple), background-color .18s var(--ease-apple), transform .16s var(--ease-apple);
+  transition: border-color .18s var(--ease-apple), color .18s var(--ease-apple),
+              background-color .18s var(--ease-apple), transform .18s var(--ease-apple);
 }
-.nav .nav-imm-btn:hover { color: var(--text); background: var(--bg-soft); }
+.nav .nav-imm-btn::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  opacity: .85;
+  flex: none;
+}
+.nav .nav-imm-btn:hover { border-color: var(--accent-line); color: var(--accent); transform: scale(1.03); }
 .nav .nav-imm-btn:active { transform: scale(.94); }
-.nav .nav-imm-btn.active { color: var(--accent); background: var(--accent-soft); font-weight: 500; }
+.nav .nav-imm-btn.active { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); font-weight: 600; }
 @media (max-width: 760px) {
-  .nav .nav-imm-btn { padding: 5px 8px; font-size: 13.5px; }
+  .nav .nav-imm-btn { height: 32px; padding: 0 8px 0 7px; font-size: 11.5px; gap: 4px; }
+  .nav .nav-imm-btn::before { width: 7px; height: 7px; }
 }
 
 /* 沉浸模式下右上角「退出沉浸」与左上角「返回」尺寸/字号/高度完全统一，仅左右位置不同 */
@@ -3893,6 +3908,11 @@ html[data-theme="dark"] .about-hero {
   background: color-mix(in srgb, var(--bg) 78%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  /* 底部留足净空，PC 端滑到最底时右下角「回到顶部」按钮绝不会挡住「关于 / RSS」 */
+  padding-bottom: 72px;
+}
+@media (max-width: 760px) {
+  .site-footer { padding-bottom: 64px; }
 }
 
 @media (max-width: 760px) {

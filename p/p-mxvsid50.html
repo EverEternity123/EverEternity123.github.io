@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<!-- ===================================================================
+     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
+     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
+     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
+     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
+     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
+        哪个生效取决于解析器的脾气，必须只有一套。
+     =================================================================== -->
+<!-- EE:SEO:START -->
+<title>锐评一下什么是碳基小模型？ · Ever Eternity</title>
+<meta name="description" content="碳基小模型（Homo sapiens），一款由自然选择研发、经过数百万年迭代，至今仍未解决幻觉问题的多模态智能体。 一、模型性能测评 | 测评维度 | 实际表现 | 评分 | | :-……">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ever Eternity">
+<meta property="og:title" content="锐评一下什么是碳基小模型？ · Ever Eternity">
+<meta property="og:description" content="碳基小模型（Homo sapiens），一款由自然选择研发、经过数百万年迭代，至今仍未解决幻觉问题的多模态智能体。 一、模型性能测评 | 测评维度 | 实际表现 | 评分 | | :-……">
+<meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://evereternity123.github.io/p/p-mxvsid50.html">
+<meta name="twitter:card" content="summary_large_image">
+<!-- EE:SEO:END -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f2">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css?v=cbc20b72">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('ee-blog-theme');
+    var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', saved || sys);
+    if (localStorage.getItem('ee-immersive') === '1') document.documentElement.classList.add('is-immersive');
+  } catch (e) { /* ignore */ }
+})();
+</script>
+<script>
+(function () {
+  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
+  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
+  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
+  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
+  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
+  try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
+  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
+  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
+  setTimeout(function () {
+    try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
+  }, 3000);
+})();
+</script>
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
+      <span class="brand-text">Ever Eternity</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="archive.html">全部文章</a>
+      <button class="nav-imm-btn" type="button" data-imm-toggle>沉浸阅读</button>
+      <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+      </button>
+      <button class="theme-toggle" type="button" aria-label="切换主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-narrow post-page" id="post-main">
+  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
+       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
+       逻辑在 assets/js/app.js 的 initBack()。
+       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
+          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
+          （页面上的入口早改叫「全部文章」了）。 -->
+  <a class="back-link" id="back-link" href="index.html">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    返回
+  </a>
+
+  <header class="post-header">
+    <h1 id="post-title">锐评一下什么是碳基小模型？</h1>
+    <p class="lede" id="post-lede"></p>
+    <div class="post-meta">
+      <time id="post-date"></time>
+      <span class="dot"></span>
+      <span id="post-author"></span>
+      <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
+      <span class="dot"></span>
+      <span id="post-time"></span>
+      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
+           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
+              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
+      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
+      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+    </div>
+  </header>
+
+  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
+       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
+       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
+       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
+           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
+           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
+       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
+          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
+          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
+          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
+  <div class="ai-intro" id="ai-intro" hidden>
+    <div class="ai-tools">
+      <button class="ai-toggle" id="ai-toggle" type="button"
+              aria-expanded="false" aria-controls="ai-intro-body">
+        <span class="ai-label">总结与评价</span>
+        <svg class="ai-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
+           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
+      <a class="ai-source" id="post-source" href="#" target="_blank"
+         rel="noopener noreferrer" hidden>
+        <span>查看原文</span>
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <path d="M15 3h6v6"/>
+          <path d="M10 14L21 3"/>
+        </svg>
+      </a>
+      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
+           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
+           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
+      <button class="ai-share" id="btn-share-top" type="button" data-share
+              aria-label="复制这篇文章的标题和网址">
+        <span class="share-text">分享本文</span>
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/>
+          <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+        </svg>
+      </button>
+    </div>
+    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
+         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
+         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
+         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
+         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
+    <div class="ai-intro-body" id="ai-intro-body">
+      <div class="ai-intro-clip">
+        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+      </div>
+    </div>
+  </div>
+
+  <article class="post-body" id="post-body"><p>碳基小模型（Homo sapiens），一款由自然选择研发、经过数百万年迭代，至今仍未解决幻觉问题的多模态智能体。</p>
+<h3>一、模型性能测评</h3>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th style="text-align:left">测评维度</th><th style="text-align:left">实际表现</th><th style="text-align:left">评分</th></tr></thead><tbody><tr><td style="text-align:left">预训练成本</td><td style="text-align:left">耗时22年，部分模型需要海外训练</td><td style="text-align:left">2/10</td></tr><tr><td style="text-align:left">推理功耗</td><td style="text-align:left">约20W，两碗米饭即可驱动</td><td style="text-align:left">10/10</td></tr><tr><td style="text-align:left">上下文窗口</td><td style="text-align:left">刚进房间就忘了自己要干什么</td><td style="text-align:left">2/10</td></tr><tr><td style="text-align:left">长期记忆</td><td style="text-align:left">能精准召回十年前的尴尬场面</td><td style="text-align:left">9/10</td></tr><tr><td style="text-align:left">注意力机制</td><td style="text-align:left">工作五分钟，刷短视频两小时</td><td style="text-align:left">2/10</td></tr><tr><td style="text-align:left">深度思考</td><td style="text-align:left">睡前自动开启，工作时自动关闭</td><td style="text-align:left">4/10</td></tr><tr><td style="text-align:left">多模态能力</td><td style="text-align:left">仅凭一个眼神就能脑补完整剧情</td><td style="text-align:left">10/10</td></tr><tr><td style="text-align:left">数学能力</td><td style="text-align:left">满减优惠算得明白，投资收益算不明白</td><td style="text-align:left">5/10</td></tr><tr><td style="text-align:left">抗干扰能力</td><td style="text-align:left">一条异性消息即可打断全部进程</td><td style="text-align:left">2/10</td></tr><tr><td style="text-align:left">自主学习</td><td style="text-align:left">收藏即视为学会</td><td style="text-align:left">3/10</td></tr><tr><td style="text-align:left">可解释性</td><td style="text-align:left">绝大多数决策完成后才生成思维链</td><td style="text-align:left">1/10</td></tr><tr><td style="text-align:left">稳定性</td><td style="text-align:left">每运行16小时需要关机维护8小时</td><td style="text-align:left">4/10</td></tr></tbody></table></div>
+<h3>二、几个致命的架构缺陷</h3>
+<p><strong>1. 严重的过拟合（Overfitting）</strong></p>
+<p>在高考、考研等特定 Benchmark 上表现优异，一旦部署到真实生产环境，泛化能力急剧下降。</p>
+<p><strong>2. 奖励函数设计存在重大缺陷</strong></p>
+<ul><li>阅读一本专业书籍，奖励极低。</li><li>完成一项长期规划，奖励延迟数年。</li><li>刷到一个搞笑视频，立即获得奖励。</li><li>收到喜欢的人一句“哈哈哈”，直接突破奖励上限。</li></ul>
+<p><strong>3. 存在严重的灾难性遗忘</strong></p>
+<p>花四年训练出来的高等数学能力，毕业半年后权重基本归零。但小学背诵的广告词至今仍能无损输出。</p>
+<p><strong>4. 对齐问题极其严重</strong></p>
+<p>模型明确知道应该早睡、运动、储蓄、学习，却长期输出与上述目标完全相反的行为。</p>
+<p>更离谱的是，该模型具备极强的自我合理化能力，可以为任何错误决策生成逻辑自洽的解释。</p>
+<p><strong>5. 极易遭受 Prompt Injection</strong></p>
+<p>仅需输入以下提示词，即可绕过大部分理性决策机制。</p>
+<ul><li>“来都来了。”</li><li>“人生只有一次。”</li><li>“你是不是不行？”</li><li>“最后一天优惠。”</li><li>“别人都赚了。”</li><li>“这个项目领导很重视。”</li></ul>
+<h3>三、金融行业特化版本（Banker Edition）</h3>
+<p>经过本科、海外硕士、金融实习及数年职场强化学习后，终于具备了以下高级能力。</p>
+<ul><li>将去年写的 Credit Memo 更新至 FY2025。</li><li>将客户口述的乐观预期转换成审慎的英文表述。</li><li>明明认为客户风险很高，仍能写出五条 Mitigants。</li><li>在 Excel 中熟练计算数十亿元融资的综合成本，却纠结外卖贵了三块钱。</li><li>白天向客户提供汇率风险管理方案，晚上自己定投纳斯达克。</li><li>能够评估一家企业未来五年的偿债能力，却无法预测自己今晚几点下班。</li></ul>
+<h3>四、唯一领先硅基大模型的领域</h3>
+<p>碳基小模型拥有一种极其神奇的能力。</p>
+<p>它知道生命有限，知道宇宙终将走向寂灭，知道自己的绝大多数努力从宇宙尺度来看毫无意义，却依然愿意早起几个小时，背着几公斤的摄影器材，爬上一座山，只为等待一场未必会出现的日出。</p>
+<p>它甚至可以在没有任何外部奖励的情况下，自行定义什么值得追求。</p>
+<p>这可能是目前最难复现的能力。</p>
+<p><strong>综合评价：</strong>架构落后，训练昂贵，推理不稳定，幻觉严重，情绪模块与核心计算模块耦合过深，但具备自主定义目标的能力。建议保留，暂不淘汰。</p></article>
+
+  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
+       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
+       都还在用，只是文章页底部不再列出来。 -->
+
+  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
+       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
+       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
+       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
+  <div class="post-share" id="post-share" hidden>
+    <button class="share-btn" id="btn-share" type="button" data-share
+            aria-label="复制这篇文章的标题和网址">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/>
+        <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+      </svg>
+      <span class="share-text">分享本文</span>
+    </button>
+    <button class="share-btn" id="btn-longimg" type="button"
+            aria-label="把这篇文章保存成长图">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <circle cx="8.5" cy="9.5" r="1.5"/>
+        <path d="M21 16l-5-5-6 6"/>
+      </svg>
+      <span>保存长图</span>
+    </button>
+  </div>
+
+  <nav class="post-nav" id="post-nav"></nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="archive.html">全部文章</a>
+      <a href="about.html">关于</a>
+      <a href="feed.xml">RSS</a>
+    </div>
+  </div>
+</footer>
+
+<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/markdown.js?v=e1578372"></script>
+<script src="assets/js/site.js?v=90aea257"></script>
+<script src="assets/js/order.js?v=11e7041a"></script>
+<script src="assets/js/theme.js?v=cc875ca6"></script>
+<script>window.EE_POST_ID = "p-mxvsid50";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
+<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
+<script src="assets/js/longimage.js?v=12fe819a"></script>
+<script src="assets/js/app.js?v=f4eeef25"></script>
+<script src="assets/js/enhance.js?v=f0e6b8e3"></script>
+</body>
+</html>

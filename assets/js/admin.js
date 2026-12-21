@@ -716,9 +716,14 @@
     var xesc = function (s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     };
-    var items = pubPosts.slice(0, 40).map(function (p) {
+    var cdata = function (s) {
+      return '<![CDATA[' + String(s || '').replace(/\]\]>/g, ']]]]><![CDATA[>') + ']]>';
+    };
+    // 最新 20 篇公开文章输出完整全文（content:encoded），让 RSS 客户端和 AI 机器人直接读全文
+    var items = pubPosts.slice(0, 20).map(function (p) {
       var link = base + '/p/' + encodeURIComponent(p.id) + '.html';
       var desc = p.lede || MD.excerpt(p.content || '', 160);
+      var htmlBody = MD.render(p.content || '');
       var dt = (p.date && /^\d{4}-\d{2}-\d{2}$/.test(p.date))
         ? new Date(p.date + 'T00:00:00Z').toUTCString()
         : new Date().toUTCString();
@@ -728,10 +733,11 @@
              '      <guid isPermaLink="true">' + xesc(link) + '</guid>\n' +
              '      <pubDate>' + dt + '</pubDate>\n' +
              '      <description>' + xesc(desc) + '</description>\n' +
+             '      <content:encoded>' + cdata(htmlBody) + '</content:encoded>\n' +
              '    </item>';
     }).join('\n');
     return '<?xml version="1.0" encoding="UTF-8"?>\n' +
-           '<rss version="2.0">\n  <channel>\n' +
+           '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n  <channel>\n' +
            '    <title>Ever Eternity</title>\n' +
            '    <link>' + base + '/</link>\n' +
            '    <description>Ever Eternity 的个人博客</description>\n' +
@@ -739,8 +745,38 @@
            items + '\n  </channel>\n</rss>\n';
   }
 
+  /* 用当前 post.html 模板生成单篇静态页 p/<id>.html（含 SEO/og + 预渲染标题与正文，
+     彻底消灭手机发文后 /p/<id>.html 404，并让不跑 JS 的机器人也能读到完整正文） */
+  function renderStaticPostHtml(tpl, post) {
+    var base = (CFG.siteUrl || 'https://evereternity123.github.io').replace(/\/+$/, '');
+    var url = base + '/p/' + encodeURIComponent(post.id) + '.html';
+    var title = String(post.title || '文章');
+    var desc = String(post.lede || MD.excerpt(post.content || '', 120) || 'Ever Eternity 的博客文章。');
+    var seoBlock =
+      '<!-- EE:SEO:START -->\n' +
+      '<title>' + esc(title) + ' · Ever Eternity</title>\n' +
+      '<meta name="description" content="' + esc(desc) + '">\n' +
+      '<meta property="og:type" content="article">\n' +
+      '<meta property="og:site_name" content="Ever Eternity">\n' +
+      '<meta property="og:title" content="' + esc(title) + ' · Ever Eternity">\n' +
+      '<meta property="og:description" content="' + esc(desc) + '">\n' +
+      '<meta property="og:image" content="' + base + '/assets/img/og-image.jpeg">\n' +
+      '<meta property="og:image:width" content="1200">\n' +
+      '<meta property="og:image:height" content="630">\n' +
+      '<meta property="og:url" content="' + esc(url) + '">\n' +
+      '<meta name="twitter:card" content="summary_large_image">\n' +
+      '<!-- EE:SEO:END -->';
+    var out = tpl.replace('<!-- EE:BASE -->', '<base href="../">');
+    out = out.replace(/<!-- EE:SEO:START -->[\s\S]*?<!-- EE:SEO:END -->/, seoBlock);
+    out = out.replace('<!-- EE:POST_ID -->', '<script>window.EE_POST_ID = ' + JSON.stringify(post.id) + ';</script>');
+    out = out.replace('<h1 id="post-title">加载中…</h1>', '<h1 id="post-title">' + esc(title) + '</h1>');
+    out = out.replace('<article class="post-body" id="post-body"></article>',
+      '<article class="post-body" id="post-body">' + MD.render(post.content || '') + '</article>');
+    return out;
+  }
+
   /* 单次原子提交（Git Data API）：一次 commit 同时写入 posts.json + index.json +
-     c/<id>.json（隐藏/删除时顺手移除）+ sitemap.xml + feed.xml，彻底告别 3 次 commit 与 409 冲突。 */
+     c/<id>.json + p/<id>.html（隐藏/删除时顺手移除）+ sitemap.xml + feed.xml */
   function commitAtomic(message, targetPost, opts) {
     opts = opts || {};
     var branch = CFG.branch || 'main';
@@ -760,19 +796,37 @@
       { path: 'feed.xml', text: feedXml }
     ];
     var delPaths = [];
+    var needStaticPage = false;
     if (targetPost && targetPost.id) {
       var cPath = 'data/c/' + targetPost.id + '.json';
-      if (opts.deleted || targetPost.hidden) delPaths.push(cPath);
-      else filesToWrite.push({ path: cPath, text: jsonText(postBodyOf(targetPost)) });
+      var pPath = 'p/' + targetPost.id + '.html';
+      if (opts.deleted || targetPost.hidden) {
+        delPaths.push(cPath);
+        delPaths.push(pPath);
+      } else {
+        filesToWrite.push({ path: cPath, text: jsonText(postBodyOf(targetPost)) });
+        needStaticPage = true;
+      }
     }
 
+    var tplPromise = needStaticPage
+      ? ghRaw('post.html', branch).catch(function () { return ''; })
+      : Promise.resolve('');
+
     var parentSha = '', newPostsSha = '';
-    return gh(repoBase + '/git/ref/heads/' + encodeURIComponent(branch)).then(function (ref) {
+    return tplPromise.then(function (tpl) {
+      if (needStaticPage && tpl && tpl.indexOf('<!-- EE:POST_ID -->') >= 0) {
+        filesToWrite.push({
+          path: 'p/' + targetPost.id + '.html',
+          text: renderStaticPostHtml(tpl, targetPost)
+        });
+      }
+      return gh(repoBase + '/git/ref/heads/' + encodeURIComponent(branch));
+    }).then(function (ref) {
       parentSha = ref.object.sha;
       return gh(repoBase + '/git/commits/' + parentSha);
     }).then(function (parentCommit) {
       var baseTree = parentCommit.tree.sha;
-      // 串行/并行创建 blob（创建 blob 无 ref 竞争，安全并发）
       return Promise.all(filesToWrite.map(function (f) {
         return gh(repoBase + '/git/blobs', {
           method: 'POST',
