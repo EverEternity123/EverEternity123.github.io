@@ -21,13 +21,14 @@
 <meta property="og:url" content="https://evereternity123.github.io/404.html">
 <meta name="twitter:card" content="summary_large_image">
 <!-- 404 页可能出现在任意层级，所以这里一律用绝对路径 -->
-<link rel="stylesheet" href="/assets/css/style.css?v=8ccf503a">
+<link rel="stylesheet" href="/assets/css/style.css?v=0d888caa">
 <script>
 (function () {
   try {
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', saved || sys);
+    if (localStorage.getItem('ee-immersive') === '1') document.documentElement.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
@@ -56,7 +57,7 @@
     <nav class="nav">
       <a href="/index.html">首页</a>
       <a href="/archive.html">全部文章</a>
-      <a href="/about.html">关于</a>
+      <button class="nav-imm-btn" type="button" data-imm-toggle>沉浸阅读</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
@@ -92,7 +93,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/theme.js?v=3fdeba11"></script>
+<script src="/assets/js/theme.js?v=cc875ca6"></script>
 <script>
 (function () {
   var btn = document.querySelector('.sync-btn');

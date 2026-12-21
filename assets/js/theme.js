@@ -54,21 +54,42 @@
       pill.classList.remove('show');
     }
   }
+  function syncNavImmBtns() {
+    var on = isImmersive();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-imm-toggle]'), function (b) {
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
   function setImmersive(on, silent) {
     root.classList.toggle('is-immersive', !!on);
     try {
       if (on) localStorage.setItem(IMM_KEY, '1');
       else localStorage.removeItem(IMM_KEY);
     } catch (e) { /* ignore */ }
-    if (document.body) syncExitPill();
+    if (document.body) {
+      syncExitPill();
+      syncNavImmBtns();
+    }
     if (!silent) showThemeToast(on ? '已开启全局沉浸阅读（按 Esc 退出）' : '已退出沉浸阅读');
   }
-  // 尽量早地恢复全局沉浸状态
-  try {
-    if (localStorage.getItem(IMM_KEY) === '1' && !document.querySelector('main.admin')) {
-      root.classList.add('is-immersive');
+  function syncImmersiveFromStorage() {
+    if (document.querySelector('main.admin')) return;
+    var on = false;
+    try { on = localStorage.getItem(IMM_KEY) === '1'; } catch (e) {}
+    root.classList.toggle('is-immersive', on);
+    if (document.body) {
+      syncExitPill();
+      syncNavImmBtns();
     }
-  } catch (e) { /* ignore */ }
+  }
+  // 尽量早地恢复全局沉浸状态
+  syncImmersiveFromStorage();
+  // 修复返回键触发浏览器 bfcache 恢复时沉浸状态丢失的 bug
+  window.addEventListener('pageshow', syncImmersiveFromStorage);
+  window.addEventListener('storage', function (e) {
+    if (!e || e.key === IMM_KEY) syncImmersiveFromStorage();
+  });
 
   /* ---------- 全局轻雨声（WebAudio 零依赖合成） ---------- */
   var audioCtx = null, rainNode = null, rainGain = null, rainPlaying = false;
@@ -277,13 +298,6 @@
         var ck = b.querySelector('.palette-check');
         if (ck) ck.style.opacity = on ? '1' : '0';
       });
-      var immBtn = menu.querySelector('.palette-opt[data-toggle="immersive"]');
-      if (immBtn) {
-        immBtn.classList.toggle('on', immOn);
-        immBtn.setAttribute('aria-checked', immOn ? 'true' : 'false');
-        var ip = immBtn.querySelector('.palette-pill');
-        if (ip) ip.textContent = immOn ? '开' : '关';
-      }
       var rBtn = menu.querySelector('.palette-opt[data-toggle="rain"]');
       if (rBtn) {
         rBtn.classList.toggle('on', rOn);
@@ -329,11 +343,6 @@
               '<button type="button" data-font="lg">大</button>' +
             '</div>' +
           '</div>' +
-          '<button type="button" class="palette-opt" role="menuitemcheckbox" data-toggle="immersive">' +
-          '<span class="palette-icon">📖</span>' +
-          '<span class="palette-name">沉浸阅读</span>' +
-          '<span class="palette-pill">关</span>' +
-          '</button>' +
           '<button type="button" class="palette-opt" role="menuitemcheckbox" data-toggle="rain">' +
           '<span class="palette-icon">🌧️</span>' +
           '<span class="palette-name">轻雨声</span>' +
@@ -415,7 +424,10 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     mountPaletteButton();
-    syncExitPill();
+    syncImmersiveFromStorage();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-imm-toggle]'), function (b) {
+      b.addEventListener('click', function () { setImmersive(!isImmersive()); });
+    });
     syncThemeColor(current());
     // 若用户开启了全局轻雨声，页面跳转后在首次交互时自动续播（兼容浏览器自动播放限制）
     if (rainPref() && !document.querySelector('main.admin')) {

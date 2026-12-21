@@ -3359,13 +3359,40 @@ html.is-immersive .post-body {
   border-color: var(--accent-line);
 }
 
-/* 沉浸模式下右上角常驻的极简「退出沉浸」按钮 */
+/* 顶栏「沉浸阅读」按钮（与 .nav a 视觉完全一致） */
+.nav .nav-imm-btn {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 14.5px;
+  line-height: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .18s var(--ease-apple), background-color .18s var(--ease-apple), transform .16s var(--ease-apple);
+}
+.nav .nav-imm-btn:hover { color: var(--text); background: var(--bg-soft); }
+.nav .nav-imm-btn:active { transform: scale(.94); }
+.nav .nav-imm-btn.active { color: var(--accent); background: var(--accent-soft); font-weight: 500; }
+@media (max-width: 760px) {
+  .nav .nav-imm-btn { padding: 5px 8px; font-size: 13.5px; }
+}
+
+/* 沉浸模式下右上角「退出沉浸」与左上角「返回」尺寸/字号/高度完全统一，仅左右位置不同 */
 .ee-imm-exit {
   position: fixed;
   top: 16px;
   right: 16px;
   z-index: 90;
-  padding: 6px 14px;
+  height: 32px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   border-radius: 999px;
   border: 1px solid var(--accent-line);
   background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
@@ -3373,8 +3400,9 @@ html.is-immersive .post-body {
   -webkit-backdrop-filter: blur(12px);
   color: var(--accent);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
+  line-height: 1;
   box-shadow: var(--shadow-sm);
   cursor: pointer;
   opacity: 0;
@@ -3426,25 +3454,29 @@ html.ee-page-leaving body {
   html.ee-page-leaving body { opacity: 1; transform: none; }
 }
 
-/* ---------- 文章页返回键：同「退出沉浸」大小的胶囊，固定在左上角不遮挡正文 ---------- */
+/* ---------- 文章页返回键：与右上「退出沉浸」尺寸、字号、高度完全一致，仅位置在左上角 ---------- */
 .post-page .back-link {
   position: fixed;
   top: 74px;
   left: 16px;
-  z-index: 88;
+  z-index: 90;
   margin: 0;
+  height: 32px;
+  padding: 0 14px;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  padding: 6px 13px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
   border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  font-size: 12.5px;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1;
   box-shadow: var(--shadow-sm);
   transition: top .32s var(--ease-apple),
               color .18s var(--ease-apple),
@@ -3452,7 +3484,7 @@ html.ee-page-leaving body {
               box-shadow .22s var(--ease-apple),
               transform .2s var(--ease-apple);
 }
-.post-page .back-link svg { width: 13px; height: 13px; }
+.post-page .back-link svg { width: 13px; height: 13px; flex: none; }
 .post-page .back-link:hover {
   color: var(--accent);
   border-color: var(--accent-line);
@@ -3461,12 +3493,26 @@ html.ee-page-leaving body {
 .post-page .back-link:active { transform: scale(.94); }
 html.is-immersive .post-page .back-link {
   top: 16px;
+  border-color: var(--accent-line);
+  color: var(--accent);
 }
 @media (max-width: 760px) {
   .post-page { padding-top: 56px; }
-  .post-page .back-link { top: 68px; left: 12px; padding: 5px 11px; font-size: 12px; }
+  .post-page .back-link {
+    top: 68px;
+    left: 12px;
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
   html.is-immersive .post-page .back-link { top: 14px; left: 12px; }
-  .ee-imm-exit { top: 14px; right: 12px; padding: 5px 11px; font-size: 12px; }
+  .ee-imm-exit {
+    top: 14px;
+    right: 12px;
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
 }
 
 /* ---------- 主题菜单内字号分段开关（含丝滑滑块 + 正文字号平滑过渡） ---------- */

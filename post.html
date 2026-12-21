@@ -31,13 +31,14 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=8ccf503a">
+<link rel="stylesheet" href="assets/css/style.css?v=0d888caa">
 <script>
 (function () {
   try {
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', saved || sys);
+    if (localStorage.getItem('ee-immersive') === '1') document.documentElement.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
@@ -69,7 +70,7 @@
     <nav class="nav">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="nav-imm-btn" type="button" data-imm-toggle>沉浸阅读</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
@@ -221,7 +222,7 @@
 <script src="assets/js/markdown.js?v=e1578372"></script>
 <script src="assets/js/site.js?v=90aea257"></script>
 <script src="assets/js/order.js?v=11e7041a"></script>
-<script src="assets/js/theme.js?v=3fdeba11"></script>
+<script src="assets/js/theme.js?v=cc875ca6"></script>
 <!-- EE:POST_ID --><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
 <!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
 <script src="assets/js/longimage.js?v=12fe819a"></script>
