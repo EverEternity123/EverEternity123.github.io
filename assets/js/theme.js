@@ -52,6 +52,7 @@
       pill.classList.add('show');
     } else if (pill) {
       pill.classList.remove('show');
+      if (document.activeElement === pill) pill.blur();
     }
   }
   function syncNavImmBtns() {
