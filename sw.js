@@ -11,7 +11,7 @@
      4. 支持 postMessage({ type: 'EE_CLEAR_CACHE' })：配合页头「同步最新」按钮
         彻底清空 SW 缓存后再硬刷。
    ========================================================================== */
-var CACHE_VERSION = 'ee-54c21323'; /* EE:SW_VERSION */
+var CACHE_VERSION = 'ee-7a244902'; /* EE:SW_VERSION */
 var CACHE_PAGES = 'ee-pages-' + CACHE_VERSION;
 var CACHE_ASSETS = 'ee-assets-' + CACHE_VERSION;
 var CACHE_PREFIX = 'ee-';

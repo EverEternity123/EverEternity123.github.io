@@ -45,11 +45,9 @@ body.ee-admin-wide .admin {
 }
 
 @media (min-width: 960px) {
-  body.ee-admin-write .admin {
-    max-width: 1220px;
-  }
+  body.ee-admin-write .admin,
   body.ee-admin-split .admin {
-    max-width: 1680px;
+    max-width: 1280px;
   }
 }
 
@@ -620,26 +618,22 @@ html[data-theme="dark"] .btn-danger { color: #ef7a6a; }
   color: var(--text-2);
 }
 
-/* 桌面端：专注写作（左总结 + 右正文两栏并列） / 分屏预览（左总结 + 中正文 + 右预览三栏并列） */
+/* 桌面端：上方左右两栏文本输入框（左总结 + 右正文），分屏预览时实时预览单独占满下方整行 */
 @media (min-width: 960px) {
-  .editor-workspace[data-mode="write"] {
+  .editor-workspace[data-mode="write"],
+  .editor-workspace[data-mode="split"] {
     display: grid;
-    grid-template-columns: minmax(270px, 0.36fr) minmax(0, 1fr);
+    grid-template-columns: minmax(300px, 0.42fr) minmax(0, 1fr);
     gap: 18px;
     align-items: stretch;
   }
-  .editor-workspace[data-mode="split"] {
-    display: grid;
-    grid-template-columns: minmax(225px, 0.64fr) minmax(0, 1.18fr) minmax(0, 1.04fr);
-    gap: 14px;
-    align-items: stretch;
-  }
   .editor-workspace[data-mode="write"] .ai-pane,
-  .editor-workspace[data-mode="write"] .editor-pane,
+  .editor-workspace[data-mode="write"] .editor-pane {
+    height: clamp(500px, calc(100vh - 220px), 840px);
+  }
   .editor-workspace[data-mode="split"] .ai-pane,
-  .editor-workspace[data-mode="split"] .editor-pane,
-  .editor-workspace[data-mode="split"] .preview-pane {
-    height: clamp(540px, calc(100vh - 200px), 880px);
+  .editor-workspace[data-mode="split"] .editor-pane {
+    height: clamp(420px, 52vh, 640px);
   }
   .editor-workspace[data-mode="write"] #ai-pane #f-ai,
   .editor-workspace[data-mode="write"] #editor-pane #f-content,
@@ -650,18 +644,16 @@ html[data-theme="dark"] .btn-danger { color: #ef7a6a; }
     min-height: 0;
     resize: none;
   }
-  .editor-workspace[data-mode="split"] .preview-scroll {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+  .editor-workspace[data-mode="split"] .preview-pane {
+    grid-column: 1 / -1;
+    height: auto;
   }
-}
-
-@media (min-width: 1280px) {
-  .editor-workspace[data-mode="split"] {
-    grid-template-columns: minmax(270px, 0.68fr) minmax(0, 1.16fr) minmax(0, 1.06fr);
-    gap: 16px;
+  .editor-workspace[data-mode="split"] .preview-scroll {
+    max-width: 780px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px 36px 44px;
+    overflow: visible;
   }
 }
 
@@ -888,7 +880,8 @@ html[data-theme="dark"] .btn-danger { color: #ef7a6a; }
   background: var(--accent-soft);
   border-color: var(--accent-line);
 }
-.editor-workspace:not([data-mode="split"]) .sync-pill {
+/* 预览位于下方自然展开，无需内部同步滚动按钮 */
+.sync-pill {
   display: none;
 }
 
