@@ -119,11 +119,10 @@
   }
 
   function syncBodyWidthClasses() {
+    var eff = effectiveEditMode();
     document.body.classList.toggle('ee-admin-wide', currentView === 'list');
-    document.body.classList.toggle(
-      'ee-admin-split',
-      currentView === 'edit' && effectiveEditMode() === 'split'
-    );
+    document.body.classList.toggle('ee-admin-write', currentView === 'edit' && eff === 'write');
+    document.body.classList.toggle('ee-admin-split', currentView === 'edit' && eff === 'split');
   }
 
   function show(view, anchorId) {
@@ -2712,6 +2711,9 @@
     var el = $('#f-count');
     var ta = $('#f-content');
     if (el && ta) el.textContent = MD.readingLabel(ta.value);
+    var aiCount = $('#f-ai-count');
+    var aiTa = $('#f-ai');
+    if (aiCount && aiTa) aiCount.textContent = aiTa.value.length + ' / 3000';
   }
 
   function currentTags() {
@@ -2767,7 +2769,12 @@
   function syncAiSwitch() {
     var on = $('#f-ai-on');
     var ta = $('#f-ai');
-    if (on && ta) ta.disabled = !on.checked;
+    var pane = $('#ai-pane');
+    var badge = $('#ai-pane-off-badge');
+    var disabled = !!(on && !on.checked);
+    if (ta) ta.disabled = disabled;
+    if (pane) pane.classList.toggle('is-disabled', disabled);
+    if (badge) badge.hidden = !disabled;
   }
 
   function scoreFromInput() {
@@ -2867,9 +2874,11 @@
 
     var eff = effectiveEditMode();
     var ws = $('#editor-workspace');
+    var aiPane = $('#ai-pane');
     var editorPane = $('#editor-pane');
     var previewPane = $('#preview-wrap');
     if (ws) ws.setAttribute('data-mode', eff);
+    if (aiPane) aiPane.hidden = (eff === 'preview');
     if (editorPane) editorPane.hidden = (eff === 'preview');
     if (previewPane) previewPane.hidden = (eff === 'write');
 
@@ -4364,6 +4373,7 @@
         if (ta.value.trim() && !window.confirm('当前已有总结内容，确定替换为统一模板吗？')) return;
         ta.value = AI_TEMPLATE_SKELETON;
         afterFieldEdit();
+        updateCount();
         scheduleLivePreview(true);
         ta.focus();
         toast('已插入统一总结模板');
@@ -4404,6 +4414,7 @@
         }
         scEl.value = String(total);
         afterFieldEdit();
+        updateCount();
         scheduleLivePreview(true);
         toast('已同步综合评分：' + total + ' 分');
       });

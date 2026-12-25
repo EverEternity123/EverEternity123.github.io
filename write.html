@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://evereternity123.github.io/write.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/css/style.css?v=e59ffa1d">
-<link rel="stylesheet" href="assets/css/admin.css?v=27d349ae">
+<link rel="stylesheet" href="assets/css/admin.css?v=893c11bc">
 <script>
 (function () {
   try {
@@ -287,24 +287,31 @@
             <span class="check-text">原文已删除</span>
           </label>
         </div>
-
-        <div class="field field-ai-wrap">
-          <div class="field-ai-head">
-            <label for="f-ai">总结与评价（可留空）</label>
-            <div class="field-ai-actions">
-              <button class="btn-mini" type="button" id="btn-ai-template" title="插入全站统一的总结与四维评分模板">插入模板</button>
-              <button class="btn-mini" type="button" id="btn-ai-sync-score" title="根据四维分项自动求和，并同步到综合评分标题与上方「值得阅读程度」">同步评分</button>
-            </div>
-          </div>
-          <textarea id="f-ai" rows="6" maxlength="3000"
-                    placeholder="> **一句话定位**：用一句话精准概括文章主题与核心价值。&#10;&#10;### 核心提要&#10;- **要点一**：……&#10;&#10;### 深度评价&#10;- **亮点**：……&#10;- **局限**：……&#10;- **适读人群**：……&#10;&#10;### 综合评分：85 / 100"></textarea>
-          <span class="field-hint">统一模板含「一句话定位 / 核心提要 / 深度评价 / 综合评分与四维分项」，支持 Markdown 与 LaTeX；点「同步评分」可自动求和并回填上方评分栏</span>
-        </div>
       </div>
     </div>
 
-    <!-- 正文分屏工作区：左编辑 / 右实时预览 -->
+    <!-- 正文分屏工作区：左总结与评价 / 中正文编辑 / 右实时预览（三栏并列） -->
     <div class="editor-workspace" id="editor-workspace" data-mode="write">
+      <!-- 总结与评价面板（位于正文编辑框左侧） -->
+      <div class="ai-pane" id="ai-pane">
+        <div class="ai-pane-head">
+          <div class="ai-pane-title-wrap">
+            <label class="ai-pane-label" for="f-ai">总结与评价</label>
+            <span class="ai-pane-badge" id="ai-pane-off-badge" hidden>已隐藏</span>
+          </div>
+          <div class="field-ai-actions">
+            <button class="btn-mini" type="button" id="btn-ai-template" title="插入全站统一的总结与四维评分模板">插入模板</button>
+            <button class="btn-mini" type="button" id="btn-ai-sync-score" title="根据四维分项自动求和，并同步到综合评分标题与上方「值得阅读程度」">同步评分</button>
+          </div>
+        </div>
+        <textarea id="f-ai" rows="8" maxlength="3000"
+                  placeholder="> **一句话定位**：用一句话精准概括文章主题与核心价值。&#10;&#10;### 核心提要&#10;- **要点一**：……&#10;&#10;### 深度评价&#10;- **亮点**：……&#10;- **局限**：……&#10;- **适读人群**：……&#10;&#10;### 综合评分：85 / 100"></textarea>
+        <div class="ai-pane-foot">
+          <span class="ai-pane-hint">支持 Markdown 与 LaTeX · 可留空</span>
+          <span class="ai-pane-count" id="f-ai-count">0 / 3000</span>
+        </div>
+      </div>
+
       <div class="editor-pane" id="editor-pane">
         <div class="editor-drop-mask" id="editor-drop-mask" aria-hidden="true">
           <div class="drop-mask-inner">
@@ -583,6 +590,6 @@
 <script src="assets/js/order.js?v=b4d71672"></script>
 <script src="assets/js/theme.js?v=4438bc78"></script>
 <script src="write.config.js?v=5a422b61"></script>
-<script src="assets/js/admin.js?v=a2c10d40"></script>
+<script src="assets/js/admin.js?v=cea99042"></script>
 </body>
 </html>
