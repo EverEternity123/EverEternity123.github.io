@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>简单致富 · Ever Eternity</title>
 <meta name="description" content="下面按原书结构，对《简单致富》全书主要章节做逐章核心提炼与解析。全书主线可以概括为一句话： 不借债、多存钱、多买低成本全市场指数基金并长期持有；积累财富阶段以股票指数基金为主，保住财富……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-muy75ehd.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="简单致富">
 <meta property="og:description" content="下面按原书结构，对《简单致富》全书主要章节做逐章核心提炼与解析。全书主线可以概括为一句话： 不借债、多存钱、多买低成本全市场指数基金并长期持有；积累财富阶段以股票指数基金为主，保住财富……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-muy75ehd.html">
+<meta property="article:published_time" content="2025-01-01T00:00:00+08:00">
+<meta property="article:author" content="J.L. 柯林斯">
+<meta property="article:tag" content="投资书籍">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="简单致富">
+<meta name="twitter:description" content="下面按原书结构，对《简单致富》全书主要章节做逐章核心提炼与解析。全书主线可以概括为一句话： 不借债、多存钱、多买低成本全市场指数基金并长期持有；积累财富阶段以股票指数基金为主，保住财富……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"简单致富","description":"下面按原书结构，对《简单致富》全书主要章节做逐章核心提炼与解析。全书主线可以概括为一句话： 不借债、多存钱、多买低成本全市场指数基金并长期持有；积累财富阶段以股票指数基金为主，保住财富……","author":{"@type":"Person","name":"J.L. 柯林斯"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-muy75ehd.html"},"url":"https://evereternity123.github.io/p/p-muy75ehd.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":5934,"inLanguage":"zh-CN","datePublished":"2025-01-01T00:00:00+08:00","keywords":["投资书籍"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">简单致富</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2025-01-01">2025 年 1 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">J.L. 柯林斯</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">5934 字 · 约 17 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="投资书籍">投资书籍</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 85</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,161 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>针对《简单致富》（J.L. 柯林斯）的评价与阅读价值，综合多方平台数据与读者反馈，<strong>值得阅读程度评分：85 / 100</strong>。它是一本在“简单”与“有效”之间做得极其出色的入门理财书，但它的“美国中心”视角和略显絮叨的文风，是扣分的主要原因。</p>
+<h3>📊 评分全景：数据怎么说？</h3>
+<p>这本书在不同平台上的口碑高度一致，普遍被认为是“好读且有用”的入门经典。</p>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th style="text-align:left">平台</th><th style="text-align:left">评分 / 数据</th><th style="text-align:left">关键信号</th></tr></thead><tbody><tr><td style="text-align:left"><strong>豆瓣读书</strong></td><td style="text-align:left"><strong>8.0 / 10</strong>（约1092人评价）</td><td style="text-align:left">4星及以上评价占<strong>77%</strong>（力荐29.7% + 推荐47.3%），主流口碑扎实。</td></tr><tr><td style="text-align:left"><strong>得到 APP</strong></td><td style="text-align:left"><strong>4.4 / 5</strong>（用户推荐指数）</td><td style="text-align:left">在知识付费用户群中认可度很高。</td></tr><tr><td style="text-align:left"><strong>英文原版（Amazon）</strong></td><td style="text-align:left"><strong>4.7 / 5</strong>（超14,500个全球评分）</td><td style="text-align:left">原版在全球范围内拥有现象级的读者基础。</td></tr><tr><td style="text-align:left"><strong>市场表现</strong></td><td style="text-align:left">全球销量<strong>超100万册</strong></td><td style="text-align:left">FIRE（财务独立、提前退休）运动中被引用最多的读物之一。</td></tr></tbody></table></div>
+<h3>👍 核心优点：为什么它值得一读？</h3>
+<p><strong>极致的“简单”哲学，对抗复杂与焦虑</strong><br>柯林斯的核心洞见是：金融行业把投资搞得复杂，是因为<strong>复杂对他们更有利可图</strong>。他反复强调，有效的投资方法根本不需要复杂。这种“减法”思维，对于被各种术语和产品包围的普通投资者来说，是一种极大的心理减负，被读者形容为“能让人安稳睡觉的理财法”。</p>
+<p><strong>清晰可执行的“三句话”原则</strong><br>全书精华可以浓缩为三条极其直白的行动指令：<strong>避开债务；花得比挣得少；把结余投进低成本的宽基指数基金，然后尽量别去动它</strong>。书中还给出了具体量化指标：<strong>积累阶段存下收入的50%，保值阶段消费不超过资产的4%</strong>。这种将理念直接转化为数字和动作的写法，大大降低了知行合一的难度。</p>
+<p><strong>独特的“父亲来信”视角</strong><br>本书源自作者写给女儿的一系列长信。这种“过来人掏心窝子”的真诚感，消解了理财书常见的说教味。读者能感受到的是一种保护亲人免被金融行业“收割”的初衷，而非炫技或推销。</p>
+<h3>👎 主要局限与争议点</h3>
+<p><strong>美国市场语境，不可直接照搬</strong><br>这是中文读者需要特别注意的一点。书中的具体操作（如推崇特定指数基金、涉及401(k)、Roth IRA等退休账户）<strong>完全基于美国市场环境</strong>。有豆瓣书评明确指出，中国市场的机制和环境与美国差异较大，具体操作“不能照猫画虎”。它的<strong>理念</strong>是普适的，但<strong>工具</strong>需要本地化转换。</p>
+<p><strong>内容密度与文风的平衡问题</strong><br>核心道理确实简单，但为了论证和说服，书中铺陈了较多数据和例子。部分读者觉得“道理很简单，就是写得有点多”，甚至感到一丝“爹味”和絮叨。如果你追求高信息密度、每页都有新知的阅读体验，可能会觉得后半程略显拖沓。</p>
+<p><strong>对“进阶者”价值有限</strong><br>如果你的投资体系已经建立在低成本指数基金之上，并且对资产配置、 withdrawal rate（提取率）等概念已有实践，这本书能提供的新增量信息会比较有限。它是一本<strong>优秀的“从0到1”</strong> 的书，而非“从1到10”的深造读物。</p>
+<h3>🎯 适合谁，不适合谁？</h3>
+<p><strong>非常适合你，如果：</strong></p>
+<ul><li>你是<strong>投资理财的绝对新手</strong>，面对海量信息感到无所适从，需要一套清晰、可信的起点框架。</li><li>你认同或好奇 <strong>FIRE（财务独立，提前退休）</strong> 理念，想了解其最核心的实践逻辑。</li><li>你容易被市场的噪音和复杂产品干扰，需要一本书来帮你<strong>建立“以简驭繁”的投资定力</strong>。</li></ul>
+<p><strong>可能不适合你，如果：</strong></p>
+<ul><li>你已经是一位坚定的<strong>指数基金投资者</strong>，并熟悉资产配置和退休提取策略。</li><li>你需要的是<strong>针对中国市场的具体基金代码、税务规划或交易策略</strong>。</li><li>你对重复论证和略显口语化的行文风格<strong>耐心有限</strong>。</li></ul>
+<h3>💎 总结</h3>
+<p><strong>《简单致富》的价值不在于提供新知识，而在于用一种极具说服力的方式，把最重要的常识重新说给你听。</strong> 它最大的力量是“祛魅”——帮你卸下“投资必须复杂”的心理包袱。只要你在阅读时带上“本土化转换”的自觉，它就很可能是你今年读过的、<strong>投入产出比最高的理财书之一</strong>。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-muy75ehd"><p>下面按原书结构，对《简单致富》全书主要章节做逐章核心提炼与解析。全书主线可以概括为一句话：</p>
+<p><strong>不借债、多存钱、多买低成本全市场指数基金并长期持有；积累财富阶段以股票指数基金为主，保住财富阶段加入债券指数基金；退休后按约4%规则灵活取现。简单、低成本、长期、不动摇，是全书核心。</strong></p>
+<blockquote><p>注意：本书以美国市场、税制、账户体系为背景，具体工具和规则不能直接照搬到中国，需结合本地市场与法规。</p></blockquote>
+<hr>
+<h2>一、前置部分</h2>
+<h3>导读：刘建位</h3>
+<p>核心是三句人生忠告：</p>
+<ol><li><strong>不借债、不欠钱</strong>，保证人身自由。</li><li><strong>不乱花钱、多存钱</strong>，保证工作自由。</li><li><strong>不乱投资，只买一到两只全市场指数基金，长期持有到退休</strong>，保证晚年自由。</li></ol>
+<p>刘建位指出，这与巴菲特理念一致：慎负债、节俭、多投资股市、买低成本指数基金。全书就是这三句话的操作指南。</p>
+<h3>推荐序：钱胡子先生</h3>
+<p>投资书大多枯燥，但柯林斯会用故事和类比讲清投资。核心建议是：只买先锋全市场指数基金，每月发工资就买入，长期持有到退休。简单到不能再简单，却往往比瞎折腾赚得更多。</p>
+<h3>作者声明</h3>
+<p>作者强调：书中只是个人经验，不保证准确、完整、适用；读者要自己负责。投资没有万能药，必须结合个人情况。</p>
+<h3>开篇：三个故事</h3>
+<ol><li><strong>我女儿和本书的故事</strong>  <br>作者给女儿列了19条原则：支出别超过收入、用盈余投资、避免负债；远离乱消费的人和投资顾问；股市长期上涨但会大跌；大跌要逆向买入；没人能预测市场；当每年取投资总额4%就能生活时，就实现财务独立。</li><li><strong>穷和尚与富大臣的故事</strong>  <br>僧人宁可吃米饭黄豆，也不愿讨好皇帝。寓意：自足、少欲、独立比依赖他人更自由。</li><li><strong>我的故事：投资股票从来不是为了早日退休</strong>  <br>作者追求的是“独立自由保证金”（F-You Money），即有钱后可以选择工作、说不、休整、旅行。他做对三件事：存下收入50%、不欠债、接受指数投资。财务自由不是不工作，而是有选择权。</li></ol>
+<h3>两条重要声明</h3>
+<ol><li>过去不代表未来，法规和数据会变。</li><li>书中预测和计算只是假设，不是未来准确预测。</li></ol>
+<hr>
+<h2>二、第一部分：入门指南</h2>
+<h3>第1章 债务：不能接受的负担</h3>
+<p>核心：债务是财富积累的最大障碍。  <br>债务七宗罪：限制生活方式、成为工作奴隶、压力、羞耻、恶性循环、心理偏执、消极逃避。  <br>处理原则：</p>
+<ul><li>低利率债务（&lt;3%）可慢慢还，把钱拿去投资；</li><li>中利率（3%~5%）看心理舒服；</li><li>高利率（&gt;5%）尽快还清。</li></ul>
+<p>还债六步：列清单、砍支出、按利率排序、保证最低还款、逐一集中偿还、庆祝。  <br>不要轻信“好债务”：商业贷款、房贷、学生贷款都可能变成沉重负担。尤其学生贷款几乎无法破产摆脱。</p>
+<h3>第2章 你为什么需要独立自由保证金？</h3>
+<p>核心：独立自由保证金=财务上的底气和选择权。  <br>作者被解雇后仍能带娃三年，因为有钱。金钱最宝贵的作用是买自由。没有这笔钱，人就是工作的奴隶；有债务，则是更粗锁链的奴隶。</p>
+<h3>第3章 人人都能在退休时成为百万富翁吗？</h3>
+<p>核心：理论上可以，但需长期复利、低消费、高储蓄、持续投资。  <br>财务独立三要素：花的比赚的少、用盈余投资、避免债务。  <br>收入高低不是关键，关键是你消费多少、存多少。即使年收入2.5万美元，若年支出1.25万美元，坚持投资也可能财务独立。  <br>市场营销不断制造“需要”，让人存不下钱。要质疑“没有某东西就活不了”的说法。</p>
+<h3>第4章 如何看待钱？</h3>
+<p>核心：钱不只是用来花的，更是用来投资、买自由、买未来现金流的。  <br>四种用钱方式：全花光→一直穷；只花收益→中产；花一小部分收益→更上层；本金和收益再投资→长期大财富。  <br>机会成本：买车等消费不仅花掉本金，还失去复利。  <br>股票不是纸片，而是企业股权。全市场指数基金持有数千家公司，有自我净化机制。  <br>投资全市场指数基金，是赌国运、赌企业整体长期增长。</p>
+<h3>第5章 如何在牛市和熊市中投资？</h3>
+<p>核心：没人能预测市场短期涨跌，不要择时。  <br>恐惧和贪婪驱动投资者。大跌是常态，是长期上涨的一部分。  <br>问题不是“现在该不该投”，而是“从根本上应不应该投资股票”。  <br>若不能承受账面跌一半仍持有，就不该进股市。  <br>想更平稳，可通过资产配置加入债券。</p>
+<hr>
+<h2>三、第二部分：如何使用世界上最强大的财富积累工具</h2>
+<h3>第6章 重大股灾即将来临！！！即使最著名的投资专家也救不了你</h3>
+<p>核心：股灾必然发生，但市场长期会复苏。  <br>教授说“买入并持有失效”，柯林斯反驳：真正失效的是投资者在底部恐慌卖出。  <br>应对方法不是搞复杂资产配置，而是治心理：接受股灾、坚持持有、继续买入。  <br>过去百年股市经历多次崩盘仍长期上涨。</p>
+<h3>第7章 股票市场总是会上涨的</h3>
+<p>核心：长期看，股市趋势向上。  <br>作者经历1987年黑色星期一，曾底部卖出、高位买回，交学费。  <br>股市上涨原因：</p>
+<ol><li>自我净化：差公司退出，好公司进入；</li><li>持有股票就是持有企业股权，企业整体在竞争、创新、增长。  </li></ol>
+<p>短期波动剧烈，长期向上。</p>
+<h3>第8章 为什么大多数人在股票投资上都是亏钱的？</h3>
+<p>核心：大多数人亏钱因为：</p>
+<ol><li>自以为能择时；</li><li>自以为能选大牛股；</li><li>自以为能选到跑赢市场的基金经理；</li><li>太关注泡沫和新闻。</li></ol>
+<p>主动基金长期大多跑输市场，费率是持续拖累。基金公司赚钱，投资者不一定赚钱。  <br>应关注“啤酒”（企业盈利），忽略“泡沫”（短期心理波动）。</p>
+<h3>第9章 大坏事肯定会一件接一件发生</h3>
+<p>核心：大萧条、金融危机、通胀、通缩都会发生。  <br>1929年大崩盘跌90%，但长期仍复苏。  <br>股票是对抗通胀的好工具，债券对抗通缩，现金用于日常。  <br>关键：用正确模式（不负债、多存钱、投资）就能挺过风暴。</p>
+<h3>第10章 只考虑三大投资要素，只使用三大投资工具</h3>
+<p>三大要素：</p>
+<ol><li>财富阶段：积累期还是保住期；</li><li>风险容忍度；</li><li>投资期限。</li></ol>
+<p>三大工具：</p>
+<ol><li>股票：先锋全市场股票指数基金；</li><li>债券：先锋全市场债券指数基金；</li><li>现金：银行账户或货币基金。</li></ol>
+<p>“100减年龄”等年龄法则不靠谱。安全性是错觉，任何选择都有风险。</p>
+<h3>第11章 指数基金真的只是适合懒人的投资神器吗？</h3>
+<p>核心：指数基金不是懒人工具，而是最有效工具。  <br>约翰·博格说没人能持续战胜市场。主动基金长期跑输，费率吃掉收益。  <br>接受市场平均收益，长期就能进入最好第一梯队。  <br>不要问“我是巴菲特吗？”如果不是，就买指数基金。</p>
+<h3>第12章 债券</h3>
+<p>用10个阶段讲债券：</p>
+<ul><li>债券用于抗通缩、平滑波动、提供收入；</li><li>债券=借钱给政府或企业，股票=持有企业股权；</li><li>主要风险：违约、利率、期限、通胀、评级下调、赎回、流动性；</li><li>长期债券利率高但风险大；短期债券安全但收益低；</li><li>市政债免税，适合高税率者；</li><li>个人最好通过全市场债券指数基金持有债券。</li></ul>
+<h3>第13章 积累财富和保住财富的投资组合配置建议</h3>
+<p>作者给女儿的积累组合：<strong>100%先锋全市场股票指数基金</strong>，每月加钱，长期忘掉。  <br>作者夫妻的保住组合：<strong>75%股票指数基金、20%债券指数基金、5%现金</strong>。  <br>想更平稳就多债券，想更增长就多股票。  <br>核心：一个篮子，忘掉它；长期持有。</p>
+<h3>第14章 确定好你的资产配置比例</h3>
+<p>核心：两阶段、两基金。  <br>积累期：100%股票指数基金。  <br>保住期：加入债券指数基金。  <br>考虑因素：愿花多少精力、能承受多大风险、灵活性、财富总额、年龄、税收账户。  <br>再平衡一年一次即可，不必频繁。最好在有税收优惠账户里操作。</p>
+<h3>第15章 国际基金</h3>
+<p>作者不推荐额外国际基金，原因：</p>
+<ol><li>增加外汇和会计风险；</li><li>增加成本；</li><li>美国全市场指数基金已覆盖大量跨国企业。  </li></ol>
+<p>若坚持配置，可选先锋全球股票指数基金等，但费率更高。</p>
+<h3>第16章 投资养老目标基金：最简单的财富积累方法</h3>
+<p>养老目标基金是FOF，自动配置股票/债券，随退休日临近变保守。  <br>优点：一只基金、自动再平衡、省心。  <br>缺点：费率高于单独指数基金，含国际基金。  <br>适合不想折腾的人。</p>
+<h3>第17章 如果你买不了先锋全市场股票指数基金怎么办？</h3>
+<p>先锋全市场股票指数基金有不同份额：VTSAX、VTSMX、VTI等，组合相同，费率不同。  <br>若401(k)没有先锋，就选低成本全市场或标普500指数基金。  <br>美国以外读者可选全球指数基金，但确保包含美国市场。  <br>最终原则：低成本、宽基、指数化。</p>
+<h3>第18章 为什么我只买先锋领航集团的指数基金？</h3>
+<p>先锋独特：基金持有人即公司股东，利益一致，成本极低。  <br>基金是独立实体，即使先锋倒闭，基金资产仍安全。  <br>作者没拿先锋好处，只是认可其结构。</p>
+<h3>第19章 五个篮子：401(k)、403(b)、TSP、IRA和罗斯账户</h3>
+<p>核心：投资要放对税收优惠账户。  </p>
+<ul><li>股票指数基金可放应税账户，也可放税收优惠账户；</li><li>债券放税收优惠账户；</li><li>现金放普通账户。</li></ul>
+<p>缴费优先顺序：</p>
+<ol><li>401(k)至少拿到雇主匹配；</li><li>低收入时优先Roth IRA；</li><li>收入提高后选传统IRA；</li><li>再回401(k)缴满；</li><li>剩余放应税账户。</li></ol>
+<h3>第20章 最低强制领取金额——彩虹尽头的“惊喜”</h3>
+<p>70.5岁后，传统IRA、401(k)等必须按RMD取款，否则罚50%。  <br>可能推高税率。  <br>策略：退休后到70.5岁前的低税率窗口期，提前取款或转Roth IRA，减少未来RMD。</p>
+<h3>第21章 健康储蓄账户——不只是支付医疗费的方式</h3>
+<p>HSA三重税收优惠：缴费税前、投资免税、医疗取款免税。  <br>建议：缴费到上限，投资指数基金，医疗费先用现金付并保留收据，未来可免税报销。  <br>65岁后非医疗取款只需缴税，不罚款。</p>
+<h3>第22章 实战案例：实践你学到的简单致富方法</h3>
+<p>小金26岁，3.5万美元种子基金，年薪7万，无债，储蓄24%。  <br>作者建议：</p>
+<ul><li>全部投资先锋全市场股票指数基金；</li><li>优先403(b)拿匹配，再IRA，再回403(b)；</li><li>提高储蓄率到50%；</li><li>避免生活方式膨胀；</li><li>长期持有，忽略波动。</li></ul>
+<h3>第23章 我为什么不喜欢投资顾问？</h3>
+<p>投资顾问收费模式：佣金、AUM、小时费。  <br>利益冲突严重，主动基金和保险提成高。  <br>AUM 1%~2%长期复利下来吞噬巨大财富。  <br>没人比你更关心你的钱。最好自己学会简单指数投资。</p>
+<hr>
+<h2>四、第三部分：魔豆</h2>
+<h3>第24章 约翰·博格与指数基金遭受的非议</h3>
+<p>博格创立先锋，推出第一只指数基金，遭行业攻击。  <br>长期证据证明指数基金有效。  <br>巴菲特也推荐低成本标普500指数基金。  <br>主动行业利益巨大，所以继续贬低指数投资。</p>
+<h3>第25章 为什么我选不到能跑赢市场的股票，你也根本选不到？</h3>
+<p>作者做证券分析师后明白：信息迅速公开，预测企业未来极难。  <br>巴菲特只有一个，阿里也只有一个。  <br>普通人选股战胜市场几乎不可能。  <br>谦卑是保护财富的重要品质。</p>
+<h3>第26章 我为什么不喜欢定投策略？</h3>
+<p>定投是分期买入，实质在赌市场下跌。  <br>但市场上涨年份约77%，长期趋势向上。  <br>一次性投入通常更优。  <br>若心理承受不了，定投可作为妥协，但要明白这是心理选择，不是最优理性选择。</p>
+<h3>第27章 如何成为能上电视的股市专家？</h3>
+<p>电视专家预测总有人对。  <br>七步出名法：预测下跌、等待、成真后宣传、接受采访、出名赚钱。  <br>核心：股市预测多是噪音和娱乐，不是投资依据。</p>
+<h3>第28章 你也可能会上当受骗</h3>
+<p>五条铁律：</p>
+<ol><li>每个人都会上当；</li><li>可能在你擅长领域上当；</li><li>骗子看起来不像骗子；</li><li>骗子的话99%是真的；</li><li>好得不像真的，就不是真的。</li></ol>
+<p>连锁信股票骗局：先分两半预测涨跌，逐轮筛选“神准”对象，最后邀请晚宴推销。  <br>不要贪免费午餐。</p>
+<hr>
+<h2>五、第四部分：实现财务自由后怎么做</h2>
+<h3>第29章 取现比例：我退休后究竟每年能花多少钱？</h3>
+<p>三一大学研究：股票债券各半，每年取4%并按通胀调整，30年成功率约96%。  <br>3%更安全，7%需灵活调整。  <br>股票配置越高，长期剩余财富越多。  <br>低成本指数基金是关键，费率1%~2%会大幅降低成功率。  <br>作者实际约5%，并灵活调整。</p>
+<h3>第30章 我退休后每年如何取现4%？</h3>
+<p>账户放置：</p>
+<ul><li>债券放传统IRA；</li><li>股票放Roth IRA、传统IRA、应税账户；</li><li>现金放银行。</li></ul>
+<p>取现顺序：</p>
+<ol><li>先花退休后现金收入；</li><li>处理历史遗留零散投资；</li><li>从应税账户卖股票指数基金；</li><li>70.5岁后按RMD取税收优惠账户；</li><li>利用低税率窗口转Roth。</li></ol>
+<p>原则：看全局资产配置，不僵化4%，灵活调整。</p>
+<h3>第31章 社保：我该什么时候领社保？</h3>
+<p>社保历史、信托基金、国债本质。  <br>领取越早金额越少，越晚金额越多。  <br>若需钱就早领；若长寿、婚姻中高收入一方，可推迟到70岁，让配偶未来领更高遗属金。  <br>作者建议：不依赖社保，按没有社保来规划；有社保当惊喜。  <br>年轻一代未来社保会更不划算，需更多自我储蓄。</p>
+<h3>第32章 如何像亿万富翁一样做慈善？</h3>
+<p>可通过先锋慈善基金等捐赠者建议基金做慈善：</p>
+<ul><li>捐赠可税前扣除；</li><li>可捐升值股票，避免资本利得税；</li><li>可匿名、集中捐赠；</li><li>费率低。</li></ul>
+<p>也可直接帮助身边人。首要义务是先不成为社会负担，再有余力帮助世界。</p>
+<hr>
+<h2>六、尾声：三个忠告</h2>
+<h3>第33章 我给女儿的忠告：追求财务自由之路，第一个10年怎么走？</h3>
+<ul><li>避免负债；</li><li>不与财务不负责的人结婚；</li><li>前10年磨炼专业技能；</li><li>保持低成本生活；</li><li>至少存50%工资，买全市场股票指数基金；</li><li>401(k)缴到雇主匹配，Roth IRA低税率时多缴；</li><li>股市下跌是买入机会；</li><li>当资产达年支出25倍，即4%规则覆盖生活，就财务独立；</li><li>财务独立后可继续工作、要孩子、买房、做慈善。</li></ul>
+<h3>第34章 塔希提岛酒店老板给我的忠告：追求财务自由，就要勇于活出自我</h3>
+<p>慕克和伙伴不懂菠萝、不懂酒店，却勇敢买农场、接酒店，最终成功。  <br>帆船合伙人轮流经营企业、轮流远航。  <br>核心：财务自由后，要有勇气按自己想要的方式生活。</p>
+<h3>第35章 风险始终存在，放下恐惧、勇往直前</h3>
+<p>没有绝对安全。风险无法消除，只能选择承担哪种风险。  <br>股票短期波动大，长期收益高；现金短期安全，长期被通胀侵蚀。  <br>不要被恐惧控制。接受波动，长期持有，勇敢前行。  <br>财务自由之路不平坦，但值得走。</p>
+<hr>
+<h2>七、致谢与赞誉</h2>
+<p>主要是作者感谢编辑、设计师、校对、事实核对、试读者、推荐序作者和妻子；以及多位理财博主、作者、网站创始人的推荐。核心信息仍是：本书用简单、低成本、长期指数投资帮助普通人实现财务独立。</p>
+<hr>
+<h2>全书总结</h2>
+<p>《简单致富》的核心逻辑链是：</p>
+<ol><li><strong>债务是敌人</strong>：不借债，尤其避免消费贷、学生贷、车贷。</li><li><strong>提高储蓄率</strong>：尽量存下收入的50%甚至更多。</li><li><strong>投资全市场指数基金</strong>：低成本、宽基、长期持有。</li><li><strong>积累期100%股票指数基金</strong>：承受波动，持续买入。</li><li><strong>保住期加入债券指数基金</strong>：如75%股票+20%债券+5%现金。</li><li><strong>不择时、不选股、不找顾问</strong>：没人能持续战胜市场。</li><li><strong>利用税收优惠账户</strong>：401(k)、IRA、Roth、HSA等。</li><li><strong>退休后约4%取现</strong>：灵活调整，别僵化。</li><li><strong>财务自由的本质是选择权</strong>：不是早退休，而是能按自己的意愿生活。</li><li><strong>放下恐惧，长期坚持</strong>：简单，但不总是轻松。</li></ol></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +316,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-muy75ehd";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-muy75ehd"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

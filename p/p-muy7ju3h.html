@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>上海交通大学生存手册 · Ever Eternity</title>
 <meta name="description" content="以下按原书结构，对《上海交通大学生存手册》全书章节做核心内容解析与总结。原文是 2008 年旧版 + 后续 GitBook 维护版，带有强烈批判色彩和“生存技巧”导向；部分内容已过时，……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-muy7ju3h.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="上海交通大学生存手册">
 <meta property="og:description" content="以下按原书结构，对《上海交通大学生存手册》全书章节做核心内容解析与总结。原文是 2008 年旧版 + 后续 GitBook 维护版，带有强烈批判色彩和“生存技巧”导向；部分内容已过时，……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-muy7ju3h.html">
+<meta property="article:published_time" content="2008-01-01T00:00:00+08:00">
+<meta property="article:author" content="一群交大本科生">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="上海交通大学生存手册">
+<meta name="twitter:description" content="以下按原书结构，对《上海交通大学生存手册》全书章节做核心内容解析与总结。原文是 2008 年旧版 + 后续 GitBook 维护版，带有强烈批判色彩和“生存技巧”导向；部分内容已过时，……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"上海交通大学生存手册","description":"以下按原书结构，对《上海交通大学生存手册》全书章节做核心内容解析与总结。原文是 2008 年旧版 + 后续 GitBook 维护版，带有强烈批判色彩和“生存技巧”导向；部分内容已过时，……","author":{"@type":"Person","name":"一群交大本科生"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-muy7ju3h.html"},"url":"https://evereternity123.github.io/p/p-muy7ju3h.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":10887,"inLanguage":"zh-CN","datePublished":"2008-01-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">上海交通大学生存手册</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2008-01-01">2008 年 1 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">一群交大本科生</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">10887 字 · 约 31 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 88</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,266 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>综合网络上的长期讨论与真实反馈，《上海交通大学生存手册》是一本<strong>理念价值远超其具体方法时效性</strong>的“大学启蒙读物”。如果以满分100分来评估其<strong>“值得阅读程度”</strong>，我会给出 <strong>88分</strong>。扣分主要源于其作为2008年作品的天然局限，但这并不动摇它对大学生，尤其是低年级学生而言的核心启发意义。</p>
+<h3>📖 一本什么样的书？</h3>
+<p>它并非官方出版物，而是由上海交大2008级的一批本科生自发撰写的62页公益小册子，后来在网络上持续流传并被维护。它虽然名为“生存手册”，但目标并非教你“逃课”或“拿高分”，而是试图<strong>从根本上反思大学教育中被默认的路径</strong>，如盲目追求绩点、迷信学生工作头衔等。</p>
+<p>全书的核心观点非常尖锐，开篇即直言：“<strong>国内绝大部分大学的本科教学，不是濒临崩溃，而是早已崩溃</strong>”。这种直言不讳的风格贯穿始终，旨在帮助读者跳出“高考思维”和“被动思维”的惯性。</p>
+<h3>👍 核心价值：为什么被许多人奉为“必读”？</h3>
+<p>它的高评价主要来自以下几个方面：</p>
+<ul><li><strong>提供关键的“信息差”与“俯视视角”</strong>：许多读者反馈，这本书最大的收获是让人看清了大学里<strong>真正重要的东西与表面形式之间的区别</strong>。它教你从更长远的目标出发，审视眼前的课程、活动和竞争，从而做出更主动的选择，而非随波逐流。</li><li><strong>深刻的“祛魅”功能</strong>：手册对大学里许多被过度神化的东西进行了冷静的解构，倡导一种更务实的态度。有读者总结其观点包括：<strong>对空洞的学生工作头衔祛魅</strong>（除非对你达成具体目标有帮助），<strong>对部分脱离实际的学术研究祛魅</strong>，以及对<strong>成绩单的绝对价值祛魅</strong>。</li><li><strong>强调“方法论”而非僵化的“方法”</strong>：尽管具体案例可能过时，但其<strong>思考框架具有穿越时间的普适性</strong>。它引导你思考“你想成为什么样的人”、“你的目标是什么”，而非仅仅告诉你“下一步该怎么做”。这正是它写于2008年却至今仍被讨论的原因。</li><li><strong>极强的读者共鸣与“相见恨晚”感</strong>：许多读者表示，书中写出了他们“隐约感受到但说不清楚的困惑”，后悔没有更早读到。有毕业多年的读者回顾，正是因为这本书，自己才“少走了很多弯路”。</li></ul>
+<h3>⚠️ 局限与批评：那12分扣在哪里？</h3>
+<p>给出88分而非满分，是因为它存在明确的时代与内容盲区，读者需要对此有清醒认识：</p>
+<ul><li><strong>部分内容已明显过时</strong>：手册成书于2008年，作者群体以出国读博为主，因此<strong>关于出国留学、科研路径的部分内容已不太适应现在的时代</strong>。直接套用其中的具体操作建议可能存在风险。</li><li><strong>国内就业指导严重缺失</strong>：这是它最核心的短板。手册在<strong>国内深造和国内就业方面的指导存在明显欠缺</strong>，对于今天绝大多数以国内求职为目标的学生来说，书中关于“转码”、求职等具体路径的讨论可能不够充分或已不适用。</li><li><strong>需要读者具备一定的辨别力</strong>：它提供的是视角和思路，而非可以直接照搬的行动清单。正如一篇评论所指出的，“<strong>没有必要神化这本册子</strong>”，它更适合作为引发你独立思考的“引子”，而非一本无所不包的“答案之书”。</li></ul>
+<h3>💎 总结：它适合谁，以及如何读？</h3>
+<p><strong>它最适合</strong>：<strong>即将步入大学或尚在低年级（大一、大二）的学生</strong>。在这个阶段，它的“祛魅”和“视角切换”价值最大，能帮助你尽早摆脱被动状态，开始主动规划自己的大学生活。</p>
+<p><strong>阅读建议</strong>：<strong>不要把它当作一本需要从头到尾严格执行的操作手册</strong>。更好的方式是，快速通读以获取其核心思想（如对“失败的思维”的批判、对目标的追问），然后将其中<strong>“方法论”层面的启发</strong>（如以终为始、主动探索、辨别信息的价值）与你自身所处的具体时代和环境相结合，形成你自己的行动策略。</p>
+<p>对于高年级学生或已有清晰规划的人来说，它的边际价值会递减，但其中关于“总有更值得做的事情”的提醒，在任何阶段都值得偶尔回味。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-muy7ju3h"><p>以下按原书结构，对《上海交通大学生存手册》全书章节做核心内容解析与总结。原文是 2008 年旧版 + 后续 GitBook 维护版，带有强烈批判色彩和“生存技巧”导向；部分内容已过时，部分操作涉及灰色地带，阅读时应批判性看待。</p>
+<hr>
+<h2>一、前置文本与总览</h2>
+<h3>README</h3>
+<p>项目源于 2008 年交大本科生所写《上海交通大学生存手册》，旨在 GitBook 化并长期维护。旧版作者多属出国读博群体，因此国内深造、就业、保研、考研、选调等不足。新版计划增补：新版序言与声明、留沪政策、本科生科研、选导师、转专业、本科转学、专业介绍、选调、保研直博等。部分内容独立到 SJTU-Application。欢迎 PR、issue，强调对访谈内容可质疑、二次 review。</p>
+<h3>旧版目录</h3>
+<p>全书分：序、立志篇、访谈集、生存技巧。立志篇偏观念批判；访谈集覆盖留学、研究、管理、保研、工作、博士、项目、留沪；生存技巧覆盖选课、人文经管课、突击备考、成绩算法、旁门左道。</p>
+<h3>旧版声明</h3>
+<p>手册是公益小册子，版权属编委会，不接受组织支持，不得商业使用。内容为多作者作品集，不构成行动建议，不保证正确性、时效性、合法性，作者不承担衍生责任。未满 18 岁或阅读不适请停止。</p>
+<h3>新版声明</h3>
+<p>十二年后更新，欢迎通过 GitHub 提 issue 和 PR。第二版编委感谢初版，旧版声明对新版仍有效。</p>
+<h3>旧版序</h3>
+<p>作者回首四年，强调对科学知识的虔诚，反对“典型成功道路”：中考、高考、考研、出国，大家埋头赶路却不思考。本书不是逃课手册或突击宝典，而是希望给读者新鲜思考，发现并挑战比上课更重要的追求。</p>
+<h3>新版序</h3>
+<p>FrogPresident 写。重写手册从 idea 到落地，加入大量学长学姐访谈。核心观点：成功道路不唯一，要停下来选目标和路；个人奋斗也要考虑历史进程。羡慕年轻人，希望学弟学妹找到理想灯塔，大胆思考、思变、追求人生。新版与旧版同看，附录访谈持续更新。</p>
+<hr>
+<h2>二、立志篇</h2>
+<h3>欢迎来到上海交通大学</h3>
+<p>核心：国内本科教学不是濒临崩溃，而是早已崩溃。大学像流水线生产学生，领导、教授、任课教师都不对本科生教学质量负责。教学培养计划可能陈旧、顺序错误、因人设课。教材落后，新兴学科甚至只讲上世纪八十年代“新技术”。提醒学生不要对大学教学抱幻想。</p>
+<h3>你想要做什么</h3>
+<p>以曾国藩“志、识、恒”和唐文治“第一等学问、事业、人才”开篇。要点：</p>
+<ol><li>摆脱“考败来交”心态和高考线性思维。大学评价多元，毕业出路与高考分数关系不大。</li><li>尽快了解专业。渠道：网络、亲友、学长学姐、青年教师、高年级学生、招聘企业。</li><li>认清技术栈：专业知识、表达、信息检索、交际、抗压、独立思考、时间管理。</li><li>本科四年可做：进实验室、创业、实习、社团、竞赛。</li><li>毕业选择：保研、直博、考研、就业、出国等，要提前规划。</li><li>懂得很多道理仍可能过不好一生，认知、运气、执行力、家庭支持都不同。</li></ol>
+<h3>失败的思维方式</h3>
+<p>总述：从小被教育，独立理性思考能力被消耗。只列举周围同学中最广为存在的失败思维。</p>
+<h3>高考思维</h3>
+<p>体制倾向用分数衡量人。大学仍有考试、综测、出国、读研、留沪等评分。若把政策评分当至高追求，就是政策牺牲品。课本烂熟不代表理解，分数毕业即作废。</p>
+<h3>被动思维</h3>
+<p>做事需要理由。最大问题是“为什么要上课？”怕点名、抄作业、记重点只是借口。真正理由应是对科学文化知识的渴望。如果上课对成绩影响不大、感兴趣的知识不在课程表、自习效率更高，就不一定需要上课。</p>
+<h3>悲壮的学习方式</h3>
+<p>新东上中下院和图书馆大量自习，学生与老师研究解题/出题技巧，形成机械圆环。吃苦精神只是悲壮。考点技巧在真正知识殿堂无价值。1300 页数学手册 vs 高数教材涵盖极少。学习需要的是对未知的渴求，不是悲壮毅力。有效学习应以最高效率获取知识，服务后续知识与创造性思维。</p>
+<h3>你的身价是多少</h3>
+<p>在校兼职赚钱容易，但大学生劳动价值高于家教、勤工助学等。列举投行、奖学金、新东方、交大应届月薪等价格差异。结论：生计无虞者不应为蝇头小利廉价出卖时间，而应提高身价，为未来高价值劳动创造机会。</p>
+<h3>正确地浪费剩下的时间</h3>
+<p>大学四年是投资，真正筹码是时间。平庸生活方式是麻醉药。任务价值取决于时间尺度上的作用效率：多做对人生有正面影响的事，少做只影响中期的事，不做只影响近期的事。GPA 短期重要，但非一切；出国申请中成绩作用被夸大。上课、会议、无组织活动、临时工作常低效。要制定计划，保持紧迫感，提高时间利用率。</p>
+<h3>总有更值得做的事情</h3>
+<p>反驳“多学没坏处”。知识价值应定量而非定性。义务扫马路与背单词各有好处，但价值不同。不要被“锻炼社会实践能力”“扩充知识面”诱惑。保持清醒：总有更值得做的事。</p>
+<h3>做研究的兴趣</h3>
+<p>研究最需要兴趣。不要为出国或没出路而研究。无知兴趣苍白。进学科前应知研究对象、方法、热点难点。研究不一定与实验室行政绑定，可从阅读最新影印版教科书开始。若仍有热情再深入。应追求原创性工作，不要打杂换署名。反对高产垃圾论文。</p>
+<h3>关于工作</h3>
+<p>作者多未直接工作，无法给出明确准备工作纲要。研发、管理、市场、测试要求差异大。希望读者自己思考四年计划和人生规划。</p>
+<h3>选调生介绍（TODO）</h3>
+<p>原文仅有标题和 TODO，无实质内容。</p>
+<hr>
+<h2>三、访谈集</h2>
+<h3>为了留学而出国</h3>
+<p>总述：更新出国申请流程 TODO。核心问题不是“怎么出国”，而是“为什么出国”。</p>
+<h3>为什么要出国？</h3>
+<p>出国两大原因：国外教育质量高、生活条件好。但应持“积极理由”，而非逃避现状。若在国内竞争、语言、文化无障碍环境下都不成功，出国也未必成功。国外学术高，但多数人并不需要学术能力。真正适合出国读书：</p>
+<ol><li>以科研为事业目标；</li><li>认真考虑通过知识增加技术背景；</li><li>认真考虑通过出国定居。</li></ol>
+<p>提醒“海归变海待”，用人单位更理智。</p>
+<h3>出国读什么学位什么专业？</h3>
+<p>博士唯一目的是培养顶尖科研人才，不提高身价，时间漫长，导师压迫常见，就业窄。不想学术不要读博。硕士自费相对容易，能见识文化、拿文凭、试科研、助推博士申请，强烈建议家庭能负担者先读硕士。专业选择不应看是否容易申请/就业，而应看长处和兴趣，追求最大智力满足。</p>
+<h3>出国都有哪些步骤</h3>
+<p>把最优秀能力展示给招生委员会，证明潜力。最理想证明是出色研究。硕士要求低于博士。详尽步骤参考论坛。</p>
+<h3>为了申请出国，大学期间需要准备什么</h3>
+<p>出国是手段不是目的。GPA 被高估，中国除清北外“体面”大学有限。GPA 高但研究乏善可陈会失败。建议做一流研究，论文可扭转劣势。语言方面，多读英文原著、交流，TOEFL/GRE 不必过度担心。</p>
+<h3>警惕出国中介</h3>
+<p>自费者可找中介，但不想增加负担者应远离。中介多填表、模板、造假，风险大。成功案例可能是撒谎或客户本身极强。“无效退款”是噱头。可利用中介免费咨询修正定位，但不应把申请全交中介。</p>
+<h3>疫情下的留学新常态</h3>
+<p>2008 后中国留学生快速增长。COVID-19 冲击留学：defer、网课、时差、签证、国际关系、机票、偏见等。中美博弈加深安全疑虑。交大本科出国率下滑，国内深造上升。建议大一大二早想清楚就业还是深造、去哪深造。</p>
+<h3>做真正的研究</h3>
+<p>总述：TODO 增加本科生科研建议与选导师经验。</p>
+<h3>合理的研究态度</h3>
+<p>不应为 PhD 学位含辛茹苦做研究。至少不能讨厌研究。为出国而研究本末倒置。不适合研究的人读博像坐牢。</p>
+<h3>区分上学与研究</h3>
+<p>上学是独木桥，考点题型有限，投入时间可高分。研究是汪洋大海，无辅导书、无大纲，需自己归纳知识结构，清楚工作在时间尺度中的位置。研究中“知道做什么”比“怎么做”更重要。研究常失败，成熟研究者要习惯失败。</p>
+<h3>知识积累</h3>
+<p>建知识地图：研究对象、主流方法、分支结构、最大问题、最新进展。先读权威教科书，不先读论文。选书咨询学长、看作者身份、应用范围、影印版。慎选中译本和国内前沿教材。之后读综述，再读优秀文章，全面了解学科。</p>
+<h3>衡量学术价值</h3>
+<p>SCI 只是索引，不是质量甄别。被 SCI 检索不代表不垃圾。真正价值看是否被后人记住、引用、讨论。影响因子基于引用，但可自引操纵。三条内在价值原则：</p>
+<ol><li>新颖：包含足够新思考；</li><li>简单：复杂常是补丁伪装，握紧奥卡姆剃刀；</li><li>普适：有广泛听众，不局限特例。</li></ol>
+<h3>一些常见误区</h3>
+<ul><li>“你给思路，我来实现”：缺乏独立精神，不是研究者。</li><li>“认真上数学课打基础”：上课考试不等于应用数学能力，应带问题进入研究。</li><li>“课题太难/太简单”：习惯性借口，研究无从下手。</li><li>“担心理论太简单”：故弄玄虚是坏风气，复杂包装会原形毕露。</li></ul>
+<h3>管理者的智慧</h3>
+<p>总述：管理不是专业一无是处后的借口。成功管理者比技术精英更艰辛。</p>
+<h3>御人先御己</h3>
+<p>管理者要有魅力、责任心、以身作则。切忌“喇叭式”光说不练。自问：同样标准换你被管，能否不挨骂？</p>
+<h3>培养团队</h3>
+<p>个人英雄主义不行。团队需要：</p>
+<ol><li>价值观：工作充实有意义，感受团队创造价值；</li><li>成员认可：相互信任敬佩，良好环境，倾听、友善、平和、主动帮助。</li></ol>
+<h3>重在参与</h3>
+<p>校园活动不是事业终点。活动目的是锻炼能力。自掏腰包省吃俭用搞活动是愚蠢。不应把每次校园活动当创业。社会浮躁，只关注万里挑一成功者。</p>
+<h3>认识设计类课程</h3>
+<p>设计课别当真。缺乏指导，无法有效提高设计能力。理性分配时间，阅读、展览、workshop、竞赛更有效。不要完美主义，设计课是工程不是艺术。不要病态崇拜老师，分数常取决于出勤、态度、书面报告等量化因素。</p>
+<h3>进度控制</h3>
+<p>给老师看图不是为获指导，而是展示积极态度。不要攒很久一次甩给老师。应平均分配各次课提交，像评书说一半藏一半。混脸熟，多探讨。最后阶段不要无谓修改，按时交图。</p>
+<h3>小心项目的陷阱</h3>
+<p>本科生跟老师做项目，动机好但现实失望。部分老师科研水平低，项目无锻炼价值。项目多为私活、PRP、政治竞赛。不要指望做项目“发现”学习兴趣。</p>
+<h3>辨别项目的质量</h3>
+<p>PRP 看题目、提纲、研究方式、团队数量质量。很多 PRP 是收集资料，不是研究。团队过大无法指导。老师横向“私活”更需慎重，学生是廉价劳动力，不是合作者。问清项目周期、任务、对自身帮助，多问已在组同学。</p>
+<h3>如何选择导师</h3>
+<p>导师分四类：</p>
+<ol><li>功成名就大老板：脱离一线，可能由小老板/博士指导，跟对靠运气；</li><li>青年教师：hands-on、前沿、压力大、资源有限；</li><li>养老型教授：适合只要文凭者，自制力差成长有限；</li><li>创业/横向教授：精力在公司，指导有限。</li></ol>
+<p>还要看人品与指导态度、在读和毕业学生出路、科研方向、文章发表与学术兼职、经费、实验室文化。坏老师特征：杂活、训斥画饼、卡毕业、克扣补助、瞎指导、不尊重私人时间、工具人、抢一作、精神控制。好老师：人好、在乎兴趣、支持独立想法、提供条件、因材施教。</p>
+<h3>团队与合作伙伴</h3>
+<p>团队协作应是各展所长、互补高效。不能以团队名义迁就低效率、无责任心。病态团队勾心斗角，应尽快离开。正确衡量时间精力，不被“项目”打乱计划。</p>
+<h3>保研者说</h3>
+<p>路无好坏，只有适合。读研是什么道路？经验分享转至 SJTU-Application。</p>
+<h3>明确目的</h3>
+<p>读研动机：</p>
+<ol><li>硕士文凭提高社会地位、方便就业；</li><li>积累研究经验，为出国或工作准备。</li></ol>
+<p>要了解行业对学历的真实需求。读研可缓冲压力、做喜欢的事。保研后后悔、工作后羡慕读研都是围城。要明确追求。</p>
+<h3>需要做些什么</h3>
+<ol><li>提升成绩，保研按成绩划线，最多挂一门并重修，六级最好高分；</li><li>谨慎交换生项目，学分转换可能问题；</li><li>选导师如二次投胎，提前联系，根据实习/学术目标选压力小或学术强的导师。</li></ol>
+<h3>硕士之后</h3>
+<p>交大硕士不一定比本科好。读研是缓冲，若再不思考，可能继续读博。要避免浑浑噩噩。</p>
+<h3>考研（TODO）</h3>
+<p>原文仅有标题和 TODO。</p>
+<h3>破解留沪政策</h3>
+<p>目的不是教留沪，而是打破信息不对称，推动制度改善。</p>
+<h3>面对户口，我们应该持有什么样的心态</h3>
+<p>留沪分数攀升造成压力。歇斯底里关心户口是人穷志短、思维僵化。最缺不是户口，而是实力。政策年年变化不大，提前准备可拿高分。</p>
+<h3>户口审批制度是否规范？</h3>
+<p>不规范。有低分拿户口、交易、中介卖户口、更改专业名称、造假三好学生等。</p>
+<h3>分！分！学生的命根！</h3>
+<p>留沪是挣分游戏。非优秀毕业生也可通过数模、专利、自主创业等加分。详述 CUMCM 参赛流程、专利申请流程，强调短期可操作、省时。专利可自己撰写，拿受理通知书加 1 分，授权加 3/5 分。</p>
+<h3>其他琐碎问题</h3>
+<p>本科奖励可用于研究生申请户口；北京工作可申请上海户口；决定出国也可申请；小公司也可；上海户口不是只能申请一次，可多次尝试。</p>
+<h3>上海应届毕业生落户不完整指南</h3>
+<p>资格：上海四所 985 本科毕业生、签约上海公司。流程：从学校拿蓝表、就业推荐表、就业协议书、成绩单、外语证书、报到证、校内审核表；交公司 HR；获批复后凭证明信、报到证到派出所/事务中心迁入。需先实有人口登记。附相关文章。</p>
+<hr>
+<h2>四、生存技巧</h2>
+<h3>交大转专业指南</h3>
+<p>政策：确有专长、自主转专业、生理原因、学校调整、休学创业、参军退役等。限制：新生未满一年、大三以上、特殊招生、有约定、已转过等。自主转专业一般大一下 4 月。普通高考、自招、专项、综评等可参与；外语保送、内地班等有限制。条件宽松但院系另有要求：无不及格、数学平均 70、学积分前 40% 等。流程：填申请表、院系考核、教务处审核、公示、确认培养计划、复核。注意志愿非平行、挂科退回、奖学金规定。自科/工科平台为“分流”，仅平台内转，时间大二上。注意 30% 转出限制、课程补修、保研需大三下修完。其他：农学提前批、政策外转专业、参军退伍。考核含综合评定、笔试/机考、面试。总结：政策时效性强。</p>
+<h3>选课原则与选课技巧</h3>
+<p>原文仅提示更新新选课系统介绍。</p>
+<h3>我是否一定要选二专？</h3>
+<p>二专不授予教育部学位，仅交大证书，用人单位无义务承认。想学知识可选专业方向限选/通选，成绩单无区别。推荐旁听：省钱、无考试、压力小，但缺动力。转专业不必特意学二专，关键看总 GPA。</p>
+<h3>选课选什么</h3>
+<p>选课是选老师。考虑：</p>
+<ol><li>点名方式与老师态度；</li><li>期末考试成绩比重，考试难则选平时成绩占比高，简单则相反；</li><li>透题误解，出题老师更避嫌。</li></ol>
+<p>开学前两周收集情报换老师。</p>
+<h3>广占坑，占好坑</h3>
+<p>选课是策略、速度、运气。抢选阶段可找人退课再选。占坑：找不选选修课的同学帮选；专业课可以“任选课”名义选其他系年级课程。首推大四学生占坑。务必开学两周内退课。</p>
+<h3>突击备考</h3>
+<p>前提：时间用于更重要事情。有效复习通常在 3 天内，因人略有差异。高数等除外。目标 70 分而非 90 分。若目标全 A 应去自习室。</p>
+<h3>注意复习范围</h3>
+<p>老师复习课划考点。委婉说法要能理解。相信考点，相信不同老师考点交集。说不考却考概率低。</p>
+<h3>三天冲刺</h3>
+<p>准备：课本、PPT、懂课朋友、作业列表、考点列表。请朋友吃饭讲框架，约考前再见面。划掉不考内容，三倍速翻书，总结理论。扫荡作业答案，搞懂计算。看 PPT，Google，电话求助。考前写公式纸，脑中演练，不要作弊。有信心，选择题用脑。</p>
+<h3>考试结束后</h3>
+<p>一哭二闹三上吊是下下策。好说话老师可谈课程理解、学科看法，切入点是学术，不强调出国保研。Fail 后也非绝对无办法，但不要违法、出卖尊严。</p>
+<h3>复习箴言</h3>
+<p>10 条：保证三天 80% 利用率；不打游戏 Comic；参加专业群讨论；总结独创理论；搞不清考点不要死磕；买习题集/看笔记；做题找有答案；看有趣内容；不要不去考试；考完请朋友吃饭。</p>
+<h3>正确解读成绩算法</h3>
+<p>总述。</p>
+<h3>GPA 制度概览</h3>
+<p>成绩系统复杂。成绩单记录所有课程分数，不计算平均学积分、绩点、排名，但网上可查。平均学积分百分制，平均绩点 4.3 制。GPA 通常是自己算的 Overall GPA。Major GPA 非官方。最有公信力的是加权和。</p>
+<h3>伟大的选修课</h3>
+<p>成绩单只有课程名和分数，所有课平等。难专业课只 3 学分，选修课可刷 GPA。考砸选修课可不显示。策略：选修课要么 90+，要么挂掉。选与专业相关但水的课。</p>
+<h3>理性挂科，合理重修</h3>
+<p>重修覆盖：成绩单只显示最后一次。重修班课号相同，成绩单无区别。补考 Pass/Fail，GPA 权重 0。若课程无法高分，可挂掉补考。选修课可重修再挂再申请不显示。课程替代：课号不同但内容相同/更深，大四申请，手续繁琐。</p>
+<h3>风险与收益并存</h3>
+<p>风险：</p>
+<ol><li>保研最多挂一门，每次挂科可能丧失资格；</li><li>时间代价；</li><li>重修可能再挂，影响毕业、出国、找工作；</li><li>项目活动评选看成绩；</li><li>Pass/Fail 不宜过多，国外认为不重要；</li><li>重修费每学分 100 元。</li></ol>
+<h3>旁门左道</h3>
+<p>总述。</p>
+<h3>开学前两周的点名</h3>
+<p>前两周抢选阶段，老师第三周才拿最终名单。点名统计不可行。</p>
+<h3>理解“免听”</h3>
+<p>第一轮选课不允许课表重叠，抢选可以。可制造冲突申请免听。免听需开课两周内办理，任课老师同意，院系审批备案。老师手上无免听证据，可两边都说免听。适用于专业课。免听也要搞好关系、交作业、拷 PPT。</p>
+<h3>形势政策考试</h3>
+<p>荒谬。后考可利用先考标记考点、传书。更巧妙：第一场混入偷卷，再称走错考场，利用一小时 Google。</p>
+<h3>物理实验</h3>
+<p>管理松散，可混进去重复做实验。找两人各做一个实验两遍，优于每人做所有实验。第一次不要露特征。</p>
+<h3>学术灌水</h3>
+<p>介绍水刊水会，不鼓励。水刊靠版面费盈利，核心期刊也收费。期刊每月文章多、作者无名则水。致谢写牛人、加老板名、电话编辑、多引该刊。会议更盈利，注册费 300-500 美元，审稿随便。用 SCI Generator 也能中。</p>
+<hr>
+<h2>五、附录</h2>
+<h3>本科生专业介绍 TODO</h3>
+<p>拟收录各专业就读体验，格式：X 学长 YY 专业 ZZ 级经验分享，含选择原因、培养计划、好/坑课、出路、建议。</p>
+<h3>生物医学工程 16 级分享</h3>
+<p>优点：不内卷、海外老师多、科研机会多、4+4 读临床、出国机会多、氛围善良。缺点：专业认同弱、迷茫、课程浅杂、国内 BME 就业难。建议：想转码尽量转电院；不知道兴趣不建议；已来可科研、转码、读临床、转其他。</p>
+<h3>电院 IEEE 试点班介绍-1</h3>
+<p>优点：保研名额多、无抢课、中后期空、高分考生多、大二暑实验室、无分流、给分高。缺点：重科研工程弱、课程质量差、CS 基础差、AI 半吊子。建议：想正经 CS 去软院或普通 CS；自救看国外公开课、多写代码。</p>
+<h3>电院电子系信息工程 17 级分享</h3>
+<p>选择多因家庭 EE 背景。培养计划对 CS 备选是 shit，对 EE 工程师无大方向问题。好课：信号与系统、机器学习、无线通信。坑：光纤、视频编码、电磁场、微波、通信基本电路。建议：转 CS 早跑；就业 TpLink 等；保研竞争大；考研学 DSP 和信号；就业不推荐本科。</p>
+<h3>电院计算机系 13 级分享</h3>
+<p>本科教育崩塌，学校像流水线，没人对教育质量负责。课程雷同，考察方便，优秀者继续优秀，不优秀者变废柴。思维：线性、片面、被动、盲目追随。要独立思考目标、优势劣势。</p>
+<h3>CS 自救指北</h3>
+<p>计算机系课程问题：老师念 PPT、大作业脱节、系统课断层。自救：</p>
+<ol><li>理解计算机系统：nand2tetris、CS:APP；</li><li>多动手：数据结构、MIPS/RISC-V、JOS/xv6、OSTEP；</li><li>编程语言与工具：做项目、Missing Lecture；</li><li>调整心态：不必都进实验室、保研、出国 PhD；追求知识本身，佛系成长。</li></ol>
+<h3>电院信息安全 16 级分享</h3>
+<p>多数第一志愿 CS，信安备选。培养计划通信课过多、十年未更新、部分课质量低。好课：信息安全综合实践、信息安全科技创新。坑课：计算机通信网络、嵌入式系统。小技巧：多课可交同一大作业。就业当计算机相关专业。建议：早想清楚、不依赖培养计划、自学 CS:APP、联系实验室避坑、参考往年题。</p>
+<h3>密西根学院 15 级 ECE 介绍</h3>
+<p>密院全英文，照搬密大，2+2 项目热门。培养计划 ECE 需学 EE/CE/CS 核心，课程质量高、workload 大。出路：美本常规、读硕、工作、少数 PhD；国内保研增加。建议：适应英文、保 GPA、早决定 2+2。非 2+2 GPA 可能不如电院软院，申请有影响。想扎实 CS 去电院/软院。</p>
+<h3>机动学院机械工程 15 级分享</h3>
+<p>报志愿因交大机械全国第一。大类分流新能源、机械、核工、工业工程。选课看学分要求。征兵可拿上海户口、保研资格、补贴。选修推荐工程图学、UG、ABAQUS、MATLAB。出路：保研、出国、考研、工作。就业宣讲多，秋招搞定。心态放平。</p>
+<h3>人文学院同学分享</h3>
+<p>多数调剂或专项，转专业少。培养计划不明确，课程可能不开。转专业前 30% 可，法学院英语 70，安泰数学要求。老师素质高但教学有问题。优点：同学感情、人均资源多、导师制、师生比大、挂科难。缺点：视野窄、跨理工难、流程化差。</p>
+<h3>数学系 14 级分享</h3>
+<p>本科四年参考。学习：数分高代重要，学不懂正常，学更多后理解更深。判断学好不好可讲给别人听。值得学程序设计；导论课、物理实验不值得。应付考试与 GPA：不必疯狂刷题，GPA 只在转专业、奖学金、保研、出国 master 等有用。转专业越早越好。毕业去向：数据、金融、互联网、教师等；深造想清楚目的、国家、学科、硕博。致远数学班：小班、奖学金、出国、保研、资格考试、压力。英语能力重要。数学分支：纯数学、应用数学、离散数学。PhD 与科研：不适合做学术会痛苦；读博不能证明胜任其他工作。最后：迷茫遗憾正常，自我提升，不贱卖未来。</p>
+<h3>会计学 15 级分享</h3>
+<p>管理学院分会计、工商管理。会计课程：中级财务会计、高级财务会计、管理会计、财务管理、审计。就业：咨询、四大、投行。建议早做 PTA，投行需硕士，四大适合跳槽。考证：ACCA 学校免 3 门，四大认可，投行认可低；研究生后 CPA、CFA、保代更重要。可加入 BAC 协会。</p>
+<h3>软件学院介绍</h3>
+<p>课程：基础、系统软件（IPADS：ICS、CSE、编译、OS）、方向（系统软件、数字媒体、信息系统）。数字媒体：图形学、视觉、人机交互、游戏开发，Dalab 实验室，出国好。系统软件：硬核，IPADS 强。就业：AI startup 40-50 万，大厂 30 万，大部分 20 万+。出国率 15-20%，CS 35-40%。考研难度不高。</p>
+<h3>ACM 班小透明分享</h3>
+<p>ACM 班是致远计算机荣誉计划。课程独立，编程基础、系统课、学子讲坛、助教。科研：大一大二打基础，大二下选方向，大二暑进实验室。不是强者认证，压力大，保持心态，不内卷。</p>
+<h3>本科生转专业经验分享 TODO</h3>
+<p>拟收录成功自主转专业经验，格式：X 学长 YY 专业 ZZ 级转入 MM 专业经验分享。</p>
+<h3>CS19 级转入 SE 经验分享</h3>
+<p>理由：SE 课程质量高、培养计划改进、系统方向强；CS 给分高适合出国，但作者更爱底层、反内卷。个人：兴趣、人生规划、过程大于结果、能力需课程引导、厌恶内卷。选择建议：根据自身。</p>
+<h3>19 级测控技术与仪器转信息安全</h3>
+<p>志愿选择：第一信安，第二自动化。自动化第二志愿埋雷。面试准备：整理经历、准备常见问题、自我介绍、简历。面试：自我介绍、对信安了解。结果：60+ 进 13。</p>
+<h3>19 级工科平台转软件工程分享</h3>
+<p>工科平台专业分热门/冷门。转专业注意：电院内部壁垒、第二志愿歧视、志愿机制。建议：想写码去 CS/SE；自动化第二志愿危险；信工/电科/微电子/测控可第二志愿；BME 面试全录。考核：CS 高学积分，SE 编程成就，IS 学积分+竞赛，EE 学积分+专业认识。准备：成绩、C++、项目、面试带材料、交流。</p>
+<h3>19 级测控转软件工程</h3>
+<p>个人经历：联系老师、PRP、项目、发邮件、准备面试、仪容。面试：中英文自我介绍、问答。总结：GPA、不挂科、学好相关基础、了解专业、面试经验、项目/竞赛、合理志愿、提前联系老师、准备问题、复习专业知识、心理素质、仪容。</p>
+<h3>本科转学经验分享 TODO</h3>
+<p>拟收录转学欧美新港经验。</p>
+<h3>本科生转学经验分享-新加坡</h3>
+<p>转学概念：大陆转学几乎不可能，境外大学接受。为何新加坡：NUS/NTU 不接受转学但可以 freshman 申请，学分转移有限，费用低，可签助学金工作三年，华人社会安全。流程：高考成绩、中考成绩、语言、大学成绩、公证、面试。体验：压力小于交大，local 不水，prof 履历好。总结：经济条件一般可考虑，权衡利弊。</p>
+<h3>本科生找实习经验分享 TODO</h3>
+<p>拟收录不同专业找实习经验。</p>
+<h3>本科生科研经验分享 TODO</h3>
+<p>拟收录 PRP、大创、䇹政项目经验。</p>
+<h3>交大学生社团介绍 TODO</h3>
+<p>拟收录主要社团介绍。</p>
+<h3>通识课介绍 TODO</h3>
+<p>人文/管理类课程好应付，高分不难。分必修、选修。TODO 增加评教。</p>
+<h3>必修类</h3>
+<p>公共大课：毛邓等，出勤影响小，考试来自题库，复印答案常错。最佳：学期中取得试卷，自己重做，改编题目问老师。专业人文管理：平时 presentation 要出彩，不要 ICP，幻灯片要有参考文献，引用老师论文，引出讨论，期末小论文或求划重点。</p>
+<h3>选修类</h3>
+<p>选课注意点名、课堂任务、闭卷考试。论文高分诀窍：格式学术、参考文献翔实、引用老师论文、LaTeX、图表、数据、正确引用、加评论、提交提纲让老师记住。打印纸质。</p>
+<h3>人文类通识课</h3>
+<p>唐诗宋词人文解读：李康化，幽默浅显，人文多于文学，演讲一次，期末文章，给分随机。古典诗文名篇选读：朱兴和，文学底蕴深，自由有趣，演讲一次，期末论文，给分平均 88。</p>
+<h3>社科类 / 自然科学类</h3>
+<p>原文为空。</p>
+<h3>已经工作学长的人生经验 TODO</h3>
+<p>拟收录各行业学长工作 0-20 年经验。</p>
+<h3>上海交通大学 CS 生存指南--番外篇 1</h3>
+<p>就业：GPA 不必美化，企业看 Top 5%/30%，科研加分少。国内互联网重工程和基础，刷 LeetCode。社团学生工作对 CS 职业帮助小。实习：创业公司和大公司都体验。薪酬列举。就业选择：薪酬、通勤、技术氛围、公司偏好。公司生活：多数 API 搬运，35 岁转管理，想写代码去国外或读研。</p>
+<h3>软件工程 15 级-互联网产品经理经验分享</h3>
+<p>背景：执念热爱、有想法就实现。本科直接工作理由：不走本科-读研-大厂老路、认为读研多因迷茫、自信本科能好工作、喜欢落地。实习弯路：咨询兼职无用、美团产品实习、未留用。产品经理：细分多，KPI 直接负责业务指标。B 站：半数据产品半数据分析，因喜欢豆瓣/B 站。福祸相依：执念可能伪命题，focus 重要。</p>
+<h3>本科毕业之后</h3>
+<p>出国、直博、保研、考研、就业经验独立到 SJTU-Application。</p>
+<hr>
+<h2>全书主线与批判性评价</h2>
+<ol><li><strong>核心批判</strong>：大学本科教学崩溃、流水线化、无人对教学质量负责；培养计划陈旧、因人设课；学生被高考思维、被动思维、分数崇拜束缚。</li><li><strong>核心主张</strong>：独立思考、目标导向、时间投资、按价值做事、追求真正兴趣、利用信息不对称、主动规划出路。</li><li><strong>实操内容</strong>：选课、突击备考、GPA 算法、重修、转专业、保研、留学、留沪、科研、导师、项目、社团、就业、产品经理等。</li><li><strong>新旧差异</strong>：旧版偏出国读博和学术批判；新版增补国内深造、就业、保研、转专业、转学、落户、疫情留学等。</li><li><strong>批判性提醒</strong>：书中大量“生存技巧”带有功利性甚至灰色操作，如刷分、挂科、灌水、专利加分、形势政策作弊等，部分已过时或不合规。应把它们当作理解交大生态和学生心态的材料，而不是照搬的行动指南。</li></ol></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +421,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-muy7ju3h";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-muy7ju3h"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

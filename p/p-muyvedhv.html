@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>穷查理宝典 · Ever Eternity</title>
 <meta name="description" content="总览 《穷查理宝典》不是一本普通投资书，而是查理·芒格的“智慧集成”：一半是芒格生平、箴言、谈话与私人书单，一半是他最重要的三场演讲。全书主线可概括为：以多元思维模型理解世界，以逆向思……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-muyvedhv.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="穷查理宝典">
 <meta property="og:description" content="总览 《穷查理宝典》不是一本普通投资书，而是查理·芒格的“智慧集成”：一半是芒格生平、箴言、谈话与私人书单，一半是他最重要的三场演讲。全书主线可概括为：以多元思维模型理解世界，以逆向思……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-muyvedhv.html">
+<meta property="article:published_time" content="2005-01-01T00:00:00+08:00">
+<meta property="article:author" content="查理·芒格">
+<meta property="article:tag" content="投资书籍">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="穷查理宝典">
+<meta name="twitter:description" content="总览 《穷查理宝典》不是一本普通投资书，而是查理·芒格的“智慧集成”：一半是芒格生平、箴言、谈话与私人书单，一半是他最重要的三场演讲。全书主线可概括为：以多元思维模型理解世界，以逆向思……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"穷查理宝典","description":"总览 《穷查理宝典》不是一本普通投资书，而是查理·芒格的“智慧集成”：一半是芒格生平、箴言、谈话与私人书单，一半是他最重要的三场演讲。全书主线可概括为：以多元思维模型理解世界，以逆向思……","author":{"@type":"Person","name":"查理·芒格"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-muyvedhv.html"},"url":"https://evereternity123.github.io/p/p-muyvedhv.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":4682,"inLanguage":"zh-CN","datePublished":"2005-01-01T00:00:00+08:00","keywords":["投资书籍"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">穷查理宝典</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2005-01-01">2005 年 1 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">查理·芒格</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">4682 字 · 约 13 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="投资书籍">投资书籍</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 88</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,85 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>《穷查理宝典》是一本<strong>智慧密度极高，但阅读体验并不友好</strong>的书。综合来看，我给出的<strong>值得阅读评分为 88/100</strong>。它值得读，但需要你带着明确的目的和耐心去读，而不是期待一本轻松的“投资致富手册”。</p>
+<h3>📊 各维度评分拆解</h3>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th>维度</th><th>评分</th><th>简要说明</th></tr></thead><tbody><tr><td><strong>智慧与洞见</strong></td><td><strong>95/100</strong></td><td>浓缩了芒格一生的思维精华，跨学科框架具有持久的启发性。</td></tr><tr><td><strong>思维启发性</strong></td><td><strong>92/100</strong></td><td>“多元思维模型”与“逆向思考”能实质性地改变你看待问题的方式。</td></tr><tr><td><strong>可读性与结构</strong></td><td><strong>70/100</strong></td><td>由演讲和访谈汇编而成，结构松散、内容重复，读起来需要主动“拼图”。</td></tr><tr><td><strong>普适性与门槛</strong></td><td><strong>75/100</strong></td><td>核心思想适用于广泛决策，但表达方式和案例对非金融背景读者不够友好。</td></tr><tr><td><strong>争议与局限性</strong></td><td><strong>-10（扣分项）</strong></td><td>部分社会观点存在争议，且在中国语境下被一定程度地“成功学化”包装。</td></tr></tbody></table></div>
+<h3>📖 它到底好在哪里：一本“认知操作系统”而非投资手册</h3>
+<p>这本书的价值不在于教你具体的投资技巧，而在于试图升级你做决策的<strong>底层操作系统</strong>。</p>
+<p>核心是<strong>多元思维模型</strong>：芒格反复强调，只掌握一种工具的人，看什么都是钉子。他主张从数学、物理、心理学、经济学等学科中提取核心模型，组合成一套“思维格栅”，用来交叉验证判断，避免单一视角的盲区。与此紧密相关的是<strong>逆向思考</strong>——与其苦思如何成功，不如先列出“怎样会失败”的清单，然后主动避开那些路径。书中对<strong>人类误判心理学</strong>的总结（25种认知偏误）则是一份实用的“防蠢清单”，帮助你识别从众、损失厌恶、确认偏误等天性陷阱。</p>
+<p>许多读者反馈，这本书的底色是“<strong>少犯错，比多做事更重要</strong>”。它不鼓励你更拼命，而是提醒你避开那些足以致命的愚蠢决策，剩下的交给复利和时间。这种反直觉的克制，恰恰是它在众多“成功学”书籍中显得格外扎实的原因。</p>
+<h3>⚠️ 你需要提前知道的阅读障碍</h3>
+<p>这本书的短板和它的长处一样突出，而且非常具体：</p>
+<ul><li><strong>结构天然松散</strong>：全书本质上是芒格过去20年演讲、访谈和文章的合集，并非芒格本人系统性撰写的专著。因此章节之间缺乏严密的逻辑递进，观点会在不同篇目中反复出现，需要读者自己承担“编辑”的工作，把散落的思想重新组织起来。</li><li><strong>翻译与编辑影响阅读流畅度</strong>：有读者直言翻译“拗口，有点像是机翻的”，并且正文中穿插的大量图片和背景解释会打断阅读的连续性。如果你对文字流畅度比较敏感，这可能是一个实实在在的障碍。</li><li><strong>存在阅读门槛</strong>：它不适合零基础、寻求轻松阅读或快速操作指南的读者。书中的投资案例多基于美国市场，需要读者自行完成语境转化；对于缺乏基础财务知识或投资经验的读者，部分内容会显得抽象，难以直接“抄作业”。</li><li><strong>一个需要警惕的视角</strong>：有豆瓣书评指出，芒格在书外的一些社会观点（如对福利制度、高等教育、弱势群体的态度）带有较强的社会达尔文主义和精英主义色彩，而这本书在中国市场的传播中，这些部分往往被淡化，整体形象被包装成一种“只要理性、自律就能安全变富”的<strong>确定性成功学</strong>。阅读时保持这份清醒，有助于你更独立地取舍其中的内容。</li></ul>
+<h3>🎯 适合谁，不适合谁</h3>
+<p><strong>如果你属于以下人群，这本书的评分对你而言可能接近 90 分：</strong></p>
+<ul><li>已经有一定的职场或社会阅历，对“如何做出更好的决策”有真实困惑，而不只是想要一个答案。</li><li>对跨学科思考有兴趣，愿意主动搭建自己的思维框架。</li><li>能接受一本“需要反复翻阅、每次只读一章”的书，不追求一气呵成的阅读快感。</li></ul>
+<p><strong>如果你属于以下情况，评分可能需要下调至 75 分左右：</strong></p>
+<ul><li>寻求的是清晰、可执行的投资步骤或财务自由捷径。</li><li>阅读偏好流畅叙事，对松散汇编结构和翻译质量比较敏感。</li><li>对商业书籍中的“大师光环”保持警惕，且不希望花时间去甄别其中被过度包装的部分。</li></ul>
+<p><strong>一个务实的建议是</strong>：不必试图从头到尾通读。可以把“多元思维模型”“逆向思考”“人类误判心理学”这几个核心篇章作为重点精读，其余部分按兴趣翻阅。它的价值不在于你“读完”了它，而在于你是否真的把其中一两个思维工具，用在了自己下一次重要的决策里。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-muyvedhv"><h2>总览</h2>
+<p>《穷查理宝典》不是一本普通投资书，而是查理·芒格的“智慧集成”：一半是芒格生平、箴言、谈话与私人书单，一半是他最重要的三场演讲。全书主线可概括为：<strong>以多元思维模型理解世界，以逆向思考和检查清单避免误判，以能力圈和集中投资做决策，以道德修养和终身学习过好人生。</strong></p>
+<hr>
+<h1>第一册：芒格智慧箴言与私人书单</h1>
+<h2>序言：书中自有黄金屋（李录）</h2>
+<p>李录讲述自己作为中国学生赴美，因巴菲特演讲而进入价值投资，后结识芒格并成为合伙人。核心要点：</p>
+<ol><li><strong>价值投资改变命运</strong>：股票是公司部分所有权，长期由公司价值决定；市场波动不是风险，永久性亏损才是风险。</li><li><strong>芒格是“商才士魂”</strong>：商业上极成功，灵魂却是道德哲学家、学者，接近中国传统士大夫。</li><li><strong>芒格思维特质</strong>：逆向思考、跨学科、理性、能力圈、人类误判心理学。</li><li><strong>芒格人格</strong>：低调、守时、节俭、宽厚、爱阅读、融入生活、不孤立自己。</li><li><strong>对读者的意义</strong>：正直善良的人也能靠智慧在商业社会成功，并帮助他人。</li></ol>
+<hr>
+<h2>上篇：芒格智慧箴言</h2>
+<h3>第一章 查理·芒格传略</h3>
+<p>本章梳理芒格一生：</p>
+<ul><li>1924年生于奥马哈，曾在巴菲特祖父杂货店工作。</li><li>密歇根大学学数学，加州理工学气象，哈佛法学院毕业。</li><li>早年经历离婚、丧子之痛，后与南希再婚，育有八个子女。</li><li>做律师后转向投资和房地产，与杰克·惠勒创立惠勒芒格公司。</li><li>1973—1974年大熊市亏损严重，1975年反弹，后关闭合伙公司，转为伯克希尔模式。</li><li>与巴菲特相遇后成为终生合伙人，共同创造伯克希尔奇迹。</li><li>芒格崇拜富兰克林，重视阅读、慈善、教育、建筑、设计。</li><li>核心格言：<strong>“我一辈子想要的就是融入生活，而不希望自己被孤立。”</strong></li></ul>
+<h3>第二章 歌颂长者：芒格论晚年</h3>
+<p>芒格借西塞罗《论老年》表达老年观：</p>
+<ul><li>老年不是人生较差部分，正确生活的人晚年更幸福。</li><li>责任、学习、哲学、友谊、正直是晚年幸福的铠甲。</li><li>不抱怨变老；性欲减退、体力下降并非全是坏事。</li><li>老年人应继续学习、贡献、保护权利。</li><li>财富若缺良心和信仰，反会痛苦。</li><li>晚年最佳保护：<strong>一段被用于追求知识、功绩和高尚举止的生活。</strong></li><li>富兰克林、巴菲特是芒格心中晚年典范。</li></ul>
+<h3>第三章 忆念：晚辈谈芒格</h3>
+<p>子女回忆芒格的家庭教育：</p>
+<ul><li>小查理：借车要加满油；公平周到，维护友谊。</li><li>温蒂：餐桌是教育讲坛；用反面教材讲道德与后果。</li><li>威廉：工作一次做好；犯错要承担责任，不找借口。</li><li>戴维：芒格极度专注，阅读时无视外界干扰。</li><li>莫莉：教孩子怀疑、逆流、平衡；在混乱年代保持判断。</li><li>艾米莉：芒格的手象征阅读、设计、家庭、幽默。</li><li>巴里：桥牌直率，餐桌旁敲侧击；像总统山般令人敬畏。</li><li>菲利普：穿衣庄重正统、经久耐用；布鲁克斯兄弟与马莎百货。</li></ul>
+<p>核心：<strong>芒格通过故事、榜样和严格要求传递价值观。</strong></p>
+<h3>第四章 芒格主义：查理的即席谈话</h3>
+<p>本章是芒格在伯克希尔和西科年会上的谈话摘录，主题极广：</p>
+<ol><li><strong>成功两因素</strong>：乌龟跑赢兔子，靠避免愚蠢；道德底线高于法律底线。</li><li><strong>生活智慧</strong>：避免早死、糟糕婚姻、吸毒、邪恶之人；满足已有；提防妒忌；每天变聪明一点；好配偶靠配得上；减少物质需求；避免欠债。</li><li><strong>聪明方法</strong>：多元思维模型、不自欺、常识、跨学科、检查清单。</li><li><strong>投资方法</strong>：集中投资、等待好球、能力圈、机会成本、少而重下注。</li><li><strong>批评华尔街</strong>：道德缺失、激励扭曲、衍生品疯狂、会计堕落、股票期权滥用、基金管理无附加值。</li><li><strong>对巴菲特评论</strong>：芒格认为自己对巴菲特影响被夸大，但巴菲特确实不断进步。</li><li><strong>伟大投资者</strong>：性格、耐心、求知欲、集中投资、持续学习、能力圈边界。</li></ol>
+<hr>
+<h2>下篇：芒格私人书单</h2>
+<h3>第一辑 自然</h3>
+<ul><li>牛顿《自然哲学的数学原理》：经典力学体系；站在巨人肩膀上。</li><li>约翰·葛瑞本《深奥的简洁》：复杂源于简单，混沌与复杂有规律。</li><li>理查德·道金斯《自私的基因》：基因自私，但人类可用文化反抗。</li><li>达尔文《物种起源》：自然选择；公开发表前长期准备反驳。</li></ul>
+<h3>第二辑 人类</h3>
+<ul><li>戴蒙德《第三种黑猩猩》：人类是第三种黑猩猩，有毁灭环境倾向。</li><li>平克《语言本能》：语言能力是人类先天本能。</li><li>里德利《基因组》：23章讲述人类基因自传。</li><li>戴蒙德《枪炮、病菌与钢铁》：地理环境解释历史广泛模式。</li><li>戴蒙德《崩溃》：社会如何选择成败兴亡。</li><li>哈丁《生活在极限之内》：公地悲剧、承载有限、控制人口。</li><li>赫尔曼《苏格兰：现代世界文明的起点》：苏格兰启蒙塑造现代世界。</li></ul>
+<h3>第三辑 经济</h3>
+<ul><li>兰德斯《国富国穷》：文化、地理、科技如何影响国家贫富。</li><li>曼德维尔《蜜蜂的寓言》：私人恶德即公共利益；妒忌推动消费。</li><li>弗里德曼《经济增长的道德意义》：增长影响道德、自由与民主。</li><li>李嘉图《政治经济学及赋税原理》：比较优势与自由贸易。</li><li>曼昆《经济学原理》：机会成本、激励、公地悲剧。</li><li>加尔布雷思《富裕社会》：黑金、财富效应、公共与私人失衡。</li><li>亚当·斯密《国富论》：分工、市场、自利推动财富。</li></ul>
+<h3>第四辑 投资</h3>
+<ul><li>费舍《怎样选择成长股》：闲聊法、15要点、成长股。</li><li>克尼厄姆《向格雷厄姆学思考，向巴菲特学投资》：安全边际、集中、耐心。</li><li>哈格斯特朗《巴菲特的投资组合》：集中投资、长期持有。</li><li>格雷厄姆《聪明的投资者》：投资与投机、市场先生、安全边际。</li><li>洛温斯坦《拯救华尔街》：长期资本管理公司崩溃，杠杆与傲慢。</li><li>帕特诺伊《诚信的背后》：衍生品黑幕与华尔街圈钱游戏。</li></ul>
+<h3>第五辑 人生</h3>
+<ul><li>狄更斯《圣诞欢歌》：习惯锁链；善与救赎。</li><li>毛姆《人生的枷锁》：病态的爱、自我与自由。</li><li>斯通《筚路蓝缕的先行者》：西部开拓者。</li><li>富兰克林《富兰克林自传》：勤奋、节俭、道德修养。</li><li>西蒙《我生活的种种模式》：跨学科奇才自传。</li><li>切尔诺《洛克菲勒传》：垄断、沉默、集中、慈善。</li><li>费曼《别闹了，费曼先生！》：好奇心、硬科学精神。</li><li>班扬《天路历程》：真理剑客；“我的剑传给能挥舞它的人。”</li></ul>
+<h3>第六辑 处世</h3>
+<ul><li>费希尔等《谈判力》：原则谈判，对人不对事，利益而非立场。</li><li>西奥迪尼《影响力》：互惠、承诺、社会认同、权威、短缺。</li><li>韦尔奇《赢》：管理、人才、目标、坦率。</li><li>希尔《要快，但别赶！》：伍登教练法则。</li><li>格鲁夫《只有偏执狂才能生存》：战略转折点。</li><li>西塞罗《论老年 论友谊 论责任》：老年、友谊、责任。</li><li>孔子《论语》：孝道、君子、仁、学习、修身。</li></ul>
+<hr>
+<h1>第二册：芒格最重要的三场演讲</h1>
+<h2>第一讲 最有用的商业智慧有哪些？</h2>
+<h3>1. 普世智慧与多元思维模型</h3>
+<ul><li>不能孤立记知识，必须放入思维模型框架。</li><li>必须拥有多元模型，否则“手里拿铁锤，看什么都像钉子”。</li><li>重要模型来自数学、会计、工程、生物、心理、微观经济等。</li><li>数学：复利、排列组合、决策树、概率。</li><li>会计：商业语言，但只是粗略估算，有局限。</li><li>工程：质量控制、后备系统、断裂点、临界质量。</li><li>生物/生理：基因构造相似。</li><li>心理学：误判心理学极其重要。</li></ul>
+<h3>2. 微观经济学</h3>
+<ul><li>经济像生态系统，专注狭窄领域可获优势。</li><li>规模优势：经验曲线、几何优势、广告、信息、社会认同、连锁采购。</li><li>规模劣势：官僚、腐败、迟钝、激励失灵。</li><li>竞争性毁灭：新技术摧毁旧行业，如马鞭被汽车淘汰。</li><li>冲浪模型：先行者站上浪尖可长期领先。</li><li>能力圈：必须知道自己优势边界，在圈内竞争。</li></ul>
+<h3>3. 选股艺术</h3>
+<ul><li>市场部分有效、部分低效，像彩池投注系统。</li><li>聪明人等待定错价格的赌注，机会来时狠狠下注。</li><li>20格考勤卡：一生只有20次投资机会，迫使慎重。</li><li>格雷厄姆：私人价值、安全边际、市场先生。</li><li>伯克希尔进化：从便宜股转向优质企业。</li><li>优质企业有成长惯性、优秀管理者、提价能力。</li><li>税收效应：长期持有可递延税，复利差异巨大。</li><li>集中投资：好机会少，重注少数项目。</li><li>投资管理业多数不创造附加值。</li></ul>
+<h2>第二讲 如何获得精彩人生？</h2>
+<p>核心道理：</p>
+<ol><li><strong>配得上</strong>：要得到想要的东西，最可靠是让自己配得上。</li><li><strong>仰慕之爱</strong>：爱应以仰慕为基础，爱有教育意义的先贤。</li><li><strong>终身学习</strong>：获得智慧是道德责任；成为学习机器。</li><li><strong>跨学科</strong>：掌握各学科95%的重要大道理，形成思维框架。</li><li><strong>逆向思考</strong>：想知道如何成功，先研究如何失败。</li><li><strong>避免懒惰和言而无信</strong>。</li><li><strong>警惕自我服务偏好</strong>：别以为对自己有利就是对社会有利。</li><li><strong>诉诸利益而非理性</strong>：说服别人时，富兰克林式方法更有效。</li><li><strong>避免变态工作关系</strong>：在崇敬的人手下工作。</li><li><strong>不平等最大化</strong>：让最有能力、最愿学习的人发挥最大作用。</li><li><strong>普朗克知识 vs 司机知识</strong>：真懂 vs 鹦鹉学舌。</li><li><strong>兴趣与勤奋</strong>：强烈兴趣才能出色；勤奋必不可少。</li><li><strong>面对打击</strong>：不自怜，利用不幸提高自我。</li><li><strong>节俭与责任</strong>：芒格爷爷的价值观。</li><li><strong>信任之网</strong>：追求无缝、非官僚的信任网络。</li><li>结尾：“我的剑传给能挥舞它的人。”</li></ol>
+<h2>第三讲 聪明人为什么会犯错？——人类误判心理学</h2>
+<p>芒格系统总结25种心理倾向：</p>
+<ol><li><strong>奖励/惩罚超级反应</strong>：激励改变认知；代理成本；收款机。</li><li><strong>喜欢/热爱</strong>：忽略缺点、偏爱联想、扭曲事实。</li><li><strong>讨厌/憎恨</strong>：反向扭曲，忽略优点。</li><li><strong>避免怀疑</strong>：困惑和压力下急于决定。</li><li><strong>避免不一致</strong>：习惯、身份、承诺一致、维持现状。</li><li><strong>好奇心</strong>：防止其他倾向造成糟糕后果。</li><li><strong>康德式公平</strong>：期待公平，不公平引发不满。</li><li><strong>艳羡/妒忌</strong>：驱动世界的是妒忌。</li><li><strong>回馈</strong>：以德报德、以牙还牙；让步可操纵。</li><li><strong>受简单联想影响</strong>：高价=高质量；波斯信使综合征。</li><li><strong>避免痛苦的心理否认</strong>：扭曲事实，成瘾、死亡。</li><li><strong>自视过高</strong>：禀赋效应、面试误判、托尔斯泰效应。</li><li><strong>过度乐观</strong>：想要什么就相信什么。</li><li><strong>被剥夺超级反应</strong>：损失厌恶、赌徒、拍卖、意识形态。</li><li><strong>社会认同</strong>：从众；困惑压力下更强；旁观者效应。</li><li><strong>对比错误反应</strong>：小步堕落、房产经纪操纵。</li><li><strong>压力影响</strong>：轻度改善，沉重压力导致崩溃；巴甫洛夫。</li><li><strong>错误衡量易得性</strong>：易得即重要；用检查清单。</li><li><strong>不用就忘</strong>：技能退化，需终身操练。</li><li><strong>化学物质错误影响</strong>：酒精毒品破坏认知。</li><li><strong>衰老—错误影响</strong>：认知衰退，但持续学习可延缓。</li><li><strong>权威—错误影响</strong>：追随领袖，米尔格拉姆实验。</li><li><strong>废话倾向</strong>：说废话干扰正事。</li><li><strong>重视理由</strong>：给理由更易服从，即使理由无意义。</li><li><strong>lollapalooza倾向</strong>：多种心理倾向叠加，造成极端后果。</li></ol>
+<hr>
+<h1>全书核心总结</h1>
+<p>《穷查理宝典》的底层逻辑是：</p>
+<ol><li><strong>多元思维模型</strong>：从数学、物理、生物、心理、经济等学科提取重要模型。</li><li><strong>逆向思考</strong>：研究失败，避免愚蠢，而非只追求聪明。</li><li><strong>人类误判心理学</strong>：识别25种心理倾向，建立检查清单。</li><li><strong>能力圈</strong>：只在自己真正懂的领域竞争。</li><li><strong>集中投资</strong>：等待少数好机会，重注出击。</li><li><strong>优质企业</strong>：买有持续竞争优势、优秀管理、提价能力的公司。</li><li><strong>终身学习</strong>：每天变聪明一点，做学习机器。</li><li><strong>道德修养</strong>：诚实、可靠、配得上、信任之网。</li><li><strong>理性与客观</strong>：凡事客观，知之为知之，不知为不知。</li><li><strong>人生智慧</strong>：避免自怜、妒忌、欠债、糟糕关系；在打击中成长；以仰慕为基础去爱；过值得过的生活。</li></ol>
+<p>芒格最终传递的，不只是投资方法，而是一套<strong>以理性、道德、学习和跨学科思维为核心的生活哲学</strong>。</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +240,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-muyvedhv";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-muyvedhv"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

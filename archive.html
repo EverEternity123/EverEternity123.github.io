@@ -4,89 +4,93 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>全部文章 · Ever Eternity</title>
-<meta name="description" content="Ever Eternity 博客的全部文章，按年份排好。">
+<meta name="description" content="Ever Eternity 博客的全部文章，按年份与主题整理。">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf7f2">
+<meta name="theme-color" content="#faf7f1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="canonical" href="https://evereternity123.github.io/archive.html">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ever Eternity">
 <meta property="og:title" content="全部文章 · Ever Eternity">
-<meta property="og:description" content="Ever Eternity 博客的全部文章，按年份排好。">
+<meta property="og:description" content="Ever Eternity 博客的全部文章，按年份与主题整理。">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/archive.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
-    if (localStorage.getItem('ee-immersive') === '1') document.documentElement.classList.add('is-immersive');
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
 })();
 </script>
-<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
       <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
-<main class="wrap-narrow">
-  <div class="page-head">
+<main class="wrap-narrow archive-page" id="main-content">
+  <header class="page-head">
+    <div class="page-eyebrow" aria-hidden="true">ARCHIVE · 全站总览</div>
     <h1>全部文章</h1>
     <p class="sub" id="archive-stat"></p>
-  </div>
+  </header>
 
-  <!-- 2026-12-12：首页早就有搜索，这个页面 133 篇反而只有标签筛选 —— 补上。
-       搜索框的 id 是 #archive-search（**不是** #search）：
-       两个页面各有各的初始化函数，id 撞了将来一定会有人接错。
-       行为在 app.js 的 initArchive() 里，判据跟首页 match() 逐字一致。 -->
   <div class="search-box archive-search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="archive-search" type="search" placeholder="搜索标题、标签、作者或正文…" aria-label="搜索文章">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="archive-search" type="search" placeholder="搜索标题、标签、作者或正文…" aria-label="搜索全部文章">
+    <button class="search-kbd-btn" type="button" data-cmdk-open title="打开全局命令面板 (⌘K / Ctrl+K)" aria-label="打开全局命令面板">⌘K</button>
   </div>
 
-  <div class="tag-cloud" id="tag-cloud"></div>
+  <div class="tag-cloud" id="tag-cloud" aria-label="按标签筛选"></div>
 
   <div id="archive-list"></div>
 </main>
@@ -94,20 +98,23 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
-    <div class="footer-links">
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
       <a href="feed.xml">RSS</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
-<script src="assets/js/markdown.js?v=e1578372"></script>
-<script src="assets/js/site.js?v=90aea257"></script>
-<script src="assets/js/order.js?v=11e7041a"></script>
-<script src="assets/js/theme.js?v=492339a6"></script>
-<script src="assets/js/app.js?v=f4eeef25"></script>
-<script src="assets/js/enhance.js?v=f0e6b8e3"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

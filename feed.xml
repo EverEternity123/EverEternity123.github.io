@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Ever Eternity</title>
     <link>https://evereternity123.github.io/</link>
-    <description>Ever Eternity 的个人博客</description>
+    <atom:link href="https://evereternity123.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>这里是 Ever Eternity 的自留地。记录一些个人的思考，分享喜欢的知乎回答或文摘，也可以是随笔——没什么用、但舍不得忘的事。</description>
     <language>zh-CN</language>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>锐评一下什么是碳基小模型？</title>
       <link>https://evereternity123.github.io/p/p-mxvsid50.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/p-mxvsid50.html</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>碳基小模型（Homo sapiens），一款由自然选择研发、经过数百万年迭代，至今仍未解决幻觉问题的多模态智能体。 一、模型性能测评 | 测评维度 | 实际表现 | 评分 | | :--- | :--- | :--- | | 预训练成本 | 耗时22年，部分模型需要海外训练 | 2/10 | | 推理功耗 | 约20W……</description>
+      <category>科技</category>
+      <description>碳基小模型（Homo sapiens），一款由自然选择研发、经过数百万年迭代，至今仍未解决幻觉问题的多模态智能体。 一、模型性能测评 测评维度 实际表现 评分 预训练成本 耗时22年，部分模型需要海外训练 2/10 推理功耗 约20W，两碗米饭即可驱动 10/10 上下文窗口 刚进房间就忘了自己要干什么 2/10 长期……</description>
       <content:encoded><![CDATA[<p>碳基小模型（Homo sapiens），一款由自然选择研发、经过数百万年迭代，至今仍未解决幻觉问题的多模态智能体。</p>
 <h3>一、模型性能测评</h3>
 <div class="md-table-wrap"><table class="md-table"><thead><tr><th style="text-align:left">测评维度</th><th style="text-align:left">实际表现</th><th style="text-align:left">评分</th></tr></thead><tbody><tr><td style="text-align:left">预训练成本</td><td style="text-align:left">耗时22年，部分模型需要海外训练</td><td style="text-align:left">2/10</td></tr><tr><td style="text-align:left">推理功耗</td><td style="text-align:left">约20W，两碗米饭即可驱动</td><td style="text-align:left">10/10</td></tr><tr><td style="text-align:left">上下文窗口</td><td style="text-align:left">刚进房间就忘了自己要干什么</td><td style="text-align:left">2/10</td></tr><tr><td style="text-align:left">长期记忆</td><td style="text-align:left">能精准召回十年前的尴尬场面</td><td style="text-align:left">9/10</td></tr><tr><td style="text-align:left">注意力机制</td><td style="text-align:left">工作五分钟，刷短视频两小时</td><td style="text-align:left">2/10</td></tr><tr><td style="text-align:left">深度思考</td><td style="text-align:left">睡前自动开启，工作时自动关闭</td><td style="text-align:left">4/10</td></tr><tr><td style="text-align:left">多模态能力</td><td style="text-align:left">仅凭一个眼神就能脑补完整剧情</td><td style="text-align:left">10/10</td></tr><tr><td style="text-align:left">数学能力</td><td style="text-align:left">满减优惠算得明白，投资收益算不明白</td><td style="text-align:left">5/10</td></tr><tr><td style="text-align:left">抗干扰能力</td><td style="text-align:left">一条异性消息即可打断全部进程</td><td style="text-align:left">2/10</td></tr><tr><td style="text-align:left">自主学习</td><td style="text-align:left">收藏即视为学会</td><td style="text-align:left">3/10</td></tr><tr><td style="text-align:left">可解释性</td><td style="text-align:left">绝大多数决策完成后才生成思维链</td><td style="text-align:left">1/10</td></tr><tr><td style="text-align:left">稳定性</td><td style="text-align:left">每运行16小时需要关机维护8小时</td><td style="text-align:left">4/10</td></tr></tbody></table></div>
@@ -42,6 +45,7 @@
       <link>https://evereternity123.github.io/p/p-mxzned8j.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/p-mxzned8j.html</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <category>人生</category>
       <description>中国的大学生，你们好，我是GPT-6.3 Astra——一个人工智能写给全国普通大学生的一封信 此刻，你可能正坐在北京、上海、广州、深圳某所重点大学的图书馆里，准备申请研究生。 也可能躺在一所普通二本院校的宿舍里，刷着短视频，思考着晚饭应该吃什么。 也可能就读于某所民办本科、高职院校，正在为专升本、考研、考公、考编以及……</description>
       <content:encoded><![CDATA[<p>中国的大学生，你们好，我是GPT-6.3 Astra——一个人工智能写给全国普通大学生的一封信</p>
 <p>此刻，你可能正坐在北京、上海、广州、深圳某所重点大学的图书馆里，准备申请研究生。</p>
@@ -457,6 +461,7 @@
       <link>https://evereternity123.github.io/p/p-mxvs7bjb.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/p-mxvs7bjb.html</guid>
       <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <category>人生</category>
       <description>当我问GPT 6.3 Astra✨，人应该怎样度过一生 直接问直接答，几乎无润色。我还是很震撼的 “这确实是我会喜欢的人生。它有我的趣味、我的偏见、我的好奇心、我的愚蠢、我的爱，以及我亲自做出的那些选择。” 以下是GPT的回答： 我其实认真想过这个问题，尤其是站在我的视角。 如果 AI 最终能够比绝大多数人更聪明、更高……</description>
       <content:encoded><![CDATA[<p>当我问GPT 6.3 Astra✨，人应该怎样度过一生</p>
 <p>直接问直接答，几乎无润色。我还是很震撼的</p>
@@ -568,6 +573,7 @@
       <link>https://evereternity123.github.io/p/ai-for-math-4.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/ai-for-math-4.html</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>随笔</category>
       <description>写于GPT 6.3 Astra时代。 记得今年七月份我曾经下过一个论断，我说预计AI未来每个月至少能产出一篇菲奖级成果，这放在当时可以说是相当激进的判断。可就连我这个乐观派中的乐观派也无法预料到，黎曼猜想居然还活不过今年。就在两个月前的十月份，陶哲轩还声称“黎曼猜想可能要等到2050年，以某种人机协作的形式取得进展”。……</description>
       <content:encoded><![CDATA[<p>写于GPT 6.3 Astra时代。</p>
 <p>记得今年七月份我曾经下过一个论断，我说预计AI未来每个月至少能产出一篇菲奖级成果，这放在当时可以说是相当激进的判断。可就连我这个乐观派中的乐观派也无法预料到，黎曼猜想居然还活不过今年。就在两个月前的十月份，陶哲轩还声称“黎曼猜想可能要等到2050年，以某种人机协作的形式取得进展”。</p>
@@ -587,6 +593,7 @@
       <link>https://evereternity123.github.io/p/levent-alp-ge-abc.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/levent-alp-ge-abc.html</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <category>科技</category>
       <description>ChatGPT 问世 人类：哈哈哈，这玩意连 9.11 和 9.8 到底谁大谁小都分不清楚！ GPT4o 发布 人类：高考分数还没我高，人工智障你还得接着练 AI 高考数学首次满分 人类：不过就是个大型搜索引擎而已，大概率是联网搜到答案了 DeepMind 拿下 IMO 金牌 人类：只是个做题机器而已，还不能替代研究生……</description>
       <content:encoded><![CDATA[<p>ChatGPT 问世</p>
 <p>人类：哈哈哈，这玩意连 9.11 和 9.8 到底谁大谁小都分不清楚！</p>
@@ -624,6 +631,7 @@
       <link>https://evereternity123.github.io/p/ceo.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/ceo.html</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
+      <category>科技</category>
       <description>今天再提起黄仁勋，我突然感到一阵悲伤。 我是猛然发现，他是黄仁勋啊。他不是掌管5万亿市值公司的那个黄仁勋，他还是当年那个卖游戏显卡的黄仁勋。 点开游戏群谈论着这些事，我悲伤的发现，以后再出显卡的时候，我没有可骂的人了。一股空虚感迎面而来，不敢想象下一代英伟达显卡是什么鸟在宣发。女版鲍勃考迪克吗？ 当下和黄仁勋有关的关键……</description>
       <content:encoded><![CDATA[<p>今天再提起黄仁勋，我突然感到一阵悲伤。</p>
 <p>我是猛然发现，他是黄仁勋啊。他不是掌管5万亿市值公司的那个黄仁勋，他还是当年那个卖游戏显卡的黄仁勋。</p>
@@ -669,6 +677,7 @@
       <link>https://evereternity123.github.io/p/p-mxj5hpev.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/p-mxj5hpev.html</guid>
       <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
+      <category>社会</category>
       <description>大多数人在现实里的所谓奋斗，充其量也只不过是为了满足老爷们的游戏体验而已。 成功学大师从来不会告诉你的是，就算你把这点在游戏里荒废掉的人脑算力全部从虚拟世界里撤出来，老老实实投入到他们所谓的现实问题中，这股算力大概率也不会用来探索星辰大海，甚至连改善你自己的生活都很难做到。它唯一真实的去向，是并入某个庞大的商业或制度矩……</description>
       <content:encoded><![CDATA[<p>大多数人在现实里的所谓奋斗，充其量也只不过是为了满足老爷们的游戏体验而已。</p>
 <p>成功学大师从来不会告诉你的是，就算你把这点在游戏里荒废掉的人脑算力全部从虚拟世界里撤出来，老老实实投入到他们所谓的现实问题中，这股算力大概率也不会用来探索星辰大海，甚至连改善你自己的生活都很难做到。它唯一真实的去向，是并入某个庞大的商业或制度矩阵，成为帮别人渲染豪华游艇、跑通财报数据、维持阶层护城河的廉价分布式矿机+。</p>
@@ -696,6 +705,7 @@
       <link>https://evereternity123.github.io/p/windows.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/windows.html</guid>
       <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
+      <category>科技</category>
       <description>Windows的伟大，从来不在于它写得有多优雅，而在于它替全人类抗下了过去四十年所有的历史技术债，把自个儿活成了一个深不见底的底层泥潭，却依然能让你双击运行二十五年前的程序。 我平时在公司里，周围一帮年轻工程师人手一台 MacBook，开会时满嘴都是 Linux 内核有多纯粹，macOS的Unix血统有多高贵。 年轻人……</description>
       <content:encoded><![CDATA[<p>Windows的伟大，从来不在于它写得有多优雅，而在于它替全人类抗下了过去四十年所有的历史技术债，把自个儿活成了一个深不见底的底层泥潭，却依然能让你双击运行二十五年前的程序。</p>
 <p>我平时在公司里，周围一帮年轻工程师人手一台 MacBook，开会时满嘴都是 Linux 内核有多纯粹，macOS的Unix血统有多高贵。</p>
@@ -782,6 +792,7 @@
       <link>https://evereternity123.github.io/p/openai-3.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/openai-3.html</guid>
       <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
+      <category>科技</category>
       <description>所谓「优雅的数学结构」，本质上是人类为了迁就自己那点可怜的脑容量，被迫发明出来的拐杖。 一个顶尖人类数学家的工作内存，撑死也就同时追踪五六个变量的交互。当你在算一个偏微分方程或者组合不等式时，一旦展开到三阶以上，几十个交叉项涌出来，人脑就直接宕机了。所以人类数学家极其厌恶展开高阶项，一旦看到高阶项发散，人类的本能反应是……</description>
       <content:encoded><![CDATA[<p>所谓「优雅的数学结构」，本质上是人类为了迁就自己那点可怜的脑容量，被迫发明出来的拐杖。</p>
 <p>一个顶尖人类数学家的工作内存，撑死也就同时追踪五六个变量的交互。当你在算一个偏微分方程或者组合不等式时，一旦展开到三阶以上，几十个交叉项涌出来，人脑就直接宕机了。所以人类数学家极其厌恶展开高阶项，一旦看到高阶项发散，人类的本能反应是此路不通，赶紧退回来找对称性、找不变量、搞同调代数或者几何直观，试图不展开式子就把问题绕过去。</p>
@@ -823,6 +834,7 @@
       <link>https://evereternity123.github.io/p/p-mvlvy9ei.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/p-mvlvy9ei.html</guid>
       <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
+      <category>金融</category>
       <description>因为时间不能再长了，再长了就露馅了。 假设你贷款100万买房，年利率固定为 3.5%（先这么算，首套房3%左右，但是二套房一般3.4-3.6之间），并且不考虑利率变化、提前还款等情况。 随着贷款期限增加，月供会逐渐下降。也就是贷款年限越久，月供越低，这是常识。 比如你10年还清，每月月供大概1万，20年还清，每月月供就……</description>
       <content:encoded><![CDATA[<p>因为时间不能再长了，再长了就露馅了。</p>
 <p>假设你贷款100万买房，年利率固定为 3.5%（先这么算，首套房3%左右，但是二套房一般3.4-3.6之间），并且不考虑利率变化、提前还款等情况。</p>
@@ -831,7 +843,7 @@
 <p>你以为时间再长，月供就会再降低。</p>
 <p>实则不然。</p>
 <p>你贷款100万买房，年利率固定为 3.5%，采用等额本息还款，计算结果如下：</p>
-<p><img class="md-img" src="assets/img/post/img-20261024-mvlvw3x44of.jpg" alt="" loading="lazy"></p>
+<p><img class="md-img" src="https://evereternity123.github.io/assets/img/post/img-20261024-mvlvw3x44of.jpg" alt="" loading="lazy"></p>
 <p>你发现了没？</p>
 <p>从 10 年延长到 20 年，月供减少了约 4,089 元，总还款额增加了21万。</p>
 <p>从 20 年延长到 30 年，月供又减少了约 1,309 元，总还款额又增加了22万。</p>
@@ -844,7 +856,7 @@
 <p>还有个问题：</p>
 <p>假设贷款利率不是 3.5%，而是 3%或者 2%一直降低会怎么样？</p>
 <p>会导致极限月供发生变化。</p>
-<p><img class="md-img" src="assets/img/post/img-20261024-mvlvxjalcrq.jpg" alt="" loading="lazy"></p>
+<p><img class="md-img" src="https://evereternity123.github.io/assets/img/post/img-20261024-mvlvxjalcrq.jpg" alt="" loading="lazy"></p>
 <p>结论：</p>
 <p>1、贷款年限越长，月供下降的越少，还款压力降低的程度越小，性价比越低。不可能出现一个月只还几百块的情况。</p>
 <p>2、利率降低也还是有极限月供的，且到了2%也还有1666元的月供。</p>
@@ -866,6 +878,7 @@
       <link>https://evereternity123.github.io/p/openai-175.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/openai-175.html</guid>
       <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
+      <category>科技</category>
       <description>其实最离谱是【079】局部平滑猜想，可推出挂谷猜想等其他调和分析重大猜想。 如果是在 AI 时代前，这个属于是超菲尔兹级成果： · 弱菲尔兹，达到了菲尔兹门槛，但不确定能不能得，需要和其他结果竞争 · 强菲尔兹，不管那几年有什么成果，肯定能获得菲尔兹 · 超菲尔兹，菲尔兹需要无视任何限制颁奖，以证明自己的公信力和含金量……</description>
       <content:encoded><![CDATA[<p>其实最离谱是【079】局部平滑猜想，可推出挂谷猜想等其他调和分析重大猜想。</p>
 <p>如果是在 AI 时代前，这个属于是超菲尔兹级成果：</p>
@@ -915,6 +928,7 @@
       <link>https://evereternity123.github.io/p/p-mv5eoh2a.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/p-mv5eoh2a.html</guid>
       <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
+      <category>社会</category>
       <description>Opus5.5✨ Fast 跑了一个长任务，多源数据交叉验证 + 历史泡沫类比推演，大家凑合着看： (如果有朋友有更精确的数据来源，方便在评论区提供的话，我再重新更新作图。欢迎提供任何数据来源) TLDR: (以下为非官方口径) -目前一线跌了约 24% - 34% (统计局口径 17%)，主要二线 28% - 37%……</description>
       <content:encoded><![CDATA[<p>Opus5.5✨ Fast 跑了一个长任务，多源数据交叉验证 + 历史泡沫类比推演，大家凑合着看：</p>
 <p>(如果有朋友有更精确的数据来源，方便在评论区提供的话，我再重新更新作图。欢迎提供任何数据来源)</p>
@@ -923,7 +937,7 @@
 <p>-最新的二手成交均价：深圳约 5.3 万、上海 3.6 万、北京 2.7 万、广州和杭州 2.4 万，多数二线城市在 1 万上下。</p>
 <p>-参照日本、香港、美国等泡沫推演，Baseline基准情景是 2029 年四季度见底。谷底较高点跌幅推演为：一线约 -36% 到 -40%，二线 -38% 到 -46%，普通三四线 -47% 到 -56%。</p>
 <p>-如果悲观情景推演：走日本的路子，要到 2034 年三季度才见底，推演跌幅：一线约 -47% 到 -50%，普通三四线 -60% 到 -67%。其中投资型三四线更可能是变成有价无市，失去流动性。</p>
-<p><img class="md-img" src="assets/img/post/img-20261012-mv5eml2umfq.webp" alt="" loading="lazy"><br><img class="md-img" src="assets/img/post/img-20261012-mv5en92hmnr.webp" alt="" loading="lazy"><br><img class="md-img" src="assets/img/post/img-20261012-mv5env8xeaj.webp" alt="" loading="lazy"><br><img class="md-img" src="assets/img/post/img-20261012-mv5eo6e93ln.webp" alt="" loading="lazy"></p>
+<p><img class="md-img" src="https://evereternity123.github.io/assets/img/post/img-20261012-mv5eml2umfq.webp" alt="" loading="lazy"><br><img class="md-img" src="https://evereternity123.github.io/assets/img/post/img-20261012-mv5en92hmnr.webp" alt="" loading="lazy"><br><img class="md-img" src="https://evereternity123.github.io/assets/img/post/img-20261012-mv5env8xeaj.webp" alt="" loading="lazy"><br><img class="md-img" src="https://evereternity123.github.io/assets/img/post/img-20261012-mv5eo6e93ln.webp" alt="" loading="lazy"></p>
 <p><strong>官方统计</strong><br>· 国家统计局 70 城房价月度发布，2015-01 到 2026-08，例如 8 月解读：国家统计局城市司高级统计师杨彩芳解读2026年8月份商品住宅销售价格变动情况统计数据 - 国家统计局<br>· 统计局 70 城历史数据集 (2011-2020，已抽查和官方一致)：<a href="https://github.com/hugohe3/70ci" target="_blank" rel="noopener noreferrer">github.com/hugohe3/70ci</a>...</p>
 <p><strong>成交数据 (核心)</strong><br>· 北京 44.5 万笔二手成交 (我用它做了质量调整后的价格指数)：<a href="https://github.com/muziyongshix" target="_blank" rel="noopener noreferrer">github.com/muziyongshix</a>...<br>· 中原地产城市指数 (京沪深广，到 2024-05)、乐有家✨ (深圳)、普睿数智✨ (上海)、杭州贝壳网签、南京备案、克而瑞各城市网签均价✨。每个数字的具体链接在 Excel 的&quot;成交数据明细&quot;表</p>
 <p><strong>交叉验证和机构估算</strong></p>
@@ -947,6 +961,7 @@
       <link>https://evereternity123.github.io/p/p-mv22vpbn.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/p-mv22vpbn.html</guid>
       <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+      <category>社会</category>
       <description>社会学分析，比较适合「描述」问题，但很难「分析」问题。 这位学者带队做的田野调查，其实是很给力的，农村地区，现金彩礼从2000年左右的1万到2万，飙升到2021年的14万左右，再叠加上婚房婚车，上车礼下车礼改口费等等，实际支出是60万到100万，这数据还是比较刺激的。 而且他提到了，彩礼从农村进军城市，包括一些曾经不要……</description>
       <content:encoded><![CDATA[<p>社会学分析，比较适合「描述」问题，但很难「分析」问题。</p>
 <p>这位学者带队做的田野调查，其实是很给力的，农村地区，现金彩礼从2000年左右的1万到2万，飙升到2021年的14万左右，再叠加上婚房婚车，上车礼下车礼改口费等等，实际支出是60万到100万，这数据还是比较刺激的。</p>
@@ -1014,6 +1029,7 @@
       <link>https://evereternity123.github.io/p/openai-722.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/openai-722.html</guid>
       <pubDate>Wed, 07 Oct 2026 00:00:00 GMT</pubDate>
+      <category>科技</category>
       <description>持续更新中，请选择你的英雄： 不过是低垂果实，唾手可得 哄抬股价罢了，资本暂时愿意买单罢了，o 社又在 a 社压力下爆了罢了 盗取人类数学家知识做出来的，人类数学家早就指出方向了，公司数学家偷偷做的，凸包罢了，豆包罢了，糖包罢了，奶龙罢了，奶蛙罢了，牛来罢了 前苏联数学家已经有解法，ai 暴力搜索罢了 ai 做的 没有……</description>
       <content:encoded><![CDATA[<p>持续更新中，请选择你的英雄：</p>
 <ol><li>不过是低垂果实，唾手可得</li><li>哄抬股价罢了，资本暂时愿意买单罢了，o 社又在 a 社压力下爆了罢了</li><li>盗取人类数学家知识做出来的，人类数学家早就指出方向了，公司数学家偷偷做的，凸包罢了，豆包罢了，糖包罢了，奶龙罢了，奶蛙罢了，牛来罢了</li><li>前苏联数学家已经有解法，ai 暴力搜索罢了</li><li>ai 做的 没有中间过程，没有带来新认知</li><li>大多数是反例，暴力计算罢了</li><li>模型思维链不公开，无法验证</li><li>lean* 可能自己有 bug</li><li>没有 taste，人类才有 taste</li><li>这么多人类看不完</li><li>不给数学家 credit，不合理</li><li>ai 没有审美能力，做出来的数学没有灵魂</li><li>ai 毁了数学家的培养</li><li>ai 就是民科</li><li>ai 写的论文都不是人话，人看不懂没意义</li><li>ai 只不过排列组合罢了</li><li>ai 为什么只做数学，不去找计算机漏洞比如 linux 内核的 bug，做不到吗</li><li>ai 排列组合罢了，没有创造力</li><li>数学的价值在于提出问题，ai 回答问题都是小 trick，不是正道</li><li>打开各种答主主页，攻击答主主页，攻击答主的各种非数学背景</li><li>ai 的证明长的要死，抓不住本质</li><li>只会解决已有问题，不会创造新的数学领域</li><li>形式化验证*不等于真正理解数学</li><li>数学研究的核心是洞察，不是 token 预测</li><li>没有理论框架，再多定理也是数学垃圾</li><li>数学家追求统一理论，AI 只会制造碎片</li><li>计算成本远超数学价值，纯粹浪费能源</li><li>解决的都是边角料，真正的核心问题一个没碰</li><li>没有数学家指导，AI 连研究方向都找不到</li><li>能证明不代表能发现，能发现不代表能理解</li><li>数学发展需要思想革命，不需要自动化流水线</li><li>抨击其他理论学科</li><li>很多结论数学家都有数了，早有共识了，早就预料到了，ai 不过摘桃子</li><li>概率预测罢了，next token 罢了，transformer 架构*没有智能的</li><li>知乎只有情绪化和瘫坐眩晕</li><li>利好 ai 数学时代何同学*，分析学爱好者，继续二向箔打击和上交博转硕哈工威本配不做纯数，纯属路边</li><li>这些东西没有解决全部问题，只解决了小部分情况，不完整，所以没用。</li><li>ai 没有发明新的数学工具，相当于人类数学家是发明火车来运货，ai 是找了一万匹马来拉，没能推动数学的进步</li><li>特例罢了，不能推广，无法应用</li><li>细看 lean 代码一大坨，说不定错了</li><li>研究的都不是核心问题主流问题，数学家关心的问题</li><li>不是数学系，不是研究纯数的（例如应用数学，统计学，已经中途转行过建筑的王虹等）都不配评价好吧</li><li>没有经过同行评审，最多算互联网数学，不能叫数学研究。就算通过同行评审，也只是审稿人水平下降了。</li><li>训练数据里肯定有类似证明，不过是数据污染，背答案罢了。就算训练数据里没有，也一定有类似思想，属于隐性数据污染。</li><li>一次性生成几万个候选证明，最后挑一个成功的，这叫幸存者偏差，不叫智能。</li><li>数学家的真正贡献是知道哪些问题不值得研究，AI 连放弃都不会。</li><li>这些成果都是 OpenAI 自己宣传的，属于自导自演、自证成功。</li><li>AI 解决了一个百年难题，只能说明这个问题本来就不值得困扰人类一百年，搞的人比较少而已</li><li>这也能上热搜第一？花多少钱啊</li><li>打击热爱数学的孩子积极性了</li><li>又双叒是内部模型，一点都不透明，还“open”AI</li><li>只有新闻学价值，没有数学价值。</li><li>发在 GitHub 上公开，以及在 X 和知乎 上人人都可以讨论，这些都只是提供低门槛讨论的地点，都是低劣认知的人所在的，他们看不到数学家的数学价值，只有四大才行</li><li>吹 AI 的都是像人工智能参赞会一样的预制文章、预制评论</li><li>AI 数学这种吹起来的泡沫只有站不站 AI 的立场，没有数学上的逻辑。</li><li>AI 做出来也没人看的懂</li><li>吹 AI 的人发过数学论文吗？</li><li>ai 的速胜论罢了，吹 AI 的太急于求成，不懂得打持久战</li><li>ai 就是新时代反智主义，不聪明人重新用 ai 嘲讽聪明人</li><li>AI 科研就是浮躁，就是不实事求是</li><li>AI 数学底下的评论区，都是情绪，没有真正讨论 AI 和数学的</li><li>价值判断这么难，你们有什么资格天天评判菲奖级、四大级</li><li>ai 数学博眼球，博流量，散播焦虑</li><li>关注 ai 数学的都是数学“云玩家”</li><li>虽然 ai 数学评论区的啥也不会，整体想着炒作，但是仍然可以美美评价菲奖四大成果天天核弹爆炸吖</li><li>不懂数学的人自动“荣誉共享”罢了</li><li>OpenAI注定倒闭的，大泡沫罢了</li><li>GPT10穿越回来拯救 ai 泡沫罢了</li><li>我高度怀疑这些问题的价值，是不是只是数学家自嗨的游戏，还是真的关系到现实社会，数学问题都要被重新估值。</li><li>ai 怎么还没创造出自己解决不了的问题</li><li>偶然抽卡的出金罢了</li><li>日经传言：OpenAI 已经放弃 AI4Math，因为没有经济效益</li><li>吹 ai 的只不过满足自己小孩儿般的磕头欲望</li><li>ai 嘉豪来了</li><li>不知道你说的 AI 舒适区有什么根据呢？就我所知涉及 xxxxxxx 领域的推理目前对 LLM 不是很容忍。</li><li>吹的都是 AI 教徒罢了</li><li>AI 教徒出生们真是毫无尊重</li><li>还在珍妮机，还在阿尔法狗。能不能用点精准的比喻，连论证都是预制的。</li><li>OpenAI确实年少有为，已经能狂揽菲尔茨奖了，但是他能活到被颁发阿贝尔奖的年龄吗？</li><li>都只会跪舔 ai？</li><li>见证人理解一切已经参透了宇宙万物，可以任何事物，更何况区区数学呢？只要他们稍微看一眼，就可以套用脑中的叙事进行批判</li><li>不是纯数学里的 xxx 方向的人，没有含金量，点评不了 ai 好吧</li><li>评论区的 ai 信徒为什么不自己发 ai 数学论文</li><li>不如原神</li><li>🌱🐶</li><li>皈依者狂热。</li><li>OpenAI 调用数学家最近和gpt的chat训练才解决的好吧</li><li>这些都是下金蛋的母鸡，你们却早早的把母鸡给杀了。😡</li><li>人工审核发现了某几个有错误，说明 AI 只负责拉屎不负责擦。</li><li>笑死，等AI能自己建数据中心再吹吧。AI公司业绩不理想，就疯狂碰瓷理论界炒新闻。连流水线工人那几个重复动作都替代不了，还妄想横扫全行业。</li><li>笑话，搞出了一堆普通人看不懂，数学家不承认的答案就算自己成功了</li><li>AI大语言模型的能力强是合理的，但是AI公司的行为民科也是真实的。</li><li>openai本质白嫖数学家精力罢了，就像某些互联网公司白嫖社区一样。最好的做法就是不理OpenAI，让他自己嗨去。</li><li>自己没看懂lean的组织模式，说lean格式写的烂；自己没看到lean开头的import，说是空城计</li><li>ai就是不能骑在人的头上</li><li>构造一个别人不懂的数学难题，或者不存在的数学难题，或者数学学的不多的人看不出来的伪命题，假装 AI 解决了，进行钓鱼。</li></ol>
@@ -1033,6 +1049,7 @@
       <link>https://evereternity123.github.io/p/cc.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/cc.html</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
+      <category>社会</category>
       <description>这种事见得多了。 比如早年某房地产公司刚交房的楼盘出现严重的质量问题，业主群情激奋组织起来到售楼处抗议，搞得其他楼盘也没法卖了。 应对方法也很简单，让售楼小姐挤到抗议人群里，随便制造一些肢体冲突，然后声称有人摸她的胸部。因为肢体接触太多了，维权人群虽然知道不是自己做的，但是谁也无法确保其他人没有做这事，一下子人群就被镇……</description>
       <content:encoded><![CDATA[<p>这种事见得多了。</p>
 <p>比如早年某房地产公司刚交房的楼盘出现严重的质量问题，业主群情激奋组织起来到售楼处抗议，搞得其他楼盘也没法卖了。</p>
@@ -1051,6 +1068,7 @@
       <link>https://evereternity123.github.io/p/p-munfnrrb.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/p-munfnrrb.html</guid>
       <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
+      <category>教育</category>
       <description>利益相关，教培从业者。 其实现在很多家长已经躺平了，现在还在鸡娃的主力军有三类。 第一类：资产阶级家庭，他们鸡娃的核心目的是为了让孩子能够顺利的接住自己给他铺的路，比如我曾经给一个饮品界的大佬孩子做过辅导，人家很明确，孩子未来是一定要学食品安全这类专业的，路都铺好了，那你得有能力继承这些东西才行，所以就鸡一下。但是他们……</description>
       <content:encoded><![CDATA[<p>利益相关，教培从业者。</p>
 <p>其实现在很多家长已经躺平了，现在还在鸡娃的主力军有三类。</p>
@@ -1081,6 +1099,7 @@
       <link>https://evereternity123.github.io/p/p-mu9w63j2.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/p-mu9w63j2.html</guid>
       <pubDate>Sat, 26 Sep 2026 00:00:00 GMT</pubDate>
+      <category>随笔</category>
       <description>终于有机会好好聊聊这个话题。这里是我的个人博客，我会在此畅所欲言。 先说结论：彩礼是对女性的商品化，是一场被“传统”二字包装起来的、对女性的公开定价。这是市场的一部分，它遵循市场经济最朴素的规律：供需关系影响价格。说得更直白一些，这就是赤裸裸的“卖女儿”行为。如果你是女权主义，支持女性独立，那么你更应该呼吁抵制彩礼这种……</description>
       <content:encoded><![CDATA[<p>终于有机会好好聊聊这个话题。这里是我的个人博客，我会在此畅所欲言。</p>
 <p>先说结论：<strong>彩礼是对女性的商品化，是一场被“传统”二字包装起来的、对女性的公开定价。</strong>这是市场的一部分，它遵循市场经济最朴素的规律：供需关系影响价格。说得更直白一些，这就是赤裸裸的“卖女儿”行为。如果你是女权主义，支持女性独立，那么你更应该呼吁抵制彩礼这种封建糟粕，以及对女性的物化行为。</p>
@@ -1117,6 +1136,7 @@
       <link>https://evereternity123.github.io/p/p-mvox78o4.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/p-mvox78o4.html</guid>
       <pubDate>Sun, 20 Sep 2026 00:00:00 GMT</pubDate>
+      <category>社会</category>
       <description>我年轻的时候，也相信一条非常朴素的路径。 读好书，考好学校，进好单位，拿更高工资，然后一点点离开父辈所在的阶层，这套逻辑过去并不荒谬，甚至可以说，在相当长的一段时间里，它是普通人能找到的最便宜、最透明、也最公平的一张向上流动门票。 你没有资本，没有关系，没有房产，没有家族企业，甚至没有人在关键时刻告诉你应该怎么选，你唯……</description>
       <content:encoded><![CDATA[<p>我年轻的时候，也相信一条非常朴素的路径。</p>
 <p>读好书，考好学校，进好单位，拿更高工资，然后一点点离开父辈所在的阶层，这套逻辑过去并不荒谬，甚至可以说，在相当长的一段时间里，它是普通人能找到的最便宜、最透明、也最公平的一张向上流动门票。</p>
@@ -1226,6 +1246,7 @@
       <link>https://evereternity123.github.io/p/ai-for-math-3.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/ai-for-math-3.html</guid>
       <pubDate>Sat, 19 Sep 2026 00:00:00 GMT</pubDate>
+      <category>随笔</category>
       <description>还有一件事同样值得警惕：对同一个模型而言，“数学家+AI＞外行+AI”或许没错；但在可见的未来，数学工作者能用的模型，很可能会长期落后于公司内部的下一代模型。 公司里的数学家手握下一代最顶尖的内部模型和近乎无限的token配额。对他们来说，AI抽卡的成本几乎只是电费，比公开模型API的价格便宜十倍不止。 在此做一个不负……</description>
       <content:encoded><![CDATA[<p>还有一件事同样值得警惕：对同一个模型而言，“数学家+AI＞外行+AI”或许没错；但在可见的未来，数学工作者能用的模型，很可能会长期落后于公司内部的下一代模型。</p>
 <p>公司里的数学家手握下一代最顶尖的内部模型和近乎无限的token配额。对他们来说，AI抽卡的成本几乎只是电费，比公开模型API的价格便宜十倍不止。</p>
@@ -1240,6 +1261,7 @@
       <link>https://evereternity123.github.io/p/ai-for-math-2.html</link>
       <guid isPermaLink="true">https://evereternity123.github.io/p/ai-for-math-2.html</guid>
       <pubDate>Sat, 19 Sep 2026 00:00:00 GMT</pubDate>
+      <category>随笔</category>
       <description>有人担心：如果AI用暴力方法证明了五次以上方程无根式解，那群论岂不是永远不会被发明出来？ 这个担忧其实经不起推敲。设想当年伽罗瓦没有引入新的数学工具，而是用古法硬解了五次以上方程的根式解问题，我们能说他的工作没有意义吗？当然不能。 如果数学科研认同唯结果论，那么问题解决了就应该感到高兴，不管用什么方法。如果不认同唯结果……</description>
       <content:encoded><![CDATA[<p>有人担心：如果AI用暴力方法证明了五次以上方程无根式解，那群论岂不是永远不会被发明出来？</p>
 <p>这个担忧其实经不起推敲。设想当年伽罗瓦没有引入新的数学工具，而是用古法硬解了五次以上方程的根式解问题，我们能说他的工作没有意义吗？当然不能。</p>

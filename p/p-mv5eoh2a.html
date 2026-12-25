@@ -3,50 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>房价最终会降到什么地步？ · Ever Eternity</title>
 <meta name="description" content="Opus5.5✨ Fast 跑了一个长任务，多源数据交叉验证 + 历史泡沫类比推演，大家凑合着看： (如果有朋友有更精确的数据来源，方便在评论区提供的话，我再重新更新作图。欢迎提供任何……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mv5eoh2a.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="房价最终会降到什么地步？">
 <meta property="og:description" content="Opus5.5✨ Fast 跑了一个长任务，多源数据交叉验证 + 历史泡沫类比推演，大家凑合着看： (如果有朋友有更精确的数据来源，方便在评论区提供的话，我再重新更新作图。欢迎提供任何……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/post/img-20261012-mv5eml2umfq.webp">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mv5eoh2a.html">
+<meta property="article:published_time" content="2026-10-11T00:00:00+08:00">
+<meta property="article:author" content="姜醒">
+<meta property="article:tag" content="社会">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="房价最终会降到什么地步？">
+<meta name="twitter:description" content="Opus5.5✨ Fast 跑了一个长任务，多源数据交叉验证 + 历史泡沫类比推演，大家凑合着看： (如果有朋友有更精确的数据来源，方便在评论区提供的话，我再重新更新作图。欢迎提供任何……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/post/img-20261012-mv5eml2umfq.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"房价最终会降到什么地步？","description":"Opus5.5✨ Fast 跑了一个长任务，多源数据交叉验证 + 历史泡沫类比推演，大家凑合着看： (如果有朋友有更精确的数据来源，方便在评论区提供的话，我再重新更新作图。欢迎提供任何……","author":{"@type":"Person","name":"姜醒"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mv5eoh2a.html"},"url":"https://evereternity123.github.io/p/p-mv5eoh2a.html","image":"https://evereternity123.github.io/assets/img/post/img-20261012-mv5eml2umfq.webp","wordCount":2268,"inLanguage":"zh-CN","datePublished":"2026-10-11T00:00:00+08:00","keywords":["社会"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -54,69 +58,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">房价最终会降到什么地步？</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2026-10-11">2026 年 10 月 11 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">姜醒</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">2268 字 · 约 6 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="社会">社会</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 85</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -126,10 +117,8 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
-      <a class="ai-source" id="post-source" href="#" target="_blank"
-         rel="noopener noreferrer" hidden>
+      <a class="ai-source" id="post-source" href="https://www.zhihu.com/question/667562389/answer/2092553027085456263?share_code=7pAPaZH0sWnr&amp;utm_psn=2093120103458025692" target="_blank"
+         rel="noopener noreferrer">
         <span>查看原文</span>
         <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -138,9 +127,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -151,28 +137,44 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>作者「姜醒」用 AI 模型（Opus5.5 Fast）做多源数据交叉验证与历史泡沫类比，对中国房价走向做量化推演，结论偏<strong>硬核看空</strong>。</p>
+<ul><li><strong>跌幅现状</strong> —— 一线城市较高点跌 24%–34%（统计局口径 17%），二线 28%–37%，三四线 35%–45%，环京、临深等投资客主导区域暴跌 60%–75%；成交均价深圳约 5.3 万、上海 3.6 万、北京 2.7 万、广州/杭州 2.4 万，多数二线在 1 万上下。</li><li><strong>基准情景</strong> —— 预计 2029 年四季度见底，较高点一线 -36% 至 -40%、二线 -38% 至 -46%、三四线 -47% 至 -56%。</li><li><strong>悲观情景（走日本路子）</strong> —— 2034 年三季度才见底，一线 -47% 至 -50%、三四线 -60% 至 -67%，投资型三四线将彻底失去流动性、有价无市。</li></ul>
+<p>数据取自国家统计局、北京二手房真实成交质量调整数据、中原/贝壳/克而瑞，以及高盛、摩根士丹利等外资行的交叉验证。</p>
+<p><strong>评价</strong></p>
+<ul><li><strong>最有力</strong> —— <strong>数据密度高、链条完整</strong>：放弃情绪化表达，公开 Github 数据集和 Excel 明细，用「基准 / 悲观」两组情境假设配合房价收入比、租金回报率与历史泡沫规律推演，说服力极强。</li><li><strong>相对薄弱</strong> —— <strong>有「刻舟求剑」的风险</strong>：中国房产多为高层住宅，与欧美日本的独栋/一户建在建筑生命周期和修缮贬值率上完全不同；特有的土地财政惯性还可能让市场纠偏机制失灵、拉长跌底时间并加深跌幅；人口总量见底与核心城市房价见底的关系也存在分歧（日本人口负增长但东京房价创新高）。它是极有价值的风险预警，但宏观预测受政策干预和不可控变量影响太大，实际走势仍需动态观察。</li></ul>
+<p><strong>值得阅读程度：85 / 100</strong> —— 数据密度高、情境推演完整，是很有参考价值的风险预警；但跨国类比与政策变量让它难以当作精确预测，适合用来做压力测试，而不是择时依据。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mv5eoh2a"><p>Opus5.5✨ Fast 跑了一个长任务，多源数据交叉验证 + 历史泡沫类比推演，大家凑合着看：</p>
+<p>(如果有朋友有更精确的数据来源，方便在评论区提供的话，我再重新更新作图。欢迎提供任何数据来源)</p>
+<p><strong>TLDR: (以下为非官方口径)</strong></p>
+<p>-目前一线跌了约 24% - 34% (统计局口径 17%)，主要二线 28% - 37%，普通三四线约 35% - 45%。环京、临深这类靠投资客撑起来的盘已经跌了 60% - 75%。</p>
+<p>-最新的二手成交均价：深圳约 5.3 万、上海 3.6 万、北京 2.7 万、广州和杭州 2.4 万，多数二线城市在 1 万上下。</p>
+<p>-参照日本、香港、美国等泡沫推演，Baseline基准情景是 2029 年四季度见底。谷底较高点跌幅推演为：一线约 -36% 到 -40%，二线 -38% 到 -46%，普通三四线 -47% 到 -56%。</p>
+<p>-如果悲观情景推演：走日本的路子，要到 2034 年三季度才见底，推演跌幅：一线约 -47% 到 -50%，普通三四线 -60% 到 -67%。其中投资型三四线更可能是变成有价无市，失去流动性。</p>
+<p><img class="md-img" src="assets/img/post/img-20261012-mv5eml2umfq.webp" alt="" loading="lazy"><br><img class="md-img" src="assets/img/post/img-20261012-mv5en92hmnr.webp" alt="" loading="lazy"><br><img class="md-img" src="assets/img/post/img-20261012-mv5env8xeaj.webp" alt="" loading="lazy"><br><img class="md-img" src="assets/img/post/img-20261012-mv5eo6e93ln.webp" alt="" loading="lazy"></p>
+<p><strong>官方统计</strong><br>· 国家统计局 70 城房价月度发布，2015-01 到 2026-08，例如 8 月解读：国家统计局城市司高级统计师杨彩芳解读2026年8月份商品住宅销售价格变动情况统计数据 - 国家统计局<br>· 统计局 70 城历史数据集 (2011-2020，已抽查和官方一致)：<a href="https://github.com/hugohe3/70ci" target="_blank" rel="noopener noreferrer">github.com/hugohe3/70ci</a>...</p>
+<p><strong>成交数据 (核心)</strong><br>· 北京 44.5 万笔二手成交 (我用它做了质量调整后的价格指数)：<a href="https://github.com/muziyongshix" target="_blank" rel="noopener noreferrer">github.com/muziyongshix</a>...<br>· 中原地产城市指数 (京沪深广，到 2024-05)、乐有家✨ (深圳)、普睿数智✨ (上海)、杭州贝壳网签、南京备案、克而瑞各城市网签均价✨。每个数字的具体链接在 Excel 的&quot;成交数据明细&quot;表</p>
+<p><strong>交叉验证和机构估算</strong></p>
+<p>杭州贝壳网签、南京备案、克而瑞各城市网签均价✨。每个数字的具体链接在 Excel 的&quot;成交数据明细&quot;表</p>
+<p><strong>交叉验证和机构估算</strong><br>· 券商对统计局各层级&quot;较高点累计下跌&quot;的测算 (和我的链乘结果一致)：<a href="https://news.china.com/socialgd" target="_blank" rel="noopener noreferrer">news.china.com/socialgd</a>...<br>· 虎嗅对 8 月 70 城数据的分析 (成都、重庆核对用)：<a href="https://huxiu.com/article/48928" target="_blank" rel="noopener noreferrer">huxiu.com/article/48928</a>...<br>· AMRO、高盛、Oxford Economics、Morgan Stanley 对真实跌幅的估算</p>
+<p><strong>历史类比</strong><br>· BIS 各国住宅价格 (经 FRED)：<a href="https://bis.org/statistics/pp_s" target="_blank" rel="noopener noreferrer">bis.org/statistics/pp_s</a>... 、<a href="https://fred.stlouisfed.org/ser" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/ser</a>...<br>· 日本：不動産経済研究所新建公寓均价 首都圈 新築分譲マンション市場動向 ; 东京房价收入比 不動産マーケット情報: 新築マンションのお買い時感は強まっているの？ | 不動産購入・不動産売却なら三井住友トラスト不動産<br>· 香港：差饷物业估价署售价指数 <a href="https://rvd.gov" target="_blank" rel="noopener noreferrer">rvd.gov</a>.hk/doc/en/stati... 、中原城市领先指数 中原城市指數 CCI | 樓價資訊 | 中原地產<br>· 美国：S&amp;P Case-Shiller <a href="https://fred.stlouisfed.org/ser" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/ser</a>...<br>· 海南 1993 (任泽平团队报告)：<a href="https://download.caixin.com/upl" target="_blank" rel="noopener noreferrer">download.caixin.com/upl</a>...</p>
+<p><strong>估值和政策</strong><br>· 城市房价收入比、租金回报率：<a href="https://numbeo.com/property-inv" target="_blank" rel="noopener noreferrer">numbeo.com/property-inv</a>... ; 35 城房价收入比 中国房地产报: 房价收入比显著回落 居民购房压力有效缓解<br>· 2026-09-29 首套房贷贴息：新华鲜报 | 财政&quot;真金白银&quot;发力 居民房贷可享贴息<br>· 5 年期 LPR 维持 3.5%：9 月最新 LPR 出炉，连续 16 个月&quot;按兵不动&quot;！| 每日经济新闻</p>
+<p>发布于 2026-10-11 09:51 · 美国 · 著作权归作者所有</p>
+<hr>
+<p><strong>精选评论</strong></p>
+<p><strong>姜醒 (作者)</strong> <br>大家理性讨论，畅所欲言，但尽量别说太多政治，不然这个答案要没了。后续会用claude把评论言之有物的都加入二次修改建议中<br>20小时前 · 美国 · 作者置顶 回复 ❤️58</p>
+<p><strong>林中铁匠</strong> <br>发达国家市场经济体制下，市场纠偏的能力相对较强。这边由于长期土地财政的原因，大大延缓了高房价价值回归的时机。是不是跌底的时间也会相对延长，幅度相对更大？<br>昨天 15:23 · 河南 · 热评 回复 ❤️105</p>
+<p><strong>秦人燕赤霞</strong> <br>还是有很大不同的，中国的房子大部分都是楼房，那几个国家很多都是一户建、别墅。高层住宅修缮难度比别墅大很多，贬值的更狠<br>昨天 17:18 · 陕西 回复 ❤️39</p>
+<p><strong>dbeuxbdbcjj</strong> <br>你这个推算的是新房价格，不是二手房价格，环东京都市区那种30年+楼龄的二手房价格已经没有流动性支撑了<br>昨天 14:17 · 四川 回复 ❤️64</p>
+<p><strong>用户9kU0ZN</strong> <br>居民负债高收入低，ai，政策强制性。这3点让未来推测太难确定了，不过能确定的是学区房几乎肯定能再跌5年以上<br>昨天 16:33 · 浙江 回复 ❤️31</p>
+<p><strong>呆威</strong> <br>有个问题，人口数量不见底的情况下，房价为什么会见底<br>昨天 16:43 · 四川 回复 ❤️51</p>
+<p><strong>陆家嘴搬砖</strong> <br>影响房价的又不是只有人口，日本人口负增长十几年了，东京房价已经历史新高了<br>昨天 16:52 · 上海 回复 ❤️34</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -195,30 +197,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mv5eoh2a";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mv5eoh2a"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

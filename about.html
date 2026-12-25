@@ -6,8 +6,10 @@
 <title>关于 · Ever Eternity</title>
 <meta name="description" content="关于 Ever Eternity 和他的这个博客。">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf7f2">
+<meta name="theme-color" content="#faf7f1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="canonical" href="https://evereternity123.github.io/about.html">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -20,134 +22,138 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/about.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ever Eternity",
+  "url": "https://evereternity123.github.io/about.html",
+  "image": "https://evereternity123.github.io/assets/img/avatar.jpeg",
+  "description": "Ever Eternity 的个人博客，记录生活里那些没什么用但舍不得忘的事。",
+  "sameAs": [
+    "https://github.com/EverEternity123"
+  ]
+}
+</script>
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
-    if (localStorage.getItem('ee-immersive') === '1') document.documentElement.classList.add('is-immersive');
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
 })();
 </script>
-<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
       <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
-<main class="wrap-narrow about-page">
-  <div class="about-hero">
-    <div class="avatar"><img src="assets/img/avatar.jpeg" alt="Ever Eternity" width="76" height="76"></div>
-    <div>
+<main class="wrap-narrow about-page" id="main-content">
+  <header class="about-hero">
+    <div class="avatar"><img src="assets/img/avatar.jpeg" alt="Ever Eternity" width="82" height="82"></div>
+    <div class="about-hero-copy">
+      <div class="page-eyebrow" aria-hidden="true">ABOUT · 关于本站</div>
       <h1>关于</h1>
-      <!-- 副标题和下面这整段正文都由 data/site.json 提供，在写作台的「站点信息」里改。
-           这里保留一份静态兜底：万一 site.json 没加载出来，页面也不会开天窗。 -->
       <p class="sub" id="about-sub">一个不太擅长自我介绍的人</p>
     </div>
-  </div>
+  </header>
 
-  <div class="about-body about-card" id="about-body">
+  <article class="about-body about-card" id="about-body">
+    <p>你好，我是 <strong>Ever Eternity</strong>.</p>
+    <p>来自杭州，高考报的是计算机科学与技术，读了两年后“弃明投暗”转到数学与应用数学，目前教育硕士在读。</p>
 
-    <p>
-      你好，我是 <strong>Ever Eternity</strong>。
-    </p>
+    <h2>我是个什么样的人</h2>
+    <p>想得多、说得少。</p>
+    <p>活跃于知乎、B站、小红书。</p>
+    <p>读书偏爱人文社科，音乐偏好粤语和纯音。也一直在想一些没什么用的问题。想很久也想不明白，但想的过程本身挺有意思。</p>
 
-    <p>
-      这个博客没有主题。如果非要说，大概是"生活"——但这个词太大了，
-      我更愿意说它是"一些我以为自己会忘、结果真的差点忘了的事"。
-    </p>
+    <h2>为什么开这个博客</h2>
+    <p>我在很多平台上写过东西，也删过很多东西。社交平台的文字来得快，去得也快，写的时候像在跟人说话，过两天再看又觉得陌生。</p>
+    <p>零散的思考和记录随时会丢失，所以我想找个地方，慢慢写。</p>
+    <p>同时我也希望，我喜欢的一些很深刻却变成荒原的文字能够留存于此。</p>
+    <p>如果你恰好路过，看到某一篇觉得"我也有过这种感觉"，那就挺好。</p>
 
-    <p>
-      我不写教程，不写干货，不写怎么变厉害。写字对我来说不是输出，
-      是把脑子里那团模糊的东西摊开，看清楚它到底是什么形状。
-      所以这里的东西大多没什么结论，甚至写到一半就停了。
-    </p>
+    <h2>这里会有什么</h2>
+    <p>一些我想清楚的、想不清楚的、和从别人那儿借来的东西。有长有短，有认真的也有随便的。大部分没什么结论，甚至写到一半就停了。对我来说写字不是输出，是把脑子里那团模糊的东西摊开，看清楚它到底是什么形状。</p>
+    <p>不写教程，不写干货，不写怎么变厉害。</p>
 
     <div class="now-card">
-      <div class="now-title"><span class="pulse"></span>此刻（2026 年 9 月）</div>
+      <div class="now-title"><span class="pulse"></span>此刻（2026 年 12 月）</div>
       <dl>
-        <dt>在读</dt><dd>一本翻了很多次都没读完的散文集</dd>
+        <dt>在读</dt><dd>《芯片战争》</dd>
         <dt>在练</dt><dd>走路不戴耳机</dd>
-        <dt>在学</dt><dd>把面煮好一点</dd>
+        <dt>在学</dt><dd>AI For Math</dd>
         <dt>在等</dt><dd>楼下那棵树变黄</dd>
       </dl>
     </div>
 
-    <h2>这里会有什么</h2>
-    <ul>
-      <li>做过的饭，以及为什么失败</li>
-      <li>搬家、清理、丢掉的东西</li>
-      <li>在城市里坐着的几个小时</li>
-      <li>凌晨醒着的时候想到的事</li>
-      <li>偶尔折腾出来的小东西</li>
-    </ul>
-
-    <h2>关于更新</h2>
-    <p>
-      不保证频率。想写就写，不想写就不写。这个博客的存在不是为了让我有压力。
-    </p>
-
     <h2>联系</h2>
-    <p>
-      如果你想说什么，在 GitHub 上找我就好，用户名和这个站点一样。
-    </p>
-
-  </div>
-
+    <p>如果你想说什么，可以在 GitHub 上找我，用户名和这个站点一样。</p>
+    <p>📭：cyweimath@163.com</p>
+  </article>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
-    <div class="footer-links">
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
       <a href="feed.xml">RSS</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
-<script src="assets/js/markdown.js?v=e1578372"></script>
-<script src="assets/js/site.js?v=90aea257"></script>
-<script src="assets/js/theme.js?v=492339a6"></script>
-<script src="assets/js/app.js?v=f4eeef25"></script>
-<script src="assets/js/enhance.js?v=f0e6b8e3"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

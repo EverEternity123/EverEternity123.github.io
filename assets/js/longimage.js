@@ -1,30 +1,26 @@
-/* Ever Eternity · 保存长图
+/* Ever Eternity · 保存长图（Long Image Studio）
    ---------------------------------------------------------------------------
-   2026-11-30 主人要求：文章末尾「分享本文」旁边加「保存长图」。
-   纯前端、零依赖 —— 不引 html2canvas，保持站点「双击 write.html 也能用」。
+   纯前端、零依赖 Canvas 杂志排版引擎 —— 不引 html2canvas，保持零构建与
+   iOS Safari / 微信内置浏览器安全（规避 SVG foreignObject tainted canvas）。
 
-   ⚠️ 为什么不用 SVG foreignObject 截图：iOS Safari / 微信内置浏览器会把
-      foreignObject 画出来的 canvas 判成 tainted，toBlob 直接抛 SecurityError。
-      主人主要就是在手机上看，所以老老实实用 Canvas 自己排版。
+   支持渲染全部 Markdown 扩展块：
+   - 标题 (H1~H6) / 段落 / 粗体 / 斜体 / 删除线 (<del>) / 行内代码 / 链接
+   - GitHub Callouts (.md-callout-note|tip|important|warning|caution)
+   - 任务列表 (.md-task-list / .md-task) 与多级嵌套列表 / <ol start="N">
+   - 语法高亮代码块 (.md-pre + .tok-*) 与跨页切片
+   - LaTeX 数学公式 (.md-math-block / .md-math-inline) 优雅排版与兜底
+   - 脚注引用 (.md-fn-ref) 与脚注区 (.md-footnotes)
+   - 多行自动折行表格 + 跨页表头续印 / 图片 / 引用块跨页边线 / 二维码 / 4 套色板×明暗
 
-   做法：读 #post-body 已经渲染好的 DOM，按块（标题 / 段落 / 列表 /
-   表格 / 引用 / 代码 / 图片 / 分隔线）画进 canvas，再导出 PNG。
-   文章很长时自动分成几张（每张 MAX_H 高），免得手机上 canvas 超限白屏。
-
-   全局只暴露 window.LongImage.make(opts)，其它一律关在闭包里。 */
+   全局暴露 window.LongImage = { make, show, MAX_H }。 */
 (function () {
   'use strict';
 
   var W = 750;              // 输出宽度，2x 手机屏
   var PAD = 56;             // 左右留白
-  var CW = W - PAD * 2;     // 正文可用宽
+  var CW = W - PAD * 2;     // 正文可用宽 (638px)
   var MAX_H = 7200;         // 单张上限（750×7200 ≈ 5.4M 像素，iOS 安全）
 
-  /* 2026-11-30 主人反馈：手机上看长图，一行 25 字太密、看着费劲，改成约 20 字。
-     ⚠️ 只动字号/行距/间距，W、PAD、配色一律不动 —— PC / 手机导出的格式仍统一。
-     CW = 750 - 56*2 = 638；638 / 31 ≈ 20.6，中文正文约 20 字一行。
-     下面所有块级元素（标题/表格/代码/页脚）字号和留白同步放大约 1.24 倍，
-     免得正文变大、其它部分还停在原来的小号。 */
   var FS = 31;              // 正文字号（约 20 字/行）
   var LH = 62;              // 正文行高（约 2 倍字号）
 
@@ -34,9 +30,7 @@
               '"Microsoft YaHei",sans-serif';
   var MONO  = '"SF Mono",Consolas,"Cascadia Code",Menlo,monospace';
 
-  /* 两套色板都写死在代码里 —— 2026-12-02 主人要在浮层里切白天/黑夜。
-     ⚠️ 仍然不读 CSS 变量、不看页面主题：主题只由浮层按钮决定，
-     同一模式下 PC 和手机导出的图必须一模一样（老约束不变）。 */
+  /* 两套基础色板 + 4 套氛围主题色板（明/暗写死，确保 PC/手机导出 100% 一致） */
   var THEMES = {
     light: {
       bg:     '#faf7f2',
@@ -62,7 +56,6 @@
     }
   };
 
-  /* 4 套主题色板（暖纸 / 极光 / 青岚 / 暮霞）× 白天/黑夜 */
   var PALETTES = {
     warm: {
       label: '暖纸',
@@ -86,6 +79,65 @@
     }
   };
   var PAL_KEYS = ['warm', 'aurora', 'mist', 'dusk'];
+
+  /* Callout 语义色（明/暗两套） */
+  var CALLOUT_STYLES = {
+    light: {
+      note:      { bar: '#2563eb', bg: 'rgba(37, 99, 235, 0.065)',  label: '注记' },
+      tip:       { bar: '#059669', bg: 'rgba(5, 150, 105, 0.065)',  label: '提示' },
+      important: { bar: '#7c3aed', bg: 'rgba(124, 58, 237, 0.065)', label: '重要' },
+      warning:   { bar: '#d97706', bg: 'rgba(217, 119, 6, 0.075)',  label: '注意' },
+      caution:   { bar: '#dc2626', bg: 'rgba(220, 38, 38, 0.065)',  label: '警示' }
+    },
+    dark: {
+      note:      { bar: '#60a5fa', bg: 'rgba(96, 165, 250, 0.11)',  label: '注记' },
+      tip:       { bar: '#34d399', bg: 'rgba(52, 211, 153, 0.10)',  label: '提示' },
+      important: { bar: '#a78bfa', bg: 'rgba(167, 139, 250, 0.11)', label: '重要' },
+      warning:   { bar: '#fbbf24', bg: 'rgba(251, 191, 36, 0.10)',  label: '注意' },
+      caution:   { bar: '#f87171', bg: 'rgba(248, 113, 113, 0.11)', label: '警示' }
+    }
+  };
+
+  /* 代码语法高亮色板（对应 markdown.js 的 .tok-* 类名） */
+  var SYNTAX_COLORS = {
+    light: {
+      'tok-kw':   '#7c3aed',
+      'tok-str':  '#047857',
+      'tok-num':  '#c2410c',
+      'tok-com':  '#8a8178',
+      'tok-fn':   '#1d4ed8',
+      'tok-op':   '#64748b',
+      'tok-tag':  '#be123c',
+      'tok-attr': '#0369a1'
+    },
+    dark: {
+      'tok-kw':   '#c084fc',
+      'tok-str':  '#6ee7b7',
+      'tok-num':  '#fbbf24',
+      'tok-com':  '#8b857e',
+      'tok-fn':   '#60a5fa',
+      'tok-op':   '#94a3b8',
+      'tok-tag':  '#fb7185',
+      'tok-attr': '#38bdf8'
+    }
+  };
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      return new TextEncoder().encode(String(str == null ? '' : str));
+    }
+    var s = encodeURIComponent(String(str == null ? '' : str));
+    var arr = [];
+    for (var i = 0; i < s.length; i++) {
+      if (s.charAt(i) === '%') {
+        arr.push(parseInt(s.slice(i + 1, i + 3), 16));
+        i += 2;
+      } else {
+        arr.push(s.charCodeAt(i));
+      }
+    }
+    return new Uint8Array(arr);
+  }
 
   /* ---------- 零依赖迷你 QR 码编码器（Byte 模式，EC Level L，支持任意文章短链） ---------- */
   var QR = (function () {
@@ -131,9 +183,7 @@
       [7, 45, 156, 20, 2, [6, 22, 38]]
     ];
     function encode(text) {
-      var bytes = [];
-      var s = unescape(encodeURIComponent(String(text || '')));
-      for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i));
+      var bytes = utf8Bytes(String(text || ''));
       var cfg = null;
       for (var vi = 0; vi < VERS.length; vi++) {
         if (bytes.length + 2 <= VERS[vi][2]) { cfg = VERS[vi]; break; }
@@ -208,15 +258,13 @@
           }
         }
       }
-      // Format info reserved (mask 0, EC L => 0x77c4)
       var FMT = 0x77c4;
       for (var fi = 0; fi < 6; fi++) { setF(8, fi, (FMT >> (14 - fi)) & 1); setF(N - 1 - fi, 8, (FMT >> (14 - fi)) & 1); }
       setF(8, 7, (FMT >> 8) & 1); setF(8, 8, (FMT >> 7) & 1); setF(7, 8, (FMT >> 6) & 1);
       for (var fi2 = 9; fi2 < 15; fi2++) setF(14 - fi2, 8, (FMT >> (14 - fi2)) & 1);
       setF(N - 7, 8, (FMT >> 8) & 1);
       for (var fi3 = 0; fi3 < 8; fi3++) setF(8, N - 8 + fi3, (FMT >> (7 - fi3)) & 1);
-      setF(N - 8, 8, 1); // dark module
-      // Version 7 version info
+      setF(N - 8, 8, 1);
       if (ver === 7) {
         var VINF = 0x07c94;
         for (var vi2 = 0; vi2 < 18; vi2++) {
@@ -226,7 +274,6 @@
         }
       }
 
-      // Place data with mask 0: (r + c) % 2 === 0
       var bitPos = 0, up = true;
       for (var col = N - 1; col >= 1; col -= 2) {
         if (col === 6) col--;
@@ -247,99 +294,193 @@
     return { encode: encode };
   })();
 
-  var C = THEMES.light;     // 当前色板，make() 时按 opts.theme 选
-  var pages = [], pageH = [], cv = null, ctx = null, y = 0;
-  var imgMap = {};
-  var opt = null;
+  /* ---------- LaTeX 公式转出版级 Unicode 数学排版（Canvas 零依赖渲染） ----------
+     同时避免读取 KaTeX DOM 时因 .katex-mathml + .katex-html 导致的公式内容双倍重复！ */
+  var TEX_SYMS = {
+    alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε',
+    zeta: 'ζ', eta: 'η', theta: 'θ', vartheta: 'ϑ', iota: 'ι', kappa: 'κ',
+    lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', varpi: 'ϖ', rho: 'ρ',
+    sigma: 'σ', varsigma: 'ς', tau: 'τ', upsilon: 'υ', phi: 'φ', varphi: 'φ',
+    chi: 'χ', psi: 'ψ', omega: 'ω',
+    Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π',
+    Sigma: 'Σ', Upsilon: 'Υ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
+    infty: '∞', partial: '∂', nabla: '∇', hbar: 'ℏ', ell: 'ℓ', wp: '℘',
+    Re: 'ℜ', Im: 'ℑ', aleph: 'ℵ',
+    sum: '∑', prod: '∏', coprod: '∐', int: '∫', iint: '∬', iiint: '∭', oint: '∮',
+    pm: '±', mp: '∓', times: '×', div: '÷', cdot: '·', ast: '∗', star: '⋆', circ: '∘', bullet: '•',
+    le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠',
+    approx: '≈', equiv: '≡', cong: '≅', sim: '∼', simeq: '≃', propto: '∝',
+    ll: '≪', gg: '≫', prec: '≺', succ: '≻',
+    to: '→', rightarrow: '→', leftarrow: '←', leftrightarrow: '↔',
+    Rightarrow: '⇒', Leftarrow: '⇐', Leftrightarrow: '⇔', iff: '⟺', implies: '⟹', mapsto: '↦',
+    forall: '∀', exists: '∃', nexists: '∄', in: '∈', notin: '∉', ni: '∋',
+    subset: '⊂', supset: '⊃', subseteq: '⊆', supseteq: '⊇',
+    cup: '∪', cap: '∩', bigcup: '⋃', bigcap: '⋂', emptyset: '∅', varnothing: '∅',
+    land: '∧', wedge: '∧', lor: '∨', vee: '∨', neg: '¬', lnot: '¬',
+    oplus: '⊕', otimes: '⊗', perp: '⊥', parallel: '∥', angle: '∠', degree: '°',
+    cdots: '⋯', ldots: '…', dots: '…', vdots: '⋮', ddots: '⋱',
+    therefore: '∴', because: '∵', langle: '⟨', rangle: '⟩', lceil: '⌈', rceil: '⌉', lfloor: '⌊', rfloor: '⌋'
+  };
 
-  function font(weight, size, family) {
-    return weight + ' ' + size + 'px ' + (family || SERIF);
-  }
+  var SUP_MAP = {
+    '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹',
+    '+':'⁺','-':'⁻','=':'⁼','(':'⁽',')':'⁾','n':'ⁿ','i':'ⁱ','x':'ˣ','y':'ʸ','k':'ᵏ','t':'ᵗ','T':'ᵀ','*':'*'
+  };
+  var SUB_MAP = {
+    '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉',
+    '+':'₊','-':'₋','=':'₌','(':'₍',')':'₎','a':'ₐ','e':'ₑ','i':'ᵢ','j':'ⱼ','k':'ₖ','m':'ₘ','n':'ₙ','o':'ₒ','p':'ₚ','r':'ᵣ','s':'ₛ','t':'ₜ','u':'ᵤ','v':'ᵥ','x':'ₓ'
+  };
+  var BB_MAP = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', E: '𝔼', P: 'ℙ' };
 
-  /* ---------- 翻页 ---------- */
-  function newPage() {
-    if (cv) pageH.push(Math.min(y, MAX_H));
-    cv = document.createElement('canvas');
-    cv.width = W;
-    cv.height = MAX_H;
-    ctx = cv.getContext('2d');
-    ctx.fillStyle = C.bg;
-    ctx.fillRect(0, 0, W, MAX_H);
-    // 顶部杂志感氛围柔光（仅铺在顶栏，不影响正文阅读对比度）
-    if (C.glow1) {
-      var g1 = ctx.createRadialGradient(W * 0.14, 0, 10, W * 0.14, 0, 380);
-      g1.addColorStop(0, C.glow1);
-      g1.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g1;
-      ctx.fillRect(0, 0, W, 400);
+  function readBracedArg(str, idx) {
+    while (idx < str.length && (str.charAt(idx) === ' ' || str.charAt(idx) === '\t')) idx++;
+    if (idx >= str.length) return { text: '', next: idx };
+    if (str.charAt(idx) !== '{') {
+      return { text: str.charAt(idx), next: idx + 1 };
     }
-    if (C.glow2) {
-      var g2 = ctx.createRadialGradient(W * 0.88, 30, 10, W * 0.88, 30, 340);
-      g2.addColorStop(0, C.glow2);
-      g2.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g2;
-      ctx.fillRect(0, 0, W, 380);
+    var depth = 1, start = idx + 1, i = start;
+    while (i < str.length && depth > 0) {
+      if (str.charAt(i) === '\\' && i + 1 < str.length) { i += 2; continue; }
+      if (str.charAt(i) === '{') depth++;
+      else if (str.charAt(i) === '}') depth--;
+      i++;
     }
-    ctx.textBaseline = 'top';
-    y = PAD + 10;
-    pages.push(cv);
+    return { text: str.slice(start, depth === 0 ? i - 1 : i), next: i };
   }
 
-  function need(h) {
-    if (y + h > MAX_H - PAD) newPage();
-  }
-
-  function space(h) { need(h); y += h; }
-
-  /* ---------- 画一行纯文字 ---------- */
-  function plain(text, o) {
-    o = o || {};
-    var size = o.size || FS;
-    var lh = o.lh || LH;
-    need(lh);
-    ctx.font = o.font || font(o.weight || 500, size, o.family);
-    ctx.fillStyle = o.color || C.text;
-    ctx.fillText(String(text), o.x || PAD, y + Math.max(0, (lh - size) / 2));
-    y += lh;
-  }
-
-  /* ---------- 富文本：把 DOM 子节点拆成带样式的片段 ---------- */
-  function runsOf(node, style, out) {
-    if (!node) return;
-    if (node.nodeType === 3) {
-      var t = node.nodeValue;
-      if (t) out.push({ text: t, s: style });
-      return;
+  function mapScript(str, map, prefix) {
+    var clean = str.trim();
+    if (!clean) return '';
+    var mapped = '';
+    for (var i = 0; i < clean.length; i++) {
+      var ch = clean.charAt(i);
+      if (map[ch]) mapped += map[ch];
+      else return prefix + (clean.length > 1 ? '(' + clean + ')' : clean);
     }
-    if (node.nodeType !== 1) return;
-    var s = style;
-    var tag = node.tagName;
-    if (tag === 'STRONG' || tag === 'B') s = Object.assign({}, style, { weight: 700 });
-    else if (tag === 'EM' || tag === 'I') s = Object.assign({}, style, { italic: true });
-    else if (tag === 'CODE') s = Object.assign({}, style, { code: true });
-    else if (tag === 'A') s = Object.assign({}, style, { link: true });
-    else if (tag === 'BR') { out.push({ text: '\n', s: style }); return; }
-
-    for (var i = 0; i < node.childNodes.length; i++) runsOf(node.childNodes[i], s, out);
+    return mapped;
   }
 
-  function runFont(r) {
-    var weight = r.s.weight || 500;
-    var size = r.s.size || FS;
-    var family = r.s.code ? MONO : (r.s.family || SERIF);
-    return (r.s.italic ? 'italic ' : '') + font(weight, size, family);
+  function prettyTex(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return '';
+    // 清理常见排版环境外壳
+    s = s.replace(/\\begin\{(?:aligned|align\*?|gather\*?|equation\*?|cases|matrix|pmatrix|bmatrix)\}/g, '')
+         .replace(/\\end\{(?:aligned|align\*?|gather\*?|equation\*?|cases|matrix|pmatrix|bmatrix)\}/g, '')
+         .replace(/\\\\/g, '\n')
+         .replace(/\\(?:left|right|big|Big|bigg|Bigg|displaystyle|textstyle)\b/g, '')
+         .replace(/\\[,;:!]/g, ' ')
+         .replace(/\\q?quad\b/g, '  ')
+         .replace(/&/g, ' ');
+
+    function transform(input) {
+      var out = '', i = 0, n = input.length;
+      while (i < n) {
+        var ch = input.charAt(i);
+        if (ch === '\\') {
+          var cm = input.slice(i + 1).match(/^([A-Za-z]+|[^A-Za-z\s])/);
+          if (!cm) { i++; continue; }
+          var cmd = cm[1];
+          var after = i + 1 + cmd.length;
+          if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') {
+            var a1 = readBracedArg(input, after);
+            var a2 = readBracedArg(input, a1.next);
+            var num = transform(a1.text).trim();
+            var den = transform(a2.text).trim();
+            var nWrap = num.length > 2 && /[+\-\s]/.test(num) ? '(' + num + ')' : num;
+            var dWrap = den.length > 2 && /[+\-\s]/.test(den) ? '(' + den + ')' : den;
+            out += nWrap + '/' + dWrap;
+            i = a2.next;
+            continue;
+          }
+          if (cmd === 'sqrt') {
+            var idxPos = after;
+            var rootN = '';
+            if (input.charAt(idxPos) === '[') {
+              var rb = input.indexOf(']', idxPos + 1);
+              if (rb > idxPos) {
+                rootN = mapScript(transform(input.slice(idxPos + 1, rb)), SUP_MAP, '');
+                idxPos = rb + 1;
+              }
+            }
+            var sa = readBracedArg(input, idxPos);
+            var inner = transform(sa.text).trim();
+            out += rootN + '√' + (inner.length > 1 ? '(' + inner + ')' : inner);
+            i = sa.next;
+            continue;
+          }
+          if (cmd === 'mathbb') {
+            var ba = readBracedArg(input, after);
+            out += ba.text.split('').map(function (c) { return BB_MAP[c] || c; }).join('');
+            i = ba.next;
+            continue;
+          }
+          if (cmd === 'text' || cmd === 'mathrm' || cmd === 'mathbf' || cmd === 'mathit' || cmd === 'mathcal' || cmd === 'operatorname' || cmd === 'boldsymbol') {
+            var ta = readBracedArg(input, after);
+            out += transform(ta.text);
+            i = ta.next;
+            continue;
+          }
+          if (cmd === 'hat' || cmd === 'bar' || cmd === 'vec' || cmd === 'tilde' || cmd === 'overline') {
+            var da = readBracedArg(input, after);
+            var comb = cmd === 'hat' ? '\u0302' : cmd === 'bar' || cmd === 'overline' ? '\u0304' : cmd === 'vec' ? '\u20d7' : '\u0303';
+            var dv = transform(da.text).trim();
+            out += dv.length === 1 ? dv + comb : dv;
+            i = da.next;
+            continue;
+          }
+          if (TEX_SYMS[cmd]) {
+            out += TEX_SYMS[cmd];
+            i = after;
+            continue;
+          }
+          if (cmd === '%' || cmd === '$' || cmd === '_' || cmd === '{' || cmd === '}' || cmd === '&' || cmd === '#') {
+            out += cmd;
+            i = after;
+            continue;
+          }
+          // 常见函数名（sin/cos/log/lim/max/min/exp/det 等）直接输出
+          out += cmd;
+          i = after;
+          continue;
+        }
+        if (ch === '^' || ch === '_') {
+          var arg = readBracedArg(input, i + 1);
+          var val = transform(arg.text);
+          out += ch === '^' ? mapScript(val, SUP_MAP, '^') : mapScript(val, SUB_MAP, '_');
+          i = arg.next;
+          continue;
+        }
+        if (ch === '{' || ch === '}') {
+          i++;
+          continue;
+        }
+        out += ch;
+        i++;
+      }
+      return out;
+    }
+
+    return transform(s)
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/ *\n */g, '\n')
+      .trim();
   }
 
-  /* ---------- 专业中文/混排折行与禁则处理 ----------
-     1. 英文单词、数字、小数、百分比、连字符词（如 2026、GPT-6.3、OpenAI、12.5%）
-        整体作为一个不可拆分的排版单元（仅当单个超长词/URL 超过整行宽时才被迫折断）。
-     2. 完整中英文行首禁则（NO_START）与行尾禁则（NO_END），标点绝不落在行首，
-        左引号/左括号绝不孤零零挂在行尾。
-     3. 按 Unicode 码点（Array.from）切分，Emoji 代理对绝不劈成乱码。
-     4. 两端对齐按「排版单元」匀间距，绝不把 2026 拉成「2 0 2 6」或把 OpenAI 拉散。 */
-  var NO_START = '，。？！；：、）》」』】〉〕〗”’—…～·%,.!?:;)]}°℃‰';
-  var NO_END   = '（《「『【〈〔〖“‘([{￥$';
+  function mathTextOf(el) {
+    var raw = el && el.getAttribute ? el.getAttribute('data-math') : null;
+    if (raw == null && el) {
+      var ann = el.querySelector && el.querySelector('.katex-mathml annotation');
+      if (ann) raw = ann.textContent;
+      else raw = String(el.textContent || '').replace(/^\$\$|\$\$$/g, '').replace(/^\$|\$$/g, '');
+    }
+    return prettyTex(raw || '');
+  }
+
+  /* ---------- 专业中文/混排折行与禁则处理 ---------- */
+  var NO_START = '，。？！；：、）》」』】〉〕〗”’〞〟—…～·％%,.!?:;)]}°℃‰';
+  var NO_END   = '（《「『【〈〔〖“‘〝([{￥¥$£€';
   var WORD_RE  = /[A-Za-z0-9]+(?:[._'’\/-][A-Za-z0-9]+)*%?/;
+  var ATTACH_RE = /[\u00b2\u00b3\u00b9\u2070-\u209f\u0300-\u036f\u20d0-\u20ff]/;
 
   function tokenizeText(str) {
     var out = [];
@@ -349,380 +490,1098 @@
       var ch = s.charAt(i);
       if (ch === '\n') { out.push('\n'); i++; continue; }
       if (ch === ' ' || ch === '\t') { out.push(' '); i++; continue; }
+      var unit = '';
       if (/[A-Za-z0-9]/.test(ch)) {
         var m = WORD_RE.exec(s.slice(i));
         if (m && m.index === 0) {
-          out.push(m[0]);
-          i += m[0].length;
-          continue;
+          unit = m[0];
+          i += unit.length;
         }
       }
-      // 完整读取一个 Unicode 码点（保护 Emoji 代理对）
-      var cp = s.codePointAt(i);
-      var unit = String.fromCodePoint(cp);
-      out.push(unit);
-      i += unit.length;
-    }
-    return out;
-  }
-
-  function layout(runs, maxW) {
-    var lines = [[]];   // 每行是 [{ text, r, w }] 排版单元数组
-    var width = 0;
-
-    function measureUnit(txt, r) {
-      ctx.font = runFont(r);
-      return ctx.measureText(txt).width;
-    }
-
-    function pushUnit(txt, r, w) {
-      lines[lines.length - 1].push({ text: txt, r: r, w: w });
-      width += w;
-    }
-
-    function breakLine(carry) {
-      // 若上一行结尾挂着行尾禁则字符（左引号/左括号），一并带到下一行
-      var prev = lines[lines.length - 1];
-      while (prev.length > 1) {
-        var tail = prev[prev.length - 1];
-        if (tail.text.length === 1 && NO_END.indexOf(tail.text) >= 0) {
-          carry.unshift(prev.pop());
+      if (!unit) {
+        var cp = s.codePointAt(i);
+        unit = String.fromCodePoint(cp);
+        i += unit.length;
+      }
+      // 紧随其后的上标、下标与组合变音符（如 mc²、α₁、x̂）与前一个字绑定为同一不可拆单元
+      while (i < s.length) {
+        var ncp = s.codePointAt(i);
+        var nch = String.fromCodePoint(ncp);
+        if (ATTACH_RE.test(nch)) {
+          unit += nch;
+          i += nch.length;
         } else {
           break;
         }
       }
-      // 去掉行尾多余空格
-      while (prev.length && prev[prev.length - 1].text === ' ') prev.pop();
-      lines.push([]);
-      width = 0;
-      for (var k = 0; k < carry.length; k++) {
-        pushUnit(carry[k].text, carry[k].r, carry[k].w);
-      }
+      out.push(unit);
     }
-
-    runs.forEach(function (r) {
-      var tokens = tokenizeText(r.text);
-      for (var ti = 0; ti < tokens.length; ti++) {
-        var tok = tokens[ti];
-        if (tok === '\n') {
-          lines[lines.length - 1].hard = true;
-          lines.push([]);
-          width = 0;
-          continue;
-        }
-        // 新行开头忽略孤立空格
-        if (tok === ' ' && width === 0) continue;
-
-        var tw = measureUnit(tok, r);
-
-        // 超长英文词/URL 单个宽度超过整行时，才按字符安全折断
-        if (tw > maxW && tok.length > 1) {
-          var subChars = Array.from(tok);
-          for (var si = 0; si < subChars.length; si++) {
-            var sc = subChars[si];
-            var sw = measureUnit(sc, r);
-            if (width + sw > maxW && width > 0) breakLine([]);
-            pushUnit(sc, r, sw);
-          }
-          continue;
-        }
-
-        if (width + tw > maxW && width > 0 && lines[lines.length - 1].length) {
-          var prevLine = lines[lines.length - 1];
-          var isNoStart = tok.length === 1 && NO_START.indexOf(tok) >= 0;
-          if (isNoStart && prevLine.length > 1) {
-            // 把上一行最后一个非禁则单元带到新行，让「字/词 + 标点」作伴
-            var carry = [];
-            while (prevLine.length > 1) {
-              var popped = prevLine.pop();
-              carry.unshift(popped);
-              if (!(popped.text.length === 1 && NO_START.indexOf(popped.text) >= 0)) break;
-            }
-            breakLine(carry);
-          } else {
-            breakLine([]);
-          }
-          if (tok === ' ') continue;
-        }
-
-        pushUnit(tok, r, tw);
-      }
-    });
-    return lines;
+    return out;
   }
 
-  function drawRich(node, o) {
-    o = o || {};
-    var runs = [];
-    runsOf(node, {
-      size: o.size || FS,
-      lh: o.lh || LH,
-      weight: o.weight || 500,
-      color: o.color,
-      x: o.x,
-      family: o.family
-    }, runs);
-    if (!runs.length) return;
-
-    ctx.font = font(o.weight || 500, o.size || FS, o.family);
-    var lines = layout(runs, o.maxW || CW);
-    var size = o.size || FS;
-    var lh = o.lh || LH;
-    var baseX = o.x || PAD;
-
-    var availW = o.maxW || CW;
-    lines.forEach(function (line, li) {
-      need(lh);
-      var cx = baseX;
-      var top = y + Math.max(0, (lh - size) / 2);
-
-      var usedW = 0;
-      for (var ui = 0; ui < line.length; ui++) usedW += line[ui].w;
-
-      // 两端对齐按排版单元匀开（英文词/数字作为整体不拉散）
-      var gap = 0;
-      if (o.justify && li < lines.length - 1 && !line.hard &&
-          line.length > 1 && usedW >= availW * 0.6 &&
-          usedW < availW - 1) {
-        gap = (availW - usedW) / (line.length - 1);
-      }
-      line.forEach(function (u) {
-        ctx.font = runFont(u.r);
-        if (u.r.s.code) {
-          ctx.fillStyle = C.codeBg;
-          ctx.fillRect(cx - 2, top - 2, u.w + 4, size + 6);
-          ctx.fillStyle = C.accent;
-        } else if (u.r.s.link) {
-          ctx.fillStyle = C.accent;
-        } else {
-          ctx.fillStyle = u.r.s.color || C.text;
-        }
-        ctx.fillText(u.text, cx, top);
-        cx += u.w + gap;
-      });
-      y += lh;
-    });
+  function font(weight, size, family) {
+    return weight + ' ' + size + 'px ' + (family || SERIF);
   }
 
-  /* ---------- 各种块 ---------- */
-  function drawList(el, ordered) {
-    var items = el.children;
-    var n = 1;
-    for (var i = 0; i < items.length; i++) {
-      if (items[i].tagName !== 'LI') continue;
-      var marker = ordered ? (n++) + '.' : '•';
-      need(LH);
-      var before = y;
-      ctx.font = font(500, FS, SANS);
-      ctx.fillStyle = C.accent;
-      ctx.fillText(marker, PAD, before + Math.max(0, (LH - FS) / 2));
-      drawRich(items[i], { x: PAD + 42, maxW: CW - 42, size: FS, lh: LH,
-                           justify: true });
-      space(8);
-    }
+  function runFont(r) {
+    var weight = r.s.weight || 500;
+    var size = r.s.sup ? Math.round((r.s.size || FS) * 0.64) : (r.s.size || FS);
+    var family = r.s.code ? MONO : (r.s.family || SERIF);
+    return (r.s.italic ? 'italic ' : '') + font(weight, size, family);
   }
 
-  function drawTable(el) {
-    var rows = [];
-    var trs = el.querySelectorAll('tr');
-    for (var i = 0; i < trs.length; i++) {
-      var cells = trs[i].children;
-      var row = [];
-      for (var j = 0; j < cells.length; j++) {
-        row.push({ text: cells[j].textContent.trim(), head: cells[j].tagName === 'TH' });
-      }
-      rows.push(row);
-    }
-    if (!rows.length) return;
-    var cols = Math.max.apply(null, rows.map(function (r) { return r.length; }));
-    var colW = CW / cols;
-    var rowH = 64;
-    var top = y;
-
-    need(rows.length * rowH + 10);
-    ctx.fillStyle = C.elev;
-    ctx.fillRect(PAD, y, CW, rows.length * rowH);
-    ctx.strokeStyle = C.border;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(PAD, y, CW, rows.length * rowH);
-
-    rows.forEach(function (row, ri) {
-      var ry = y;
-      if (ri === 0) {
-        ctx.fillStyle = C.soft;
-        ctx.fillRect(PAD, ry, CW, rowH);
-      }
-      row.forEach(function (cell, ci) {
-        ctx.font = font(cell.head ? 700 : 500, 24, SERIF);
-        ctx.fillStyle = cell.head ? C.text : C.text2;
-        var txt = cell.text;
-        while (ctx.measureText(txt).width > colW - 20 && txt.length > 1) {
-          txt = txt.slice(0, -1);
-        }
-        if (txt !== cell.text) txt = txt.slice(0, -1) + '…';
-        ctx.fillText(txt, PAD + ci * colW + 12, ry + (rowH - 24) / 2);
-      });
-      y += rowH;
-      if (ri > 0) {
-        ctx.strokeStyle = C.border;
-        ctx.beginPath();
-        ctx.moveTo(PAD, y); ctx.lineTo(PAD + CW, y); ctx.stroke();
-      }
-    });
-    space(18);
+  function roundRectPath(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
   }
 
-  function drawCode(el) {
-    // ⚠️ 只读 <code> 内部文本，避免把右上角「复制」按钮的文字画进长图！
-    var codeEl = el.querySelector && el.querySelector('code');
-    var rawText = (codeEl ? codeEl.textContent : el.textContent).replace(/\n$/, '');
-    var rawLines = rawText.split('\n');
-    var size = 22, lh = 36, pad = 20;
-    var maxW = CW - pad * 2;
-    ctx.font = font(500, size, MONO);
-    var lines = [];
-    rawLines.forEach(function (ln) {
-      if (!ln) { lines.push(''); return; }
-      var cur = '', chars = Array.from(ln);
-      for (var i = 0; i < chars.length; i++) {
-        if (ctx.measureText(cur + chars[i]).width > maxW && cur) {
-          lines.push(cur);
-          cur = chars[i];
-        } else {
-          cur += chars[i];
-        }
-      }
-      if (cur) lines.push(cur);
-    });
-    var h = lines.length * lh + pad * 2;
-    need(h);
-    var top = y;
-    ctx.fillStyle = C.codeBg;
-    ctx.fillRect(PAD, top, CW, h);
-    ctx.strokeStyle = C.border;
-    ctx.strokeRect(PAD, top, CW, h);
-    lines.forEach(function (ln, i) {
-      ctx.font = font(500, size, MONO);
-      ctx.fillStyle = C.text;
-      ctx.fillText(ln, PAD + pad, top + pad + i * lh);
-    });
-    y += h;
-    space(22);
-  }
-
-  function drawImage(el) {
-    var src = el.getAttribute('src') || '';
-    var im = imgMap[src];
-    var maxW = CW;
-    var drawW = maxW, h = 200;
-    if (im && im.complete && im.naturalWidth && im.naturalHeight) {
-      h = Math.round(im.naturalHeight * maxW / im.naturalWidth);
-      if (h > 620) {
-        h = 620;
-        drawW = Math.max(120, Math.round(im.naturalWidth * h / im.naturalHeight));
-      }
-    }
-    var drawX = PAD + Math.round((maxW - drawW) / 2);
-    need(h + 28);
-    ctx.fillStyle = C.soft;
-    ctx.fillRect(drawX, y, drawW, h);
-    if (im && im.complete && im.naturalWidth) {
-      try {
-        ctx.drawImage(im, drawX, y, drawW, h);
-      } catch (e) {
-        /* 图片跨域把 canvas 弄脏也别让整张图失败，留个占位就行 */
-      }
+  function drawCalloutIcon(ctx, type, cx, cy, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (type === 'note') {
+      ctx.beginPath();
+      ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 1); ctx.lineTo(cx, cy + 5.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy - 5.2, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (type === 'tip') {
+      ctx.beginPath();
+      ctx.arc(cx, cy - 2, 7.5, Math.PI * 0.78, Math.PI * 2.22);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - 4, cy + 7.5); ctx.lineTo(cx + 4, cy + 7.5);
+      ctx.moveTo(cx - 2.5, cy + 11); ctx.lineTo(cx + 2.5, cy + 11);
+      ctx.stroke();
+    } else if (type === 'important') {
+      roundRectPath(ctx, cx - 10, cy - 10, 20, 20, 5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 5.5); ctx.lineTo(cx, cy + 1.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy + 5.5, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (type === 'warning') {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 10.5);
+      ctx.lineTo(cx + 11, cy + 9.5);
+      ctx.lineTo(cx - 11, cy + 9.5);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 3.5); ctx.lineTo(cx, cy + 2.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy + 6.2, 1.4, 0, Math.PI * 2);
+      ctx.fill();
     } else {
-      ctx.font = font(500, 22, SANS);
-      ctx.fillStyle = C.text3;
-      ctx.textAlign = 'center';
-      ctx.fillText('（图片见原文）', PAD + maxW / 2, y + h / 2 - 11);
-      ctx.textAlign = 'left';
+      // caution: octagon + !
+      var r = 11, k = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - k, cy - r); ctx.lineTo(cx + k, cy - r);
+      ctx.lineTo(cx + r, cy - k); ctx.lineTo(cx + r, cy + k);
+      ctx.lineTo(cx + k, cy + r); ctx.lineTo(cx - k, cy + r);
+      ctx.lineTo(cx - r, cy + k); ctx.lineTo(cx - r, cy - k);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 5.5); ctx.lineTo(cx, cy + 1.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy + 5.5, 1.5, 0, Math.PI * 2);
+      ctx.fill();
     }
-    y += h + 28;
+    ctx.restore();
   }
 
-  function drawBlocks(node) {
-    var kids = node.childNodes;
-    for (var i = 0; i < kids.length; i++) {
-      var n = kids[i];
-      if (n.nodeType === 3) {
-        var t = n.nodeValue.trim();
-        if (t) {
-          drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: t }] },
-                   { justify: true });
-        }
-        continue;
+  /* ---------- 单次渲染器实例（彻底隔离并发 make() 状态，杜绝多页错乱） ---------- */
+  function createRenderer(C, isDark, imgMap) {
+    var pages = [], pageH = [], cv = null, ctx = null, y = 0;
+    var decorStack = []; // 活跃的容器装饰（引用/Callout 背景与左侧边条，跨页自动续绘）
+    var synColors = isDark ? SYNTAX_COLORS.dark : SYNTAX_COLORS.light;
+    var calloutPalette = isDark ? CALLOUT_STYLES.dark : CALLOUT_STYLES.light;
+
+    function newPage() {
+      if (cv) pageH.push(Math.min(y, MAX_H));
+      cv = document.createElement('canvas');
+      cv.width = W;
+      cv.height = MAX_H;
+      ctx = cv.getContext('2d');
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, W, MAX_H);
+      if (C.glow1) {
+        var g1 = ctx.createRadialGradient(W * 0.14, 0, 10, W * 0.14, 0, 380);
+        g1.addColorStop(0, C.glow1);
+        g1.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, W, 400);
       }
-      if (n.nodeType !== 1) continue;
-      var tag = n.tagName;
-      if (tag === 'P') {
-        drawRich(n, { justify: true });
-        space(20);
-      } else if (tag === 'H1' || tag === 'H2' || tag === 'H3' || tag === 'H4') {
-        var sizes = { H1: 47, H2: 40, H3: 35, H4: 31 };
-        var s = sizes[tag];
-        drawRich(n, { size: s, lh: Math.round(s * 1.6), weight: 600 });
-        space(15);
-      } else if (tag === 'BLOCKQUOTE') {
-        ctx.fillStyle = C.soft;
-        var qh = 0;
-        /* 先量高度：借一个离屏 canvas 太麻烦，直接缩进画，背景后置填充 */
-        var qStart = y;
-        ctx.font = font(500, FS, SERIF);
-        drawRich(n, { x: PAD + 27, maxW: CW - 36, color: C.text2, justify: true });
-        qh = y - qStart;
-        if (qh > 0) {
-          ctx.fillStyle = C.accent;
-          ctx.fillRect(PAD, qStart, 4, Math.min(qh, MAX_H - qStart));
+      if (C.glow2) {
+        var g2 = ctx.createRadialGradient(W * 0.88, 30, 10, W * 0.88, 30, 340);
+        g2.addColorStop(0, C.glow2);
+        g2.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, W, 380);
+      }
+      ctx.textBaseline = 'top';
+      y = PAD + 10;
+      pages.push(cv);
+    }
+
+    function need(h) {
+      if (y + h > MAX_H - PAD) newPage();
+    }
+
+    function paintDecorBand(topY, h) {
+      if (!decorStack.length || h <= 0) return;
+      for (var d = 0; d < decorStack.length; d++) {
+        var dec = decorStack[d];
+        if (dec.bg) {
+          ctx.fillStyle = dec.bg;
+          ctx.fillRect(dec.x, topY, dec.w, Math.ceil(h) + 1);
         }
-        space(22);
-      } else if (tag === 'UL' || tag === 'OL') {
-        drawList(n, tag === 'OL');
+        if (dec.barColor) {
+          ctx.fillStyle = dec.barColor;
+          ctx.fillRect(dec.x, topY, dec.barW || 4, Math.ceil(h) + 1);
+        }
+      }
+    }
+
+    function space(h) {
+      need(h);
+      paintDecorBand(y, h);
+      y += h;
+    }
+
+    function runsOf(node, style, out) {
+      if (!node) return;
+      if (node.nodeType === 3) {
+        var t = node.nodeValue;
+        if (t) out.push({ text: t, s: style });
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      var tag = node.tagName;
+      // 跳过交互控件与静态图无需渲染的辅助按钮
+      if (tag === 'INPUT' || tag === 'BUTTON' || tag === 'SCRIPT' || tag === 'STYLE') return;
+      if (node.classList && (node.classList.contains('code-copy-btn') || node.classList.contains('md-fn-back'))) return;
+
+      // 行内公式：直接读取 data-math 并美化排版，避免 KaTeX 双层 DOM 导致公式文本重复
+      if (node.classList && node.classList.contains('md-math')) {
+        var mt = mathTextOf(node);
+        if (mt) {
+          out.push({ text: mt, s: Object.assign({}, style, { math: true, italic: true }) });
+        }
+        return;
+      }
+
+      var s = style;
+      if (tag === 'STRONG' || tag === 'B') s = Object.assign({}, style, { weight: 700 });
+      else if (tag === 'EM' || tag === 'I') s = Object.assign({}, style, { italic: true });
+      else if (tag === 'DEL' || tag === 'S') s = Object.assign({}, style, { strike: true });
+      else if (tag === 'CODE') s = Object.assign({}, style, { code: true });
+      else if (tag === 'A') s = Object.assign({}, style, { link: true });
+      else if (tag === 'SUP') s = Object.assign({}, style, { sup: true, link: node.classList && node.classList.contains('md-fn-ref') });
+      else if (tag === 'BR') { out.push({ text: '\n', s: style }); return; }
+
+      for (var i = 0; i < node.childNodes.length; i++) runsOf(node.childNodes[i], s, out);
+    }
+
+    function layout(runs, maxW) {
+      var lines = [[]];
+      var width = 0;
+
+      function measureUnit(txt, r) {
+        ctx.font = runFont(r);
+        var w = ctx.measureText(txt).width;
+        if (r.s.code || r.s.math) w += 2;
+        return w;
+      }
+
+      function pushUnit(txt, r, w) {
+        lines[lines.length - 1].push({ text: txt, r: r, w: w });
+        width += w;
+      }
+
+      function breakLine(carry) {
+        var prev = lines[lines.length - 1];
+        while (prev.length > 1) {
+          var tail = prev[prev.length - 1];
+          if (tail.text.length === 1 && NO_END.indexOf(tail.text) >= 0) {
+            carry.unshift(prev.pop());
+          } else {
+            break;
+          }
+        }
+        while (prev.length && prev[prev.length - 1].text === ' ') prev.pop();
+        lines.push([]);
+        width = 0;
+        for (var k = 0; k < carry.length; k++) {
+          // 防御：若 carry 自身已超行宽，仍推入避免丢失文字
+          pushUnit(carry[k].text, carry[k].r, carry[k].w);
+        }
+      }
+
+      runs.forEach(function (r) {
+        var tokens = tokenizeText(r.text);
+        for (var ti = 0; ti < tokens.length; ti++) {
+          var tok = tokens[ti];
+          if (tok === '\n') {
+            lines[lines.length - 1].hard = true;
+            lines.push([]);
+            width = 0;
+            continue;
+          }
+          if (tok === ' ' && width === 0) continue;
+
+          var tw = measureUnit(tok, r);
+
+          if (tw > maxW && tok.length > 1) {
+            var subChars = Array.from(tok);
+            for (var si = 0; si < subChars.length; si++) {
+              var sc = subChars[si];
+              var sw = measureUnit(sc, r);
+              if (width + sw > maxW && width > 0) breakLine([]);
+              pushUnit(sc, r, sw);
+            }
+            continue;
+          }
+
+          if (width + tw > maxW && width > 0 && lines[lines.length - 1].length) {
+            var prevLine = lines[lines.length - 1];
+            var isNoStart = tok.length === 1 && NO_START.indexOf(tok) >= 0;
+            if (isNoStart && prevLine.length > 1) {
+              var carry = [];
+              while (prevLine.length > 1) {
+                var popped = prevLine.pop();
+                carry.unshift(popped);
+                if (!(popped.text.length === 1 && NO_START.indexOf(popped.text) >= 0)) break;
+              }
+              breakLine(carry);
+            } else {
+              breakLine([]);
+            }
+            if (tok === ' ') continue;
+          }
+
+          pushUnit(tok, r, tw);
+        }
+      });
+
+      // 去掉末尾纯空行（仅在存在非空前导行时）
+      while (lines.length > 1 && lines[lines.length - 1].length === 0) {
+        lines.pop();
+      }
+      return lines;
+    }
+
+    function drawRichRuns(runs, o) {
+      o = o || {};
+      if (!runs.length) return;
+      var size = o.size || FS;
+      var lh = o.lh || LH;
+      var baseX = o.x != null ? o.x : PAD;
+      var availW = o.maxW || CW;
+
+      ctx.font = font(o.weight || 500, size, o.family);
+      var lines = layout(runs, availW);
+
+      lines.forEach(function (line, li) {
+        need(lh);
+        paintDecorBand(y, lh);
+        var cx = baseX;
+        var top = y + Math.max(0, (lh - size) / 2);
+
+        var usedW = 0;
+        for (var ui = 0; ui < line.length; ui++) usedW += line[ui].w;
+
+        var gap = 0;
+        if (o.justify && li < lines.length - 1 && !line.hard &&
+            line.length > 1 && usedW >= availW * 0.6 &&
+            usedW < availW - 1) {
+          gap = (availW - usedW) / (line.length - 1);
+        }
+
+        if (o.align === 'center' && usedW < availW) {
+          cx = baseX + (availW - usedW) / 2;
+        } else if (o.align === 'right' && usedW < availW) {
+          cx = baseX + (availW - usedW);
+        }
+
+        // 先为连续的 code / math 片段统一铺整段圆角底色（避免逐词断块）
+        var bxCursor = cx;
+        for (var bgIdx = 0; bgIdx < line.length; ) {
+          var bgU = line[bgIdx];
+          if (bgU.r.s.code || bgU.r.s.math) {
+            var kind = bgU.r.s.code ? 'code' : 'math';
+            var segX = bxCursor;
+            var segW = 0;
+            var j = bgIdx;
+            while (j < line.length && (kind === 'code' ? line[j].r.s.code : line[j].r.s.math)) {
+              segW += line[j].w + (j > bgIdx ? gap : 0);
+              j++;
+            }
+            ctx.fillStyle = kind === 'code' ? C.codeBg : C.soft;
+            roundRectPath(ctx, segX - 3, top - 2, segW + 6, size + 6, 5);
+            ctx.fill();
+            bxCursor += segW + gap;
+            bgIdx = j;
+          } else {
+            bxCursor += bgU.w + gap;
+            bgIdx++;
+          }
+        }
+
+        line.forEach(function (u) {
+          ctx.font = runFont(u.r);
+          var drawY = u.r.s.sup ? (top - Math.round(size * 0.08)) : top;
+          if (u.r.s.code || u.r.s.link) {
+            ctx.fillStyle = C.accent;
+          } else if (u.r.s.math) {
+            ctx.fillStyle = u.r.s.color || C.text;
+          } else if (u.r.s.strike) {
+            ctx.fillStyle = C.text3;
+          } else {
+            ctx.fillStyle = u.r.s.color || C.text;
+          }
+          ctx.fillText(u.text, cx + (u.r.s.code || u.r.s.math ? 1 : 0), drawY);
+
+          if (u.r.s.strike) {
+            ctx.save();
+            ctx.strokeStyle = C.text3;
+            ctx.lineWidth = Math.max(1.5, size * 0.065);
+            var sy = top + size * 0.54;
+            ctx.beginPath();
+            ctx.moveTo(cx, sy);
+            ctx.lineTo(cx + u.w, sy);
+            ctx.stroke();
+            ctx.restore();
+          }
+          cx += u.w + gap;
+        });
+        y += lh;
+      });
+    }
+
+    function drawRich(node, o) {
+      o = o || {};
+      var runs = [];
+      runsOf(node, {
+        size: o.size || FS,
+        lh: o.lh || LH,
+        weight: o.weight || 500,
+        color: o.color,
+        x: o.x,
+        family: o.family,
+        strike: !!o.strike
+      }, runs);
+      drawRichRuns(runs, o);
+    }
+
+    /* 收集 <li> 内直接文本/行内节点，与嵌套块级节点（嵌套列表、代码块等）分开渲染 */
+    function splitListItemChildren(li) {
+      var inlineNodes = [];
+      var nestedBlocks = [];
+      var BLOCK_TAGS = { UL: 1, OL: 1, PRE: 1, BLOCKQUOTE: 1, TABLE: 1, HR: 1, SECTION: 1 };
+      for (var i = 0; i < li.childNodes.length; i++) {
+        var ch = li.childNodes[i];
+        if (ch.nodeType === 1) {
+          var t = ch.tagName;
+          if (t === 'INPUT' && ch.classList && ch.classList.contains('md-task-box')) continue;
+          if (BLOCK_TAGS[t] || (t === 'DIV' && ch.classList && (ch.classList.contains('md-callout') || ch.classList.contains('md-math-block') || ch.classList.contains('md-table-wrap')))) {
+            nestedBlocks.push(ch);
+            continue;
+          }
+        }
+        inlineNodes.push(ch);
+      }
+      return { inlineNodes: inlineNodes, nestedBlocks: nestedBlocks };
+    }
+
+    function drawTaskCheckbox(x, topY, checked) {
+      var box = 24;
+      var by = topY + Math.round((LH - box) / 2);
+      ctx.save();
+      roundRectPath(ctx, x, by, box, box, 6);
+      if (checked) {
+        ctx.fillStyle = C.accent;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x + 5.5, by + 12.2);
+        ctx.lineTo(x + 10.2, by + 17);
+        ctx.lineTo(x + 18.5, by + 7.5);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = C.elev;
+        ctx.fill();
+        ctx.strokeStyle = C.text3;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawList(el, ordered, baseX, maxW, depth) {
+      depth = depth || 0;
+      var bx = baseX != null ? baseX : PAD;
+      var mw = maxW != null ? maxW : CW;
+      var items = el.children;
+      var startVal = ordered ? parseInt(el.getAttribute('start'), 10) : 1;
+      var n = (ordered && !isNaN(startVal)) ? startVal : 1;
+      var markerW = ordered ? 46 : 38;
+      var bullets = ['•', '◦', '▪'];
+
+      for (var i = 0; i < items.length; i++) {
+        var li = items[i];
+        if (li.tagName !== 'LI') continue;
+        var isTask = li.classList && li.classList.contains('md-task');
+        var isDone = isTask && (li.classList.contains('is-done') || !!(li.querySelector && li.querySelector('input[type="checkbox"]:checked')));
+        var parts = splitListItemChildren(li);
+
+        need(LH);
+        var before = y;
+        var runs = [];
+        for (var j = 0; j < parts.inlineNodes.length; j++) {
+          runsOf(parts.inlineNodes[j], {
+            size: FS,
+            lh: LH,
+            weight: 500,
+            color: isDone ? C.text3 : C.text,
+            strike: isDone
+          }, runs);
+        }
+
+        // 先画行背景装饰 + 列表标号/复选框
+        if (runs.length) {
+          // 借第一行 y 绘制标记（注意：drawRichRuns 会先 need(LH)，此处已保证 need(LH) 不会翻页）
+          paintDecorBand(before, LH);
+          if (isTask) {
+            drawTaskCheckbox(bx + 2, before, isDone);
+          } else {
+            var marker = ordered ? (n++) + '.' : bullets[depth % bullets.length];
+            ctx.font = font(500, FS, SANS);
+            ctx.fillStyle = C.accent;
+            ctx.fillText(marker, bx, before + Math.max(0, (LH - FS) / 2));
+          }
+          drawRichRuns(runs, { x: bx + markerW, maxW: mw - markerW, size: FS, lh: LH, justify: true });
+        } else {
+          paintDecorBand(before, LH);
+          if (isTask) drawTaskCheckbox(bx + 2, before, isDone);
+          else if (ordered) n++;
+          y += LH;
+        }
+
+        if (parts.nestedBlocks.length) {
+          space(4);
+          var subX = bx + 34;
+          var subW = Math.max(200, mw - 34);
+          for (var nb = 0; nb < parts.nestedBlocks.length; nb++) {
+            var child = parts.nestedBlocks[nb];
+            if (child.tagName === 'UL' || child.tagName === 'OL') {
+              drawList(child, child.tagName === 'OL', subX, subW, depth + 1);
+            } else {
+              drawBlockNode(child, subX, subW);
+            }
+          }
+        }
+        space(8);
+      }
+    }
+
+    function drawTable(el, baseX, maxW) {
+      var bx = baseX != null ? baseX : PAD;
+      var mw = maxW != null ? maxW : CW;
+      var rows = [];
+      var trs = el.querySelectorAll('tr');
+      for (var i = 0; i < trs.length; i++) {
+        var cells = trs[i].children;
+        var row = [];
+        for (var j = 0; j < cells.length; j++) {
+          var al = (cells[j].style && cells[j].style.textAlign) || 'left';
+          row.push({ text: cells[j].textContent.trim(), head: cells[j].tagName === 'TH', align: al });
+        }
+        if (row.length) rows.push(row);
+      }
+      if (!rows.length) return;
+      var cols = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+      var colW = mw / cols;
+      var cellSize = 23, cellLh = 34, cellPadY = 14, cellPadX = 12;
+
+      function wrapCell(txt, isHead) {
+        ctx.font = font(isHead ? 700 : 500, cellSize, SERIF);
+        var avail = Math.max(36, colW - cellPadX * 2);
+        var tokens = tokenizeText(txt);
+        var lines = [''];
+        for (var t = 0; t < tokens.length; t++) {
+          var tk = tokens[t];
+          if (tk === '\n') { lines.push(''); continue; }
+          var cur = lines[lines.length - 1];
+          if (tk === ' ' && !cur) continue;
+          if (ctx.measureText(cur + tk).width <= avail || !cur) {
+            if (ctx.measureText(tk).width > avail && tk.length > 1) {
+              var chs = Array.from(tk);
+              for (var c = 0; c < chs.length; c++) {
+                var cCur = lines[lines.length - 1];
+                if (ctx.measureText(cCur + chs[c]).width > avail && cCur) lines.push(chs[c]);
+                else lines[lines.length - 1] = cCur + chs[c];
+              }
+            } else {
+              lines[lines.length - 1] = cur + tk;
+            }
+          } else {
+            lines.push(tk === ' ' ? '' : tk);
+          }
+        }
+        return lines;
+      }
+
+      var measured = rows.map(function (row) {
+        var cellLines = row.map(function (cell) { return wrapCell(cell.text, cell.head); });
+        var maxLines = Math.max.apply(null, cellLines.map(function (ls) { return ls.length; }));
+        return {
+          row: row,
+          cellLines: cellLines,
+          h: maxLines * cellLh + cellPadY * 2,
+          isHead: row.every(function (c) { return c.head; })
+        };
+      });
+
+      var headItem = measured[0].isHead ? measured[0] : null;
+
+      function paintRow(item, isTopOfSlice) {
+        var ry = y;
+        paintDecorBand(ry, item.h);
+        ctx.fillStyle = item.isHead ? C.soft : C.elev;
+        ctx.fillRect(bx, ry, mw, item.h);
+        ctx.strokeStyle = C.border;
+        ctx.lineWidth = 1;
+        // 外框左右与上下边线
+        ctx.beginPath();
+        ctx.moveTo(bx, ry); ctx.lineTo(bx, ry + item.h);
+        ctx.moveTo(bx + mw, ry); ctx.lineTo(bx + mw, ry + item.h);
+        if (isTopOfSlice) { ctx.moveTo(bx, ry); ctx.lineTo(bx + mw, ry); }
+        ctx.moveTo(bx, ry + item.h); ctx.lineTo(bx + mw, ry + item.h);
+        ctx.stroke();
+
+        item.row.forEach(function (cell, ci) {
+          ctx.font = font(cell.head ? 700 : 500, cellSize, SERIF);
+          ctx.fillStyle = cell.head ? C.text : C.text2;
+          var ls = item.cellLines[ci];
+          var startY = ry + cellPadY;
+          for (var li = 0; li < ls.length; li++) {
+            var ln = ls[li];
+            var lw = ctx.measureText(ln).width;
+            var cx = bx + ci * colW + cellPadX;
+            if (cell.align === 'center') cx = bx + ci * colW + Math.max(cellPadX, (colW - lw) / 2);
+            else if (cell.align === 'right') cx = bx + (ci + 1) * colW - cellPadX - lw;
+            ctx.fillText(ln, cx, startY + li * cellLh + Math.max(0, (cellLh - cellSize) / 2));
+          }
+        });
+        y += item.h;
+      }
+
+      for (var ri = 0; ri < measured.length; ri++) {
+        var item = measured[ri];
+        var isFirst = ri === 0;
+        var needH = item.h + (isFirst && measured.length > 1 ? measured[1].h : 0);
+        if (y + (isFirst ? Math.min(needH, MAX_H - PAD * 2) : item.h) > MAX_H - PAD) {
+          newPage();
+          if (!isFirst && headItem) {
+            paintRow(headItem, true);
+            paintRow(item, false);
+            continue;
+          }
+          paintRow(item, true);
+        } else {
+          paintRow(item, isFirst);
+        }
+      }
+      space(18);
+    }
+
+    function collectCodeTokens(node, tokCls, out) {
+      if (!node) return;
+      if (node.nodeType === 3) {
+        if (node.nodeValue) out.push({ text: node.nodeValue, cls: tokCls });
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      if (node.tagName === 'BUTTON' || (node.classList && node.classList.contains('code-copy-btn'))) return;
+      var cls = tokCls;
+      if (node.classList) {
+        for (var k = 0; k < node.classList.length; k++) {
+          if (node.classList[k].indexOf('tok-') === 0) { cls = node.classList[k]; break; }
+        }
+      }
+      for (var i = 0; i < node.childNodes.length; i++) {
+        collectCodeTokens(node.childNodes[i], cls, out);
+      }
+    }
+
+    function drawCode(el, baseX, maxW) {
+      var bx = baseX != null ? baseX : PAD;
+      var mw = maxW != null ? maxW : CW;
+      var codeEl = (el.querySelector && el.querySelector('code')) || el;
+      var lang = (el.getAttribute && el.getAttribute('data-lang')) || '';
+
+      var rawRuns = [];
+      collectCodeTokens(codeEl, '', rawRuns);
+      // 去掉代码块末尾多余的单个换行
+      if (rawRuns.length) {
+        var last = rawRuns[rawRuns.length - 1];
+        if (last.text.slice(-1) === '\n') last.text = last.text.slice(0, -1);
+      }
+
+      var size = 22, lh = 36, pad = 22;
+      var topExtra = lang ? 22 : 0;
+      var availW = Math.max(160, mw - pad * 2);
+
+      // 按 \n 切逻辑行，再按宽度逐字安全折行，完整保留每个 token 的颜色
+      var wrappedLines = [[]];
+      var lineW = 0;
+      ctx.font = font(500, size, MONO);
+
+      for (var rIdx = 0; rIdx < rawRuns.length; rIdx++) {
+        var run = rawRuns[rIdx];
+        var segs = run.text.split('\n');
+        for (var si = 0; si < segs.length; si++) {
+          if (si > 0) {
+            wrappedLines.push([]);
+            lineW = 0;
+          }
+          var seg = segs[si];
+          if (!seg) continue;
+          var chars = Array.from(seg);
+          var chunk = '';
+          var chunkW = 0;
+          for (var ci = 0; ci < chars.length; ci++) {
+            var ch = chars[ci];
+            var cw = ctx.measureText(ch).width;
+            if (lineW + chunkW + cw > availW && (lineW > 0 || chunk.length > 0)) {
+              if (chunk) wrappedLines[wrappedLines.length - 1].push({ text: chunk, cls: run.cls, w: chunkW });
+              wrappedLines.push([]);
+              lineW = 0;
+              chunk = ch;
+              chunkW = cw;
+            } else {
+              chunk += ch;
+              chunkW += cw;
+            }
+          }
+          if (chunk) {
+            wrappedLines[wrappedLines.length - 1].push({ text: chunk, cls: run.cls, w: chunkW });
+            lineW += chunkW;
+          }
+        }
+      }
+      if (!wrappedLines.length) wrappedLines.push([]);
+
+      // 分片绘制：完整放得下时整块画，超长代码块跨页切片不溢出
+      var cursor = 0;
+      while (cursor < wrappedLines.length) {
+        var isHeadSlice = cursor === 0;
+        var sliceTopPad = pad + (isHeadSlice ? topExtra : 0);
+        var remLines = wrappedLines.length - cursor;
+        var fullSliceH = remLines * lh + sliceTopPad + pad;
+        var availH = MAX_H - PAD - y;
+
+        // 若本页剩余不够画至少 3 行（或整块能放进新页但本页放不下），先换页
+        if (fullSliceH > availH && fullSliceH <= MAX_H - PAD * 2 - 20) {
+          newPage();
+          availH = MAX_H - PAD - y;
+        } else if (availH < sliceTopPad + pad + lh * Math.min(3, remLines)) {
+          newPage();
+          availH = MAX_H - PAD - y;
+        }
+
+        var maxFitLines = Math.max(1, Math.floor((availH - sliceTopPad - pad) / lh));
+        var take = Math.min(remLines, maxFitLines);
+        var sliceH = take * lh + sliceTopPad + pad;
+        var top = y;
+
+        paintDecorBand(top, sliceH);
+        ctx.save();
+        roundRectPath(ctx, bx, top, mw, sliceH, 10);
+        ctx.fillStyle = C.codeBg;
+        ctx.fill();
+        ctx.strokeStyle = C.border;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+
+        if (isHeadSlice && lang) {
+          ctx.save();
+          ctx.font = font(600, 16, MONO);
+          ctx.fillStyle = C.text3;
+          ctx.textAlign = 'right';
+          ctx.fillText(lang.toUpperCase(), bx + mw - pad, top + 12);
+          ctx.textAlign = 'left';
+          ctx.restore();
+        }
+
+        for (var li = 0; li < take; li++) {
+          var segsLine = wrappedLines[cursor + li];
+          var cx = bx + pad;
+          var ly = top + sliceTopPad + li * lh + Math.max(0, (lh - size) / 2);
+          for (var s2 = 0; s2 < segsLine.length; s2++) {
+            var part = segsLine[s2];
+            var isCom = part.cls === 'tok-com';
+            ctx.font = (isCom ? 'italic ' : '') + font(part.cls === 'tok-kw' ? 600 : 500, size, MONO);
+            ctx.fillStyle = (part.cls && synColors[part.cls]) || C.text;
+            ctx.fillText(part.text, cx, ly);
+            cx += part.w;
+          }
+        }
+        y += sliceH;
+        cursor += take;
+      }
+      space(22);
+    }
+
+    function drawMathBlock(el, baseX, maxW) {
+      var bx = baseX != null ? baseX : PAD;
+      var mw = maxW != null ? maxW : CW;
+      var formula = mathTextOf(el);
+      if (!formula) return;
+
+      var size = 30, lh = 52, padY = 22, padX = 24;
+      var runs = [{ text: formula, s: { size: size, lh: lh, weight: 500, italic: true, family: SERIF, color: C.text } }];
+      ctx.font = 'italic ' + font(500, size, SERIF);
+      var lines = layout(runs, Math.max(160, mw - padX * 2));
+      var h = lines.length * lh + padY * 2;
+      need(h);
+      paintDecorBand(y, h);
+
+      var top = y;
+      ctx.save();
+      roundRectPath(ctx, bx, top, mw, h, 10);
+      ctx.fillStyle = C.elev;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+
+      y += padY;
+      drawRichRuns(runs, { x: bx + padX, maxW: mw - padX * 2, size: size, lh: lh, align: 'center', family: SERIF });
+      y = Math.max(y + padY, top + h);
+      space(20);
+    }
+
+    function drawCallout(el, baseX, maxW) {
+      var bx = baseX != null ? baseX : PAD;
+      var mw = maxW != null ? maxW : CW;
+      var type = (el.getAttribute('data-callout') || 'note').toLowerCase();
+      var sty = calloutPalette[type] || calloutPalette.note;
+      var lblEl = el.querySelector && el.querySelector('.md-callout-label');
+      var labelText = (lblEl ? lblEl.textContent : sty.label).trim() || sty.label;
+      var bodyEl = el.querySelector && el.querySelector('.md-callout-body');
+
+      // 至少保证标题 + 1 行正文留在同页
+      need(LH * 2 + 24);
+      decorStack.push({ x: bx, w: mw, barColor: sty.bar, bg: sty.bg, barW: 5 });
+
+      // 顶部内留白
+      paintDecorBand(y, 14);
+      y += 14;
+
+      // 标题行（矢量图标 + 加粗标签）
+      var titleH = 44;
+      need(titleH);
+      paintDecorBand(y, titleH);
+      drawCalloutIcon(ctx, type, bx + 32, y + titleH / 2, sty.bar);
+      ctx.font = font(700, 26, SANS);
+      ctx.fillStyle = sty.bar;
+      ctx.fillText(labelText, bx + 54, y + Math.max(0, (titleH - 26) / 2));
+      y += titleH + 6;
+
+      if (bodyEl) {
+        drawBlocks(bodyEl, bx + 24, Math.max(200, mw - 42));
+      }
+
+      // 底部内留白
+      paintDecorBand(y, 8);
+      y += 8;
+      decorStack.pop();
+      space(22);
+    }
+
+    function drawFootnotes(el, baseX, maxW) {
+      var bx = baseX != null ? baseX : PAD;
+      var mw = maxW != null ? maxW : CW;
+      var items = el.querySelectorAll ? el.querySelectorAll('.md-footnote, li') : [];
+      if (!items.length) return;
+
+      space(12);
+      need(48);
+      ctx.fillStyle = C.border;
+      ctx.fillRect(bx, y, mw, 1.5);
+      y += 18;
+      ctx.font = font(600, 21, SANS);
+      ctx.fillStyle = C.text3;
+      ctx.fillText('脚注', bx, y);
+      y += 34;
+
+      var fSize = 23, fLh = 38;
+      for (var i = 0; i < items.length; i++) {
+        var li = items[i];
+        var body = (li.querySelector && li.querySelector('.md-footnote-body')) || li;
+        need(fLh);
+        var before = y;
+        ctx.font = font(600, fSize, MONO);
+        ctx.fillStyle = C.accent;
+        ctx.fillText('[' + (i + 1) + ']', bx, before + Math.max(0, (fLh - fSize) / 2));
+        drawRich(body, { x: bx + 48, maxW: mw - 48, size: fSize, lh: fLh, color: C.text2 });
+        space(6);
+      }
+      space(12);
+    }
+
+    function drawImage(el, baseX, maxW) {
+      var bx = baseX != null ? baseX : PAD;
+      var mw = maxW != null ? maxW : CW;
+      var src = el.getAttribute('src') || '';
+      var im = imgMap[src];
+      var drawW = mw, h = 200;
+      if (im && im.complete && im.naturalWidth && im.naturalHeight) {
+        h = Math.round(im.naturalHeight * mw / im.naturalWidth);
+        if (h > 620) {
+          h = 620;
+          drawW = Math.max(120, Math.round(im.naturalWidth * h / im.naturalHeight));
+        }
+      }
+      var drawX = bx + Math.round((mw - drawW) / 2);
+      need(h + 28);
+      paintDecorBand(y, h + 16);
+      ctx.fillStyle = C.soft;
+      ctx.fillRect(drawX, y, drawW, h);
+      if (im && im.complete && im.naturalWidth) {
+        try {
+          ctx.drawImage(im, drawX, y, drawW, h);
+        } catch (e) {
+          /* 跨域图片避免 taint canvas */
+        }
+      } else {
+        ctx.font = font(500, 22, SANS);
+        ctx.fillStyle = C.text3;
+        ctx.textAlign = 'center';
+        ctx.fillText('（图片见原文）', bx + mw / 2, y + h / 2 - 11);
+        ctx.textAlign = 'left';
+      }
+      y += h + 28;
+    }
+
+    function drawBlockNode(n, baseX, maxW) {
+      var bx = baseX != null ? baseX : PAD;
+      var mw = maxW != null ? maxW : CW;
+      var tag = n.tagName;
+
+      if (tag === 'P') {
+        drawRich(n, { x: bx, maxW: mw, justify: true });
+        space(20);
+      } else if (tag === 'H1' || tag === 'H2' || tag === 'H3' || tag === 'H4' || tag === 'H5' || tag === 'H6') {
+        var sizes = { H1: 47, H2: 40, H3: 35, H4: 31, H5: 28, H6: 26 };
+        var s = sizes[tag];
+        drawRich(n, { x: bx, maxW: mw, size: s, lh: Math.round(s * 1.58), weight: 600, color: tag === 'H5' || tag === 'H6' ? C.text2 : C.text });
+        space(15);
+      } else if (n.classList && n.classList.contains('md-callout')) {
+        drawCallout(n, bx, mw);
+      } else if (n.classList && n.classList.contains('md-math-block')) {
+        drawMathBlock(n, bx, mw);
+      } else if (n.classList && n.classList.contains('md-footnotes')) {
+        drawFootnotes(n, bx, mw);
+      } else if (tag === 'BLOCKQUOTE') {
+        // 使用 decorStack 逐行绘制左侧边条与底色，彻底修复跨页引用丢边条 Bug
+        decorStack.push({ x: bx, w: mw, barColor: C.accent, bg: null, barW: 4 });
+        drawBlocks(n, bx + 26, Math.max(180, mw - 34));
+        decorStack.pop();
         space(18);
+      } else if (tag === 'UL' || tag === 'OL') {
+        drawList(n, tag === 'OL', bx, mw, 0);
+        space(16);
       } else if (tag === 'TABLE') {
-        drawTable(n);
+        drawTable(n, bx, mw);
       } else if (tag === 'PRE') {
-        drawCode(n);
+        drawCode(n, bx, mw);
       } else if (tag === 'IMG') {
-        drawImage(n);
+        drawImage(n, bx, mw);
       } else if (tag === 'HR') {
         need(42);
+        paintDecorBand(y, 42);
         ctx.fillStyle = C.border;
-        ctx.fillRect(PAD, y + 20, CW, 2);
+        ctx.fillRect(bx, y + 20, mw, 2);
         y += 42;
-      } else if (tag === 'DIV' || tag === 'SECTION' || tag === 'SPAN') {
-        drawBlocks(n);
+      } else if (tag === 'DIV' || tag === 'SECTION' || tag === 'ARTICLE' || tag === 'SPAN') {
+        drawBlocks(n, bx, mw);
       }
     }
+
+    function drawBlocks(node, baseX, maxW) {
+      var bx = baseX != null ? baseX : PAD;
+      var mw = maxW != null ? maxW : CW;
+      var kids = node.childNodes;
+      for (var i = 0; i < kids.length; i++) {
+        var n = kids[i];
+        if (n.nodeType === 3) {
+          var t = n.nodeValue.trim();
+          if (t) {
+            drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: t }] },
+                     { x: bx, maxW: mw, justify: true });
+          }
+          continue;
+        }
+        if (n.nodeType !== 1) continue;
+        drawBlockNode(n, bx, mw);
+      }
+    }
+
+    return {
+      renderDocument: function (opt) {
+        newPage();
+
+        // 杂志感顶部小抬头
+        ctx.fillStyle = C.accent;
+        ctx.font = font(600, 18, SANS);
+        ctx.fillText('EVER ETERNITY', PAD, y - 14);
+        y += 24;
+
+        var title = String(opt.title || '');
+        if (title) {
+          drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: title }] },
+                   { size: 50, lh: 72, weight: 600 });
+        }
+        var sub = String(opt.subtitle || '');
+        if (sub) {
+          drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: sub }] },
+                   { size: 24, lh: 40, weight: 400, color: C.text2, family: SANS });
+        }
+        need(34);
+        ctx.fillStyle = C.accent;
+        ctx.fillRect(PAD, y, 80, 4);
+        y += 34;
+
+        drawBlocks(opt.body, PAD, CW);
+
+        var footer = String(opt.footer || '');
+        var showQr = opt.qr !== false;
+        var qrGrid = showQr ? QR.encode(opt.url || location.href) : null;
+        space(36);
+        if (qrGrid) {
+          need(128);
+          var qn = qrGrid.length;
+          var cell = Math.floor(104 / qn);
+          var qPx = cell * qn;
+          var qBox = qPx + 14;
+          var qx = W - PAD - qBox;
+          var qy = y;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(qx, qy, qBox, qBox);
+          ctx.strokeStyle = C.border;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(qx, qy, qBox, qBox);
+          ctx.fillStyle = '#18181b';
+          for (var qrR = 0; qrR < qn; qrR++) {
+            for (var qrC = 0; qrC < qn; qrC++) {
+              if (qrGrid[qrR][qrC]) ctx.fillRect(qx + 7 + qrC * cell, qy + 7 + qrR * cell, cell, cell);
+            }
+          }
+          var oldY = y;
+          var textMaxW = Math.max(160, qx - PAD - 20);
+          if (footer) {
+            ctx.fillStyle = C.text2;
+            ctx.font = font(500, 22, SANS);
+            var ft = footer;
+            while (ctx.measureText(ft).width > textMaxW && ft.length > 1) ft = ft.slice(0, -1);
+            if (ft !== footer) ft = ft.slice(0, -1) + '…';
+            ctx.fillText(ft, PAD, qy + 22);
+          }
+          ctx.fillStyle = C.text3;
+          ctx.font = font(400, 19, SANS);
+          ctx.fillText('长按或扫码阅读原文', PAD, qy + 58);
+          y = Math.max(oldY + qBox + 12, y);
+        } else if (footer) {
+          drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: footer }] },
+                   { size: 21, lh: 35, weight: 400, color: C.text3, family: SANS });
+        }
+        pageH.push(Math.min(y + PAD, MAX_H));
+
+        /* 裁掉每张末尾空白 + 精致杂志内框线 + 多张右下角页码（01 / 03） */
+        var totalP = pages.length;
+        return pages.map(function (srcCanvas, idx) {
+          var hOut = pageH[idx] + (totalP > 1 ? 34 : 10);
+          var out = document.createElement('canvas');
+          out.width = W;
+          out.height = hOut;
+          var octx = out.getContext('2d');
+          octx.fillStyle = C.bg;
+          octx.fillRect(0, 0, W, hOut);
+          octx.drawImage(srcCanvas, 0, 0, W, pageH[idx], 0, 0, W, pageH[idx]);
+
+          octx.save();
+          octx.strokeStyle = C.border;
+          octx.lineWidth = 1.5;
+          roundRectPath(octx, 20, 20, W - 40, hOut - 40, 18);
+          octx.stroke();
+          octx.restore();
+
+          if (totalP > 1) {
+            octx.fillStyle = C.text3;
+            octx.font = font(500, 19, MONO);
+            octx.textAlign = 'right';
+            octx.textBaseline = 'bottom';
+            var pNum = String(idx + 1).padStart(2, '0');
+            var pTot = String(totalP).padStart(2, '0');
+            octx.fillText(pNum + ' / ' + pTot, W - PAD, hOut - 30);
+          }
+          return out;
+        });
+      }
+    };
   }
 
   /* ---------- 入口 ---------- */
   function make(o) {
-    opt = o || {};
+    var opt = o || {};
     var root = opt.body;
     if (!root) return Promise.reject(new Error('没有正文'));
 
-    /* ⚠️ 配色只从上面两套**写死的色板**里选，不读 CSS 变量、不看页面主题：
-       主人 2026-11-30 要 PC / 手机导出统一，2026-12-02 又要能切白天/黑夜。
-       两条并存的办法是「主题由浮层按钮显式传进来」——同一主题下两台设备
-       出来的图还是一模一样，页面本身是亮是暗都不影响。 */
-    C = THEMES[String(opt.theme) === 'dark' ? 'dark' : 'light'];
+    var isDark = String(opt.theme) === 'dark';
+    var C = THEMES[isDark ? 'dark' : 'light'];
     var palId = opt.palette || (document.documentElement.getAttribute('data-palette') || 'warm');
     if (PALETTES[palId]) {
-      C = PALETTES[palId][String(opt.theme) === 'dark' ? 'dark' : 'light'];
+      C = PALETTES[palId][isDark ? 'dark' : 'light'];
     }
 
     var imgs = root.querySelectorAll('img');
-    imgMap = {};
+    var imgMap = {};
     var loads = [];
     for (var i = 0; i < imgs.length; i++) {
       (function (el) {
         var src = el.getAttribute('src') || '';
         if (!src || imgMap[src]) return;
         var im = new Image();
-        /* 跨域图不拿：一旦画进去 canvas 就 tainted，最后 toBlob 会整批失败。
-           加载失败就走「（图片见原文）」占位，宁可少一张图也别全军覆没。 */
         im.crossOrigin = 'anonymous';
         imgMap[src] = im;
         loads.push(new Promise(function (res) {
@@ -734,128 +1593,12 @@
     }
 
     return Promise.all(loads).then(function () {
-      /* ⚠️ 三个都要重置：newPage() 靠 cv 判断「上一页要不要记高度」。
-         只清 pages/pageH/y 而留着上次的 cv，第二次生成时就会把 0 记成
-         上一页高度，导出来的图 height=0（按钮第二次点会拿到空图）。 */
-      pages = [];
-      pageH = [];
-      cv = null;
-      ctx = null;
-      y = 0;
-      newPage();
-
-      // 杂志感顶部小抬头
-      ctx.fillStyle = C.accent;
-      ctx.font = font(600, 18, SANS);
-      ctx.fillText('EVER ETERNITY', PAD, y - 14);
-      y += 24;
-
-      var title = String(opt.title || '');
-      drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: title }] },
-               { size: 50, lh: 72, weight: 600 });
-      var sub = String(opt.subtitle || '');
-      if (sub) {
-        drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: sub }] },
-                 { size: 24, lh: 40, weight: 400, color: C.text2, family: SANS });
-      }
-      need(34);
-      ctx.fillStyle = C.accent;
-      ctx.fillRect(PAD, y, 80, 4);
-      y += 34;
-
-      drawBlocks(root);
-
-      /* 不写死落款：由 app.js longImageFooter() 按当前站点信息传进来。
-         没传就不画这一行，也绝不在模块里塞旧文案（2026-12-02 主人要求）。 */
-      var footer = String(opt.footer || '');
-      var showQr = opt.qr !== false;
-      var qrGrid = showQr ? QR.encode(opt.url || location.href) : null;
-      space(36);
-      if (qrGrid) {
-        need(128);
-        var qn = qrGrid.length;
-        var cell = Math.floor(104 / qn);
-        var qPx = cell * qn;
-        var qBox = qPx + 14;
-        var qx = W - PAD - qBox;
-        var qy = y;
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(qx, qy, qBox, qBox);
-        ctx.strokeStyle = C.border;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(qx, qy, qBox, qBox);
-        ctx.fillStyle = '#18181b';
-        for (var qrR = 0; qrR < qn; qrR++) {
-          for (var qrC = 0; qrC < qn; qrC++) {
-            if (qrGrid[qrR][qrC]) ctx.fillRect(qx + 7 + qrC * cell, qy + 7 + qrR * cell, cell, cell);
-          }
-        }
-        var oldY = y;
-        if (footer) {
-          ctx.fillStyle = C.text2;
-          ctx.font = font(500, 22, SANS);
-          ctx.fillText(footer, PAD, qy + 22);
-        }
-        ctx.fillStyle = C.text3;
-        ctx.font = font(400, 19, SANS);
-        ctx.fillText('长按或扫码阅读原文', PAD, qy + 58);
-        y = Math.max(oldY + qBox + 12, y);
-      } else if (footer) {
-        drawRich({ nodeType: 1, childNodes: [{ nodeType: 3, nodeValue: footer }] },
-                 { size: 21, lh: 35, weight: 400, color: C.text3, family: SANS });
-      }
-      pageH.push(Math.min(y + PAD, MAX_H));
-
-      /* 裁掉每张末尾的空白；加上精致杂志内框线 + 多张右下角页码（01 / 03） */
-      var totalP = pages.length;
-      return pages.map(function (src, i) {
-        var hOut = pageH[i] + (totalP > 1 ? 34 : 10);
-        var out = document.createElement('canvas');
-        out.width = W;
-        out.height = hOut;
-        var octx = out.getContext('2d');
-        octx.fillStyle = C.bg;
-        octx.fillRect(0, 0, W, hOut);
-        octx.drawImage(src, 0, 0, W, pageH[i], 0, 0, W, pageH[i]);
-        // 极细圆角杂志画框
-        octx.save();
-        octx.strokeStyle = C.border;
-        octx.lineWidth = 1.5;
-        var r = 18, m = 20, rw = W - m * 2, rh = hOut - m * 2;
-        octx.beginPath();
-        octx.moveTo(m + r, m);
-        octx.lineTo(m + rw - r, m);
-        octx.quadraticCurveTo(m + rw, m, m + rw, m + r);
-        octx.lineTo(m + rw, m + rh - r);
-        octx.quadraticCurveTo(m + rw, m + rh, m + rw - r, m + rh);
-        octx.lineTo(m + r, m + rh);
-        octx.quadraticCurveTo(m, m + rh, m, m + rh - r);
-        octx.lineTo(m, m + r);
-        octx.quadraticCurveTo(m, m, m + r, m);
-        octx.closePath();
-        octx.stroke();
-        octx.restore();
-        if (totalP > 1) {
-          octx.fillStyle = C.text3;
-          octx.font = font(500, 19, MONO);
-          octx.textAlign = 'right';
-          octx.textBaseline = 'bottom';
-          var pNum = String(i + 1).padStart(2, '0');
-          var pTot = String(totalP).padStart(2, '0');
-          octx.fillText(pNum + ' / ' + pTot, W - PAD, hOut - 30);
-        }
-        return out;
-      });
+      var renderer = createRenderer(C, isDark, imgMap);
+      return renderer.renderDocument(opt);
     });
   }
 
-  /* ---------- 极简 ZIP 打包（store，不压缩） ----------
-     2026-12-02 主人：分成好几张时不要「下载第 1 张 / 第 2 张」，一个按钮
-     打包下载。项目零依赖，不引 jszip；PNG 本身已经压缩过，用 store 模式
-     就够，还能省掉整个 deflate 实现。
-     结构：每个文件一条 local file header + 原始字节，最后 central directory
-     + EOCD。⚠️ CRC32 必须算对，否则解压软件报「文件已损坏」；
-     文件名带中文，所以 general purpose flag 要置 0x0800（UTF-8）。 */
+  /* ---------- 极简 ZIP 打包（store，不压缩，UTF-8 文件名 + CRC32） ---------- */
   var CRC_TABLE = null;
   function crc32(bytes) {
     if (!CRC_TABLE) {
@@ -875,11 +1618,6 @@
     return (crc ^ 0xFFFFFFFF) >>> 0;
   }
 
-  function utf8Bytes(str) {
-    /* TextEncoder 全站已经在用（现代浏览器 + file:// 都支持） */
-    return new TextEncoder().encode(str);
-  }
-
   function makeZip(files) {
     var now = new Date();
     var dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) |
@@ -895,15 +1633,15 @@
 
       var lh = new Uint8Array(30 + nameB.length);
       var lv = new DataView(lh.buffer);
-      lv.setUint32(0, 0x04034b50, true);   // local file header 签名
-      lv.setUint16(4, 20, true);           // version needed
-      lv.setUint16(6, 0x0800, true);       // UTF-8 文件名
-      lv.setUint16(8, 0, true);            // 0 = store
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
       lv.setUint16(10, dosTime, true);
       lv.setUint16(12, dosDate, true);
       lv.setUint32(14, crc, true);
-      lv.setUint32(18, data.length, true); // compressed size
-      lv.setUint32(22, data.length, true); // uncompressed size
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
       lv.setUint16(26, nameB.length, true);
       lv.setUint16(28, 0, true);
       lh.set(nameB, 30);
@@ -911,7 +1649,7 @@
 
       var ch = new Uint8Array(46 + nameB.length);
       var cv2 = new DataView(ch.buffer);
-      cv2.setUint32(0, 0x02014b50, true);  // central directory 签名
+      cv2.setUint32(0, 0x02014b50, true);
       cv2.setUint16(4, 20, true);
       cv2.setUint16(6, 20, true);
       cv2.setUint16(8, 0x0800, true);
@@ -922,7 +1660,7 @@
       cv2.setUint32(20, data.length, true);
       cv2.setUint32(24, data.length, true);
       cv2.setUint16(28, nameB.length, true);
-      cv2.setUint32(42, offset, true);     // 本条 local header 的偏移
+      cv2.setUint32(42, offset, true);
       ch.set(nameB, 46);
       central.push(ch);
 
@@ -932,21 +1670,27 @@
     var cdSize = central.reduce(function (s, c) { return s + c.length; }, 0);
     var eocd = new Uint8Array(22);
     var ev = new DataView(eocd.buffer);
-    ev.setUint32(0, 0x06054b50, true);     // EOCD 签名
-    ev.setUint16(8, files.length, true);   // 本盘条目数
-    ev.setUint16(10, files.length, true);  // 总条目数
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
     ev.setUint32(12, cdSize, true);
-    ev.setUint32(16, offset, true);        // central directory 起始偏移
+    ev.setUint32(16, offset, true);
 
     return new Blob(parts.concat(central, [eocd]), { type: 'application/zip' });
   }
 
-  /* ---------- 结果浮层：手机长按保存，电脑上右键 / 点下载 ---------- */
+  /* ---------- 结果浮层：手机长按保存，电脑上右键 / 复制 / 下载 ---------- */
   function safeName(s) {
     return String(s || '文章').replace(/[\\/:*?"<>|\r\n]/g, '_').slice(0, 60);
   }
 
+  var activeCleanup = null;
+
   function show(canvases, title, onClose, makeOpts) {
+    if (activeCleanup) {
+      activeCleanup(true);
+      activeCleanup = null;
+    }
     var old = document.getElementById('li-overlay');
     if (old && old.parentNode) old.parentNode.removeChild(old);
 
@@ -959,6 +1703,8 @@
     var activePage = 0;
     var showAllMode = false;
     var blobs = [], dataUrls = [];
+    var renderSeq = 0;
+    var closed = false;
     var canCopyImg = !!(navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined');
 
     var overlay = document.createElement('div');
@@ -977,7 +1723,8 @@
       '    <div class="li-palbar" id="li-palbar">' +
              PAL_KEYS.map(function (k) {
                return '<button type="button" class="li-pal-chip' + (k === palette ? ' on' : '') +
-                      '" data-pal="' + k + '"><i class="li-dot li-dot-' + k + '"></i>' + PALETTES[k].label + '</button>';
+                      '" data-pal="' + k + '" aria-pressed="' + (k === palette ? 'true' : 'false') +
+                      '"><i class="li-dot li-dot-' + k + '"></i>' + PALETTES[k].label + '</button>';
              }).join('') +
       '    </div>' +
       '    <div class="li-toggles">' +
@@ -1011,7 +1758,12 @@
       '  </div>' +
       '</div>';
     document.body.appendChild(overlay);
-    requestAnimationFrame(function () { overlay.classList.add('is-open'); });
+    requestAnimationFrame(function () {
+      if (!closed) {
+        overlay.classList.add('is-open');
+        syncSegThumb();
+      }
+    });
 
     var stage = overlay.querySelector('#li-stage');
     var busyBadge = overlay.querySelector('#li-busy');
@@ -1052,27 +1804,6 @@
       });
     }
 
-    function close() {
-      overlay.classList.remove('is-open');
-      overlay.classList.add('is-closing');
-      document.removeEventListener('keydown', onKey);
-      setTimeout(function () {
-        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-        if (onClose) onClose();
-      }, 220);
-    }
-    function onKey(e) {
-      if (e.key === 'Escape') close();
-      else if (!showAllMode && blobs.length > 1) {
-        if (e.key === 'ArrowLeft') switchPage(activePage - 1);
-        else if (e.key === 'ArrowRight') switchPage(activePage + 1);
-      }
-    }
-
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-    overlay.querySelector('[data-act="close"]').addEventListener('click', close);
-    document.addEventListener('keydown', onKey);
-
     function syncSegThumb() {
       var thumb = themeSeg && themeSeg.querySelector('.li-seg-thumb');
       var active = themeSeg && themeSeg.querySelector('button.on');
@@ -1081,19 +1812,63 @@
       thumb.style.transform = 'translate3d(' + active.offsetLeft + 'px, 0, 0)';
     }
 
+    function onResize() {
+      syncSegThumb();
+    }
+
+    function close(immediate) {
+      if (closed) return;
+      closed = true;
+      renderSeq++;
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+      if (activeCleanup === close) activeCleanup = null;
+      if (immediate) {
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        return;
+      }
+      overlay.classList.remove('is-open');
+      overlay.classList.add('is-closing');
+      setTimeout(function () {
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        if (onClose) onClose();
+      }, 220);
+    }
+    activeCleanup = close;
+
+    function onKey(e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close(false);
+      } else if (!showAllMode && dataUrls.length > 1) {
+        if (e.key === 'ArrowLeft') switchPage(activePage - 1);
+        else if (e.key === 'ArrowRight') switchPage(activePage + 1);
+      }
+    }
+
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(false); });
+    overlay.querySelector('[data-act="close"]').addEventListener('click', function () { close(false); });
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize, { passive: true });
+
     function syncControls() {
       if (themeSeg) {
         Array.prototype.forEach.call(themeSeg.querySelectorAll('button[data-theme]'), function (b) {
-          b.classList.toggle('on', b.getAttribute('data-theme') === theme);
+          var isOn = b.getAttribute('data-theme') === theme;
+          b.classList.toggle('on', isOn);
+          b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
         });
         syncSegThumb();
         requestAnimationFrame(syncSegThumb);
       }
       qrBtn.textContent = withQr ? '二维码 · 开' : '二维码 · 关';
       qrBtn.classList.toggle('on', withQr);
+      qrBtn.setAttribute('aria-pressed', withQr ? 'true' : 'false');
       if (palBar) {
         Array.prototype.forEach.call(palBar.querySelectorAll('.li-pal-chip'), function (b) {
-          b.classList.toggle('on', b.getAttribute('data-pal') === palette);
+          var isOn = b.getAttribute('data-pal') === palette;
+          b.classList.toggle('on', isOn);
+          b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
         });
       }
     }
@@ -1143,22 +1918,27 @@
       if (activePage >= total) activePage = total - 1;
       if (activePage < 0) activePage = 0;
 
-      // 更新顶部翻页栏
       if (total > 1) {
         pager.hidden = false;
         pgTabs.innerHTML = dataUrls.map(function (_, idx) {
           var on = !showAllMode && idx === activePage;
           return '<button type="button" class="li-pg-tab' + (on ? ' on' : '') +
-                 '" data-idx="' + idx + '">第 ' + (idx + 1) + ' 张</button>';
+                 '" data-idx="' + idx + '" aria-pressed="' + (on ? 'true' : 'false') +
+                 '">第 ' + (idx + 1) + ' 张</button>';
         }).join('');
         pgAllBtn.classList.toggle('on', showAllMode);
+        pgAllBtn.setAttribute('aria-pressed', showAllMode ? 'true' : 'false');
         pager.querySelector('[data-pg="prev"]').disabled = showAllMode || activePage === 0;
         pager.querySelector('[data-pg="next"]').disabled = showAllMode || activePage === total - 1;
+        // 移动端横向 tab 自动滚动到当前选中页
+        var onTab = pgTabs.querySelector('.li-pg-tab.on');
+        if (onTab && onTab.scrollIntoView) {
+          try { onTab.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+        }
       } else {
         pager.hidden = true;
       }
 
-      // 更新底部操作按钮
       var n = blobs.filter(Boolean).length;
       if (n > 1) {
         dlOneBtn.hidden = showAllMode;
@@ -1186,7 +1966,6 @@
         }
       }
 
-      // 渲染预览区（单页视图丝滑切换 / 全部平铺）
       box.innerHTML = '';
       var indices = showAllMode ? dataUrls.map(function (_, i) { return i; }) : [activePage];
       indices.forEach(function (i) {
@@ -1229,21 +2008,24 @@
       }
     });
 
-    function render(list, animateSwap) {
-      blobs = new Array(list.length);
-      dataUrls = new Array(list.length);
-      overlay.querySelector('.li-count').textContent = '共 ' + list.length + ' 张';
-      var jobs = list.map(function (cv, i) {
+    function render(list, animateSwap, seq) {
+      var localBlobs = new Array(list.length);
+      var localUrls = new Array(list.length);
+      var jobs = list.map(function (c, i) {
         return new Promise(function (resolve) {
-          dataUrls[i] = cv.toDataURL('image/png');
-          cv.toBlob(function (blob) {
-            if (blob) blobs[i] = blob;
+          localUrls[i] = c.toDataURL('image/png');
+          c.toBlob(function (blob) {
+            if (blob) localBlobs[i] = blob;
             resolve();
           }, 'image/png');
         });
       });
 
       return Promise.all(jobs).then(function () {
+        if (closed || (seq != null && seq !== renderSeq)) return;
+        blobs = localBlobs;
+        dataUrls = localUrls;
+        overlay.querySelector('.li-count').textContent = '共 ' + list.length + ' 张';
         paintVisibleView(animateSwap);
         var n = blobs.filter(Boolean).length;
         shareBtn.hidden = true;
@@ -1262,25 +2044,32 @@
     }
 
     function remake(nextTheme, nextPal, nextQr) {
-      if (!makeOpts || !makeOpts.body) return;
+      if (!makeOpts || !makeOpts.body || closed) return;
+      var mySeq = ++renderSeq;
+      theme = nextTheme;
+      palette = nextPal;
+      withQr = nextQr;
+      syncControls();
       stage.classList.add('is-busy');
       busyBadge.hidden = false;
+
       var opts = {};
       for (var k in makeOpts) opts[k] = makeOpts[k];
       opts.theme = nextTheme;
       opts.palette = nextPal;
       opts.qr = nextQr;
+
       make(opts).then(function (list) {
-        theme = nextTheme;
-        palette = nextPal;
-        withQr = nextQr;
-        syncControls();
-        return render(list, true);
+        if (closed || mySeq !== renderSeq) return;
+        return render(list, true, mySeq);
       }).catch(function (err) {
+        if (closed || mySeq !== renderSeq) return;
         showMsg('重绘失败：' + (err && err.message ? err.message : '未知错误'));
       }).then(function () {
-        stage.classList.remove('is-busy');
-        busyBadge.hidden = true;
+        if (mySeq === renderSeq) {
+          stage.classList.remove('is-busy');
+          busyBadge.hidden = true;
+        }
       });
     }
 
@@ -1310,7 +2099,7 @@
       if (palBar) palBar.hidden = true;
     }
     syncControls();
-    render(canvases, false);
+    render(canvases, false, renderSeq);
   }
 
   window.LongImage = { make: make, show: show, MAX_H: MAX_H };

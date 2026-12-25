@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>如何看待 OpenAI 公开 722 份数学手稿，宣布解决包含「准黎曼猜想」的数百个数学问题？ · Ever Eternity</title>
 <meta name="description" content="持续更新中，请选择你的英雄： 不过是低垂果实，唾手可得 哄抬股价罢了，资本暂时愿意买单罢了，o 社又在 a 社压力下爆了罢了 盗取人类数学家知识做出来的，人类数学家早就指出方向了，公司……">
+<link rel="canonical" href="https://evereternity123.github.io/p/openai-722.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="如何看待 OpenAI 公开 722 份数学手稿，宣布解决包含「准黎曼猜想」的数百个数学问题？">
 <meta property="og:description" content="持续更新中，请选择你的英雄： 不过是低垂果实，唾手可得 哄抬股价罢了，资本暂时愿意买单罢了，o 社又在 a 社压力下爆了罢了 盗取人类数学家知识做出来的，人类数学家早就指出方向了，公司……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/openai-722.html">
+<meta property="article:published_time" content="2026-10-07T00:00:00+08:00">
+<meta property="article:author" content="桑格后人">
+<meta property="article:tag" content="科技">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何看待 OpenAI 公开 722 份数学手稿，宣布解决包含「准黎曼猜想」的数百个数学问题？">
+<meta name="twitter:description" content="持续更新中，请选择你的英雄： 不过是低垂果实，唾手可得 哄抬股价罢了，资本暂时愿意买单罢了，o 社又在 a 社压力下爆了罢了 盗取人类数学家知识做出来的，人类数学家早就指出方向了，公司……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"如何看待 OpenAI 公开 722 份数学手稿，宣布解决包含「准黎曼猜想」的数百个数学问题？","description":"持续更新中，请选择你的英雄： 不过是低垂果实，唾手可得 哄抬股价罢了，资本暂时愿意买单罢了，o 社又在 a 社压力下爆了罢了 盗取人类数学家知识做出来的，人类数学家早就指出方向了，公司……","author":{"@type":"Person","name":"桑格后人"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/openai-722.html"},"url":"https://evereternity123.github.io/p/openai-722.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":3017,"inLanguage":"zh-CN","datePublished":"2026-10-07T00:00:00+08:00","keywords":["科技"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">如何看待 OpenAI 公开 722 份数学手稿，宣布解决包含「准黎曼猜想」的数百个数学问题？</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2026-10-07">2026 年 10 月 7 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">桑格后人</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">3017 字 · 约 9 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="科技">科技</span></span></span>
       <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,10 +119,8 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
-      <a class="ai-source" id="post-source" href="#" target="_blank"
-         rel="noopener noreferrer" hidden>
+      <a class="ai-source" id="post-source" href="https://www.zhihu.com/question/2091064625987170716/answer/2091110135796187815?share_code=1lh58Iqok6Bdp&amp;utm_psn=2091246836333934566" target="_blank"
+         rel="noopener noreferrer">
         <span>查看原文</span>
         <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,29 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>面对「OpenAI 公开 722 份数学手稿、解决准黎曼猜想等难题」，作者没有正面分析学术价值，而是用「反向嘲讽」罗列了 88 条否定 AI 数学成就的「英雄台词」，在极度戏谑中撕开学术界与技术界撕裂的众生相。</p>
+<ol><li><strong>一份「防御机制图鉴」</strong> —— 88 条「请选择你的英雄」其实是把人类面对颠覆性冲击时的心理防御做了分类：<strong>贬低价值与归因偏差</strong>（低垂果实、暴力搜索、摘桃子、幸存者偏差）、<strong>身份政治与诉诸权威</strong>（不是纯数学方向不配评价、发过数学论文吗、数学家才有 taste）、<strong>黑箱焦虑与质疑验证</strong>（Lean 可能有 bug、内部模型不透明、同行评审无效）、<strong>人身攻击与反智主义</strong>（攻击答主主页、AI 教徒、不如原神、资本哄抬股价）。知乎杠精话术、学术门户之见和大众情绪宣泄被集中展示，画出「人类最后堡垒」崩塌前夜、试图用语言挽回尊严的荒诞。</li><li><strong>从狂欢到悲悯的转折</strong> —— 最出色的是结尾画风突变：卸下嘲讽吐露真心「正在解决这些问题的博士生是真炸了，唉，时代的车轮太残酷了」。前面所有嘲讽都是旁观者的狂欢，而一线博士生面对的是研究方向被降维打击、数年心血可能瞬间被超越的真实绝望；「所有学科都一样，都即将被 AI 轰炸」更像是对全人类知识生产模式的预言。</li><li><strong>互动区补全了这幅浮世绘</strong> —— 高赞「永乐大典早有记载呢」反讽了盲目自大与反智主义，作者「反驳免费自动领取属于你的英雄」延续幽默，「选不过来了 astra 你过来帮我选一下」则写尽读者的强烈共鸣与无奈。</li></ol>
+<p><strong>评价</strong></p>
+<ul><li><strong>最有力</strong> —— <strong>高度的时代切片价值</strong>：以荒诞对抗荒诞、用魔法打败魔法，看似嘲笑反 AI 群体，实则记录了一场技术爆炸下的群体性恐慌；结尾那一句把喜剧内核翻成悲剧底色，比长篇大论的学术分析更真实地触动了人们的焦虑，像一面照出旧时代傲慢、不甘与没落的镜子。</li><li><strong>相对薄弱</strong> —— <strong>不够理性，甚至带煽动性</strong>：88 条台词是集中展示而非逐条辨析，容易把复杂的验证争议（同行评审是否可靠、Lean 会不会有 bug、AI 是否只是重组语料）简化成站队与嘲讽；它更适合当作情绪标本，不适合当作判断 AI 数学能力的依据。</li></ul></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="openai-722"><p>持续更新中，请选择你的英雄：</p>
+<ol><li>不过是低垂果实，唾手可得</li><li>哄抬股价罢了，资本暂时愿意买单罢了，o 社又在 a 社压力下爆了罢了</li><li>盗取人类数学家知识做出来的，人类数学家早就指出方向了，公司数学家偷偷做的，凸包罢了，豆包罢了，糖包罢了，奶龙罢了，奶蛙罢了，牛来罢了</li><li>前苏联数学家已经有解法，ai 暴力搜索罢了</li><li>ai 做的 没有中间过程，没有带来新认知</li><li>大多数是反例，暴力计算罢了</li><li>模型思维链不公开，无法验证</li><li>lean* 可能自己有 bug</li><li>没有 taste，人类才有 taste</li><li>这么多人类看不完</li><li>不给数学家 credit，不合理</li><li>ai 没有审美能力，做出来的数学没有灵魂</li><li>ai 毁了数学家的培养</li><li>ai 就是民科</li><li>ai 写的论文都不是人话，人看不懂没意义</li><li>ai 只不过排列组合罢了</li><li>ai 为什么只做数学，不去找计算机漏洞比如 linux 内核的 bug，做不到吗</li><li>ai 排列组合罢了，没有创造力</li><li>数学的价值在于提出问题，ai 回答问题都是小 trick，不是正道</li><li>打开各种答主主页，攻击答主主页，攻击答主的各种非数学背景</li><li>ai 的证明长的要死，抓不住本质</li><li>只会解决已有问题，不会创造新的数学领域</li><li>形式化验证*不等于真正理解数学</li><li>数学研究的核心是洞察，不是 token 预测</li><li>没有理论框架，再多定理也是数学垃圾</li><li>数学家追求统一理论，AI 只会制造碎片</li><li>计算成本远超数学价值，纯粹浪费能源</li><li>解决的都是边角料，真正的核心问题一个没碰</li><li>没有数学家指导，AI 连研究方向都找不到</li><li>能证明不代表能发现，能发现不代表能理解</li><li>数学发展需要思想革命，不需要自动化流水线</li><li>抨击其他理论学科</li><li>很多结论数学家都有数了，早有共识了，早就预料到了，ai 不过摘桃子</li><li>概率预测罢了，next token 罢了，transformer 架构*没有智能的</li><li>知乎只有情绪化和瘫坐眩晕</li><li>利好 ai 数学时代何同学*，分析学爱好者，继续二向箔打击和上交博转硕哈工威本配不做纯数，纯属路边</li><li>这些东西没有解决全部问题，只解决了小部分情况，不完整，所以没用。</li><li>ai 没有发明新的数学工具，相当于人类数学家是发明火车来运货，ai 是找了一万匹马来拉，没能推动数学的进步</li><li>特例罢了，不能推广，无法应用</li><li>细看 lean 代码一大坨，说不定错了</li><li>研究的都不是核心问题主流问题，数学家关心的问题</li><li>不是数学系，不是研究纯数的（例如应用数学，统计学，已经中途转行过建筑的王虹等）都不配评价好吧</li><li>没有经过同行评审，最多算互联网数学，不能叫数学研究。就算通过同行评审，也只是审稿人水平下降了。</li><li>训练数据里肯定有类似证明，不过是数据污染，背答案罢了。就算训练数据里没有，也一定有类似思想，属于隐性数据污染。</li><li>一次性生成几万个候选证明，最后挑一个成功的，这叫幸存者偏差，不叫智能。</li><li>数学家的真正贡献是知道哪些问题不值得研究，AI 连放弃都不会。</li><li>这些成果都是 OpenAI 自己宣传的，属于自导自演、自证成功。</li><li>AI 解决了一个百年难题，只能说明这个问题本来就不值得困扰人类一百年，搞的人比较少而已</li><li>这也能上热搜第一？花多少钱啊</li><li>打击热爱数学的孩子积极性了</li><li>又双叒是内部模型，一点都不透明，还“open”AI</li><li>只有新闻学价值，没有数学价值。</li><li>发在 GitHub 上公开，以及在 X 和知乎 上人人都可以讨论，这些都只是提供低门槛讨论的地点，都是低劣认知的人所在的，他们看不到数学家的数学价值，只有四大才行</li><li>吹 AI 的都是像人工智能参赞会一样的预制文章、预制评论</li><li>AI 数学这种吹起来的泡沫只有站不站 AI 的立场，没有数学上的逻辑。</li><li>AI 做出来也没人看的懂</li><li>吹 AI 的人发过数学论文吗？</li><li>ai 的速胜论罢了，吹 AI 的太急于求成，不懂得打持久战</li><li>ai 就是新时代反智主义，不聪明人重新用 ai 嘲讽聪明人</li><li>AI 科研就是浮躁，就是不实事求是</li><li>AI 数学底下的评论区，都是情绪，没有真正讨论 AI 和数学的</li><li>价值判断这么难，你们有什么资格天天评判菲奖级、四大级</li><li>ai 数学博眼球，博流量，散播焦虑</li><li>关注 ai 数学的都是数学“云玩家”</li><li>虽然 ai 数学评论区的啥也不会，整体想着炒作，但是仍然可以美美评价菲奖四大成果天天核弹爆炸吖</li><li>不懂数学的人自动“荣誉共享”罢了</li><li>OpenAI注定倒闭的，大泡沫罢了</li><li>GPT10穿越回来拯救 ai 泡沫罢了</li><li>我高度怀疑这些问题的价值，是不是只是数学家自嗨的游戏，还是真的关系到现实社会，数学问题都要被重新估值。</li><li>ai 怎么还没创造出自己解决不了的问题</li><li>偶然抽卡的出金罢了</li><li>日经传言：OpenAI 已经放弃 AI4Math，因为没有经济效益</li><li>吹 ai 的只不过满足自己小孩儿般的磕头欲望</li><li>ai 嘉豪来了</li><li>不知道你说的 AI 舒适区有什么根据呢？就我所知涉及 xxxxxxx 领域的推理目前对 LLM 不是很容忍。</li><li>吹的都是 AI 教徒罢了</li><li>AI 教徒出生们真是毫无尊重</li><li>还在珍妮机，还在阿尔法狗。能不能用点精准的比喻，连论证都是预制的。</li><li>OpenAI确实年少有为，已经能狂揽菲尔茨奖了，但是他能活到被颁发阿贝尔奖的年龄吗？</li><li>都只会跪舔 ai？</li><li>见证人理解一切已经参透了宇宙万物，可以任何事物，更何况区区数学呢？只要他们稍微看一眼，就可以套用脑中的叙事进行批判</li><li>不是纯数学里的 xxx 方向的人，没有含金量，点评不了 ai 好吧</li><li>评论区的 ai 信徒为什么不自己发 ai 数学论文</li><li>不如原神</li><li>🌱🐶</li><li>皈依者狂热。</li><li>OpenAI 调用数学家最近和gpt的chat训练才解决的好吧</li><li>这些都是下金蛋的母鸡，你们却早早的把母鸡给杀了。😡</li><li>人工审核发现了某几个有错误，说明 AI 只负责拉屎不负责擦。</li><li>笑死，等AI能自己建数据中心再吹吧。AI公司业绩不理想，就疯狂碰瓷理论界炒新闻。连流水线工人那几个重复动作都替代不了，还妄想横扫全行业。</li><li>笑话，搞出了一堆普通人看不懂，数学家不承认的答案就算自己成功了</li><li>AI大语言模型的能力强是合理的，但是AI公司的行为民科也是真实的。</li><li>openai本质白嫖数学家精力罢了，就像某些互联网公司白嫖社区一样。最好的做法就是不理OpenAI，让他自己嗨去。</li><li>自己没看懂lean的组织模式，说lean格式写的烂；自己没看到lean开头的import，说是空城计</li><li>ai就是不能骑在人的头上</li><li>构造一个别人不懂的数学难题，或者不存在的数学难题，或者数学学的不多的人看不出来的伪命题，假装 AI 解决了，进行钓鱼。</li></ol>
+<hr>
+<p>之前ai解决数学问题底下确实有些骂的太难听，做个合订本，但是这个问题底下已经很少了，不来点新说法，我都觉得无趣</p>
+<p>不过说点真心话，正在解决这些问题的博士生是真炸了，唉，时代的车轮太残酷了。</p>
+<p>然而，所有学科都一样，都即将被 ai 轰炸</p>
+<p>发布于 2026-10-07 10:18 · 浙江 · 著作权归作者所有</p>
+<hr>
+<p><strong>精选评论</strong></p>
+<p><strong>Wernicke失语</strong><br>永乐大典早有记载呢🤣<br>昨天 11:02 · 江苏 回复 ❤️72</p>
+<p><strong>桑格后人</strong> 作者<br>反驳免费自动领取属于你的英雄<br>昨天 12:54 · 浙江 回复 ❤️43</p>
+<p><strong>HaidenjiangChina</strong><br>选不过来了 astra 你过来帮我选一下<br>昨天 14:49 · 四川 回复 ❤️22</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +184,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "openai-722";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "openai-722"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

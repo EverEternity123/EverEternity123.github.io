@@ -6,11 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>走丢了 · Ever Eternity</title>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf7f2">
+<meta name="theme-color" content="#faf7f1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
-<link rel="icon" type="image/png" sizes="32x32" href="https://evereternity123.github.io/assets/img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="https://evereternity123.github.io/assets/img/favicon-16.png">
-<link rel="apple-touch-icon" href="https://evereternity123.github.io/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ever Eternity">
 <meta property="og:title" content="走丢了 · Ever Eternity">
@@ -20,80 +21,93 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/404.html">
 <meta name="twitter:card" content="summary_large_image">
-<!-- 404 页可能出现在任意层级，所以这里一律用绝对路径 -->
-<link rel="stylesheet" href="/assets/css/style.css?v=fae1aef9">
+<!-- 404 页可能出现在任意层级，静态资源一律使用根相对路径 -->
+<link rel="stylesheet" href="/assets/css/style.css?v=57776b10">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
-    if (localStorage.getItem('ee-immersive') === '1') document.documentElement.classList.add('is-immersive');
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
-<!-- 分享出去的链接是 p/<id>.html（每篇文章一张，head 里写死了 og 标签，
-     微信才抓得到正确的预览卡片）。万一那一张还没生成 —— 比如文章是刚在
-     手机上发的、本地还没重新发布过 —— 就会落到这个 404 页。
-     这里把它转回动态那版，链接不会断，只是预览卡片退回通用样式。 -->
 <script>
 (function () {
   var m = /^\/p\/([^\/]+)\.html$/.exec(location.pathname);
   if (!m) return;
   try {
     location.replace('/post.html?p=' + encodeURIComponent(decodeURIComponent(m[1])));
-  } catch (e) { /* 路径畸形就不转，正常显示 404 */ }
+  } catch (e) { /* ignore malformed path */ }
 })();
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/index.html">
+    <a class="brand" href="/index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="/assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="/index.html">首页</a>
       <a href="/archive.html">全部文章</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
       <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
-<main class="wrap-narrow about-page">
-  <div class="notfound-card">
-    <div class="notfound-code">404</div>
-    <h1>走丢了</h1>
+<main class="wrap-narrow about-page" id="main-content">
+  <section class="notfound-card" aria-labelledby="nf-title">
+    <div class="page-eyebrow" aria-hidden="true">404 · PAGE NOT FOUND</div>
+    <div class="notfound-code" aria-hidden="true">404</div>
+    <h1 id="nf-title">走丢了</h1>
     <p class="sub">这个地址上没有东西，可能是链接拼错了，或者文章已经被移除了。</p>
     <div class="notfound-acts">
       <a class="nf-btn nf-primary" href="/index.html">返回首页</a>
       <a class="nf-btn" href="/archive.html">全部文章</a>
       <button class="nf-btn" type="button" id="nf-random">随便逛一篇</button>
+      <button class="nf-btn" type="button" data-cmdk-open>搜索全站</button>
     </div>
-  </div>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>© 2026 Ever Eternity · 从何时你也学会不要离群</div>
-    <div class="footer-links">
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="/index.html">首页</a>
       <a href="/archive.html">全部文章</a>
       <a href="/about.html">关于</a>
-    </div>
+      <a href="/feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<script src="/assets/js/theme.js?v=492339a6"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/assets/js/theme.js?v=4438bc78"></script>
+<script src="/assets/js/cmdk.js?v=56ebf2c2"></script>
 <script>
 (function () {
   var btn = document.querySelector('.sync-btn');

@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /write.html
+Disallow: /data/posts.json
 Disallow: /.tools/
 Disallow: /_preview/
 

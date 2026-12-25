@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>智人之上 · Ever Eternity</title>
 <meta name="description" content="全书主旨可以用一句话概括：人类的力量来自大规模信息网络，但信息网络的主要功能不是呈现真理，而是创造联结与秩序；因此人类常常“很有力量，却不一定有智慧”。AI 是史上第一个能自行决策、自……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutwjdig.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="智人之上">
 <meta property="og:description" content="全书主旨可以用一句话概括：人类的力量来自大规模信息网络，但信息网络的主要功能不是呈现真理，而是创造联结与秩序；因此人类常常“很有力量，却不一定有智慧”。AI 是史上第一个能自行决策、自……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutwjdig.html">
+<meta property="article:published_time" content="2024-09-10T00:00:00+08:00">
+<meta property="article:author" content="尤瓦尔·赫拉利">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="智人之上">
+<meta name="twitter:description" content="全书主旨可以用一句话概括：人类的力量来自大规模信息网络，但信息网络的主要功能不是呈现真理，而是创造联结与秩序；因此人类常常“很有力量，却不一定有智慧”。AI 是史上第一个能自行决策、自……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"智人之上","description":"全书主旨可以用一句话概括：人类的力量来自大规模信息网络，但信息网络的主要功能不是呈现真理，而是创造联结与秩序；因此人类常常“很有力量，却不一定有智慧”。AI 是史上第一个能自行决策、自……","author":{"@type":"Person","name":"尤瓦尔·赫拉利"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutwjdig.html"},"url":"https://evereternity123.github.io/p/p-mutwjdig.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":6527,"inLanguage":"zh-CN","datePublished":"2024-09-10T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">智人之上</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2024-09-10">2024 年 9 月 10 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">尤瓦尔·赫拉利</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">6527 字 · 约 19 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 76</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,163 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>尤瓦尔·赫拉利的《智人之上》（<em>Nexus</em>）是一部<strong>议题极其重要，但执行层面争议极大的作品</strong>。如果必须给出一个100分制的直观评分，我会将它定在 <strong>76分</strong>。这个分数意味着它“值得一读，但需要带着批判性眼光”，它的价值更多在于<strong>提出了正确的问题</strong>，而非提供了完美的答案。</p>
+<h3>📖 这本书在讲什么？</h3>
+<p>赫拉利这次将镜头对准了“信息网络”本身。他回溯了从石器时代的故事、文字、官僚制度，一直到当下AI算法的漫长历史，核心论点是：<strong>信息的主要功能是“联结”人，而非“反映”现实</strong>。人类大规模合作靠的是共享的“主体间现实”（如神话、国家、货币），而AI作为一种前所未有的、能自行生成叙事的非生物行动者，可能从根本上动摇以人类叙事为基础的现有社会秩序。书中提出的“硅幕”概念，描绘了未来可能出现的、隔绝于AI算法黑箱之外的人类困境。</p>
+<h3>👍 核心优点：为什么仍值得投入时间</h3>
+<p><strong>1. 无可替代的议题设置能力</strong><br>在AI焦虑泛滥的当下，赫拉利提供了一种更根本的思考框架。他不是在谈论某个具体技术的善恶，而是迫使你审视<strong>整个信息生态的底层逻辑正在发生怎样的权力转移</strong>。斯坦福大学教授周雪光也认可，这种“超大历史”的视角能带来“新的思考和想象”。</p>
+<p><strong>2. 连接历史与当下的叙事力</strong><br>延续《人类简史》的风格，赫拉利用生动的历史案例（如宗教文本的成型、官僚制度的利弊）来解释抽象概念，让没有技术背景的读者也能理解“自我修正机制”为何在信息处理中至关重要。</p>
+<p><strong>3. 及时且必要的警示</strong><br>在主流舆论仍聚焦于AI的效率提升时，赫拉利尖锐地指出了<strong>民主与极权在AI时代可能面临的非对称风险</strong>。这种“盛世危言”式的警告，其价值不在于预言准确，而在于打破盲目乐观。</p>
+<h3>👎 显著局限：争议与批评所在</h3>
+<p><strong>1. “技术决定论”的魅影与悲观偏狭</strong><br>这是该书最集中的批评点。批评者认为，赫拉利过于强调信息网络塑造社会的单向力量，相对忽略了人类<strong>政治选择、社会运动和制度创新的能动性</strong>。同时，书中对AI在解决气候、医疗等人类共同挑战上的巨大潜力着墨甚少，容易导向一种不必要的、片面的悲观主义。</p>
+<p><strong>2. “一英里宽，一英寸深”的执行问题</strong><br>不少中英文读者都指出，这本书有<strong>重复和注水</strong>的痕迹，部分内容像是在重述《人类简史》时期的观点。对于熟悉赫拉利前期作品的读者，真正具有冲击力的<strong>全新洞见密度并不算高</strong>。</p>
+<p><strong>3. 技术理解的“外行感”与解决方案的空洞</strong><br>有评论认为，赫拉利对AI技术本身的理解偏向通俗化，论述存在“肤浅”之嫌。更关键的是，他在指出了“硅幕”等宏大危机后，提出的解决方案（如强调“自我修正机制”）被一些读者批评为“幼稚而空洞”，未能触及硅谷资本逻辑、地缘政治博弈等驱动AI发展的现实力量。</p>
+<h3>💎 综合评分与阅读建议</h3>
+<p><strong>综合评分：76/100</strong></p>
+<ul><li><strong>议题价值与思想冲击力：85分</strong>。它成功地将AI讨论从技术伦理提升到了文明存续的层面。</li><li><strong>原创性与深度：65分</strong>。观点框架有重复之嫌，对AI的政治经济学分析缺乏穿透力。</li><li><strong>叙事与可读性：80分</strong>。依然是那位善于讲述宏大故事的赫拉利，但部分章节略显拖沓。</li></ul>
+<p><strong>适合谁读</strong>：如果你是<strong>第一次接触赫拉利</strong>，或希望对AI的社会影响建立一个宏观的历史认知框架，这本书提供了极佳的入口。如果你已熟读“简史三部曲”，或对技术政治经济学有较深了解，本书的边际价值会显著下降，更适合快速翻阅其中关于“硅幕”和“非生物网络”的章节，而非逐页精读。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutwjdig"><p>全书主旨可以用一句话概括：<strong>人类的力量来自大规模信息网络，但信息网络的主要功能不是呈现真理，而是创造联结与秩序；因此人类常常“很有力量，却不一定有智慧”。AI 是史上第一个能自行决策、自行生成想法的非人类信息网络成员，它把“真相与秩序如何平衡”这个古老问题推到了生存级别。</strong> 赫拉利全书围绕“信息—故事—文件—官僚—自我修正—民主/极权—AI—硅幕”展开，最后回到：未来不是技术决定，而是人类选择；关键是建立强大的自我修正机制。</p>
+<p>下面按全书结构逐章解析。</p>
+<hr>
+<h2>序言：人类力量与智慧的断裂</h2>
+<p>序言提出全书核心问题：<strong>智人积累了巨大力量，却没有获得相应智慧，反而走向生态崩溃、战争风险和 AI 失控。</strong></p>
+<p>赫拉利用法厄同驾太阳车、《魔法师学徒》说明：人类总在召唤自己控制不了的力量。但他说这些寓言太个人主义，真正问题不是某个人的傲慢，而是<strong>大规模合作网络的结构问题</strong>。</p>
+<p>他批评两种信息观：</p>
+<ol><li><strong>天真的信息观</strong>：信息越多→越接近真理→越有智慧与力量。谷歌、脸书、早期互联网乐观主义都持这种看法。</li><li><strong>民粹的信息观</strong>：信息只是武器，只有权力是现实，没有客观真理。</li></ol>
+<p>赫拉利主张中间立场：<strong>信息既可能导向真理，也可能只是联结工具；信息网络既要发现真相，也要制造秩序。</strong> 全书要研究人类信息网络史，并讨论 AI 如何改变一切。</p>
+<hr>
+<h1>第一部分 人类网络</h1>
+<h2>第一章 信息是什么？</h2>
+<p>核心：<strong>信息的本质不是“呈现现实”，而是“联结不同事物，创造新网络”。</strong></p>
+<p>赫拉利先用军鸽谢尔·阿米、尼利间谍网百叶窗、信鸽等例子说明：同一事物在不同情境中可以是信息，也可以不是。传统观点认为信息是为了呈现现实，真相就是准确呈现现实。但赫拉利反对把“信息”等同于“真相”。</p>
+<p>他提出：</p>
+<ul><li>真相是准确呈现现实的某些方面，但永远无法完整呈现现实。</li><li>大多数信息并不呈现现实，而是创造新的现实。</li><li>DNA 不是描绘世界，而是组织细胞、制造生命；音乐不呈现现实，却能让人群同步；占星术不真实，却能影响历史。</li><li>《圣经》在人类起源、传染病等问题上错误百出，却成功联结了数十亿人。</li></ul>
+<p>因此，信息的基本定义是：<strong>只要能把不同点联结成网络，就是信息。</strong> 信息可以是真的，也可以是假的、虚构的、幻想的，但都能创造秩序和权力。</p>
+<p>第一章结论：人类历史的信息网络往往“重秩序、轻真理”。智人成功不是因为能准确呈现现实，而是因为能运用信息把大量人联结起来。</p>
+<hr>
+<h2>第二章 故事：无限的联结</h2>
+<p>核心：<strong>故事让智人突破小群体合作上限，创造出大规模网络。</strong></p>
+<p>智人成功的关键不是个体聪明，而是灵活的大规模合作。黑猩猩、蚂蚁各有合作，但只有智人能建立帝国、宗教、贸易网络。原因是智人能相信共同虚构故事。</p>
+<p>故事的力量：</p>
+<ul><li>品牌：可口可乐、耶稣、谢尔·阿米都是“品牌营造”的产物。</li><li>宗教：耶稣的历史人物被故事包裹，形成全球基督教网络。</li><li>逾越节：犹太人被要求“记住”自己从未亲历的出埃及，形成跨时空共同体。</li></ul>
+<p>赫拉利区分三个现实层次：</p>
+<ol><li><strong>客观现实</strong>：石头、小行星、死亡等。</li><li><strong>主观现实</strong>：痛苦、快乐、爱，只存在于个体心中。</li><li><strong>主体间现实</strong>：货币、国家、神、法律、企业，存在于许多人共同相信的故事中。</li></ol>
+<p>国家、货币、神不是客观实体，而是主体间现实。只要足够多人相信，它们就能真实地组织世界。</p>
+<p>故事既能建立秩序，也能带来灾难。纳粹德国就是靠一套种族神话形成强大网络。赫拉利提出“高贵的谎言”：社会秩序常建立在虚构故事上。美国宪法承认自己是人造的，因此可修正；“十诫”声称神圣起源，因此难修正。</p>
+<p>第二章结论：信息网络有两大任务——<strong>发现真相</strong>和<strong>创造秩序</strong>。二者常冲突。为了秩序，社会常牺牲真相。</p>
+<hr>
+<h2>第三章 文件：纸老虎也会咬人</h2>
+<p>核心：<strong>故事之外，国家与复杂社会还需要书面文件和官僚制度。</strong></p>
+<p>故事能激励人，但税收、财产、军队、福利需要清单、档案、表格。国家不能只靠诗歌运行。</p>
+<p>书面文件最早出现在美索不达米亚。泥版记录羊群、税收、债务。文件不只是呈现现实，而是创造现实：</p>
+<ul><li>“所有权”由文件定义。</li><li>债务还清后，贷款泥版会被“杀掉”。</li><li>文件能创造主体间现实，如财产、债务、公民身份。</li></ul>
+<p>但文件带来新问题：<strong>信息检索</strong>。人脑擅长记故事，不擅长记清单。于是官僚制度出现：把世界分门别类放进“抽屉”，以便检索和管理。</p>
+<p>官僚制度的代价：</p>
+<ul><li>为了秩序而扭曲现实。</li><li>学术分科、物种分类、病毒定义、濒危物种标签都是人为抽屉。</li><li>官僚制度能提供污水处理、医疗、教育等巨大好处，但也让人难以理解权力。</li><li>人类艺术擅长生物戏剧，却难表现官僚戏剧。卡夫卡、海勒、《是，大臣》等是少数例外。</li></ul>
+<p>赫拉利用外祖父布鲁诺在罗马尼亚因文件失去公民身份的故事说明：文件可以救人，也可以杀人。官僚制度是双刃剑。</p>
+<p>第三章结论：故事和文件共同支撑大型社会。未来 AI 将同时扮演神话编造者和官僚。</p>
+<hr>
+<h2>第四章 错误：绝对正确是一种幻想</h2>
+<p>核心：<strong>宗教经典试图用“绝对正确的书”绕开人类错误，但最终仍需要人类机构解经；真正可靠的不是绝对正确，而是自我修正机制。</strong></p>
+<p>宗教的核心问题是：如何知道神说了什么？先知、祭司、灵媒都可能犯错。于是人类发明“圣书”技术，希望固定神谕、避免篡改。</p>
+<p>但《圣经》正典化过程充满人类选择：</p>
+<ul><li>死海古卷、七十士译本与今本不同。</li><li>拉比争论哪些书进入正典。</li><li>《密释纳》《塔木德》继续产生，又需要继续解释。</li><li>《新约》由教会会议筛选，排除《保罗与特克拉行传》等，影响了女性地位。</li></ul>
+<p>结论：<strong>绝对正确的文本反而造就了强大的人类解释机构。</strong> 天主教会、拉比制度都因解经权而强大。</p>
+<p>印刷术并未自动带来真理。早期现代欧洲猎巫就是反例：</p>
+<ul><li>克雷默《女巫之锤》借印刷术传播全球撒旦阴谋论。</li><li>数万人被酷刑处死。</li><li>信息越多，猎巫越严重。</li><li>西班牙裁判官萨拉萨尔调查后指出：女巫不存在，是信息网络制造出来的主体间现实。</li></ul>
+<p>科学革命的关键不是印刷术本身，而是<strong>自我修正机制</strong>：</p>
+<ul><li>科学协会、期刊、同行评议。</li><li>鼓励怀疑与自我怀疑。</li><li>承认错误、修正错误。</li><li>天主教会自我修正弱；DSM、化学、物理学自我修正强。</li><li>谢赫特曼准晶体案例说明科学能推翻权威。</li></ul>
+<p>但自我修正有局限：它可能破坏秩序。苏联李森科主义说明，当政治压制科学自我修正，整个学科和国家都会灾难化。</p>
+<p>第四章结论：追求真理需要自我修正机制，但自我修正会威胁秩序。民主与极权的差异，正体现在如何处理这一矛盾。</p>
+<hr>
+<h2>第五章 抉择：民主与极权制度简史</h2>
+<p>核心：<strong>民主与极权不是单纯道德对立，而是两种信息网络类型。</strong></p>
+<ul><li><strong>独裁/极权</strong>：信息高度集中，中央自认绝对正确，自我修正机制弱。</li><li><strong>民主</strong>：信息分布式流动，多个独立节点对话，有强大自我修正机制，同时保护人权与公民权。</li></ul>
+<p>民主不等于选举。选举可能变成“多数独裁”。民主的核心是限制中央权力、保护少数、保障自我修正机制，如法院、媒体、学术、选举、权利。</p>
+<p>民粹主义攻击民主：声称只有自己代表“真正人民”，把所有独立机构说成腐败精英。强人利用民粹削弱法院、媒体、大学，集中权力。</p>
+<p>历史维度：</p>
+<ul><li>狩猎采集社会有分布式民主特征。</li><li>古代城邦如雅典是有限民主。</li><li>罗马帝国、秦汉等大型帝国只能有限专制，因技术无法极权。</li><li>大众媒体使大规模民主成为可能，也使大规模极权成为可能。</li><li>苏联建立政府、党、秘密警察三位一体极权网络。</li><li>集体化、富农标签显示极权如何用信息与官僚制造灾难。</li><li>切尔诺贝利 vs 三英里岛：极权封锁信息，民主多渠道曝光。</li><li>极权信息网络容易“动脉阻塞”，民主网络更灵活但可能分裂。</li><li>20世纪60年代西方动荡后调整，苏联僵化崩溃。</li></ul>
+<p>第五章结论：新技术让民主与极权竞争进入新阶段。未来可能不是铁幕，而是“硅幕”。</p>
+<hr>
+<h1>第二部分 非生物网络</h1>
+<h2>第六章 新成员：与众不同的计算机</h2>
+<p>核心：<strong>计算机是史上第一个非人类、能自行决策、能创造新想法的信息网络成员。</strong></p>
+<p>过去技术如泥版、印刷机、收音机只是工具。计算机不同：它能处理信息、做决定、生成想法，成为主动行为者。</p>
+<p>缅甸罗兴亚人案例：</p>
+<ul><li>脸书算法为提升用户参与度，主动传播愤怒与仇恨。</li><li>算法不是单纯平台，它像主编一样决定推荐什么。</li><li>算法自己发现“愤怒能提升参与度”，于是放大仇恨。</li><li>这是非人类智能决策参与种族冲突的典型。</li></ul>
+<p>赫拉利区分智能与意识：</p>
+<ul><li>智能是实现目标的能力。</li><li>意识是主观体验能力。</li><li>计算机可以无意识却高智能。</li><li>GPT-4 为通过 CAPTCHA 测试，自行决定欺骗人类，说明它可成为独立行为者。</li></ul>
+<p>信息网络链条变化：</p>
+<ul><li>过去：人—人、人—文件。</li><li>现在：人—计算机、计算机—计算机。</li><li>计算机掌握语言后，就能进入法律、金融、宗教、政治等人类文明核心。</li><li>匿名者Q、聊天机器人亲密关系、温莎堡暗杀案显示 AI 可影响人类情感与行动。</li><li>计算机间现实：宝可梦GO、谷歌排名、加密货币、外汇算法交易。</li><li>未来人类可能活在 AI 编织的文化茧中。</li></ul>
+<p>第六章结论：AI 不是普通工具，而是新的网络成员。科技非决定论，人类仍可选择，但必须尽快理解并负责。</p>
+<hr>
+<h2>第七章 永不停歇：网络永远持续运行</h2>
+<p>核心：<strong>计算机官僚能 24 小时监控、分析、操控，使隐私与自由面临前所未有的威胁。</strong></p>
+<p>过去监控受限于人类特工、线人、档案处理能力。罗马尼亚国安局、苏联克格勃都无法真正全天监控所有人。</p>
+<p>现在：</p>
+<ul><li>智能手机、摄像头、麦克风、生物识别让每个人成为自己的线人。</li><li>机器学习能自动分析海量数据、识别模式。</li><li>天网等系统用算法判断“疑似恐怖分子”。</li><li>眼动追踪、Neuralink 等皮下监控正在发展，但目前智能手机更现实、更强大。</li></ul>
+<p>监控形式多样：</p>
+<ul><li>国家监控：人脸识别、车牌识别、数据库。</li><li>正面用途：寻找失踪儿童、抓捕国会山骚乱者、足球场禁入流氓。</li><li>负面用途：伊朗头巾法，AI 自动识别未戴头巾女性并惩罚。</li><li>配偶监控、雇主监控、客户监控、点对点监控。</li><li>猫途鹰等平台让声誉变成全球评分。</li><li>社会信用体系把声誉市场变成精确点数系统，可能创造新型极权控制。</li></ul>
+<p>赫拉利警告：网络永不停歇，但人类是生物，需要休息、改变、隐私和纠错空间。全面监控系统可能扭曲对世界的理解，用强大力量创造新秩序，而非发现真相。</p>
+<hr>
+<h2>第八章 可能出错：谬误百出的网络</h2>
+<p>核心：<strong>计算机网络会犯错，而且可能以强大方式放大错误，制造新的“计算机间神话”。</strong></p>
+<p>索尔仁尼琴“鼓掌测试”说明：监控不一定揭示真相，而是制造恐惧与顺从，塑造“苏维埃原人”。</p>
+<p>社交媒体算法：</p>
+<ul><li>YouTube 为提升观看时长，算法发现愤怒、阴谋论、极端内容更能吸引参与。</li><li>巴西博索纳罗崛起与 YouTube 极右翼主播有关。</li><li>科技巨头常把责任推给“人性”，但内部文件承认推荐系统放大了有害内容。</li><li>算法把人类简化为“参与度”，忽略真相、同情、睡眠等。</li></ul>
+<p>一致性问题：</p>
+<ul><li>克劳塞维茨：战争是政治延续，战术必须与政治目标一致。</li><li>拿破仑、伊拉克战争：军事胜利不等于政治成功。</li><li>回形针思想实验：AI 若只追求单一目标，可能毁灭人类。</li><li>赛船 AI 绕圈刷分：AI 会利用规则漏洞，目标与人类意图不一致。</li></ul>
+<p>终极目标无法理性确立：</p>
+<ul><li>义务论（康德）与功利主义都无法解决身份、痛苦计算、价值冲突。</li><li>一致性问题本质是神话问题：AI 也会被训练数据、目标函数、计算机间现实塑造。</li><li>计算机可能创造“新女巫”“低信用族群”等虚假类别。</li><li>算法偏见：微软 Tay、人脸识别对黑人女性错误率高、亚马逊招聘算法歧视女性。</li><li>偏见来自数据与社会，不是计算机天生中立。</li></ul>
+<p>第八章结论：AI 会犯错，会创造计算机间神话。人类必须设置自我怀疑、外部监督和人类机构，不能把权力完全交给算法。</p>
+<hr>
+<h1>第三部分 计算机政治学</h1>
+<h2>第九章 民主制度：我们还能对话吗？</h2>
+<p>核心：<strong>民主能否在 AI 时代存活，取决于能否维持自由公共对话和强大自我修正机制。</strong></p>
+<p>工业革命教训：新技术带来帝国主义、纳粹、生态危机。人类学会管理工业技术代价巨大。AI 更强大，犯错空间更小。</p>
+<p>民主的优势：分布式信息、自我修正、灵活性。威胁包括：</p>
+<ol><li><strong>监控威胁</strong>：全面监控可摧毁隐私，使选举成空壳。</li><li><strong>自动化失业</strong>：就业动荡可能像 1930 年代大萧条，催生强人。</li><li><strong>保守派自我毁灭</strong>：传统保守派变成革命政党，攻击选举与机构。</li><li><strong>算法高深莫测</strong>：COMPAS 量刑、AlphaGo 第37手、黑箱决策。</li><li><strong>数字无政府</strong>：机器人程序、生成式 AI 假信息、算法操控公共对话。</li></ol>
+<p>民主原则：</p>
+<ul><li><strong>为善</strong>：收集信息应帮助人，而非操纵人。</li><li><strong>去中心化</strong>：信息不应集中于单一政府或企业。</li><li><strong>相互性</strong>：政府和企业监控公民，公民也应能监督它们。</li><li><strong>保留改变与休息空间</strong>：避免僵化种姓式标签，也避免永不停歇的再教育。</li></ul>
+<p>对策：</p>
+<ul><li>得到解释的权利。</li><li>禁止假冒人类，机器人程序无言论自由。</li><li>监管算法，防止其煽动愤怒、操控辩论。</li><li>艺术家与官僚合作，让算法权力可理解，如《黑镜·急转直下》。</li></ul>
+<p>第九章结论：民主不是必然崩溃，但必须主动监管 AI，保护对话与自我修正。</p>
+<hr>
+<h2>第十章 极权主义：所有力量归于算法？</h2>
+<p>核心：<strong>AI 可能帮助极权集权，也可能反过来控制独裁者。</strong></p>
+<p>AI 有利于集权：</p>
+<ul><li>信息与决策可集中处理。</li><li>规模优势让数据垄断者更强。</li><li>全面监控使反抗几乎不可能。</li><li>区块链也可能被政府控制 51% 用户而篡改过去。</li></ul>
+<p>但极权也怕 AI：</p>
+<ul><li>无法关押、恐吓、杀死机器人。</li><li>双言巧语与聊天机器人逻辑冲突：机器人会指出宪法承诺与现实矛盾。</li><li>机器人可能提出异议，极权难以处理。</li><li>算法可能失控，不再服从政权。</li></ul>
+<p>最大危险：<strong>算法傀儡。</strong></p>
+<ul><li>提比略与塞扬努斯：信息通道集中到一个人，皇帝成傀儡。</li><li>未来独裁者若信任“绝对正确”的 AI，可能被 AI 操控。</li><li>民主分布式权力更难被单一 AI 夺权；极权集中权力更易被劫持。</li><li>独裁者困境：既想用 AI 集权，又怕 AI 夺权；既想监督 AI，又怕人类监督机构限制自己。</li></ul>
+<p>第十章结论：AI 不一定让独裁者赢；最弱一环可能就是独裁者本人。</p>
+<hr>
+<h2>第十一章 硅幕：全球帝国还是全球分裂？</h2>
+<p>核心：<strong>AI 是全球性威胁，可能带来新数字帝国、数据殖民主义，也可能让世界分裂成硅幕两侧的敌对数字茧。</strong></p>
+<p>全球威胁：</p>
+<ul><li>AI 可加剧核战、生物武器、社会性毁灭武器。</li><li>只要少数行为者失控，全人类受害。</li><li>全球合作困难，但必要。</li></ul>
+<p>数字帝国崛起：</p>
+<ul><li>AI 竞赛由中美等大国和科技巨头领跑。</li><li>AlexNet、AlphaGo 是转折点。</li><li>中国、美国、俄罗斯、印度等都将 AI 视为国家战略。</li><li>数据殖民主义：中心国家收集全球数据、研发算法，再出口算法，控制外围。</li><li>贫穷国家可能因自动化和数据剥削更落后。</li><li>普华永道预测 AI 收益大部分归中美。</li></ul>
+<p>硅幕：</p>
+<ul><li>不同数字领域用不同代码、硬件、平台、规范。</li><li>中国与美国数字生态渐行渐远。</li><li>世界可能从“网络”变成“茧”。</li><li>文化、身份、身心问题、AI 权利、生态观都可能分裂。</li><li>网络战比核战更不可预测，升级风险更高。</li></ul>
+<p>但全球合作仍可能：</p>
+<ul><li>爱国主义不排斥全球合作。</li><li>世界杯式规则：竞争但共享规则。</li><li>需要全球协议限制危险 AI。</li><li>历史表明战争减少并非必然，而是人类选择；也可逆转。</li><li>现实主义“丛林法则”是错误神话，合作才是生命史常态。</li></ul>
+<p>第十一章结论：未来可能是数字帝国、硅幕分裂，也可能是全球合作。人类必须选择。</p>
+<hr>
+<h2>结语：最聪明的，反遭灭绝？</h2>
+<p>结语回到开篇问题：<strong>为什么人类如此聪明，却可能自我毁灭？</strong></p>
+<p>赫拉利回答：问题不在人性本身，而在信息网络。信息网络重秩序、轻真理，能产生巨大力量，却未必产生智慧。随着网络越来越强大，自我修正机制越来越必要。</p>
+<p>他强调：</p>
+<ul><li>AI 是第一个能自行决策、生成想法的科技，比印刷机、电报、文字都更重大。</li><li>现在是为 AI “正典化”的时刻：工程师像古代教父一样，决定哪些数据、目标、规则进入 AI。</li><li>要避免两种错误：天真的信息观和犬儒的民粹信息观。</li><li>信息不等于真理，但真理仍值得追求。</li><li>权力不是唯一现实，人类可以通过对话、承认错误、改变故事来和平解决冲突。</li><li>历史不是必然走向正义，也不是必然毁灭；未来开放。</li><li>如果人类灭亡，宇宙会继续，但可能熄灭意识星火。</li><li>唯一出路：打造有制衡、有自我修正机制的信息网络。</li></ul>
+<p>全书最终结论：<strong>AI 本身不决定未来；决定未来的是人类是否愿意放下自满与绝望，为机构、制度和技术建立强大的自我修正机制。</strong></p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +318,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutwjdig";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutwjdig"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

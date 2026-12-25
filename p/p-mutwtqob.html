@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>小米生态链战地笔记 · Ever Eternity</title>
 <meta name="description" content="以下按原书结构逐章逐节总结，重点提炼每章核心观点、关键案例与方法论。全书可概括为一句话：小米生态链用“投资+孵化、不控股、输出价值观与方法论”的方式，在IoT时代批量孵化硬件公司；其底……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutwtqob.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="小米生态链战地笔记">
 <meta property="og:description" content="以下按原书结构逐章逐节总结，重点提炼每章核心观点、关键案例与方法论。全书可概括为一句话：小米生态链用“投资+孵化、不控股、输出价值观与方法论”的方式，在IoT时代批量孵化硬件公司；其底……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutwtqob.html">
+<meta property="article:published_time" content="2017-04-01T00:00:00+08:00">
+<meta property="article:author" content="小米生态链谷仓学院">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="小米生态链战地笔记">
+<meta name="twitter:description" content="以下按原书结构逐章逐节总结，重点提炼每章核心观点、关键案例与方法论。全书可概括为一句话：小米生态链用“投资+孵化、不控股、输出价值观与方法论”的方式，在IoT时代批量孵化硬件公司；其底……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"小米生态链战地笔记","description":"以下按原书结构逐章逐节总结，重点提炼每章核心观点、关键案例与方法论。全书可概括为一句话：小米生态链用“投资+孵化、不控股、输出价值观与方法论”的方式，在IoT时代批量孵化硬件公司；其底……","author":{"@type":"Person","name":"小米生态链谷仓学院"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutwtqob.html"},"url":"https://evereternity123.github.io/p/p-mutwtqob.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":8786,"inLanguage":"zh-CN","datePublished":"2017-04-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">小米生态链战地笔记</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2017-04-01">2017 年 4 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">小米生态链谷仓学院</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">8786 字 · 约 25 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 83</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,187 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>《小米生态链战地笔记》是一本<strong>实操价值远大于理论体系、内部视角远大于公共知识</strong>的商业复盘书。综合豆瓣多版本评分与读者反馈，我的<strong>推荐阅读评分为：83 / 100</strong>。</p>
+<h3>📊 评分依据：豆瓣口碑与读者共识</h3>
+<p>豆瓣主站显示该书评分为 <strong>8.0</strong>（1020人评价），其中5星32.4%、4星46.9%，好评合计接近80%；短评区“好评77%、一般19%、差评4%”的分布也印证了多数读者给出了正面评价。豆瓣阅读版本（49人评分）更高达<strong>8.6</strong>，力荐+推荐合计87.8%。83分的设定，是在豆瓣大众均分的基础上，<strong>针对目标读者（创业者、产品经理、制造业转型者）做了小幅上调</strong>，因为对这群人而言，书中“真金白银换来的”一线操作细节，价值高于普通商业读物。</p>
+<h3>✅ 值得读的地方：它提供了什么独特价值</h3>
+<p><strong>1. 真正的“战地”视角，而非事后总结的理论</strong><br>作者小米生态链谷仓学院本身是小米生态链方法论的官方输出机构，院长洪华直接参与孵化过程。书中记录的2013—2016年生态链从0到77家企业的过程，包含大量<strong>踩坑与取舍的具体细节</strong>，比如插线板为什么要改几十遍模具、如何用“杀鸡用牛刀”的思路做产品。一位读者评价得很准确：“像大佬坐在对面跟你唠嗑”，而不是高高在上的商业教科书。</p>
+<p><strong>2. 核心方法论具有跨场景的启发性</strong><br>书中几个概念对硬件创业和产品定义有直接的参考价值：</p>
+<ul><li><strong>“竹林效应”</strong>：区别于封闭的“帝国式”生态，强调共享根系（供应链、用户、品牌）而独立生长，解释了小米生态链为何能快速铺开又不至于失控。</li><li><strong>“8080法则”与“蚂蚁市场”</strong>：聚焦80%用户的80%核心需求，在“劣质低价”与“高价优质”并存的蚂蚁市场中，用大众产品高质化的方式切入。</li><li><strong>效率即竞争力</strong>：书中反复强调小米模式的本质是效率——压缩渠道、限制毛利率，用规模效应而非单品暴利盈利。</li></ul>
+<p><strong>3. 对特定人群的高匹配度</strong><br>多位读者指出，<strong>后半部分的产品篇比前半部分的生态篇更具普适价值</strong>：生态篇的组织方式（“投资+孵化”“航母舰队”模式）对非CEO读者作用有限，但产品篇关于设计取舍、品控前置、成本思维的内容，对<strong>产品经理、硬件创业者、制造业转型者</strong>有直接的借鉴意义。</p>
+<h3>⚠️ 需要警惕的局限：它不是什么</h3>
+<p><strong>1. 结构松散，内容重复明显</strong><br>这是最集中的批评。多位读者提到“很多篇章有点重复啰嗦，没有理顺”，甚至认为内容“可以精简压缩到一半以上”。由于是多作者合集，章节之间的衔接和深度并不均匀。</p>
+<p><strong>2. 理论深度有限，带有品牌宣传色彩</strong><br>刘德本人对这本书的定位很坦率：“都是一些细节记录，没什么理论高度”。另有读者直言部分内容有“浓浓的广告宣传气息”，本质上是“米家产品的广告合集”。如果你期待的是严谨的学术分析或对小米模式的批判性审视，这本书会让你失望。</p>
+<p><strong>3. 时效性带来的参考折损</strong><br>书的核心经验止于2016年。此后小米生态链本身经历了巨大变化（上市、调整、部分生态链企业独立发展），书中总结的“可复制性”在更大规模和更长周期中是否依然成立，需要读者带着自己的判断去读。</p>
+<h3>📖 适合谁读，怎么读</h3>
+<p><strong>最适合</strong>：智能硬件创业者、消费电子领域产品经理、正在做制造业转型探索的从业者，以及想理解“小米模式”底层操作逻辑而非表层故事的人。</p>
+<p><strong>可以跳过</strong>：如果你已经读过《参与感》且更想了解营销层面，或者期待一本有理论框架和批判视角的商业分析著作，这本书的边际价值不高。</p>
+<p><strong>阅读建议</strong>：<strong>不必逐章通读</strong>。可以优先读序言和产品篇，生态篇按兴趣选读；读到重复段落果断跳过。全书篇幅不长，有读者反馈“两三小时就能读完”，把它当作一份<strong>带案例的内部操作手册</strong>来用，而不是一本需要从头到尾“学习”的教材，体验会好很多。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutwtqob"><p>以下按原书结构逐章逐节总结，重点提炼每章核心观点、关键案例与方法论。全书可概括为一句话：<strong>小米生态链用“投资+孵化、不控股、输出价值观与方法论”的方式，在IoT时代批量孵化硬件公司；其底层逻辑是效率，产品逻辑是精准定义、设计最优解、品质决不妥协，最终形成可自我新陈代谢的竹林生态。</strong></p>
+<hr>
+<h1>一、序与版权信息</h1>
+<h2>版权信息</h2>
+<ul><li>书名：《小米生态链战地笔记》</li><li>作者：小米生态链谷仓学院</li><li>ISBN：9787508673547</li><li>中信出版集团制作发行。</li></ul>
+<h2>序一：小米，就是要做中国制造业的鲇鱼（雷军）</h2>
+<p>核心：</p>
+<ul><li>小米做生态链，是为抓住IoT趋势，提前布局物联网，同时绕开BAT。</li><li>小米模式的本质是<strong>效率</strong>：互联网思维的本质就是提升效率。</li><li>通过电商直销、精品战略、高品质、去中间环节，实现高品质、高性价比。</li><li>小米要像鲇鱼一样进入传统行业，搅动行业、倒逼制造业升级。</li><li>终极梦想：推动中国制造业进步，让消费者用便宜价格享受科技乐趣。</li><li>坚持性价比，不因短期利润透支用户信任。</li></ul>
+<h2>序二：用真金白银和血汗换来的战地笔记（刘德）</h2>
+<p>核心：</p>
+<ul><li>小米生态链是“打出来的”，不是规划出来的。</li><li>三年投资77家企业，30多家发布产品，多家年收入过亿、过十亿、成独角兽。</li><li>生态链像建在战场上的商学院，用真金白银和血汗换经验。</li><li>这不是“葵花宝典”，没有万能公式；核心是做出好产品。</li><li>创业要像阿甘一样心无杂念、拼命奔跑。</li></ul>
+<hr>
+<h1>上篇 生态篇</h1>
+<h2>上篇前言</h2>
+<p>核心：</p>
+<ul><li>小米生态链不是子公司、不是部门，也不是单纯投资、ODM/OEM。</li><li>它是基于企业生态的智能硬件孵化器：<ol><li>投资不控股；</li><li>输出产品方法论、价值观，提供全方位支持；</li><li>生态链企业是独立公司，也做自有品牌。</li></ol></li><li>生态链经验来自实战，是一线战地笔记。</li></ul>
+<hr>
+<h2>第一章 抢跑IoT</h2>
+<h3>本章核心</h3>
+<p>小米做生态链，是因为判断IoT是下一代大机会；用“投资+孵化”快速布局，离手机近的先打，工程师做投资，按价值观找人，不控股、帮忙不添乱，集体决策，生态赋能。</p>
+<h3>第一节 离手机近的先打下来</h3>
+<ul><li>小米生态链第一个领域是手机周边，第一个产品是移动电源。</li><li>移动电源本质是“尾货生意”：iPad电芯剩余、18650电芯剩余，带来低成本机会。</li><li>找到张峰做紫米，生态链第一家公司诞生。</li><li>投资三大圈层：<ol><li>手机周边；</li><li>智能硬件；</li><li>生活耗材。</li></ol></li><li>投资顺序：离手机近的早干，离用户近的早干。</li></ul>
+<h3>第二节 工程师投资团队</h3>
+<ul><li>小米生态链是一群工程师做投资，不是传统西装投资人。</li><li>优势：懂小米、懂产品、有人脉、抗诱惑。</li><li>只看产品和技术，不看BP；早期不做详细估值，快速投资。</li><li>工程师做投资更看重产品、技术、趋势。</li><li>产品经理只关注产品，不关注战略；对产品有一票否决权。</li><li>案例：Yeelight被孙鹏、德哥发现并投资。</li></ul>
+<h3>第三节 按找老婆的标准找团队</h3>
+<ul><li>找熟人、找靠谱的人、找价值观一致的人。</li><li>小米生态链价值观：不赚快钱、做最好产品、高性价比、信互联网模式、提升效率改造传统行业。</li><li>拒绝贪念、拒绝短线套现者。</li><li>靠谱=超强执行力。</li><li>案例：张峰、谢冠宏、苏峻、黄汪、杨华、姜兆宁等。</li></ul>
+<h3>第四节 全民持股，帮忙不添乱</h3>
+<ul><li>机制核心：投资不控股，生态链团队持大股，全民持股。</li><li>小米只有建议权，没有决策权；只帮忙，不添乱。</li><li>生态链企业独立发展，可做自有品牌，可独立上市。</li><li>小米心态开放：生态链公司成功就是小米成功。</li><li>案例：华米Amazfit、纳恩博收购Segway、Yeelight、纯米。</li></ul>
+<h3>第五节 集体智慧</h3>
+<ul><li>借鉴小米合伙人制度，由最懂的人做决策。</li><li>每个人有“小骄傲”，在自己专业上不妥协。</li><li>管理从“包产到户”式个体负责，过渡到“集体制”分组管理。</li><li>后期采用“公司负责人+产品经理”共同负责制，平衡生态链公司利益与小米利益。</li><li>管理持续进化，追求扁平高效。</li></ul>
+<h3>第六节 生态赋能</h3>
+<ul><li>小米六年积累九大资源：队伍、品牌、用户、电商、供应链、资本、信誉、方法论、社会关注度。</li><li>用这些资源为生态链企业赋能，批量制造公司。</li><li>案例：Yeelight从草根创业到智能照明专家；智米从一个人到独角兽。</li><li>目标：让生态链企业迅速成为行业第一或第二。</li></ul>
+<hr>
+<h2>第二章 竹林效应</h2>
+<h3>本章核心</h3>
+<p>传统企业像松树，互联网时代企业像竹林。小米生态链通过发达根系输送资源，企业之间互相连接、互相放大，形成自我新陈代谢的泛集团公司。</p>
+<h3>第一节 竹林生态优于百年松树</h3>
+<ul><li>互联网企业像竹笋，一夜春雨即可长出。</li><li>投资就是寻找竹笋，用小米资源帮助其快速成长。</li><li>竹林特点：<ol><li>单点突破快；</li><li>根系发达；</li><li>自我新陈代谢。</li></ol></li><li>小米生态链是用竹林理论做泛集团公司，不是传统集团。</li></ul>
+<h3>第二节 利益一致，互为价值的放大器</h3>
+<ul><li>小米对生态链是航母式支持：品牌、供应链、渠道、投融资、产品定义、ID设计、品质要求。</li><li>生态链对小米是“后院金矿”：增加收入、热度、用户、想象空间。</li><li>双方在不同阶段互为价值放大器。</li><li>建立退出机制：帮助优秀公司独立上市，业务关联公司可打包上市。</li><li>案例：青米母公司、润米母公司上市。</li></ul>
+<h3>第三节 兄弟文化</h3>
+<ul><li>小米与生态链企业是兄弟公司，不是子公司。</li><li>核心逻辑：利他即利己。</li><li>兄弟之间互相帮助：供应链、人才、渠道、产品联动。</li><li>案例：紫米为纳恩博供电池；华米手环与Yeelight床头灯组成睡眠套装；绿米与Yeelight智能联动。</li><li>抱团打仗，胜则举杯相庆，败则拼死相救。</li></ul>
+<h3>第四节 微妙的竞争</h3>
+<ul><li>小米给生态链企业一定保护期，但不保护落后。</li><li>生态链不是温室，内部保持微妙竞争。</li><li>若某企业做不好，小米会另投团队补位。</li><li>内部竞争是为了锻炼外部竞争力。</li><li>不划地盘，不画地为牢。</li></ul>
+<h3>第五节 复杂的模式</h3>
+<ul><li>小米生态链是IoT时代新物种，模式复杂。</li><li>复杂是为了180°迂回作战，绕开BAT，以小搏大。</li><li>三层关系：<ol><li>竹林效应；</li><li>五角大楼和特种部队；</li><li>航母与舰队。</li></ol></li><li>小米通过各种形式投资企业已达220家，形成小米舰队。</li><li>终极目标：带动中国企业改变中国制造业。</li></ul>
+<hr>
+<h2>第三章 奔跑中的思考</h2>
+<h3>本章核心</h3>
+<p>在快速变化时代，速度、军事理论、本质思考、逆境状态、顶尖人才、去除噪声、多维竞争和效率，是小米生态链奔跑中的核心方法论。</p>
+<h3>第一节 用军事理论做商业</h3>
+<ul><li>军事理论比商业理论更先锋，因为军事输赢要命。</li><li>小站练兵：跨新领域时，体系外组建新军，不改造旧部。</li><li>特种部队、精准打击：小分队前方作战，五角大楼后方支持。</li><li>蒙古军团：<ol><li>轻易不出战，首战即决战；</li><li>无军饷，抢来的归自己，对应全民持股。</li></ol></li><li>生态链公司上市前不分红，现金留在公司发展。</li></ul>
+<h3>第二节 以小米速度保持先锋势能</h3>
+<ul><li>互联网时代，速度是最重要维度。</li><li>在资金链断掉前跑到“平流层”，很多问题自然解决。</li><li>先锋性吸引人才、资本、媒体，形成势能。</li><li>小米生态链目标：保持小米品牌热度、提供销售流水支撑、加大小米想象空间。</li><li>先锋性会衰减，需要不断补充新先锋性。</li></ul>
+<h3>第三节 看透本质</h3>
+<ul><li>找到本原逻辑，顺势而为。</li><li>行业本质可能不是表面那样，如咖啡厅本质是消磨时光/聚会场所。</li><li>碧桂园本质上有互联网思维：大市场、取舍、性价比、老板是产品家。</li><li>商业本质是降低成本、提升效率。</li><li>去除中间环节，实现产品流、资金流、信息流“三流直达”。</li><li>线下“小米之家”是新物种，核心仍是效率。</li></ul>
+<h3>第四节 保持逆境状态</h3>
+<ul><li>低毛利像卖白菜，能锻炼尖刀队伍。</li><li>顺境如温水煮青蛙，逆境更容易发现问题、做决策。</li><li>案例：电饭煲卖得好，德哥反而让杨华赶紧把钱花在人才、产能、成本、品牌上。</li><li>“健身房”生意：亏本订单也能锻炼生产线。</li><li>张峰：不关注利润，关注效率；利润高反而不踏实。</li></ul>
+<h3>第五节 “十一罗汉”模式</h3>
+<ul><li>找各领域顶尖人才，组成“抢银行模式”团队。</li><li>核心特征：高手云集、降维攻击；跨界合作、梦幻组合。</li><li>降维攻击：用做手机的标准做家电，杀鸡用牛刀。</li><li>没有经验有时是优势：谦逊、战战兢兢、没有天花板。</li><li>美第奇效应：跨界融合产生新创新。</li><li>案例：纯米电饭煲、华米手环团队。</li></ul>
+<h3>第六节 去除噪声</h3>
+<ul><li>小米被捧杀也被棒杀，必须去除噪声。</li><li>被捧杀：方法论被圣经化，但成功不可复制。</li><li>被棒杀：传统行业反击、线下导购、山寨产品背锅等。</li><li>用户反馈优先处理。</li><li>认清自己，坚定内心，不被舆论误导。</li><li>案例：1MORE根据用户反馈改进耳机；小米移动电源山寨爆炸事件。</li></ul>
+<h3>第七节 一场精密的战争</h3>
+<ul><li>商战是多维度精密战争：团队、品牌、产品、供应链、渠道、用户、资本、社会影响力。</li><li>每个维度都要高度配合。</li><li>团队：找顶尖人才，聪明人相互信任。</li><li>品牌：追求温度，不是单纯响亮。</li><li>产品：好产品是1，后面才有0。</li><li>供应链：博弈中求平衡。</li><li>渠道：线上线下博弈。</li><li>用户：要有海量、持久、活跃、可画像、可持续消费。</li><li>资本：用钱换时间。</li><li>社会影响力：势能重要。</li></ul>
+<h3>第八节 回归商业本质——效率</h3>
+<ul><li>竞争核心是效率，效率体现在每个环节。</li><li>产品定义、资本、品质、售后、线下平效都关乎效率。</li><li>小米之家追求高平效。</li><li>沃尔玛买手“不傲慢”因为傲慢会降低效率。</li><li>企业是否优秀，不在于是否比别的企业赢利更多，而在于是否比别的企业效率高。</li></ul>
+<hr>
+<h2>第四章 自动生成的未来</h2>
+<h3>本章核心</h3>
+<p>小米生态链不强行规划未来，而是通过品牌电商、智能硬件连接、遥控器电商、公司属性升级和生态自我繁衍，自动生成未来版图。</p>
+<h3>第一节 可以闭着眼睛选择的品牌电商</h3>
+<ul><li>电商演进：自由市场式电商→百货商场式电商→品牌电商。</li><li>学习Costco精品策略、无印良品品质。</li><li>小米要做“科技界的无印良品”，让用户闭着眼睛买。</li><li>严格把控品质，生态链荣辱与共。</li><li>品牌需要时间，品质事故是最大风险。</li><li>案例：抓绒服掉毛、小蚁运动相机手工削凸起、电蚊香叫停、扫地机返工。</li></ul>
+<h3>第二节 智能家居是个伪命题</h3>
+<ul><li>直接推智能家居系统不实际。</li><li>应先做好单个白电智能化，再通过云端连接。</li><li>智能不是产品本质，解决核心功能才是。</li><li>物联网分上下半场：<ol><li>上半场：连接；</li><li>下半场：AI智能化。</li></ol></li><li>小米先做水壶、体重秤、电饭煲、手环等节点，再等大数据和AI。</li></ul>
+<h3>第三节 遥控器电商</h3>
+<ul><li>移动互联网打破时空关系。</li><li>智能硬件成为精准电商渠道：离你近、高频、比你更懂你。</li><li>未来电商：自由市场→百货商场→品牌电商→遥控器电商。</li><li>遥控器电商四基础：硬件公司、软件公司、互联网公司、电商公司。</li><li>生活耗材将成为主要销售对象。</li><li>米家App未来可能成为高黏性、高复购的电商平台。</li></ul>
+<h3>第四节 公司的属性决定了公司的高度</h3>
+<ul><li>同一口锅，可以定义为饭煲公司、科技公司、互联网公司、大数据公司、遥控器电商。</li><li>纯米定位阶梯：饭煲公司→科技公司→互联网公司→大数据公司→遥控器电商。</li><li>点状布局完成后，牌重新排列组合会产生魔法效果。</li><li>小米已具备硬件、软件、互联网、电商等牌，初步形成物联网护城河。</li></ul>
+<h3>第五节 自动生成的未来版图</h3>
+<ul><li>生态链模式是创业的共享经济。</li><li>互联网企业本质：免费/高性价比、长尾理论、共享经济。</li><li>未来不是规划出来的，是生长出来的。</li><li>小米不做五年战略，多布点，投100个方向，让生态自我更新。</li><li>生态特征：独立生命体多、互相依赖、自我繁衍。</li><li>竹林效应：产品生命周期有限，但根系发达，可不断长出新竹子。</li><li>目标：自动生成小米未来版图。</li></ul>
+<hr>
+<h1>下篇 产品篇</h1>
+<h2>下篇前言</h2>
+<p>核心：</p>
+<ul><li>生态链成功取决于两点：模式先进、产品强大。</li><li>好产品是从0到1的“1”，营销、品牌、渠道是后面的0。</li><li>互联网时代，口碑和病毒式传播依赖好产品。</li><li>一切不以好产品为基础的营销都是耍花招。</li><li>先有产品和用户，再有品牌。</li></ul>
+<hr>
+<h2>第一章 做产品，摸准时代的脉搏</h2>
+<h3>本章核心</h3>
+<p>做产品要先看时代主旋律：未来十年是大消费的十年；蚂蚁市场存在巨大机会；品质消费而非价格消费是突破点。</p>
+<h3>第一节 未来十年是大消费的十年</h3>
+<ul><li>中国从物质稀缺走向丰富，消费成为主旋律。</li><li>中华民族本质上是消费民族，和平盛世即大消费时代。</li><li>美国消费社会崛起因素：经济繁荣、效率提升、城镇化、文化产业、消费信贷。</li><li>中国正进入大消费时代：从炫耀性消费到轻奢、从价格高到品质高、从商品到服务、从物质到精神。</li><li>人口红利将在消费领域爆发。</li><li>中产消费者和城市大众消费者接近4亿，是消费升级主力。</li></ul>
+<h3>第二节 蚂蚁市场</h3>
+<ul><li>蚂蚁市场：没有绝对领先大企业，被无数小厂商分食。</li><li>特点：门槛低、低价竞争、要么贵要么差、无中间状态。</li><li>案例：插线板、内衣、耳机。</li><li>蚂蚁市场企业待在舒适区，缺乏创新动力。</li><li>颠覆蚂蚁市场靠：创新、速度、规模、海量销量和口碑。</li><li>案例：青米插线板内部结构重新开发；紫米电池低价高质。</li></ul>
+<h3>第三节 品质消费</h3>
+<ul><li>海淘盛行透露品质消费趋势。</li><li>消费升级本质不是价格，而是品质。</li><li>三种消费：补缺消费、面子消费、品质消费。</li><li>品质消费是从有到优，理性消费，为品质买单。</li><li>中产消费不等于中产阶层消费，不等于买贵。</li><li>三四五线城市用户认知也在提升，山寨商品不再满足。</li><li>做产品，品质是最重要标准。</li></ul>
+<hr>
+<h2>第二章 精准产品定义</h2>
+<h3>本章核心</h3>
+<p>方向错了，一切徒劳。精准产品定义包括用户群、需求、功能、痛点、品质、定价、战略寓于产品。核心方法：80%用户的80%需求、守正出奇、解决产业级痛点、大众产品高质化、小众产品大众化、诚实定价、跳出产品看产品。</p>
+<h3>前言</h3>
+<ul><li>硬件创业首战即决战，方向错误最可怕。</li><li>精准定义七方面：用户群、人性需求、功能、产业痛点、品质、定价、战略寓于产品。</li><li>靠人、靠高密度实战经验。</li></ul>
+<h3>第一节 满足80%用户的80%需求</h3>
+<ul><li>精准选择用户群≠选小众市场。</li><li>首选大众市场：标准化高、通用功能强、消费升级、互联网人口红利。</li><li>80%—80%原则：大多数普通老百姓的相对集中刚需。</li><li>功能宁减勿加，不让大众为小众需求买单。</li><li>绕开核心功能等于放弃大众市场。</li><li>案例：华米手环只保留计步、测睡眠、闹钟；纯米从“菜煲”转向电饭煲。</li></ul>
+<h3>第二节 守正方可出奇：回归产品核心功能</h3>
+<ul><li>出奇制胜容易剑走偏锋。</li><li>创业公司常逃避核心功能，做噱头功能。</li><li>必须正面迎战，聚焦核心功能。</li><li>案例：手机核心是通话/上网；空气净化器核心是净化；电饭煲核心是煮好饭。</li><li>好产品稀缺：要么廉价低质，要么高价。</li></ul>
+<h3>第三节 解决产业级痛点，做下一代产品</h3>
+<ul><li>痛点三层：<ol><li>产品级痛点：用户使用问题；</li><li>产业级痛点：行业普遍未解决的重要问题；</li><li>社会级痛点：全社会问题。</li></ol></li><li>产业级痛点是颠覆行业机遇。</li><li>案例：云米净水器集成水路，解决漏水痛点，400多项专利，推动行业进步五年。</li><li>解决产业级痛点需要决心、跨行业团队、平行试错、巨大投入。</li></ul>
+<h3>第四节 大众产品高质化</h3>
+<ul><li>新一代消费者更挑剔，愿意为品质买单。</li><li>高品质两类：提高效率、更好用户体验。</li><li>少做产品，只做精品；集中资源打造爆款。</li><li>对标全世界最好产品。</li><li>案例：米家压力IH电饭煲，用几吨米实验，盲测胜过日本电饭煲。</li></ul>
+<h3>第五节 小众产品大众化</h3>
+<ul><li>用大众市场逻辑做小众市场。</li><li>小米手环：低价79元、功能减法、手机解锁增黏性，两年卖2000万个。</li><li>扫地机器人：昌敬判断痛点、频次、用户群、门槛；米家扫地机1699元打破门槛。</li><li>电助力自行车：用国外大众市场影响国内小众市场。</li><li>创新扩散曲线变了：信息传播加速，可直接以大众价格推动普及。</li></ul>
+<h3>第六节 诚实定价</h3>
+<ul><li>性价比是人的本性，全球消费者都讲性价比。</li><li>定倍率过高源于低效率、中间环节多。</li><li>诚实定价：保证高品质，成本加合理利润，拒绝暴利。</li><li>高效率是诚实定价前提。</li><li>一流供应商反而便宜：大量稳定订单、长期全方位合作。</li><li>案例：小米移动电源69元；空气净化器699元用一流供应商。</li></ul>
+<h3>第七节 跳出产品看产品</h3>
+<ul><li>最高境界：将商业模式、战略寓于产品。</li><li>爆品是敲门砖，不是终极境界。</li><li>纳恩博9号平衡车定价1999元，形成“净空”。</li><li>小费模式：移动电源低毛利，配件赚小费。</li><li>元产品：道生一，一生二，二生三，三生万物。</li><li>苹果手机、小米手机是元产品，形成三个正反馈回路：<ol><li>用户与用户增强；</li><li>产品与产品增强；</li><li>用户越多，数据越多，越懂需求。</li></ol></li></ul>
+<hr>
+<h2>第三章 追求设计的最优解</h2>
+<h3>本章核心</h3>
+<p>设计要追求最优解，70%理性、30%感性。原则：合理性最大化、极简、自然不突兀、“性冷淡里带点儿骚”、不自嗨不炫技、干掉说明书。</p>
+<h3>前言</h3>
+<ul><li>判断产品终极模样，每代向最优解走近一步。</li><li>手机终极状态可能是正面全是屏、无孔、触摸。</li><li>设计要有本源逻辑，避免徘徊。</li></ul>
+<h3>第一节 合理性的最大化</h3>
+<ul><li>设计要“讲理”：造型与技术、可靠性、使用场景匹配。</li><li>案例：米家LED台灯灯臂跑道形防眩光；扫地机放弃弧面防卡住；电饭煲白色高光适应厨房重油。</li><li>相由心生：技术美学是“相”，硬件合理性是“心”。</li><li>被逼出最优解：小米无人机绕开大疆专利，废两代模具，设计圆形云台。</li></ul>
+<h3>第二节 极简，少即是多</h3>
+<ul><li>极简原因：普适、生产效率、风格统一、方便用户、美学。</li><li>可做可不做的，一定不做。</li><li>扫地机器人只聚焦：扫得干净、覆盖广、扫得快、省心。</li><li>去掉杀菌、负氧离子等噱头。</li><li>极简也是人生理念：断舍离、少即是多。</li><li>极简要有度，增加亲和力。</li></ul>
+<h3>第三节 自然，不突兀</h3>
+<ul><li>产品要自然融入环境，不抢眼。</li><li>小米空气净化器方形圆角、百搭、不突兀。</li><li>白色为主，因为与白墙和家居融合。</li><li>不做视觉杀马特。</li><li>戴森风格酷但高端小众，不是小米大众路线。</li></ul>
+<h3>第四节 “性冷淡里带点儿骚”</h3>
+<ul><li>简洁中加一点活跃元素，如“维生素C”。</li><li>米家LED台灯“一抹红”电线。</li><li>八分目：满足感从100%减到80%，更愉悦。</li><li>扫地机器人透明罩里的红色激光，“骚红的心”。</li><li>灵魂元素不超过5%，不抢眼。</li></ul>
+<h3>第五节 不自嗨，不炫技</h3>
+<ul><li>不成熟新技术不強加给用户。</li><li>体重秤放弃体脂测量，因为不准且贵。</li><li>用最适合的，而非最顶尖的。</li><li>不让80%用户为20%需求买单。</li><li>不做“脑白金”公司，不过度宣传。</li><li>案例：Yeelight研究光健康但不刻意宣传。</li></ul>
+<h3>第六节 干掉说明书</h3>
+<ul><li>直觉化设计，3岁孩子和60岁老人都能用。</li><li>技术解放人性。</li><li>移动电源硬重启、净化器滤芯App提醒、电饭煲App控制。</li><li>用最自然方式使用产品。</li><li>快速引导语、盲测、说明书反复修改。</li><li>9号平衡车说明书修改20多版。</li></ul>
+<hr>
+<h2>第四章 关乎品质，决不妥协</h2>
+<h3>本章核心</h3>
+<p>品质是生命线，品质也是效率。要死磕细节、真材实料、在看不见的地方下功夫、内测如炼狱、品控贯穿始终。</p>
+<h3>前言</h3>
+<ul><li>品质是小米生态链模式走下来的根本保障。</li><li>品质提升效率：减少售后、维修、退换货、召回。</li><li>一荣俱荣，一损俱损。</li></ul>
+<h3>第一节 死磕细节</h3>
+<ul><li>小米插线板：三合一开关、减2毫米、偷厚度、尾部圆孔，获G-Mark设计奖。</li><li>Yeelight LED灯：铝合金灯杆均匀喷涂，找佳能供应商，联合设计喷涂线。</li><li>小米手环：小电池、小振子，与供应商共同开发。</li><li>移动电源：工程师洁癖，2万个样品，呼吸灯节奏如心跳。</li><li>电饭煲：段差0.1毫米，5000个外壳报废。</li><li>对细节苛求成为生态链常态。</li></ul>
+<h3>第二节 真材实料</h3>
+<ul><li>白色最难驾驭，材质要求高。</li><li>米家LED灯用金属杆喷白色哑光漆。</li><li>1MORE活塞耳机用铍振膜，10万元级音箱材质下放到99元耳机。</li><li>小米手环用TPSiV可食用级亲肤材料，成本3～5倍。</li><li>空气净化器内外材质一致。</li><li>真材实料也是效率，避免后期召回。</li></ul>
+<h3>第三节 在看不见的地方下功夫</h3>
+<ul><li>拆机文化：AB面一致，主动拆给用户看。</li><li>插线板用一次铸成铜带，替代飞线。</li><li>净水器解决集成水路和二次污染，拆开行业黑箱。</li><li>产品是技术黑箱，很多行业利用信息不对称卖概念。</li><li>要经得起专业人士推敲。</li></ul>
+<h3>第四节 内测如同炼狱</h3>
+<ul><li>小米把软件内测引入硬件。</li><li>内测范围从500个缩小到30个收费内测，效率更高。</li><li>发烧友敢讲真话，吐槽越多越好。</li><li>案例：扫地机开盖突起加标签；Yeelight灯杆插拔吃力，改设计。</li><li>内测一两个月，让问题充分暴露。</li></ul>
+<h3>第五节 品控贯穿始终</h3>
+<ul><li>品控前置，从设计阶段介入。</li><li>生态链企业品控团队未建时，小米补位。</li><li>跨界产品无国标/行标，制定企业标准。</li><li>用手机标准做家电产品。</li><li>多维度评估工厂，建立预警机制、驻厂QC。</li><li>品质是核心要求。</li><li>骑记黄尉祥：对硬件制造要有敬畏之心；制造能力是“1”，互联网是后面的“0”。</li></ul>
+<hr>
+<h1>后记：一群产品人，成就了小米生态链</h1>
+<p>核心：</p>
+<ul><li>小米生态链是新物种，入资不控股，比孵化器更重。</li><li>书稿延期因为生态链仍在进化，难有定论。</li><li>采访一线团队，得到真实战地笔记。</li><li>德哥从设计师到商业平衡者。</li><li>生态链产品经理“软硬兼施”，跨度大。</li><li>生态链CEO们有“产品家精神”：工匠精神+企业家精神，但更爱产品。</li><li>小米起到“温室大棚”作用，为创业种子提供资源。</li><li>消费升级和万物互联风口仍看不到边，预测未来最好方式是一起创造它。</li></ul>
+<h1>附录</h1>
+<ul><li>小米生态链企业及产品图示，统计截止2017年3月。</li><li>包括米家骑记电助力折叠自行车、米兔积木机器人、小米无人机、90分金属旅行箱、米家行车记录仪、小米插线板、Yeelight床头灯、米家智能摄像机、米家空气净化器Pro、米家智能家庭套装、米家恒温电水壶、米家PM2.5检测仪、九号平衡车、小米移动电源2、米家压力IH电饭煲、米家LED智能台灯、小米头戴式耳机、小米米家对讲机、米家运动鞋等。</li></ul>
+<hr>
+<h1>全书核心逻辑总结</h1>
+<ol><li><strong>生态逻辑</strong>：投资+孵化、不控股、输出价值观与方法论，形成竹林效应和兄弟文化。</li><li><strong>商业本质</strong>：效率。去掉中间环节，提升每个环节效率，做高品质高性价比产品。</li><li><strong>产品逻辑</strong>：精准定义，满足80%用户的80%需求；守正出奇；解决产业级痛点；大众产品高质化；小众产品大众化；诚实定价。</li><li><strong>设计逻辑</strong>：追求最优解，合理性最大化，极简，自然不突兀，不自嗨不炫技，干掉说明书。</li><li><strong>品质逻辑</strong>：品质是生命线，死磕细节，真材实料，看不见处下功夫，内测如炼狱，品控贯穿始终。</li><li><strong>未来逻辑</strong>：IoT上半场连接，下半场AI；智能硬件成为遥控器电商；生态自我繁衍，自动生成未来。</li></ol></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +342,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutwtqob";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutwtqob"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

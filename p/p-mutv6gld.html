@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>围城 · Ever Eternity</title>
 <meta name="description" content="下面按《围城》正文九章，并附杨绛《记钱钟书与〈围城〉》及作者相关说明，逐章梳理情节梗概、人物关系、核心主题与解析。全书以方鸿渐为中心，写他留学回国、恋爱、谋事、结婚、失业的人生轨迹。表……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutv6gld.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="围城">
 <meta property="og:description" content="下面按《围城》正文九章，并附杨绛《记钱钟书与〈围城〉》及作者相关说明，逐章梳理情节梗概、人物关系、核心主题与解析。全书以方鸿渐为中心，写他留学回国、恋爱、谋事、结婚、失业的人生轨迹。表……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutv6gld.html">
+<meta property="article:published_time" content="1947-05-01T00:00:00+08:00">
+<meta property="article:author" content="钱钟书">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="围城">
+<meta name="twitter:description" content="下面按《围城》正文九章，并附杨绛《记钱钟书与〈围城〉》及作者相关说明，逐章梳理情节梗概、人物关系、核心主题与解析。全书以方鸿渐为中心，写他留学回国、恋爱、谋事、结婚、失业的人生轨迹。表……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"围城","description":"下面按《围城》正文九章，并附杨绛《记钱钟书与〈围城〉》及作者相关说明，逐章梳理情节梗概、人物关系、核心主题与解析。全书以方鸿渐为中心，写他留学回国、恋爱、谋事、结婚、失业的人生轨迹。表……","author":{"@type":"Person","name":"钱钟书"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutv6gld.html"},"url":"https://evereternity123.github.io/p/p-mutv6gld.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":5039,"inLanguage":"zh-CN","datePublished":"1947-05-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">围城</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="1947-05-01">1947 年 5 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">钱钟书</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">5039 字 · 约 14 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 92</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,102 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>《围城》是一部在中文世界拥有极高知名度与争议度并存的作品。如果以100分为满分来衡量其<strong>值得阅读的程度</strong>，我的综合评分是：</p>
+<h3><strong>综合值得阅读评分：92 / 100</strong></h3>
+<p><strong>结论：强烈推荐，但需要带着对“讽刺”的自觉去读。</strong></p>
+<p>它并非一本靠情节取胜的小说，而是一部以语言智慧、人性洞察和时代症候剖析见长的“学者型讽刺经典”。它的高价值不在于讲述了一个多么动人的故事，而在于让你在近乎刻薄的幽默中，看见人性与自身处境的某种真相。</p>
+<hr>
+<h3>分维度评价</h3>
+<p><strong>🏆 文学史地位与经典性：96/100</strong><br>《围城》是钱锺书唯一的长篇小说，被誉为“<strong>新儒林外史</strong>”。文学评论家夏志清对其评价极高，称其为“<strong>中国近代文学中最有趣和最用心经营的小说，可能亦是最伟大的一部</strong>”。它在“二十世纪中文小说一百强”中名列前茅，其经典地位经过了时间的检验。对于想了解中国现代文学与知识分子精神图景的读者而言，它是一部绕不开的作品。</p>
+<p><strong>🎭 主题深度与人性洞察：92/100</strong><br>“婚姻像一座围城，城外的人想冲进去，城里的人想逃出来”这句谚语虽广为流传，却远不能概括全书的野心。小说的“围城”困境贯穿于<strong>婚姻、职业、理想乃至整个人生</strong>之中。钱锺书在序言中坦言，他想写的是“人类的基本根性”。书中对1930-40年代知识分子群体<strong>空疏、虚伪与精神幻灭</strong>的刻画，其讽刺锋芒直指人性深处的弱点，许多洞察放在今天依然尖锐有效。</p>
+<p><strong>✍️ 语言艺术与讽刺才华：95/100</strong><br>这是《围城》最无可替代的魅力所在。钱锺书的比喻和讽刺“<strong>挟天风海雨之势出击</strong>”，密度极高，充满智性的机锋与刻薄的幽默。他的语言功夫被认为对现代汉语有独特贡献。阅读的快感很大程度上来自于欣赏这种“<strong>几乎笑尽天下</strong>”的冷嘲才华——这是一种需要读者调动自身智力去匹配的乐趣。但这也构成了它的门槛：如果你期待的是一种温情或流畅的叙事，可能会感到不适应。</p>
+<p><strong>⚠️ 争议与局限（扣分项）：70/100</strong><br>《围城》的“值得读”并非没有争议。批评主要集中在几点：</p>
+<ul><li><strong>情节与结构</strong>：情节起伏不大，结构相对松散，缺乏传统意义上引人入胜的叙事推力。</li><li><strong>语言风格</strong>：部分读者认为其语言“生硬干巴”或“卖弄学问”，用典过度，显得尖酸刻薄，有“掉书袋”之嫌。</li><li><strong>时代关怀的“缺席”</strong>：有论者批评，在抗战的宏大背景下，小说刻意回避了民族苦难的直接书写，视角局限于知识分子的小圈子。</li><li><strong>视角的局限</strong>：从女性主义视角看，书中对女性角色的刻画也不乏可议之处。</li></ul>
+<p>这些争议是真实存在的，也解释了为什么并非所有人都能毫无障碍地欣赏它。</p>
+<h3>适合谁读，以及怎么读</h3>
+<p><strong>特别适合</strong>：对<strong>语言艺术、讽刺幽默、人性剖析</strong>有偏好的读者；想理解中国现代文学中“知识分子叙事”脉络的人；以及喜欢在阅读中感受“智力被挑战”的读者。</p>
+<p><strong>可能不适合</strong>：期待紧凑情节和强情感代入的读者；对密集的比喻和掉书袋式文风感到疲劳的读者；希望从小说中寻找时代正面力量或历史宏大叙事的读者。</p>
+<p><strong>阅读建议</strong>：不妨把期待从“读一个精彩的故事”，调整为“<strong>欣赏一种独一无二的智性表演与人性观察</strong>”。如果初读觉得语言密度太高，可以放慢速度，甚至不必强求一次性读完。它的价值不在于让你“手不释卷”，而在于读完后，某些句子和洞察会长期留在你的记忆里，在日后的人生经验中被反复印证。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutv6gld"><p>下面按《围城》正文九章，并附杨绛《记钱钟书与〈围城〉》及作者相关说明，逐章梳理<strong>情节梗概、人物关系、核心主题与解析</strong>。全书以方鸿渐为中心，写他留学回国、恋爱、谋事、结婚、失业的人生轨迹。表面是婚恋与知识分子群像，核心是“围城”隐喻：<strong>人生是围城，婚姻是围城，冲进去了，就被生存的种种烦愁包围；城外的人想冲进去，城里的人想逃出来。</strong></p>
+<hr>
+<h2>全书总览</h2>
+<p><strong>主线：</strong>  <br>方鸿渐，江南小县绅士之子，靠已故未婚妻周家的钱留学欧洲。他买假博士文凭回国，在船上与鲍小姐调情，又与苏文纨、唐晓芙发生情感纠葛。失恋、失业后，与赵辛楣等五人同去湖南三闾大学教书。在校中经历派系斗争、同事倾轧、与孙柔嘉订婚。回上海结婚后，夫妻矛盾、家庭矛盾、事业失败接连不断，最终孙柔嘉出走，方鸿渐孤身一人，在深夜中昏睡，老钟敲响六下。</p>
+<p><strong>核心隐喻：</strong></p>
+<ul><li><strong>围城</strong>：婚姻、事业、人生，都是“城外想进去，城里想出来”。</li><li><strong>假文凭</strong>：知识分子的虚伪与精神上的“赤条条”。</li><li><strong>旅途</strong>：三闾大学之行，是知识分子群像的集中展示，也是人性试验场。</li><li><strong>老钟</strong>：象征时间错位、人生荒诞，结尾六点钟是五小时前，方鸿渐本打算对柔嘉好，柔嘉本等他回家——一切已来不及。</li></ul>
+<p><strong>主要人物：</strong></p>
+<ul><li>方鸿渐：志大才疏、软弱、善良、爱面子、无用。</li><li>苏文纨：女博士，虚荣、工于心计，后嫁曹元朗。</li><li>唐晓芙：摩登文明社会里“真正的女孩子”，方鸿渐真爱，因误会分手。</li><li>赵辛楣：方鸿渐好友，爱苏文纨，后与方同去三闾大学，最终结婚。</li><li>孙柔嘉：方鸿渐妻子，外表柔弱，实际有主见、有手段。</li><li>鲍小姐：船上诱惑方鸿渐，后离去。</li><li>李梅亭：自私、好色、贪小利、带私货。</li><li>顾尔谦：恭维、势利、无用。</li><li>高松年：三闾大学校长，生物学家，擅长适应环境、说场面话。</li><li>韩学愈：假博士，娶白俄太太，与方鸿渐互相心照不宣。</li><li>汪处厚：中国文学系主任，娶年轻太太，做媒失败。</li><li>汪太太：美而病，与赵辛楣有暧昧，引发风波。</li><li>范小姐：女生指导，自作多情，爱赵辛楣。</li><li>刘东方：外文系主任，妹妹刘小姐曾欲介绍给方鸿渐。</li><li>陆太太：柔嘉姑母，美国留学生，瞧不起方鸿渐。</li></ul>
+<hr>
+<h1>正文逐章解析</h1>
+<h2>第一章：海上归国，鲍小姐与苏文纨</h2>
+<p><strong>情节梗概：</strong>  <br>1937年夏，法国邮船白拉日隆子爵号驶向中国。船上中国留学生打麻将消遣。苏文纨是女博士，矜持孤高；鲍小姐穿着暴露，与方鸿渐调情。方鸿渐二十七岁，靠已故未婚妻周家资助留学，四年换三所大学，未得学位，最后从爱尔兰骗子手里买了一张“克莱登大学”哲学博士文凭。鲍小姐有未婚夫李医生，却在船上与方鸿渐偷情。船到香港，鲍小姐未婚夫来接，鲍小姐立刻冷淡方鸿渐。方鸿渐与苏文纨同船到上海，苏小姐对他有意。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>方鸿渐假文凭的来历。</li><li>鲍小姐的诱惑与离去。</li><li>苏文纨的矜持与心计。</li><li>船上中国留学生的众生相。</li><li>方鸿渐的软弱与被动。</li></ul>
+<p><strong>解析：</strong>  <br>开篇即定调：方鸿渐不是英雄，而是“无用之人”。假文凭象征他精神上的赤条条。鲍小姐是肉体诱惑，苏文纨是婚姻可能，但两者都不是真爱。海上归国，是方鸿渐人生“围城”的起点。</p>
+<hr>
+<h2>第二章：上海重逢，苏文纨、唐晓芙、赵辛楣</h2>
+<p><strong>情节梗概：</strong>  <br>方鸿渐到上海，住周家，被周太太盘问。他去拜访苏文纨，苏小姐态度冷淡，后因方鸿渐解释假文凭事而缓和。苏小姐介绍表妹唐晓芙，方鸿渐一见倾心。赵辛楣出现，他是苏文纨世交，美国留学生，爱苏文纨，视方鸿渐为情敌。方鸿渐在苏家与赵辛楣斗口，唐晓芙旁观。苏小姐喜欢方、赵二人为她争斗。方鸿渐请唐晓芙吃饭，两人渐生情愫。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>方鸿渐爱上唐晓芙。</li><li>苏文纨、赵辛楣、方鸿渐三角关系。</li><li>唐晓芙的“真正的女孩子”形象。</li><li>方鸿渐与唐晓芙通信、约会。</li><li>苏文纨的嫉妒与操控。</li></ul>
+<p><strong>解析：</strong>  <br>唐晓芙是方鸿渐唯一真爱，也是全书最理想化的女性。苏文纨则代表婚姻的“围城”：她想要方鸿渐，但方鸿渐不爱她。赵辛楣是方鸿渐未来好友，此时是情敌。三人关系为后文埋下伏笔。</p>
+<hr>
+<h2>第三章：苏文纨的扇子、唐晓芙的决裂</h2>
+<p><strong>情节梗概：</strong>  <br>方鸿渐常去苏家，苏文纨等他求爱，方鸿渐却只爱唐晓芙。苏文纨拿出一把扇子，上面有王尔恺录的“旧作”诗，方鸿渐指出诗是偷来的德国民歌，得罪苏文纨。唐晓芙告诉方鸿渐，诗其实是苏文纨自己做的。方鸿渐与唐晓芙感情日深。赵辛楣请客，方鸿渐被灌醉呕吐，苏文纨送他回家。苏文纨误以为方鸿渐的信是求婚，方鸿渐在电话中坦白“另有一个人”，苏文纨骂他“浑蛋”。苏文纨把方鸿渐在船上的事告诉唐晓芙，唐晓芙质问方鸿渐，方鸿渐无法解释，两人决裂。方鸿渐在雨中呆立，唐晓芙最终没有叫他回来。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>苏文纨的扇子事件：方鸿渐拆穿诗是偷来的。</li><li>方鸿渐与唐晓芙决裂。</li><li>苏文纨的报复。</li><li>方鸿渐失恋。</li><li>方鸿渐收到三闾大学聘书。</li></ul>
+<p><strong>解析：</strong>  <br>这是全书最令人心碎的一章。方鸿渐失去唐晓芙，不是因为大错，而是因为软弱、过去不干净、无法解释。唐晓芙说：“我爱的人，我要能够占领他整个生命，他在碰见我以前，没有过去，留着空白等待我。”这是理想主义的爱情观，也是方鸿渐无法达到的标准。失恋与失业同时到来，方鸿渐决定去三闾大学。</p>
+<hr>
+<h2>第四章：失恋失业，准备远行</h2>
+<p><strong>情节梗概：</strong>  <br>方鸿渐失恋后痛苦不堪，周太太因苏小姐的事与他闹翻，周经理婉言辞退他。方鸿渐搬回父亲家，方遯翁夫妇询问苏小姐事。方鸿渐得知三闾大学聘他，决定前往。他与赵辛楣和解，两人同去。孙柔嘉也同行，她是外文系助教。李梅亭、顾尔谦同行。五人从上海出发，经宁波、溪口、金华、鹰潭、吉安、界化陇、邵阳，前往湖南平成三闾大学。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>方鸿渐失业，离开周家。</li><li>方家父母、弟媳的世俗算计。</li><li>三闾大学聘书。</li><li>赵辛楣与方鸿渐成为朋友。</li><li>五人旅行团组成。</li></ul>
+<p><strong>解析：</strong>  <br>方鸿渐从上海“围城”逃出，进入另一个“围城”——三闾大学。旅行是全书最精彩的部分之一，五人性格在旅途中暴露无遗。赵辛楣说：“旅行是最劳顿，最麻烦，叫人本相毕现的时候。经过长期苦旅行而彼此不讨厌的人，才可以结交作朋友。”</p>
+<hr>
+<h2>第五章：旅途众生相</h2>
+<p><strong>情节梗概：</strong>  <br>五人从上海到三闾大学，一路历经汽车抛锚、旅馆肮脏、虱子臭虫、买票困难、李梅亭带私货、顾尔谦恭维、孙柔嘉生病、王美玉、苏州寡妇等事件。李梅亭偷吃山薯、带西药、名片招摇。赵辛楣与方鸿渐友谊加深。孙柔嘉对方鸿渐渐生依赖。到界化陇，孙柔嘉梦魇，方鸿渐安慰她。最终到达三闾大学。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>李梅亭的丑态：好色、贪财、自私。</li><li>顾尔谦的奴颜婢膝。</li><li>孙柔嘉的柔弱与心计。</li><li>赵辛楣的干练与世故。</li><li>方鸿渐的无用与善良。</li></ul>
+<p><strong>解析：</strong>  <br>旅途是人性试验场。李梅亭、顾尔谦代表知识分子的堕落；赵辛楣代表能干但世故；方鸿渐代表无用但真诚；孙柔嘉代表表面柔弱、实际有主见。五人到校后，方鸿渐才知道自己被降为副教授，聘书是赵辛楣争取的。</p>
+<hr>
+<h2>第六章：三闾大学，派系斗争</h2>
+<p><strong>情节梗概：</strong>  <br>高松年校长迎接新人。李梅亭原以为能当中国文学系主任，但汪处厚已任主任。李梅亭被聘为训导长。方鸿渐被聘为副教授，教论理学。韩学愈是历史系主任，也是“克莱登大学”假博士，娶白俄太太。方鸿渐与韩学愈互相心照不宣。陆子潇追求孙柔嘉。孙柔嘉被学生欺负，方鸿渐安慰她。刘东方、韩学愈、汪处厚、李梅亭之间派系斗争激烈。方鸿渐教英文，被学生公呈反对，刘东方帮他平息。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>三闾大学的派系斗争。</li><li>韩学愈的假文凭。</li><li>李梅亭的训导长作风。</li><li>孙柔嘉的困境。</li><li>方鸿渐与韩学愈的暗中较量。</li><li>导师制讨论会。</li></ul>
+<p><strong>解析：</strong>  <br>三闾大学是当时中国知识界的缩影：虚伪、倾轧、派系、无聊。高松年擅长“适应环境”，对什么人说什么话。韩学愈是方鸿渐的镜子：同样是假博士，但韩学愈更厚颜、更成功。方鸿渐的“无用”在这里更加明显。</p>
+<hr>
+<h2>第七章：汪太太做媒，赵辛楣出走</h2>
+<p><strong>情节梗概：</strong>  <br>汪处厚娶年轻太太汪娴。汪太太闲得无聊，替范小姐、刘小姐做媒，分别介绍给赵辛楣、方鸿渐。赵辛楣对汪太太有好感，常去汪家。范小姐自作多情，以为赵辛楣爱她。刘小姐对方鸿渐无意。汪太太与赵辛楣散步，被高松年、汪处厚撞见，汪太太故意说暧昧话，赵辛楣被迫连夜离开三闾大学。方鸿渐与孙柔嘉被李梅亭、陆子潇撞见，孙柔嘉顺势公开订婚。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>汪太太的寂寞与暧昧。</li><li>范小姐的自作多情。</li><li>赵辛楣与汪太太风波。</li><li>赵辛楣出走。</li><li>方鸿渐与孙柔嘉订婚。</li></ul>
+<p><strong>解析：</strong>  <br>赵辛楣的出走，是“围城”的又一次体现：他在三闾大学待不下去，只能去重庆。方鸿渐与孙柔嘉订婚，并非热烈爱情，而是形势所迫、顺水推舟。孙柔嘉“煞费苦心”，方鸿渐则被动接受。</p>
+<hr>
+<h2>第八章：结婚、回上海、婚姻围城</h2>
+<p><strong>情节梗概：</strong>  <br>方鸿渐与孙柔嘉在香港结婚，赵辛楣帮忙。回上海后，方鸿渐在报馆工作，柔嘉在姑母陆太太的纱厂做事。两人住两间小房，家具是陆太太送的。方家父母、弟媳与柔嘉矛盾不断。柔嘉姑母陆太太瞧不起方鸿渐。方鸿渐失业，柔嘉收入比他高。两人吵架越来越频繁。方鸿渐想去重庆投奔赵辛楣，柔嘉反对。最终大吵，方鸿渐推了柔嘉，柔嘉用象牙梳子打伤方鸿渐，然后带李妈去陆家。方鸿渐孤身回家，在饥饿、疲惫、绝望中昏睡。老钟敲响六下，是五小时前的六点——那时他本想待柔嘉好，柔嘉本等他回家。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>香港结婚。</li><li>回上海后的家庭矛盾。</li><li>方鸿渐失业。</li><li>柔嘉姑母的干涉。</li><li>夫妻吵架升级。</li><li>柔嘉出走。</li><li>方鸿渐孤身一人。</li></ul>
+<p><strong>解析：</strong>  <br>这是全书的结局，也是“围城”主题的最终呈现。方鸿渐与孙柔嘉的婚姻，从订婚到结婚到破裂，不过一年。两人并非没有感情，但性格、家庭、经济、社会压力让他们无法相处。老钟的六下，象征时间的错位和人生的荒诞：一切已经来不及。方鸿渐“没有梦，没有感觉，人生最原始的睡，同时也是死的样品”。</p>
+<hr>
+<h2>第九章：结局与尾声</h2>
+<p><strong>情节梗概：</strong>  <br>方鸿渐昏睡中，老钟敲响六下。方鸿渐在梦中回到五小时前：他走在回家路上，决心待柔嘉好；柔嘉在家等他回来吃晚饭，希望他与姑母和好，到她厂里做事。一切本可以不同，但已经太迟。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>老钟的象征意义。</li><li>时间错位。</li><li>人生荒诞。</li><li>“围城”主题的最终完成。</li></ul>
+<p><strong>解析：</strong>  <br>结尾是全书最精妙的设计。老钟“把积蓄了半天的时间，等夜深人静，搬出来一一细数”，象征方鸿渐人生的错位：他总是慢一步，总是来不及。围城不仅指婚姻，也指人生：我们总是在错误的时间做正确的事，在正确的时间做错误的事。</p>
+<hr>
+<h1>附录：杨绛《记钱钟书与〈围城〉》核心内容</h1>
+<p><strong>一、钱钟书写《围城》</strong></p>
+<ul><li>《围城》1944年动笔，1946年完成。</li><li>钱钟书每天写五百字左右，杨绛是第一个读者。</li><li>方鸿渐取材于两个亲戚：一个志大才疏，一个狂妄自大。</li><li>鲍小姐、苏小姐、赵辛楣、褚慎明、方遯翁等都是复合体，不是单一真人。</li><li>唐晓芙是作者偏爱的人物，不愿把她嫁给方鸿渐。</li><li>旅途五人，杨绛全认识，但没一人和小说里五人相似。</li></ul>
+<p><strong>二、写《围城》的钱钟书</strong></p>
+<ul><li>钱钟书从小有“痴气”：疯、傻、憨、稚气、淘气。</li><li>伯父抱养，伯父去世后由父亲管教。</li><li>数学只考十五分，但中英文造诣极深。</li><li>上课不记笔记，看闲书，考试总是第一。</li><li>与杨绛结婚，同船回国。</li><li>沦陷上海期间写《围城》。</li><li>《围城》里的人物和情节，凭“痴气”呵成，但全书气氛“包涵对人生的讽刺和伤感，深于一切语言、一切啼笑”。</li></ul>
+<hr>
+<h1>全书主题总结</h1>
+<ol><li><strong>围城隐喻</strong>  <br>婚姻、事业、人生，都是围城：城外想进去，城里想出来。方鸿渐从上海到三闾大学，从三闾大学回上海，从恋爱到结婚，从工作到失业，始终在围城中打转。</li><li><strong>知识分子的虚伪</strong>  <br>假文凭、假诗、假清高、假道学。韩学愈、李梅亭、顾尔谦、高松年、汪处厚，无不虚伪。方鸿渐是其中比较真诚的一个，但也买了假文凭。</li><li><strong>爱情的幻灭</strong>  <br>方鸿渐爱唐晓芙，却因软弱和过去而失去她。与孙柔嘉结婚，并非热烈爱情，而是形势所迫。婚姻不是爱情的归宿，而是另一座围城。</li><li><strong>人生的荒诞</strong>  <br>老钟敲六下，是五小时前的六点。方鸿渐总是慢一步，总是来不及。人生充满错位、误会、偶然。</li><li><strong>语言与讽刺</strong>  <br>钱钟书的语言机智、幽默、刻薄，充满比喻、典故、反讽。他讽刺知识分子、婚姻、家庭、教育、政治，但讽刺背后是悲悯。</li></ol>
+<p><strong>一句话总结：</strong>  <br>《围城》写的是方鸿渐这样“无用之人”在爱情、婚姻、事业、人生中不断进入围城又不断想逃出的过程。它是一部知识分子讽刺小说，也是一部关于人生困境的寓言：<strong>城外的人想冲进去，城里的人想逃出来。</strong></p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +257,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutv6gld";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutv6gld"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

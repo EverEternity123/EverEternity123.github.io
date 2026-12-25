@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>动物农场 · Ever Eternity</title>
 <meta name="description" content="下面按《动物农场》正文十章，并附译本序、乌克兰文版序，逐章梳理情节梗概、核心内容、政治寓言与解析。全书表面是动物童话，实际是政治寓言：革命如何从“解放全体”的理想，一步步变成新阶级的专……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutt9kfs.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="动物农场">
 <meta property="og:description" content="下面按《动物农场》正文十章，并附译本序、乌克兰文版序，逐章梳理情节梗概、核心内容、政治寓言与解析。全书表面是动物童话，实际是政治寓言：革命如何从“解放全体”的理想，一步步变成新阶级的专……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutt9kfs.html">
+<meta property="article:published_time" content="1945-08-17T00:00:00+08:00">
+<meta property="article:author" content="乔治·奥威尔">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="动物农场">
+<meta name="twitter:description" content="下面按《动物农场》正文十章，并附译本序、乌克兰文版序，逐章梳理情节梗概、核心内容、政治寓言与解析。全书表面是动物童话，实际是政治寓言：革命如何从“解放全体”的理想，一步步变成新阶级的专……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"动物农场","description":"下面按《动物农场》正文十章，并附译本序、乌克兰文版序，逐章梳理情节梗概、核心内容、政治寓言与解析。全书表面是动物童话，实际是政治寓言：革命如何从“解放全体”的理想，一步步变成新阶级的专……","author":{"@type":"Person","name":"乔治·奥威尔"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutt9kfs.html"},"url":"https://evereternity123.github.io/p/p-mutt9kfs.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":5130,"inLanguage":"zh-CN","datePublished":"1945-08-17T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">动物农场</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="1945-08-17">1945 年 8 月 17 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">乔治·奥威尔</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">5130 字 · 约 15 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 94</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,106 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>《动物农场》是一部文学价值与社会影响力都极高的经典之作。如果以100分为满分，综合它的<strong>文学成就、思想深度、大众口碑与跨时代影响力</strong>，我会给出 <strong>94分</strong> 的高分评价。它或许不是一部完美无瑕的小说，但其“寓言”的力量足以穿透时间，成为理解权力本质的一把钥匙。</p>
+<h3>📖 核心评价：一部薄薄的“政治预言”</h3>
+<p>这部小说最核心的成就在于，它用一则<strong>极其精炼的动物寓言</strong>，将一场复杂的政治革命及其异化过程，浓缩在了一个几小时就能读完的故事里。</p>
+<ul><li><strong>“神作”与“预言”</strong>：多数读者将其奉为“神作”，认为它“伟大的预言”般精准地揭示了权力腐蚀的规律，即便在当下阅读依然令人“毛骨悚然”。有读者感叹，书中每个角色都能在现实中找到对应，而“饥饿、辛劳、失望”是大多数角色不变的宿命。</li><li><strong>惊人的叙事效率</strong>：全书仅约6万字，却完成了从革命理想高扬到极权统治确立的完整叙事闭环。其简洁、有力的寓言形式，被认为是将复杂政治概念“具象化”的典范，具有“极强”的警示效果。</li><li><strong>来自读者的最高赞誉</strong>：在豆瓣上，该书评分普遍在<strong>9.3至9.6分</strong>之间，超过80%的读者给出“力荐”。甚至有读者引用“每多一个人读奥威尔，自由就多一份保障”来表达其价值。</li></ul>
+<h3>⚖️ 争议与批评：简洁的代价</h3>
+<p>《动物农场》的高分并非来自毫无异议的赞誉，它的“简洁”本身就是一把双刃剑，构成了其主要争议点。</p>
+<ul><li><strong>“政治影射”过于直白</strong>：部分批评认为，小说更像“<strong>乔装为小说的政治思想</strong>”，人物和情节缺乏文学深度，近乎“一纸告示”。有读者直言其“<strong>太明喻了</strong>”，对熟悉苏联历史的读者而言，阅读过程近乎“<strong>对号入座</strong>”，缺乏悬念。</li><li><strong>寓言深度受质疑</strong>：有观点认为，其讽刺“<strong>黑得太低级</strong>”，故事“刻意吓人，实质隔靴搔痒”。诗人T.S.艾略特也曾批评其背后含意“<strong>负面</strong>”，仅流于对托洛茨基式“不断革命”的暗示，未能提供更深刻的正面价值。</li><li><strong>历史映射的简化</strong>：一些马克思主义批评者认为，该书是对俄国革命历史的“<strong>恶毒扭曲</strong>”，将复杂的历史进程简化为斯大林主义的寓言。</li></ul>
+<h3>🎯 谁最应该读这本书？</h3>
+<p>它的阅读门槛极低，但能引发的思考深度却因人而异，可以说是一部“<strong>老少皆宜，各取所需</strong>”的寓言。</p>
+<ul><li><strong>政治与历史爱好者</strong>：如果你对苏联历史、极权主义运作机制感兴趣，这本书提供了一份生动且深刻的“<strong>图解</strong>”。它能帮你直观理解“权力如何腐化”、“革命理想如何被背叛”等宏大命题。</li><li><strong>寻求思想启蒙的普通读者</strong>：对于希望理解政治权力本质，但又畏惧理论著作的读者，它是一部完美的入门书。正如读者所言，它“<strong>通俗易懂，引人深思</strong>”，一个下午就能读完，却可能“<strong>需要用一生去消化</strong>”。</li><li><strong>文学与写作爱好者</strong>：可以从<strong>寓言叙事技巧</strong>的角度欣赏它。学习奥威尔如何用最简单的动物形象，承载最沉重的政治隐喻，以及如何通过篡改“七戒”等细节，不动声色地展现权力的堕落。</li><li><strong>青少年读者</strong>：完全可以作为一本<strong>动物故事</strong>来读，体会到其中的趣味。而随着年龄增长，他们会自然领悟到故事背后的第二层甚至第三层含义。</li></ul>
+<h3>💎 总结</h3>
+<p>《动物农场》的<strong>94分</strong>，并非因为它是一部完美无缺的艺术品。它的“缺点”（如人物扁平化、寓意过于直白）与它的“优点”（如极致的简洁、强大的寓言力量）本质上是同一枚硬币的两面。</p>
+<p>它的真正价值在于<strong>成为了一种文化符号和思想工具</strong>。正如一位豆瓣读者所言：“<strong>赫胥黎预言的世界尚未到来，奥威尔讽刺的社会依然存在</strong>”。这本书的持久魅力，在于它提供了一个经久不衰的框架，让每一代人都能借此审视自己所处的社会与权力结构。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutt9kfs"><p>下面按《动物农场》正文十章，并附译本序、乌克兰文版序，逐章梳理<strong>情节梗概、核心内容、政治寓言与解析</strong>。全书表面是动物童话，实际是政治寓言：<strong>革命如何从“解放全体”的理想，一步步变成新阶级的专制；语言、宣传、暴力和历史篡改如何维持权力。</strong></p>
+<hr>
+<h2>全书总览</h2>
+<p>《动物农场》讲的是：庄园农场的动物在公猪“老少校”的启蒙下，推翻人类主人琼斯，建立“动物农场”。最初《七诫》宣称“凡动物一律平等”，但猪逐渐成为特权阶层。两头公猪雪球和拿破仑争夺领导权，拿破仑用猛犬驱逐雪球，取消民主讨论，建立个人崇拜，靠宣传、恐怖和篡改戒律维持统治。最后，猪学会直立行走、穿衣、喝酒、与人类农场主宴会赌博，并宣布恢复“庄园农场”旧名。动物们从窗外看猪和人，已分不清哪张脸是猪，哪张脸是人。</p>
+<p><strong>核心寓言对应：</strong></p>
+<ul><li>琼斯先生：旧统治者/沙皇。</li><li>老少校：革命先知/马克思、列宁式启蒙者。</li><li>拿破仑：斯大林。</li><li>雪球：托洛茨基。</li><li>吱嘎：宣传机器/舆论操纵者。</li><li>拳击手：忠诚、勤劳、被牺牲的工人阶级。</li><li>紫苜蓿：善良、忠诚但缺乏政治警觉的群众。</li><li>本杰明：犬儒式怀疑者/看透一切却不愿行动的知识分子。</li><li>狗：秘密警察/暴力机器。</li><li>绵羊：盲从群众。</li><li>摩西：宗教安慰/“糖果山”式来世幻想。</li><li>皮尔金顿：西方资本主义国家。</li><li>弗雷德里克：纳粹德国式敌人。</li><li>风车：工业化/五年计划。</li><li>牛棚战役：内战与外国干涉。</li><li>大清算：大清洗/莫斯科审判。</li><li>猪人宴会：德黑兰会议式妥协，权力者最终合流。</li></ul>
+<hr>
+<h2>译本序</h2>
+<p>孙仲旭指出，奥威尔1944年初完成《动物农场》，1945年8月出版。奥威尔参加过西班牙内战，目睹左派内部迫害，对斯大林治下的苏联本质产生判断。他写《动物农场》，不是单纯讽刺苏联，而是反对极权主义，支持他所理解的民主社会主义。</p>
+<p><strong>核心：</strong>  <br>《动物农场》既是童话，也是政治讽刺；既有文学价值，也是一则关于权力腐化的永恒警告。出版时因英国与苏联尚为盟国而多次被拒，但冷战后成为畅销书。奥威尔想揭示：革命口号若不受监督，就会变成新暴政。</p>
+<hr>
+<h2>乌克兰文版序</h2>
+<p>奥威尔说明写作背景：他生于印度，在缅甸当殖民地警察，后成为作家；西班牙内战让他看清极权宣传如何控制民主国家舆论。他写《动物农场》，是想打破“苏联神话”。他看到小男孩鞭打大马，意识到：如果牲口知道自己的力量，人类就无法控制它们；人类剥削牲口，就像富人剥削无产阶级。</p>
+<p><strong>关键点：</strong></p>
+<ul><li>故事主要轮廓在脑中存在六年，1943年动笔。</li><li>情节取自俄国革命，但压缩、颠倒年代。</li><li>结尾不是猪与人完全修好，而是要在“不协和的高音符”上结束。</li><li>写作时正值德黑兰会议，奥威尔并不认为苏联与西方会长久和睦。</li></ul>
+<hr>
+<h1>正文逐章解析</h1>
+<h2>第一章：老少校的梦与《英格兰的生灵》</h2>
+<p><strong>情节梗概：</strong>  <br>庄园农场主人琼斯酗酒、疏忽管理。夜里，动物们到大谷仓集合，听老公猪“老少校”讲话。少校说：动物的一生悲惨、劳苦、短促，根源就是人类。人只消费不生产，却奴役动物。他号召动物推翻人类，并预言未来黄金时代。少校还教大家唱《英格兰的生灵》。动物们群情激昂，合唱多次，吵醒琼斯，琼斯开枪，集会解散。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>革命启蒙：少校提出“人类是唯一敌人”“所有动物是同志”。</li><li>动物主义雏形：平等、反剥削、反人类统治。</li><li>歌曲《英格兰的生灵》成为革命圣歌，象征对未来乌托邦的渴望。</li><li>动物们的反应说明：被压迫者一旦被点醒，会产生强烈希望。</li></ul>
+<p><strong>解析：</strong>  <br>这是革命前夜。少校像革命先知，描绘理想社会。但注意：动物们并未形成具体制度，只被情绪和歌曲动员。革命的火种已埋下。</p>
+<hr>
+<h2>第二章：动物主义、七诫与造反成功</h2>
+<p><strong>情节梗概：</strong>  <br>少校死后，猪成为最有头脑的动物。雪球、拿破仑、吱嘎把少校思想整理成“动物主义”。他们秘密宣传，但莫丽只关心方糖和缎带，摩西讲“糖果山”来世。仲夏夜，琼斯醉酒，雇工疏忽，动物们因饥饿自行取食，被鞭打后集体反抗，把琼斯一家赶出农场。动物们烧毁鞭子、嚼子、缎带等人类象征。雪球在墙上写下《七诫》。猪挤了牛奶，但牛奶随后消失。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>革命爆发：不是精心策划，而是压迫累积后的偶然爆发。</li><li>《七诫》成为新宪法：<ol><li>两条腿是敌人；</li><li>四条腿或长翅膀是朋友；</li><li>不穿衣服；</li><li>不睡床；</li><li>不饮酒；</li><li>不杀动物；</li><li>凡动物一律平等。</li></ol></li><li>猪开始掌握解释权和领导权。</li><li>牛奶消失：第一次特权萌芽。</li></ul>
+<p><strong>解析：</strong>  <br>革命胜利后，新秩序以“戒律”形式确立。但猪已暗中占有牛奶，说明<strong>理想刚建立，特权已开始</strong>。</p>
+<hr>
+<h2>第三章：收割、委员会与猪的特权</h2>
+<p><strong>情节梗概：</strong>  <br>动物们辛苦收割，取得大丰收，比琼斯时代更快。猪不干活，只指挥监督。拳击手最卖力，口号是“我会更加努力工作”。每星期日有升旗、碰头会，猪提方案，其他动物投票。雪球成立各种委员会，识字班有成效，但多数动物学不会。雪球把《七诫》简化为“四条腿好，两条腿坏”。拿破仑带走九只小狗，秘密训练。牛奶和苹果被分配给猪，吱嘎解释：猪是脑力劳动者，必须吃这些，否则琼斯会回来。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>猪逐渐成为特权阶层：不劳动、享牛奶苹果、掌握决策。</li><li>宣传逻辑出现：<strong>“为了你们好”“否则琼斯会回来”</strong>。</li><li>教育不平等：猪会读写，多数动物只能记口号。</li><li>绵羊开始盲目重复口号。</li><li>拿破仑私养狗，埋下暴力夺权伏笔。</li></ul>
+<p><strong>解析：</strong>  <br>革命后并未实现真正平等。猪以“脑力劳动”“管理必要”为名获得特权。口号简化使群众失去复杂思考能力。</p>
+<hr>
+<h2>第四章：牛棚战役</h2>
+<p><strong>情节梗概：</strong>  <br>消息传开，附近农场动物骚动。琼斯带人联合狐苑、撬棍地农场反攻。雪球指挥防御：鸽子拉屎、鹅啄腿、羊顶撞、马踢。琼斯开枪，雪球受伤，一只羊死亡。拳击手用铁蹄击倒马倌，敌人逃跑。莫丽躲起来。动物们庆祝，设立勋章，命名“牛棚战役”，决定每年鸣枪纪念。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>革命面临外部武装干涉。</li><li>雪球展现军事才能和勇敢。</li><li>拳击手展现力量与善良，误以为打死了人而难过。</li><li>牛棚战役成为革命神话，后来被拿破仑篡改。</li><li>猎枪被供为礼炮，象征革命记忆被仪式化。</li></ul>
+<p><strong>解析：</strong>  <br>这是革命保卫战。雪球此时是英雄，但后来被污蔑为叛徒，说明<strong>历史记忆可以被权力重写</strong>。</p>
+<hr>
+<h2>第五章：莫丽叛逃、风车之争与拿破仑政变</h2>
+<p><strong>情节梗概：</strong>  <br>莫丽越来越懒惰，被紫苜蓿发现与人类来往，后来失踪，去给酒馆老板拉车、吃糖、系缎带。冬季，雪球和拿破仑在所有问题上对立。雪球提出建风车，实现电力化、每周三天工作制；拿破仑反对，主张增产粮食。投票前夕，拿破仑发出嚎叫，九条猛犬冲入，驱逐雪球。拿破仑宣布取消星期日碰头会，由猪委员会秘密决定一切。吱嘎解释：拿破仑表面反对风车是“策略”，风车其实是拿破仑的发明。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>莫丽象征贪图享受、逃避革命、投向旧世界的人。</li><li>雪球与拿破仑路线斗争：理想主义/工业计划 vs 权力阴谋。</li><li>拿破仑用暴力政变夺权，建立独裁。</li><li>取消民主讨论，决策黑箱化。</li><li>吱嘎的“策略”说辞：<strong>颠倒黑白，重新解释历史</strong>。</li></ul>
+<p><strong>解析：</strong>  <br>这是全书转折点。革命内部民主被摧毁，暴力机器（狗）成为最高权力。雪球被驱逐，类似托洛茨基被排挤、流亡。</p>
+<hr>
+<h2>第六章：与人类贸易、猪住进住宅、风车倒塌</h2>
+<p><strong>情节梗概：</strong>  <br>动物们像奴隶般劳动，风车建造困难。拿破仑宣布与人类贸易，卖干草、小麦、鸡蛋。动物们记得曾决议不与人交易、不用钱，但吱嘎说那是雪球谣言，没有文字记录。猪搬进农场主住宅，睡床。紫苜蓿怀疑违反戒律，慕莉尔念第四条：“凡动物都不可睡床铺被单。”吱嘎解释：床只是睡觉地方，被单才是人类发明。猪比其他动物晚起一小时。秋天风暴吹倒风车，拿破仑立刻归罪雪球，宣布死刑和奖赏。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>革命原则被一步步修改：不贸易、不用钱、不睡床都被打破。</li><li>猪享受人类住宅和特权。</li><li>文字记录缺失使群众无法验证历史。</li><li>风车倒塌被归罪雪球，制造外部敌人。</li><li>“雪球无处不在”成为恐惧和替罪羊。</li></ul>
+<p><strong>解析：</strong>  <br>权力开始系统性篡改戒律。宣传与恐怖结合，群众记忆被摧毁。风车倒塌可能是工程问题，但归罪雪球更有利于统治。</p>
+<hr>
+<h2>第七章：大清算、处决与禁歌</h2>
+<p><strong>情节梗概：</strong>  <br>严冬，粮食短缺。拿破仑通过温珀签鸡蛋合同，母鸡反抗，飞上椽子下蛋，被断粮，九只母鸡死亡。雪球被说成夜间潜入破坏。拿破仑全面调查，发现雪球气味无处不在。吱嘎宣布雪球是琼斯特务，从一开始就通敌。拳击手起初不信，但最终接受“拿破仑永远正确”。四天后，拿破仑召集大会，猛犬拖出四头猪，逼迫坦白与雪球勾结，随后咬死。多只鸡、鹅、羊也被处决。拳击手说“我会更加努力工作”。紫苜蓿悲痛，想唱《英格兰的生灵》，吱嘎宣布该歌被取缔，因为革命已完成。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>大清洗：用公开坦白和处决制造恐怖。</li><li>雪球被塑造成全能叛徒，所有问题都归罪于他。</li><li>拳击手从怀疑到盲从：“拿破仑永远正确”。</li><li>革命圣歌被禁，象征革命理想彻底死亡。</li><li>新歌《动物农场，动物农场》取代旧歌，成为领袖颂歌。</li></ul>
+<p><strong>解析：</strong>  <br>这是斯大林大清洗的寓言。暴力不仅针对敌人，也针对内部同志。群众在恐惧中沉默，理想被宣布“已经实现”。</p>
+<hr>
+<h2>第八章：假钞、弗雷德里克入侵与风车战役</h2>
+<p><strong>情节梗概：</strong>  <br>第六条戒律变成“凡动物都不可杀任何别的动物，如果没有理由的话”。拿破仑个人崇拜盛行，有小公鸡开道、诗《拿破仑同志》、鸣枪庆生。拿破仑与弗雷德里克交易木材，收假钞。弗雷德里克率人进攻，炸毁风车。动物们苦战，最终赶走敌人，但风车再次毁灭。吱嘎称这是“胜利”。猪发现威士忌，拿破仑病危后下令饮酒处死。后来戒律第五条变成“凡动物都不可饮酒过量”。吱嘎夜里摔在梯子旁，墙上戒律被修改。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>拿破仑个人崇拜达到高峰。</li><li>与弗雷德里克交易假钞：权力者也会被更狡猾者欺骗。</li><li>风车被炸毁，动物牺牲巨大，却被宣传为“胜利”。</li><li>猪偷偷喝酒，戒律被改成“不可饮酒过量”。</li><li>事实与宣传彻底分离。</li></ul>
+<p><strong>解析：</strong>  <br>风车战役类似德国入侵苏联。动物们付出惨重代价，却被吱嘎用“胜利”话语包装。戒律被不断加上限定词，使禁令形同虚设。</p>
+<hr>
+<h2>第九章：拳击手之死</h2>
+<p><strong>情节梗概：</strong>  <br>拳击手蹄伤未愈，仍拼命干活，盼退休。粮食短缺，口粮削减，猪狗不减。猪啤酒配额增加。拳击手累倒，拿破仑说送医院。大篷车来时，本杰明发现车上写着“屠马兼熬胶”。动物们追赶呼喊，但车已远去。三天后，吱嘎宣布拳击手在医院安详去世，临终说“拿破仑同志永远正确”。猪举行悼念宴会，用卖拳击手的钱买威士忌。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>拳击手象征被榨干后抛弃的工人阶级。</li><li>本杰明是唯一看穿真相却无力行动者。</li><li>吱嘎把屠杀说成救治，把背叛说成关怀。</li><li>猪用拳击手的死牟利，宴会狂欢。</li><li>“我会更加努力工作”“拿破仑永远正确”成为讽刺。</li></ul>
+<p><strong>解析：</strong>  <br>这是全书最悲惨的一章。忠诚和勤劳换来的不是退休，而是被卖去屠宰。革命承诺彻底破产。</p>
+<hr>
+<h2>第十章：猪变成人，人猪难分</h2>
+<p><strong>情节梗概：</strong>  <br>多年后，许多动物死去，记忆模糊。农场扩大、富裕，但普通动物依然饥饿、劳累。猪狗数量增多，不生产却享受。风车最终用于磨谷，而非电力化。猪学会用后腿行走，拿鞭子。绵羊口号变成“四条腿好，两条腿更好！”墙上《七诫》只剩一条：“凡动物一律平等，但是有些动物比别的动物更加平等。”猪穿琼斯衣服，与人类农场主宴会、打牌、喝酒。拿破仑宣布“动物农场”改名回“庄园农场”。窗外动物看猪和人，已分不清哪张脸是猪，哪张脸是人。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>革命完全循环：动物农场变回庄园农场。</li><li>猪成为新人类式剥削者。</li><li>普通动物仍被奴役，只是主人从人变成猪。</li><li>平等口号被改成“有些动物更平等”。</li><li>结尾人猪难分，象征权力者本质相同。</li></ul>
+<p><strong>解析：</strong>  <br>这是全书最有力的结尾。革命不是消灭压迫，而是制造新压迫阶级。理想、戒律、历史、语言全部被权力吞没。</p>
+<hr>
+<h1>全书主题总结</h1>
+<ol><li><strong>权力腐化革命</strong>  <br>动物推翻人类，却复制甚至强化了人类暴政。</li><li><strong>语言与宣传</strong>  <br>吱嘎用“调整”“策略”“胜利”“更平等”等词颠倒黑白，控制群众认知。</li><li><strong>历史篡改</strong>  <br>戒律被夜里修改，雪球被重写为叛徒，牛棚战役被重新解释。</li><li><strong>暴力与恐怖</strong>  <br>猛犬、处决、大清算使动物不敢反抗。</li><li><strong>群众盲从与沉默</strong>  <br>绵羊重复口号，拳击手盲目忠诚，紫苜蓿善良但无力，本杰明看透却沉默。</li><li><strong>理想背叛</strong>  <br>《英格兰的生灵》被禁，“凡动物一律平等”变成“有些动物更平等”。</li><li><strong>权力合流</strong>  <br>最后猪与人宴会、打牌、争吵，说明新统治者与旧统治者没有本质区别。</li></ol>
+<p><strong>一句话总结：</strong>  <br>《动物农场》是一部关于革命如何被背叛的政治寓言：<strong>当权力不受监督，解放者就会变成新的压迫者；当语言被垄断，平等就会变成“有些动物更平等”。</strong></p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +261,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutt9kfs";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutt9kfs"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

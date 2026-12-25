@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>这波人工智能浪潮怎么越来越像泡沫，AI到底带来了什么？ · Ever Eternity</title>
-<meta name="description" content="我尽量把事情讲清楚，然后咱们判断一下。 大白话。就那么个意思。不严谨，不科学，不系统，不全面，不保证对，不负任何责任。 适用于跟我一样对AI一窍不通的你。 --- 一， 人工智能稍微差……">
+<meta name="description" content="我尽量把事情讲清楚，然后咱们判断一下。 大白话。就那么个意思。不严谨，不科学，不系统，不全面，不保证对，不负任何责任。 适用于跟我一样对AI一窍不通的你。 一， 人工智能稍微差不多是2……">
+<link rel="canonical" href="https://evereternity123.github.io/p/ai-3.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="这波人工智能浪潮怎么越来越像泡沫，AI到底带来了什么？">
-<meta property="og:description" content="我尽量把事情讲清楚，然后咱们判断一下。 大白话。就那么个意思。不严谨，不科学，不系统，不全面，不保证对，不负任何责任。 适用于跟我一样对AI一窍不通的你。 --- 一， 人工智能稍微差……">
+<meta property="og:description" content="我尽量把事情讲清楚，然后咱们判断一下。 大白话。就那么个意思。不严谨，不科学，不系统，不全面，不保证对，不负任何责任。 适用于跟我一样对AI一窍不通的你。 一， 人工智能稍微差不多是2……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/ai-3.html">
+<meta property="article:published_time" content="2026-02-16T00:00:00+08:00">
+<meta property="article:author" content="芯芯">
+<meta property="article:tag" content="科技">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="这波人工智能浪潮怎么越来越像泡沫，AI到底带来了什么？">
+<meta name="twitter:description" content="我尽量把事情讲清楚，然后咱们判断一下。 大白话。就那么个意思。不严谨，不科学，不系统，不全面，不保证对，不负任何责任。 适用于跟我一样对AI一窍不通的你。 一， 人工智能稍微差不多是2……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"这波人工智能浪潮怎么越来越像泡沫，AI到底带来了什么？","description":"我尽量把事情讲清楚，然后咱们判断一下。 大白话。就那么个意思。不严谨，不科学，不系统，不全面，不保证对，不负任何责任。 适用于跟我一样对AI一窍不通的你。 一， 人工智能稍微差不多是2……","author":{"@type":"Person","name":"芯芯"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/ai-3.html"},"url":"https://evereternity123.github.io/p/ai-3.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":6580,"inLanguage":"zh-CN","datePublished":"2026-02-16T00:00:00+08:00","keywords":["科技"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">这波人工智能浪潮怎么越来越像泡沫，AI到底带来了什么？</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2026-02-16">2026 年 2 月 16 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">芯芯</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">6580 字 · 约 19 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="科技">科技</span></span></span>
       <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,10 +119,8 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
-      <a class="ai-source" id="post-source" href="#" target="_blank"
-         rel="noopener noreferrer" hidden>
+      <a class="ai-source" id="post-source" href="https://www.zhihu.com/question/658385796/answer/2006737249803454088" target="_blank"
+         rel="noopener noreferrer">
         <span>查看原文</span>
         <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,224 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>这篇文章以通俗（且作者自称不严谨、不科学）的视角，剖析了当前生成式AI热潮背后的技术本质、资本狂潮以及面临的核心困境。</p>
+<p><strong>一、 历史与本质</strong><br>作者认为，AI的本质是概率学（如AlphaGo），与大数据算法一脉相承。上一轮（2020年前后）热潮中，元宇宙和数字藏品折戟，而大数据算法凭借短视频投送、“杀熟”、精准广告等数字化服务成功变现。当前（2023年起）的生成式AI热潮，通过“填空式”的自然语言交互，引爆了应用场景，让普通人也能成为生产者和应用者。</p>
+<p><strong>二、 疯狂的资本狂潮</strong><br>资本正以史无前例的决绝姿态涌入AI领域，总规模令人咋舌。钱主要冲向四个方向：</p>
+<ol><li><strong>芯片（GPU）</strong>：投入超5000亿美元，高端芯片价格狂飙。</li><li><strong>电力（能源）</strong>：科技巨头买断核电站、建数据中心，投入约3000亿美元。</li><li><strong>基建（买地建厂）</strong>：投入近2000亿美元。</li><li><strong>老钱与金融杠杆</strong>：通过科技股、算力期权、供应链金融等，关联资金高达12-23万亿美元，是加密货币总市值的2-5倍。</li></ol>
+<p>然而，AI技术本身仍在“缓慢挣扎”，狭窄的领域吸纳了海量金融资金，形成了巨大的“金融堰塞湖”。</p>
+<p><strong>三、 无法回避的三大核心瓶颈</strong></p>
+<ol><li><strong>算力悖论</strong>：AI需要无限膨胀的数据来训练，但这导致90%的“废数据”充斥数据库。更严重的是，AI反复吞噬自己生成的垃圾数据，几轮后会导致“模型崩溃”（变傻、胡言乱语）。这意味着天价芯片可能三五年就要换代淘汰。</li><li><strong>电力困局</strong>：AI用电量极其惊人（2025年直接和间接用电量是北京总用电量的3倍以上，2030年还要翻倍）。美国电网老旧、核电站建设周期长（需10年），导致AI公司只能与民争电。同时，高达40%的电力被散热损耗。小国和中型国家根本无力支撑这种算力规模，最终引发主权和地缘政治问题（如爱尔兰的困境）。</li><li><strong>盈利模型无法闭合</strong>：AI目前是重资产、高折旧的“吞金兽”。2025年最赚钱的通用大模型仅卖了200亿美元，AI实际创造的总价值不到1000亿美元。但在垂直领域，用户只需要高度定制化、低成本的“解决方案”，AI公司无法解决商业机密、敏感政务等合规问题。与20万亿的资本叙事相比，实际收益极其微薄。</li></ol>
+<p><strong>四、 终极叙事与资本赌局</strong><br>作者指出，AI目前还很“傻”，但技术总会突破（如可控核聚变、脑机接口等）。当前最大的矛盾在于，资本关于AI的叙事类似于“发现新大陆”，而层出不穷的新概念（如VLA具身智能、世界模型、多模态统一）让AI变成一个极难被证伪的领域。<br>顶级资本狂热的核心在于“涌现能力”——当海量跨领域数据交织时，AI可能涌现出人类从未发现的跨学科规律。因此，AI领域无法被证伪。顶级资本圈其实深知真实成果可能需要10到30年，短期内无法覆盖利息，但老钱们不敢停下。这场由恐惧错过（FOMO）驱动的豪赌，造就了巨大的泡沫。</p>
+<hr>
+<p><strong>评价</strong><br><strong>一、 优点：极强的“祛魅”与框架搭建能力</strong><br>这篇文章最大的价值在于<strong>“降维表达”</strong>。作者用极其大白话的方式，把复杂的AI底层逻辑（概率统计、Transformer架构下的下一词预测）和宏观经济金融现象（资本溢价、杠杆、流动性）串联了起来。<br>文章将AI的发展划分为“AlphaGo时期-大数据时期-生成式AI时期”，逻辑清晰；将资本流向拆分为芯片、电力、基建、金融杠杆四个维度，数据详实（尽管是估算），非常直观地展现了资本狂欢的规模。<br>特别是对<strong>“算力悖论（模型崩溃）”</strong>和<strong>“电力困局（能耗与地缘）”</strong>的论述，非常接地气。将AI比作“离家20米洗车还要不要开车”的段子，以及对垂直领域定制化成本（“两年出一次问题，却要承担两年实时监控成本”）的分析，精准击中了当前AI商业化无法闭环的痛点。</p>
+<p><strong>二、 局限性：作者的自我认知与事实偏差</strong><br>作者在文末坦承“不严谨、不科学、不系统”。确实，文中的数据（如OpenAI具体营收、电力消耗比例）多为宏观估算或道听途说，缺乏严格的财务和行业调研支撑。<br>此外，作者对“AI本质是概率统计，没有理解”的论述，在自然语言处理领域虽然通俗，但忽略了复杂系统在宏观层面产生的“涌现”和“泛化能力”已经超越了简单的查表统计。对于大模型是否会因为吞噬AI数据而必然崩溃，学术界的看法也存在分歧，不能一概而论。</p>
+<p><strong>三、 深刻洞见：资本的“不可证伪性”</strong><br>文章最精彩的论点在于第五部分：<strong>AI已经成为资本界一个“无法被证伪”的信仰图腾。</strong><br>由于不断有“新概念”（如世界模型、具身智能）涌现，人们无法证明AI一定不会突破边界。这使得“神迹将在下一次迭代”成为资本源源不断砸钱的完美借口。作者一针见血地指出：顶级资本圈其实懂技术瓶颈，但他们才是真正的赌徒，因为“老钱们</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="ai-3"><p>我尽量把事情讲清楚，然后咱们判断一下。</p>
+<p>大白话。就那么个意思。不严谨，不科学，不系统，不全面，不保证对，不负任何责任。</p>
+<p>适用于跟我一样对AI一窍不通的你。</p>
+<hr>
+<p>一，</p>
+<p>人工智能稍微差不多是2016年的阿尔法狗。就是喂给它历史上所有的棋谱，让它去下棋。这个泡沫当时炒作的就很大。但它的本质和我们玩的人机斗地主，麻将雀魂，没有区别。</p>
+<p>alphago的运作本质，是概率学。也就是我下棋下在a点，赢的概率是多少，我下b点，赢的概率是多少。</p>
+<p>然后，上一轮人工智能的热潮，是2020年前后。当时叫的上名的产品，是脸书的元宇周*、数字藏品，和所谓的大数据算法。</p>
+<p>结果有输有赢。</p>
+<p>元宇宙最惨，一年投了好几百亿美刀。做了一大堆像素小人。最后赔的妈都不认识。</p>
+<p>数字藏品，曲高和寡，花了很大的力气。但没什么用。</p>
+<p>大数据呢，这个有用了。桃宝，P多多等等一众应用软件，都接上了这部分算法。短视频投送的更精准了，小红S，斗音瞬间火了。广告更招人喜欢了。点餐区别定价，有些人贵两块。网贷也遍地开花了。</p>
+<p>诸如此类。</p>
+<p>整体来讲，这轮人工智能交付的成绩单是：AI从下棋这个专精领域，实现了“与现实生活接轨”的跨越——“数字化服务”是能帮企业赚到钱的。</p>
+<p>当然。</p>
+<p>异想天开的赔了。算计用户的——把你的钱和时间掏走的，赚了。</p>
+<p>而算计用户，这实际上是在存量市场里，搞内卷。是以大数据为基础的“杀熟”。</p>
+<p>它的运作本质，依然是概率学。“一个28岁，英俊，坐标北京，常使用vivo x300手机，刚刚搜索过运动鞋，且频繁领券”的用户，这个用户在半个小时内扫共享单车的概率是多少？</p>
+<hr>
+<p>二，</p>
+<p>最新的这一轮热潮。从2023开始了新的一轮，生成式AI。</p>
+<p>编代码，画图，写文案。“填空”式的呈现。提一个要求，就能“生成结果”。</p>
+<p>可视化做的特别好。或者说，人机交互做的特别好。机器语言、指令、二进制——这些有门槛的晦涩工作，普通人用母语就可以实现同样的效果了。</p>
+<p>这就带来了“应用场景的爆炸”。每一个领域，每一个人，就都变成人工智能的应用者和生产者——我们，即是“用户”，也是“劳工”。</p>
+<p>人们过去用几十年才磨出来的蛋白质结构，AI用几分钟就实现了。新药开发的效率飞升。</p>
+<p>在医院里，AI可以通过“阅读视网膜照片”，就判断是否有心梗的病灶。</p>
+<p>每个人都可以给自己的孩子，定制几乎免费的专属私教。</p>
+<p>甚至，科学研究的方式，都逐渐从实验转变为模拟推演。</p>
+<p>这一轮AI，提供给全人类一个美好的新的“云宇宙”的画面：</p>
+<p>无限高效的<br>几乎0成本的<br>私人订制的<br>创造力、知识和经验“平均”的<br>能看见“过去看不见”的那些“东西”的<br>世界。</p>
+<p>这就是现在正在发生的事情。</p>
+<p>未来。</p>
+<p>实在是太美好了。</p>
+<p>不是吗？</p>
+<hr>
+<p>三，</p>
+<p>面对这样一个近乎神迹的“新世界”，技术公司+资本，以前所未有的决绝，抛弃了一直难以落地的比特币，转而在一片荒芜之地掀起了一场史诗级的热钱狂潮。</p>
+<p>钱，冲向了4个方面。</p>
+<p>第1个方面，芯片。就是gpu。</p>
+<p>过去3000美元/颗的芯片，售价充上了5万，6万，甚至8万美元一颗——论机柜卖。单柜72颗，价值约400~600万美元。</p>
+<p>除了芯片以外，还有铜缆，内存。还有光刻机和相关的光学机器。</p>
+<p>2025/26年这部分投资的总规模突破5千亿美元。</p>
+<p>.....................</p>
+<p>第2个方面，电力。</p>
+<p>买断核电厂，发电厂，特高压专线，变电输电，储能阵列，热管理系统。</p>
+<p>比如微软，就买了一座核电厂未来20年的所有电力输出。然后在核电厂旁边建“数据中心”。</p>
+<p>还有亚马逊，谷歌，新建的小型核反应堆。</p>
+<p>2025/26年这部分投资的总规模差不多3000亿美元。</p>
+<p>.....................</p>
+<p>第3个方面，买地和相关。</p>
+<p>盖房子，买厂房，建服务器库。在内达华州，亚利桑那州，建核电厂，数据中心。</p>
+<p>2025/26年在这部分投资，差不多不到2000亿美元。</p>
+<p>.....................</p>
+<p>以上。2025/26年，AI方面的物理基建投资，一万亿左右。</p>
+<p>其中，</p>
+<p>亚马逊，微软，谷歌，脸书，这4家科技企业就花了差不多7000亿+的美元。2025年，这四家公司的利润总和，是3200亿。砸了7000亿进去。</p>
+<p>花的多吗？其实也不多，对吧。一个美好的新世界，难道不值7000亿吗？不值1万亿吗？</p>
+<p>区区一万亿，就泡沫了吗？34万亿负债，他们都没在怕的。</p>
+<p>.....................</p>
+<p>第4个方面，老钱！</p>
+<p>你们猜，从2023到2025这一波的热潮当中，有多少钱，以AI概念为杠杆，通过科技股，算力期权，能源票据，芯片供应链金融，以及算力中心资产的证券化（比如合同抵押），加入到了这场“创世纪”的金融盛宴当中去了？</p>
+<p>12~23万亿美元——如果用AI单一的狭义市场统计，差不多有12万亿。如果把所有AI杠杆相关都加到一起，20多万亿：</p>
+<p>4大科技巨头，AI+加密货币共同驱动的资本溢价约8.3万亿美元。（2023年初的估值为4.2万亿，2026年初市值增长到12.5万亿。）</p>
+<p>半导体与硬件供应链，约6万亿。（台积电，asml，博通，amd，以及数百家存储芯片，先进封装，液冷设备厂商。）</p>
+<p>能源与基建二级市场，约3万亿。（核能电力集团，电网服务商，工业级蓄电池制造商。）</p>
+<p>非公开/私募股权，风投，主权财富基金，约4~？万亿。</p>
+<p>.....................</p>
+<p>如果说，1万亿的基础建设成本，尚可忍受。那么，12~23万亿呢？</p>
+<p>如果您对12万亿美元，20万亿美元，没有直观的概念。我可以给您一个类比。</p>
+<p>比特币。</p>
+<p>在咱们普通人眼里，比特币涨到天上去的时候，一枚12万美元的时候——我们觉得这就是人类财富狂欢的极限了，对吧？</p>
+<p>那它在顶峰时刻的总市值是多少呢？</p>
+<p>答：2.4万亿美元。</p>
+<p>那我们把整个币圈，以太坊，狗狗币，这些乱七八糟的数字垃圾都加到到一起，加密市场的池子最高峰，出现在2025年7月。</p>
+<p>4万亿。</p>
+<p>AI差不多是2~5个币圈的量级。</p>
+<p>规模实在是太大了。这场前所未有的金融狂欢，把人类历史上规模最大的私人资本砸进了AI云宇宙的叙事里。</p>
+<p>可1万亿的基础投资，十/二十万亿量级的市值杠杆，都是真金白银——这背后，是层层抵押、借贷、对赌的资金链——是每年必须偿付的巨额利息。</p>
+<p>短短两年时间，</p>
+<p>如坐针毡。</p>
+<hr>
+<p>四，</p>
+<p>以上。</p>
+<p>就是这一轮AI现在进行的情况。</p>
+<p>总体来说。</p>
+<p>AI技术本身，在以一种非常缓慢的，挣扎的姿态，奔向星辰大海。充满希望，搭楼梯/爬楼梯的过程也非常非常困难。</p>
+<p>而资本方面，四面八方，所有的金融商品和工具，都迅速的像泄洪一样的涌入到这个其实还非常狭窄和模糊的领域里，形成了一个金融堰塞湖*。</p>
+<p>钱，实在是太多太多了。</p>
+<p>但难题，已经扑面而来。</p>
+<hr>
+<p>四 1，</p>
+<p>算力悖论。</p>
+<p>最近这一轮AI，它的本质依然是概率学。比如说，我们问AI一个问题，“苹果用英文怎么说”？</p>
+<p>它不会像人一样，知道答案是apple。AI做的工作是这样的：</p>
+<p>它在“训练”阶段，会扫描它对接的那个数据库里面，所有包含“苹果”和“英文”的字段。然后发现apple出现的概率最高，其次是苹果公司。然后它调出统计结果，找到概率最高的内个，吐出来。</p>
+<p>你让它写一首中秋的诗。它不知道什么是美。它会算出“月亮”后面接“故乡”，“亲人”的概率，高于“水龙”。</p>
+<p>你让它做一个编码，它会算出，if后面接else的概率比banana高。</p>
+<p>所以，AI不会理解“任何”。它是统计。或者说，是概率。</p>
+<p>——而想要AI的统计足够大，足够快，足够“聪明”，就需要无数计算模块同时工作。无数“统计编码”的层层嵌套。这就是所谓的算力——“计算”能力。</p>
+<p>所以人类就花钱，花了无数的钱，买芯片。</p>
+<p>把人类过去一万年里几乎所有的“信息”，都给它看过一遍。</p>
+<p>这里就出现了“算力的悖论”。</p>
+<p>本来，人类所制造出的算力，是够的。AI已经把所有有用的都装走了。</p>
+<p>但是，随着AI的普及，人类和它自己，也开始生产出巨量的“新数据”。</p>
+<p>比如，我们问AI，苹果的英文是什么？它不光回答：apple，还会洋洋洒洒围绕着苹果写一篇“小作文”。这篇小作文，会作为新的数据，进入它下一次“训练”的数据库。</p>
+<p>也就是说，这个数据库，每年，每月，每天，都在以难以想象的速度膨胀。并且理论上，会一直继续下去。</p>
+<p>算力的需求，理论上，也会一直膨胀下去。</p>
+<p>这是算力悖论的第一个问题。无限膨胀问题。</p>
+<p>算力悖论的第二个问题，废数据。问它苹果，它会说一大堆一大堆的废话。每一句废话背后都需要储存和处理，都需要算力，但对使用者而言，只有apple这5个字符有用。其他毫无意义。有专家说，大约有超过90%的庞大数据库，对人类是没用的。</p>
+<p>算力悖论的第三个问题是：AI反复吃掉自己生成的垃圾。几轮以后，它会变傻，会胡言乱语。</p>
+<p>比如全世界所有人一起问，我是不是这个世界上最帅的男人。然后人类会夸，会骂，会纠正它，会反馈它。</p>
+<p>它经过几轮这样的捶打，统计的概率就出问题了。就无法得出我们想要的正确答案：“谁是这个世界上帅的男人？”“是你”。</p>
+<p>——这在术语里，叫“模型崩溃”。</p>
+<p>这就是算力最重要的三个悖论：无限大，废数据，变傻。这就引发一个硬件投资的问题。</p>
+<p>各大公司花了7000亿，买芯片。说是一次性先期投资，然后躺着赚钱就可以了。</p>
+<p>但是，目前这个芯片，肯定无法支撑3，4年后的算力需求，芯片肯定会被更换为更快，集成度更大的芯片。（不然就“服务器爆炸”了。）</p>
+<p>难道到时候再花7000亿买新的吗？现在投的钱，保质期只有3年五载，能收回成本吗</p>
+<hr>
+<p>四 2，</p>
+<p>电力困局</p>
+<p>算力的极速膨胀，带动了电力的迅速扩张。</p>
+<p>2025年，全球AI狭义的直接用电量约一千亿度，间接起和差不多4千亿度——以北京市为例，2025年总用电量是1200+亿度——AI的数据中心，一个产业，甚至比北京这么大一座城市衣食住行的用电量，间接总和甚至是3倍——专家们预测4年后，也就是2030年，AI用电还会翻3~4倍。</p>
+<p>美国的太阳能，风能，还有输电系统，说白了造不出来，造出来也巨贵无比。所以他们就选择了天然气+核能。</p>
+<p>天然气面对的问题是一样的，燃气轮机订单排到了7年以后。</p>
+<p>最后聚焦核能——美国已经几十年没建过新的核电站了——产业链，技术工人，早没了。新建的周期差不多需要十年。</p>
+<p>5年10年，这也来不及儿啊。</p>
+<p>几个大公司现在去买断核电站或者发电厂的电量——跟居民，工厂，医院，抢电。电力成了稀缺资源，价格越推越高。</p>
+<p>而且基本瓶颈了，到头儿了。</p>
+<p>这是电力困局的第一个问题：时间线脱节了，远水不解近渴。然后就在本来已经紧绷的现存资源里“卷”。</p>
+<p>电力困局的第二个问题是损耗问题。差不多有40%的电力是损耗在散热部分的，惊不惊喜！还有极度依赖的电力供应，它支撑不了2万颗，大规模的电力输送。倒像这些大公司把AI中心建在了发电厂旁边。这问题太大了，位置非常偏远，而且距离客户更远了，传输的速度就更依赖于光纤的光纤。卡死的话。</p>
+<p>第三个问题。</p>
+<p>这么海量的数据，庞大的算力，极高的电力需求，小国支撑不起。甚至中型国家都支撑不起。也就意味着他们可以用gpt，deepseek，gemini，但他们自己训不了。他们既想用美国大公司去本地建一个小型数据中心，来处理本地的政务，政法，军务，教育。就要挤占能源。</p>
+<p>要不要建核电站？核技术是不是扩散了？新建和扩建电网，都是百亿美元的投资规模，是不是美国花这个钱？</p>
+<p>这最终会归结到主权和地缘政治问题。爱尔兰就出现了这个问题。</p>
+<p>这其实是想说：AI公司为了支撑股价，所宣称的服务于全球用户，其实是不存在的。物理条件决定了产业下沉是非常不现实的事情。</p>
+<p>以上就是电力困局的三个问题：周期错位，热损耗和模型门槛，主权与地缘政治。</p>
+<hr>
+<p>四 3，</p>
+<p>盈利模型无法闭合。</p>
+<p>其实在前面算力悖论和电力困局当中，都谈到了钱的问题。需要一直砸钱的问题。</p>
+<p>但更严重的，是盈利模型目前是没有的。</p>
+<p>共享单车，最开始我投了一笔钱去购置自行车和锁，然后长期停放会损坏会丢，我就不停的需要派人去把这些车拉回来，然后维修或者更换新的。而我从用户身上所获得的收益，太微薄了。没办法支撑这么庞大的开支。</p>
+<p>AI现在面对这么一个问题。大家都变成重资产了。你算力电力，这些基础设施，是不停的“折旧/损旧/淘汰”的，而且实际收益太微薄了，没有办法覆盖巨额的运营成本。</p>
+<p>Check gpt作为最烧钱的通用模型，2025年只卖了200亿美元。反观是微软和谷歌这类公司，最终靠植入广告，卖系统/云服务的公司，赚的稍微多一点。但总体而言，2025年AI实际创造的价值差不多低于1000亿美元。</p>
+<p>绝大多数普通的用户是不愿意付费的。因为绝大部分问题是不需要Pro或深度思考的。</p>
+<p>那些能为企业做一些什么呢？比如说制造业，专门设计一套生产线监控系统——跟过去的各种数控系统是一样的。术语叫垂直领域。</p>
+<p>答案是：绝对可以！太可以了！！这在咱们国家实在是太熟了！</p>
+<p>但问题是，这和谷歌，微软有什么关系？</p>
+<p>他们确实建立了windows和搜索引擎，但他们依然拿不到数控的钱。</p>
+<p>在垂直领域，用户会倾向于高度定制化的，低估的，“解决方案”。</p>
+<p>我举个例子，一个模具厂，有100道题。用监控软件盯着生产线上的每一个零件和步骤——比如轴承损坏了几毫米——可能两年才出现一次问题。但我要在长达两年的时间中承担100个难题不的计算机。我没办法，我要求定制一个反周期的输出。出了问题再去调一个阈值。</p>
+<p>这种工作怎么可能是AI公司能承担的呢？他也做不过来啊。</p>
+<p>而且，商业机密问题。敏感政务问题。军事机密问题。知识产权问题。这些都决定了目前的盈利模型，是没有的。</p>
+<p>跟20万亿的资本叙事的新世界，完全不一样。</p>
+<hr>
+<p>五，</p>
+<p>AI现在还很傻。这解决不了“离家20米洗车，开车还是步行的问题”，可技术总会突破的。</p>
+<p>算力悖论，电力困局，盈利模型无法闭环。这些早晚会突破的。它们，或者说，伟大的科学家们，早晚会解决的。</p>
+<p>对吧。</p>
+<p>可控核聚变，超导，基因编辑，脑机接口，太空电梯....人类的未来，星辰大海。</p>
+<p>我满怀热忱的期待那个美好的新世界。</p>
+<p>至于老钱们......</p>
+<p>诚恳的说，资本家们关于AI的叙事其实出现了一个很尴尬的局面。就是人们对AI的畅想，其实类似于“发现新大陆”，或者“发明蒸汽机”。至少他们的叙事是这个层面的。</p>
+<p>而层出不穷的“新的概念”的提出，导致AI越来越变成一个很难被证伪的领域——人类无法证明AI不会突破边界和创造奇迹——神迹将在下一次迭代，再给钱1千亿美元。</p>
+<p>这支撑了资本界常疯狂的投入。也支撑了这个泡沫越吹越大。</p>
+<p>我拿目前最先进/最火爆的几个方向举例。</p>
+<p>比如VLA——宇树机器人就是这种AI结合。用模拟人脑的神经网络，实现具身“生命”的自我“进化”，从而达成视觉，语言，行动的多模态集合体。</p>
+<p>比如世界模型——让AI建立自己的“世界观”和“感知反馈系统”，以及形成下一步动作。</p>
+<p>比如“多模态统一”——就是把所有的信息，包括文本，图表，图形，视频，声音，and more，都给理解和对齐。</p>
+<p>还比如“新轴象后面的涌现能力”。</p>
+<p>“涌现能力”，讲一下，咱们就能理解，顶级的资本领域，到底在狂热什么？</p>
+<p>这段太重要了。</p>
+<p>我们之前说到，AI是统计学。是层层嵌套的统计学。</p>
+<p>那么当我只给它天文学数据库的时候，它的月亮就是月亮。你怎么问它“月亮是什么”，它都会回答你天文学的概念。</p>
+<p>好，我现在给他的文学数据库。完全不搭嘎的领域，交叉了。</p>
+<p>AI并不在乎人类对所谓领域和赛道的分类，它会给你的的拆解，反正是数据，然后去做统计。很快它会“发现”：月亮不只是一颗星球。而是“节日”，“亲人”，“思念”。</p>
+<p>这就是“学习”。“思考”。</p>
+<p>那么，当我们把人类整个世界的全部数据都塞进去。它会出现五花八门的统计结果。而这其中极大概率会出现，人类从没发现过的，跨赛道的，规律，法则，定律，模型。</p>
+<p>“月亮”就有可能变成“生物化学公式”。</p>
+<p>这就玄妙了。</p>
+<p>一旦规律，法则，公式，被进行工业化堆叠，蒸汽机就成为可能。</p>
+<p>这太美好了。</p>
+<p>波澜壮阔，</p>
+<p>星辰可及。</p>
+<p>所以</p>
+<p>AI，其实最没法证伪的。</p>
+<p>我说的所有问题，顶级的资本圈都知道。真实的成果，有极大可能需要10年20年30年，才可以缓慢实现。短期内肯定难以覆盖他们的资金利息。</p>
+<p>但老钱们的冲锋，不会停下来。</p>
+<p>他们才是真正的赌徒。</p>
+<p>AI不是。</p>
+<p>就这样。</p>
+<p>我还有一些一开始想说的，没说。比如蒸馏。比如中美在AI面上实际竞争的对比。</p>
+<p>但我有点累了。篇幅远超我一开始的准备。写这么长。</p>
+<p>文章中大多是我自己编的词和解释。完全不准确。还经常以偏概全，就大概的一个意思。</p>
+<p>不是。</p>
+<p>求赞。这样我就知道你喜欢我写的。就挺开心。</p>
+<p>谢谢你。</p>
+<p>春节快乐。</p>
+<p>编辑于 2026-02-22 20:49 · 北京</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +379,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "ai-3";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "ai-3"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

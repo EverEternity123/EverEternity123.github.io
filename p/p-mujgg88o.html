@@ -3,52 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>为什么日本总是点错科技树？ · Ever Eternity</title>
 <meta name="description" content="不是他点错了，而是必须让他点错。 氢能源是最典型的例子。 它确实是很多国家绕不开的技术路线，热效率高、排放环保、资源无穷。上世纪七十年代石油危机后，没有谁不打氢能源主意的。俄乌战争后，……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mujgg88o.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="为什么日本总是点错科技树？">
 <meta property="og:description" content="不是他点错了，而是必须让他点错。 氢能源是最典型的例子。 它确实是很多国家绕不开的技术路线，热效率高、排放环保、资源无穷。上世纪七十年代石油危机后，没有谁不打氢能源主意的。俄乌战争后，……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mujgg88o.html">
+<meta property="article:published_time" content="2023-08-28T00:00:00+08:00">
+<meta property="article:author" content="安好心">
+<meta property="article:tag" content="科技">
+<meta property="article:tag" content="站长推荐">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="为什么日本总是点错科技树？">
+<meta name="twitter:description" content="不是他点错了，而是必须让他点错。 氢能源是最典型的例子。 它确实是很多国家绕不开的技术路线，热效率高、排放环保、资源无穷。上世纪七十年代石油危机后，没有谁不打氢能源主意的。俄乌战争后，……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"为什么日本总是点错科技树？","description":"不是他点错了，而是必须让他点错。 氢能源是最典型的例子。 它确实是很多国家绕不开的技术路线，热效率高、排放环保、资源无穷。上世纪七十年代石油危机后，没有谁不打氢能源主意的。俄乌战争后，……","author":{"@type":"Person","name":"安好心"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mujgg88o.html"},"url":"https://evereternity123.github.io/p/p-mujgg88o.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":1849,"inLanguage":"zh-CN","datePublished":"2023-08-28T00:00:00+08:00","keywords":["科技","站长推荐"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +61,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">为什么日本总是点错科技树？</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2023-08-28">2023 年 8 月 28 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">安好心</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">1849 字 · 约 5 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="科技">科技</span><span class="tag" data-tag="站长推荐">站长推荐</span></span></span>
       <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,10 +120,8 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
-      <a class="ai-source" id="post-source" href="#" target="_blank"
-         rel="noopener noreferrer" hidden>
+      <a class="ai-source" id="post-source" href="https://www.zhihu.com/question/327279221/answer/3186200402?share_code=1mcztsJzM8KqS&amp;utm_psn=2087553339445732923" target="_blank"
+         rel="noopener noreferrer">
         <span>查看原文</span>
         <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -140,9 +130,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +140,54 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>一篇回答「日本为什么总点错科技树」的文章，作者的判断是：<strong>不是日本点错了，而是必须让它点错</strong>。他以氢能源为典型 —— 氢热效率高、排放环保、资源近乎无限，上世纪七十年代石油危机后各国都在打它的主意，俄乌战争后只会更受重视，日本抢先走到前面吃红利，理论上并不算走错路。</p>
+<p>问题出在<strong>吃相</strong>。日本氢能源专利虽多，却大多集中在「如何使用氢能源」这种<strong>最赚钱的环节</strong>，对制氢、储氢、运氢这些高风险基础环节有意疏远，留给别国去做，自己坐等收获。作者用一个反问概括这种算计：<strong>风险归别人、回报归日本，凭什么？</strong></p>
+<p>于是各国资本宁愿绕开日本 —— 中美欧联合推锂电池新能源汽车，顺手切走日本一块市场；加氢站动辄上千万、成本猴年马月也降不下来，那就先把充电桩铺满大街小巷。</p>
+<p>收尾用的是<strong>「一起吃火锅」</strong>的比喻：有人带肉、有人带菜、有人带锅，日本带了七大姑八大姨、每人只带一双筷子，还觉得自己聪明；结果是肉被带回家做汤、锅被带走煮菜，只剩筷子。日本手里每一双金筷子都是<strong>沉没成本</strong>，饿了又舍不得扔。结论因此不是路线选错，而是射完箭逼得全世界抱起靶子就跑，各国平时分歧再大，此时也默契地不让日本赚到钱。</p>
+<p><strong>评价</strong></p>
+<ul><li><strong>最有力</strong> —— 「带筷子的七大姑八大姨」这个比喻把专利布局的算计讲得极清楚；「风险归我，回报归你，凭啥」一句直接点破他国绕开的动机。对日本只占最赚钱环节、不碰基础难题的观察，是全文的支点，也解释得通各国转向锂电的默契。</li><li><strong>相对薄弱</strong> —— 它把日本的专利策略当成<strong>唯一主因</strong>，几乎没谈氢能在储运、成本上的物理与经济困难，也没解释中美欧为何能如此整齐地形成默契；「异父异母亲兄弟」的说法，情绪大过论证。</li></ul></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mujgg88o"><p>不是他点错了，而是必须让他点错。<br>氢能源是最典型的例子。</p>
+<p>它确实是很多国家绕不开的技术路线，热效率高、排放环保、资源无穷。上世纪七十年代石油危机后，没有谁不打氢能源主意的。俄乌战争后，只会更让各国重视。理论上日本一口气走到前面去吃红利，肯定不算走错路。</p>
+<p>赚点没事，但凡事都不能做得太离谱。<br>日本氢能源专利固然多，却大多集中在“如何使用氢能源”这种最赚钱的领域，对氢的“制造、存储、运输”等高风险领域有意疏远，留给别人去做，而自己坐等收获果实。</p>
+<p>现在一提氢能源，你最怕的是什么？是太贵？不环保？不够快？<br>都不是。<br>是怕自己开车时被炸上天。<br>楼下加氢站把路人炸上天。<br>隔壁园区把你公司炸上天。</p>
+<p>研究这些东西是很痛苦的，而越过痛苦之后是需要商业回报。不然谁会投钱？</p>
+<p>可日本一概不管，就坐等全世界费劲巴拉研究攻克最难的基础环节之后自己吃现成的。</p>
+<p>风险归我，回报归你？凭啥？</p>
+<p>哦，你是氢能源仙人了，你是清洁、安全、高科技代名词了。我们又成基建民工了。</p>
+<p>发布会上站着个日本老头，背后的展台有一辆除了脑补工匠精神看不出一丝美感的典型日系车，在青蓝色的灯光下转啊转。老头指着那个方向说人类的未来都在那里了。台下各界精英跟着你手舞足蹈。</p>
+<p>没人知道的是，日本什么都不做就能收走利润80%的专利费，而我们其他几个国家卷剩下那20%，还特别过瘾？你是谁的未来？</p>
+<p>我们找日本收点安全相关的专利费吧，日本随便一涨价，我们这些国家的媚日车主就又买单了。我们好像赚到钱了，又好像没赚到，到底赚没赚？如赚。毕竟羊毛出在羊身上。没办法，谁让你日本是能源革命的旗帜，而我们是底层民工呢。</p>
+<p>这个局面不说是我们消费者想不想看见的。全球想挣钱的各路资本第一个不乐意啊。列强们还没死光呢。</p>
+<p>这就好像大家一起吃火锅，有的人带肉，有的人带菜，有的人带锅，结果你带来七大姑八大姨每个人只带一双筷子，还觉得自己很聪明？</p>
+<p>那肉我带回家做汤了，锅他带回家煮菜了，菜切吧切吧做别的了。</p>
+<p>而只带筷子的七大姑八大姨，你们请继续精进自己吃法，总有一天会派上用场，祝你们好运吧。</p>
+<p>诚然，美食评论家也是一门手艺，我不否认，但人怕饿啊，资本怕不增值啊。</p>
+<p>氢能源这事，除了专利的时效性，收回成本也是越快越好。不能把钱投的人饿着，这不是存款，是投资，投资失败可是本金都回不来的。</p>
+<p>我相信氢能源汽车会有一天成熟的，但我们日本以外的中美欧各大经济体，可以先吃别的。日本只能吃筷子了。</p>
+<p>别忘了，正是因为你日本氢能源技术一点基础的东西也不沾，大家才更有动力绕开你。</p>
+<p>但凡你也对着氢的制备、存储有点兴趣。那企图架空你的人也会稍微紧张一下。心想，万一你们靠氢能源整出一套比现在锂电池还有竞争力的汽车，我们岂不是得后悔死？</p>
+<p>然而你只带了筷子，撤了锅你就一定会饿着。筷子多高级也没用，拿金子做的你也吃不着肉。</p>
+<p>也就是说，各国对日本釜底抽薪的利好，不仅仅是指“不被日本收割”这一件事，还能打击一个全世界最顶级的竞争者。让他白白投入，极难形成竞争力。这在全世界各大经济体形成默契之后，简直是双喜临门，何乐而不为呢？</p>
+<p>因为日本过于贪婪，而不顾产业链基础的部分。导致把死穴让给全球各国。</p>
+<p>对于氢能源，我们想研究就研究，不想研究就不研究，完全跟着自己的节奏来，基本没什么沉没成本。而日本手里拿着的每一双金筷子都是沉没成本，饿又饿得很，扔了又不肯。</p>
+<p>好不容易看到中国氢能源制备和储运有所突破，结果我们去点重卡和船舶的氢能源科技树。理都不理你。你急不急？反正我们不急，因为我们不饿，我们中美欧联合起来在搞锂电池的新能源汽车，尤其中美已经赚的盆满钵满。还趁机把你们家市场给切走一块。</p>
+<p>你还等着我们给你修加氢站呢？现在一个加氢站成本动辄上千万，成本猴年马月也降不下来，完全不着急研究。先把充电桩给遍大街小巷再说。</p>
+<p>你说日本科技树点错了么？</p>
+<p>是吃相太难看，你射完箭，逼得全世界抱起靶子就跑。</p>
+<p>各国平时不管分歧多大，此时都是异父异母亲兄弟，千万别让日本人赚到钱。</p>
+<p>编辑于 2023-09-20 11:56 · 天津 · 禁止转载</p>
+<hr>
+<p><strong>精选评论</strong></p>
+<p><strong>薄荷糖</strong><br>各国都在想氢能源的路该怎么修，小日子直接跑到前边修好收费站了<br>2023-08-29 · 河北 · 热评 · 回复 ❤️1773</p>
+<p><strong>宇文诗嫣</strong><br>这是当年DVD的教训啊！日本一点都不给别人留饭吃啊，愣生生的毁了一一个会下金鸡蛋的鸡，自此之后，谁还敢和日本赌这个人品？🤣🤣🤣<br>2023-08-28 · 湖北 · 热评 · 回复 ❤️3884</p>
+<p><strong>小飞马</strong><br>索尼和东芝还抢蓝光标准，索尼好不容易打赢了，网络时代来临了<br>2023-08-28 · 四川 · 热评 · 回复 ❤️2423</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +210,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mujgg88o";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mujgg88o"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

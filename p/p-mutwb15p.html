@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>时间简史 · Ever Eternity</title>
 <meta name="description" content="以下按你提供的电子版顺序，对《时间简史》全书各主要章节作核心内容解析与总结。全书主线是：从人类宇宙图象的演变出发，经相对论、量子力学、大爆炸、黑洞、霍金辐射，走向量子引力、无边界宇宙和……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutwb15p.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="时间简史">
 <meta property="og:description" content="以下按你提供的电子版顺序，对《时间简史》全书各主要章节作核心内容解析与总结。全书主线是：从人类宇宙图象的演变出发，经相对论、量子力学、大爆炸、黑洞、霍金辐射，走向量子引力、无边界宇宙和……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutwb15p.html">
+<meta property="article:published_time" content="1988-01-01T00:00:00+08:00">
+<meta property="article:author" content="斯蒂芬·威廉·霍金">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="时间简史">
+<meta name="twitter:description" content="以下按你提供的电子版顺序，对《时间简史》全书各主要章节作核心内容解析与总结。全书主线是：从人类宇宙图象的演变出发，经相对论、量子力学、大爆炸、黑洞、霍金辐射，走向量子引力、无边界宇宙和……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"时间简史","description":"以下按你提供的电子版顺序，对《时间简史》全书各主要章节作核心内容解析与总结。全书主线是：从人类宇宙图象的演变出发，经相对论、量子力学、大爆炸、黑洞、霍金辐射，走向量子引力、无边界宇宙和……","author":{"@type":"Person","name":"斯蒂芬·威廉·霍金"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutwb15p.html"},"url":"https://evereternity123.github.io/p/p-mutwb15p.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":4424,"inLanguage":"zh-CN","datePublished":"1988-01-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">时间简史</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="1988-01-01">1988 年 1 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">斯蒂芬·威廉·霍金</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">4424 字 · 约 13 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 88</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,101 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>《时间简史》是一部地位极高、但阅读体验充满争议的经典。如果用一个分数来概括它的“值得阅读程度”，我会给出 <strong>88 / 100</strong>。这个分数反映的是：<strong>它的历史与思想价值近乎满分，但作为一本写给大众的“科普书”，它在可读性上存在明显的、被广泛承认的缺陷。</strong></p>
+<h3>📊 数据基础：豆瓣评分与读者分布</h3>
+<p>中文版《时间简史》在豆瓣的主流评分稳定在 <strong>8.9分</strong>（以2010年湖南科学技术出版社插图版为代表，超过10万人评价），入选豆瓣图书TOP250。不同版本略有浮动，例如普及版为8.7分，个别旧版或统计口径下出现过8.2分。</p>
+<p>更能说明问题的是评分结构：在某一版本的短评中，<strong>好评率约为89%，差评为3%</strong>。这意味着绝大多数读者认可它的价值，但“不推荐”的声音虽然占比小，却集中指向一个核心问题。</p>
+<h3>👍 它为什么被奉为经典（加分项）</h3>
+<p><strong>1. 不可替代的思想史坐标</strong><br>《时间简史》的价值远不止于“讲宇宙知识”。它的前半部分勾勒了从亚里士多德到爱因斯坦的宇宙观演进，后半部分则嵌入了霍金本人从青年患病到形成独特研究风格的历程。书中对“宇宙为何存在”、“时间是否有开端”等问题的追问，将物理学与哲学重新缝合在一起。有读者评价，这本书真正珍贵的地方，在于“<strong>人类虽渺小如尘，却因追问‘我们从何而来’而伟大</strong>”所呈现的视角。</p>
+<p><strong>2. 霍金作为“向导”的独特魅力</strong><br>霍金在身体几乎完全失去行动能力后，转而依靠几何化思考和拓扑学方法，在黑洞与宇宙起源问题上取得了不依赖繁复计算的重要成果。阅读他讲述这些发现的章节，也是在近距离观察一种<strong>在极端限制下仍向宇宙深处追问的思想力量</strong>。多位读者提到，书中穿插的英式幽默和偶尔流露的敬畏感，构成了难以复制的阅读体验。</p>
+<h3>👎 争议在哪里：它可能并不“好读”（减分项）</h3>
+<p>这本书最大的争议不在于内容对错，而在于<strong>它是否真的实现了“通俗科普”的承诺</strong>。</p>
+<p><strong>核心问题：概念密度与叙述节奏</strong><br>《时间简史》用很短的篇幅处理了相对论、量子力学、大爆炸、粒子物理、黑洞、虫洞、时间旅行等一系列深奥主题。物理学史、相对论、量子力学、大爆炸宇宙学、粒子物理这些题目，该书分别只用一章加以介绍，<strong>叙述节奏相当快</strong>，不太熟悉物理学的读者要想跟上，确实不容易。有读者坦言：“<strong>没有点物理基础知识，不建议看</strong>”。</p>
+<p><strong>翻译与版本的历史包袱</strong><br>多个版本的读者反馈指向同一个问题：<strong>中译本的翻译质量不稳定</strong>。有读者批评翻译“很不通顺，英文直译过来不符合中文阅读习惯”，甚至认为“<strong>很多人读中文版不懂，不是这本书多么高深，而是中文版的翻译很烂</strong>”。这也是旧版评分偶尔偏低的重要原因之一。近年新版插图本增加了注释和导读，在一定程度上缓解了门槛问题，但底本的语言风格依然构成挑战。</p>
+<p><strong>一个值得正视的数据</strong><br>有文章引述数据称，《时间简史》的<strong>读完率大概在6.6%</strong>，并引用霍金本人的名言——“书里每多一个公式，销量就会减半”——来说明这本书在畅销与可读之间的张力。这个数字未必精确，但它指向的现象是真实的：<strong>买它的人远多于读完它的人</strong>。</p>
+<h3>💡 分人群的阅读建议</h3>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th>读者类型</th><th>推荐程度</th><th>理由与策略</th></tr></thead><tbody><tr><td><strong>对宇宙学有强烈好奇心，愿意接受“部分理解”</strong></td><td><strong>高度推荐</strong></td><td>不必以“读懂每一页”为目标。把它当作一份探索地图，感受问题的提出方式比掌握答案更重要。可配合新版导读或科普视频辅助阅读</td></tr><tr><td><strong>有大学物理基础，或读过其他科普入门书</strong></td><td><strong>推荐</strong></td><td>你更可能欣赏到霍金论述中的精妙之处。可重点阅读后半部分关于黑洞、奇点与霍金本人研究心路的章节</td></tr><tr><td><strong>完全零基础，希望找一本“轻松入门”的科普</strong></td><td><strong>谨慎推荐，建议先读“预热读物”</strong></td><td>直接阅读的挫败感可能较高。可先读乔治·伽莫夫《物理世界奇遇记》或温伯格《最初三分钟》等节奏更缓的入门书，再回头挑战本书</td></tr><tr><td><strong>对物理兴趣一般，只是慕名而读</strong></td><td><strong>可以放一放</strong></td><td>阅读体验未必愉快。它的价值不在于“读过”这个标签，而在于你是否真的对它所追问的问题感到好奇</td></tr></tbody></table></div>
+<p><strong>最终评价</strong>：<strong>88 / 100</strong>。扣分主要扣在“科普承诺”的完成度上，而非思想价值。它是一本值得被<strong>认真对待</strong>的书，但“认真对待”不等于“必须从头到尾读懂”。如果带着对宇宙的好奇翻开它，即使只理解了其中一小部分，也足以构成一次有价值的智识体验。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutwb15p"><p>以下按你提供的电子版顺序，对《时间简史》全书各主要章节作核心内容解析与总结。全书主线是：<strong>从人类宇宙图象的演变出发，经相对论、量子力学、大爆炸、黑洞、霍金辐射，走向量子引力、无边界宇宙和统一理论</strong>。霍金最终要回答的是：宇宙从何而来、是否有开端、时间为何有方向、人类能否找到完整统一理论。</p>
+<hr>
+<h2>卷首部分</h2>
+<h3>版权信息</h3>
+<p>说明本书为《时间简史（插图本）》，霍金著，湖南科学技术出版社2010年版，由得到APP制作电子版。</p>
+<h3>译者序</h3>
+<p>译者许明贤、吴忠超概括宇宙学发展：从亚里士多德—托勒密地心说到哥白尼—伽利略日心说，再到哈勃发现红移、宇宙膨胀、大爆炸、微波背景辐射。重点介绍霍金与彭罗斯证明奇点定理、黑洞面积定理、霍金辐射、量子宇宙学和无边界设想。也叙述霍金患渐冻症后的科研与生活，强调其科学贡献和意志力。</p>
+<h3>前言</h3>
+<p>霍金说明《时间简史》畅销出乎意料，并介绍修订版新增内容：虫洞和时间旅行、物理理论间的“对偶性”、COBE观测到的微波背景起伏。核心观点是：宇宙可能由合理定律制约；无边界设想若成立，宇宙可以是自足、无始无终的。</p>
+<hr>
+<h2>第一章　我们的宇宙图象</h2>
+<p>核心是<strong>人类宇宙观的演变</strong>。从“乌龟塔”传说、亚里士多德地心说、托勒密天球模型，到哥白尼日心说、开普勒椭圆轨道、伽利略观测、牛顿万有引力。牛顿引力导致一个难题：无限静态宇宙不稳定；奥勃斯佯谬则问：若宇宙无限且永恒，夜空为何不是亮的？哈勃发现星系红移，证明宇宙膨胀，引出大爆炸。</p>
+<p>本章还讨论科学理论的性质：理论是模型，必须能描述观测并作出可证伪预言。霍金指出，现代物理有两大支柱：广义相对论和量子力学，但二者不协调，因此需要量子引力论。核心结论：<strong>宇宙可能有开端，而经典理论在开端处失效，必须引入量子引力。</strong></p>
+<hr>
+<h2>第二章　空间和时间</h2>
+<p>从伽利略、牛顿运动定律讲起。牛顿力学表明不存在绝对静止，但牛顿仍相信绝对空间和绝对时间。麦克斯韦电磁理论预言光速固定，引出“以太”问题。迈克耳孙—莫雷实验未发现以太效应。爱因斯坦提出狭义相对论：<strong>光速对所有观察者相同，科学定律对自由运动观察者相同</strong>。结论包括：时间不是绝对的，每个观察者有自己的时间；质量能量等价 (E=mc^2)；没有物体能超过光速。</p>
+<p>随后引入时空图、光锥、事件分类：将来、过去、他处。再讲广义相对论：<strong>引力不是普通力，而是时空弯曲的表现</strong>。物体沿测地线运动，光线被引力偏折，水星近日点进动、日食光线偏折、引力时间变慢都得到验证。核心：<strong>空间和时间不再是固定舞台，而是受物质和能量影响的动态实体。</strong></p>
+<hr>
+<h2>第三章　膨胀的宇宙</h2>
+<p>哈勃证明银河系不是唯一星系，并通过造父变星等测量星系距离。观测发现星系光谱普遍红移，且越远红移越大，即<strong>哈勃定律：星系远离速度与距离成正比</strong>。这证明宇宙在膨胀。</p>
+<p>弗里德曼提出三类宇宙模型：闭合、开放、平坦。它们都从过去某一时刻的零距离状态开始，即大爆炸奇点。稳态理论试图避免大爆炸，但射电源普查和微波背景辐射发现否定了它。彭罗斯和霍金证明奇点定理：若广义相对论正确且宇宙包含足够物质，则过去必有大爆炸奇点。核心：<strong>宇宙有时间开端，但经典广义相对论在奇点处崩溃。</strong></p>
+<hr>
+<h2>第四章　不确定性原理</h2>
+<p>拉普拉斯曾相信完全决定论：知道宇宙某一时刻状态，就能预言一切。但黑体辐射的“紫外灾难”导致普朗克提出量子假设：能量只能以量子形式发射和吸收。海森伯提出不确定性原理：<strong>不能同时精确知道粒子的位置和速度</strong>。这终结了经典决定论。</p>
+<p>量子力学用波函数和概率描述粒子，粒子具有波粒二象性。双缝实验显示单个电子也像同时通过两条缝。玻尔用允许轨道解释原子稳定性；费恩曼的“历史求和”把粒子从A到B描述为经过所有可能路径。核心：<strong>量子世界本质上有不确定性，量子力学极其成功，但与广义相对论尚未统一。</strong></p>
+<hr>
+<h2>第五章　基本粒子和自然的力</h2>
+<p>追溯物质结构认识：从希腊原子论、道尔顿化学原子、布朗运动，到汤姆孙发现电子、卢瑟福发现原子核、查德威克发现中子、盖尔曼提出夸克。夸克有六种“味”和三种“色”，质子和中子由三个夸克组成。粒子有自旋，分为物质粒子（自旋1/2）和携带力的粒子（自旋0、1、2）。泡利不相容原理防止物质坍缩。狄拉克预言反物质。</p>
+<p>四种基本力：</p>
+<ol><li><strong>引力</strong>：由引力子携带，最弱但长程且总是吸引。</li><li><strong>电磁力</strong>：由光子携带，作用于带电粒子。</li><li><strong>弱核力</strong>：负责放射性，由W、Z粒子携带。</li><li><strong>强核力</strong>：由胶子携带，束缚夸克和核子。</li></ol>
+<p>弱电统一理论成功，大统一理论试图统一电磁、弱、强，但不包括引力。GUT预言质子衰变和物质—反物质不对称。核心：<strong>基本粒子和力可逐步统一，但引力尚未量子化。</strong></p>
+<hr>
+<h2>第六章　黑洞</h2>
+<p>从米歇尔和拉普拉斯的“暗星”讲起。恒星靠核聚变产生的热压力对抗引力；燃料耗尽后可能坍缩。昌德拉塞卡极限表明，质量过大的冷星不能靠电子不相容原理支撑，会形成白矮星、中子星或黑洞。</p>
+<p>黑洞是时空区域，其边界为事件视界，任何东西包括光都不能逃逸。黑洞内部有奇点，科学定律失效。宇宙监督假想认为奇点总被事件视界遮住。“无毛定理”指出，黑洞最终只由质量、电荷和角动量描述，旋转黑洞由克尔解描述。观测证据包括天鹅X-1、类星体、星系中心大质量黑洞、引力波相关系统。太初黑洞可能在极早期宇宙形成。核心：<strong>黑洞是引力坍缩的终态，极简单却极神秘。</strong></p>
+<hr>
+<h2>第七章　黑洞不是这么黑的</h2>
+<p>霍金发现黑洞事件视界面积永不减小，类似热力学熵。柏肯斯坦提出黑洞面积可视为熵。霍金最初反对，但后来通过量子力学计算发现：<strong>黑洞会发射热辐射，即霍金辐射</strong>。机制是：真空中虚粒子—反粒子对在事件视界附近产生，负能粒子落入黑洞，正能粒子逃逸，黑洞因此损失质量。</p>
+<p>黑洞温度与质量成反比：越小黑洞越热，辐射越快，最终可能爆炸消失。太初黑洞可能发射伽马射线。霍金辐射把引力、量子力学和热力学联系起来，并表明引力坍缩并非完全不可逆。核心：<strong>黑洞并不完全黑，它会蒸发，量子效应使黑洞“再循环”物质和能量。</strong></p>
+<hr>
+<h2>第八章　宇宙的起源和命运</h2>
+<p>介绍热大爆炸模型：宇宙早期极热极密，随膨胀冷却，产生光子、电子、中微子、质子、中子；约100秒后合成氦等轻元素；百万年后形成原子；后来形成星系、恒星、行星和生命。微波背景辐射是早期宇宙的余晖。</p>
+<p>提出四个难题：为何早期宇宙热？为何大尺度均匀？为何膨胀率接近临界？密度起伏从何而来？人存原理分弱、强版本。暴胀理论：早期宇宙经历加速膨胀，抹平不均匀性，使膨胀率接近临界，并解释物质来源。林德提出混沌暴胀。</p>
+<p>霍金和哈特尔提出<strong>无边界设想</strong>：在虚时间中，宇宙像地球表面，有限但无边界、无奇点。宇宙完全自足，不需要外在造物主“第一推动”。COBE观测到的微波背景起伏与暴胀和无边界预言相符。核心：<strong>宇宙可能无始无终、自足存在，量子引力可避免奇点。</strong></p>
+<hr>
+<h2>第九章　时间箭头</h2>
+<p>科学定律在CPT联合作用下基本对称，但日常生活中时间有明显方向。至少三种时间箭头：</p>
+<ol><li><strong>热力学箭头</strong>：熵或无序度增加。</li><li><strong>心理学箭头</strong>：我们记住过去而非未来。</li><li><strong>宇宙学箭头</strong>：宇宙膨胀而非收缩。</li></ol>
+<p>霍金论证：心理学箭头由热力学箭头决定，因为记忆存储必然增加宇宙总熵。无边界条件使宇宙从光滑有序状态开始，因此热力学箭头存在。膨胀相适合智慧生命，收缩相没有强热力学箭头，因此我们观察到热力学箭头和宇宙学箭头一致。霍金曾以为收缩相时间箭头会反转，后来纠正：无序度在收缩相仍增加。核心：<strong>时间方向源于宇宙初始条件和生命存在的条件。</strong></p>
+<hr>
+<h2>第十章　虫洞和时间旅行</h2>
+<p>哥德尔发现广义相对论允许旋转宇宙中的时间旅行；宇宙弦、旋转黑洞内部、虫洞也可能允许。虫洞是连接时空遥远区域的细管，可作捷径。但维持虫洞需要负能量密度，卡西米尔效应证明量子理论允许负能量密度。</p>
+<p>时间旅行导致佯谬，如杀死曾祖父。解决方式有两种：</p>
+<ul><li><strong>协调历史假说</strong>：历史必须自洽，时间旅行者不能改变过去。</li><li><strong>选择历史假说</strong>：时间旅行者进入另一条历史分支。</li></ul>
+<p>霍金提出<strong>时序防卫猜测</strong>：物理定律会阻止宏观时间旅行，因为虚粒子闭合圈环会使能量密度发散，破坏时间旅行所需时空曲率。微观尺度上，反粒子可视为逆时间运动的粒子。核心：<strong>时间旅行在理论上有缝隙，但宏观上很可能被自然禁止。</strong></p>
+<hr>
+<h2>第十一章　物理学的统一</h2>
+<p>寻找统一理论：广义相对论是经典理论，未包含量子力学；其他力已由量子场论描述。重正化可消除无限大，但需人为选择参数。超引力试图统一不同自旋粒子，弦理论把粒子视为弦上的振动，可统一引力和量子力学，但要求十维或二十六维时空，额外维卷曲到极小尺度。</p>
+<p>后来发现对偶性：不同弦理论、额外维卷曲方式可能给出相同四维物理。还存在p膜。霍金认为，也许不存在单一表述的“终极理论”，而像地图一样需要多张交叠描述。三种可能：</p>
+<ol><li>存在完备统一理论；</li><li>存在无限逼近的理论序列；</li><li>不存在理论，事件随机。</li></ol>
+<p>普朗克能量可能设下极限，暗示存在终极理论。但即使找到，不确定性原理和计算复杂性仍限制预言能力。核心：<strong>统一理论可能存在，但未必是单一方程，人类仍可逐步理解宇宙。</strong></p>
+<hr>
+<h2>第十二章　结论</h2>
+<p>回顾全书：从神话、亚里士多德、牛顿、拉普拉斯决定论，到量子不确定性、广义相对论、大爆炸、黑洞、无边界设想。霍金指出，量子力学重新定义科学目标：在不确定性原理限制内预言事件。引力决定宇宙大尺度演化，导致大爆炸和黑洞奇点。</p>
+<p>若宇宙完全自足、无边界，则造物主的作用受到根本限制。即使只有一种统一理论，也仍需回答“为什么宇宙存在”。但若找到完备理论，人类将理解制约宇宙的定律，并参与讨论我们和宇宙为何存在。核心：<strong>人类理性的终极胜利，将是理解上帝的精神——即理解宇宙的完整规律。</strong></p>
+<hr>
+<h2>附录部分</h2>
+<ul><li><strong>爱因斯坦小传</strong>：科学贡献与政治活动并重，推动和平、犹太复国主义，晚年寻求统一理论。</li><li><strong>伽利略小传</strong>：近代科学奠基人，以观察和实验挑战亚里士多德与教会权威。</li><li><strong>牛顿小传</strong>：伟大但好斗，发现万有引力和微积分，晚年卷入优先权争论。</li><li><strong>小辞典</strong>：解释绝对零度、大爆炸、黑洞、霍金辐射、不确定性原理、虫洞等概念。</li><li><strong>感谢</strong>：霍金致谢合作者、学生、秘书、护士、软件与语音合成器提供者。</li></ul>
+<hr>
+<h2>全书总主线</h2>
+<p>《时间简史》从宇宙图象的历史出发，说明现代宇宙学如何由相对论和量子力学塑造。霍金的核心贡献和观点包括：  </p>
+<ol><li><strong>宇宙在膨胀，过去有大爆炸奇点</strong>；  </li><li><strong>黑洞并非完全黑，会因量子效应辐射并蒸发</strong>；  </li><li><strong>量子引力可能使宇宙无边界、自足、无始无终</strong>；  </li><li><strong>时间箭头由宇宙初始条件和热力学决定</strong>；  </li><li><strong>物理学的统一仍是未完成事业，但人类可能接近终极理论</strong>。  </li></ol>
+<p>最终，霍金把科学问题推向哲学顶点：<strong>宇宙为何存在？我们为何在此？如果找到完备理论，人类将真正理解自身在宇宙中的位置。</strong></p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +256,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutwb15p";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutwb15p"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

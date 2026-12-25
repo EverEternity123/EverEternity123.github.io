@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>定投十年财务自由 · Ever Eternity</title>
 <meta name="description" content="全书核心可以概括为一句话：普通人先靠工作积累人力资产，再把结余定期转化为能产生现金流的优质资产；最适合普通人的工具是低估的指数基金；用“估值＋定投＋定期不定额＋止盈/长期持有”的体系，……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutwm8ya.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="定投十年财务自由">
 <meta property="og:description" content="全书核心可以概括为一句话：普通人先靠工作积累人力资产，再把结余定期转化为能产生现金流的优质资产；最适合普通人的工具是低估的指数基金；用“估值＋定投＋定期不定额＋止盈/长期持有”的体系，……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutwm8ya.html">
+<meta property="article:published_time" content="2019-10-01T00:00:00+08:00">
+<meta property="article:author" content="银行螺丝钉">
+<meta property="article:tag" content="投资书籍">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="定投十年财务自由">
+<meta name="twitter:description" content="全书核心可以概括为一句话：普通人先靠工作积累人力资产，再把结余定期转化为能产生现金流的优质资产；最适合普通人的工具是低估的指数基金；用“估值＋定投＋定期不定额＋止盈/长期持有”的体系，……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"定投十年财务自由","description":"全书核心可以概括为一句话：普通人先靠工作积累人力资产，再把结余定期转化为能产生现金流的优质资产；最适合普通人的工具是低估的指数基金；用“估值＋定投＋定期不定额＋止盈/长期持有”的体系，……","author":{"@type":"Person","name":"银行螺丝钉"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutwm8ya.html"},"url":"https://evereternity123.github.io/p/p-mutwm8ya.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":8038,"inLanguage":"zh-CN","datePublished":"2019-10-01T00:00:00+08:00","keywords":["投资书籍"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">定投十年财务自由</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2019-10-01">2019 年 10 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">银行螺丝钉</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">8038 字 · 约 23 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="投资书籍">投资书籍</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 74</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,249 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>综合各平台数据和读者反馈，《定投十年财务自由》是一本<strong>优秀的指数基金定投入门书，但书名中的“财务自由”需要理性看待</strong>。如果以“建立正确的定投认知框架”为标准，它值得一读；但如果抱着“照做十年就能躺平退休”的预期，则可能会失望。</p>
+<h3>📊 各平台评分速览</h3>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th style="text-align:left">平台</th><th style="text-align:left">评分 / 推荐值</th><th style="text-align:left">评价人数 / 样本</th></tr></thead><tbody><tr><td style="text-align:left"><strong>豆瓣读书</strong></td><td style="text-align:left"><strong>7.2 / 10</strong></td><td style="text-align:left">约 5,109 人评价</td></tr><tr><td style="text-align:left"><strong>微信读书</strong></td><td style="text-align:left"><strong>78.4%</strong> 推荐值</td><td style="text-align:left">约 1.5 万人点评</td></tr><tr><td style="text-align:left"><strong>得到 APP</strong></td><td style="text-align:left"><strong>4.5 / 5</strong></td><td style="text-align:left">—</td></tr><tr><td style="text-align:left"><strong>掌阅</strong></td><td style="text-align:left"><strong>8.7 / 10</strong></td><td style="text-align:left">191 人评分</td></tr></tbody></table></div>
+<p>豆瓣 7.2 分在实用类书籍中属于中等偏上水平，反映了读者对其“入门价值”的认可，同时也包含了对内容深度和重复性的保留态度。</p>
+<hr>
+<h3>👍 核心优点：为什么值得一读</h3>
+<p><strong>1. 极佳的入门友好度，适合零基础读者</strong><br>全书用通俗的语言拆解了银行理财、货币基金、债券基金、股票基金等工具的区别，并系统讲解了指数基金定投的核心理念。许多读者反馈，这本书帮助他们建立了“正确的投资基金概念”，是继《韭菜的自我修养》之后很好的“第二本理财书”。</p>
+<p><strong>2. 强调“估值定投”，而非无脑定额定投</strong><br>这是全书最有价值的部分。书中明确反对机械的定期定额，主张根据指数估值分位来动态调整投入金额：<strong>低估时多投、正常估值时维持、高估时停止并分批止盈</strong>。这一思路被认为是解决定投“牛市高点疯狂投入、熊市底部不敢加仓”这一核心痛点的关键。</p>
+<p><strong>3. 确立了普通人投资的多条“铁律”</strong><br>书中反复强调的原则在今天依然有效：<strong>优先选择沪深300、中证500等宽基指数</strong>而非押注个股；<strong>只用3—5年内不用的闲钱投资</strong>；<strong>财务自由的本质是被动收入覆盖日常开支</strong>，而非一个固定数字。</p>
+<hr>
+<h3>⚠️ 主要争议与局限：阅读前需要知道的</h3>
+<p><strong>1. 与《指数基金投资指南》内容高度重叠</strong><br>作者银行螺丝钉的另一本书《指数基金投资指南》豆瓣评分 <strong>8.2</strong>（1.3万人评价），高于本书的 7.2。多位读者指出两本书核心内容差异不大，本书更像是前者的框架调整版。如果已经读过《指南》，本书的增量信息有限。</p>
+<p><strong>2. “定投十年财务自由”更像营销口号</strong><br>书名是本书最大的争议点。有书评直言，单靠定投十年实现财务自由需要极其苛刻的前提（本金足够高、赶上完整大牛市、长期年化达标），对于绝大多数普通人<strong>并不现实</strong>。A股“牛短熊长”的特性意味着十年可能只经历一轮震荡周期，而非酣畅淋漓的牛市。这本书传递的<strong>方法论</strong>是可靠的，但书名带来的<strong>收益预期</strong>需要大幅调低。</p>
+<p><strong>3. 部分观点存在“时代局限性”</strong><br>书中默认“指数长期一定创新高”的逻辑部分源自美股经验，但A股的现实表明，<strong>部分行业指数可以长期低迷，多年无法突破前高</strong>。书中对消费、医药等行业指数“可以长期定投”的推荐，在近年来的市场中也经历了深度估值回落，单纯死扛可能带来长时间套牢。此外，“低估买入后很快均值回归”也是一种理想化假设，低估之后继续低估数年的情况并不罕见。</p>
+<p><strong>4. 对资金量有限的普通人，实操门槛被低估</strong><br>有读者算过一笔账：每月省吃俭用定投500元，坚持8年多，总收益约3万元，收益率并不高。对于本金积累尚少的年轻人，这本书的<strong>理念启发价值远大于即时实操价值</strong>。</p>
+<hr>
+<h3>🎯 综合评分与阅读建议</h3>
+<p><strong>综合值得阅读程度评分：74 / 100</strong></p>
+<ul><li><strong>入门读者（从未接触过指数基金定投）：80 / 100</strong>。它能帮你快速建立一套完整的认知框架，避开追涨杀跌的典型错误。</li><li><strong>已有定投经验或读过《指数基金投资指南》的读者：55 / 100</strong>。增量信息有限，更适合快速翻阅“估值定投”相关章节作为复习。</li></ul>
+<p><strong>建议的阅读方式</strong>：不必从头读到尾。如果时间有限，可以直接从<strong>关于“估值定投”和“止盈纪律”的章节</strong>入手，掌握核心方法论后即转入实践。阅读时始终记住一条原则：<strong>学它的方法，不必信它的书名</strong>。把“定投十年”理解为一种<strong>持续积累、用纪律对抗情绪的习惯</strong>，而不是一张通往财务自由的保证书，这本书的价值才能真正为你所用。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutwm8ya"><p>全书核心可以概括为一句话：<strong>普通人先靠工作积累人力资产，再把结余定期转化为能产生现金流的优质资产；最适合普通人的工具是低估的指数基金；用“估值＋定投＋定期不定额＋止盈/长期持有”的体系，逐步让资产现金流覆盖生活支出，实现财务自由。</strong></p>
+<p>下面按原书结构逐章解析总结。</p>
+<hr>
+<h2>序言：为什么普通人投基金不赚钱</h2>
+<p>方三文指出，A股有很多长期收益不错的股票基金，但大部分投资者仍亏钱，核心原因是：<strong>牛市高位才入场，涨得越多买得越多</strong>。很多人是在2007年、2015年牛市最热时开户买入，随后市场下跌，自然亏损。</p>
+<p>解决思路是定投。定投分散投入，不会在牛市高位一次性押上全部资金，长期坚持大概率赚钱。但难点在于：市场动荡时很难坚持。银行螺丝钉长期发布指数基金估值、分享定投知识，帮助投资者在熊市低迷时坚持定投，买得不贵，长期持有，赚钱就水到渠成。</p>
+<p><strong>解析：</strong> 序言定下全书基调——不是预测市场，而是用纪律和估值解决“追涨杀跌”。</p>
+<hr>
+<h2>前言：瑙鲁与挪威的启示</h2>
+<p>作者用两个国家对比：</p>
+<ul><li><strong>瑙鲁</strong>：靠磷矿暴富，但不打理财富，资源枯竭后陷入困境。</li><li><strong>挪威</strong>：设政府养老基金，把石油收入定期转化为全球股票＋债券资产，实现长期增值和代际转移。1990年起设立，2008—2018年约8%年化收益，规模近1万亿美元。</li></ul>
+<p>国家如此，家庭也如此。普通家庭要把工资收入转化为资产收入。石油会枯竭，工资会退休后下降，但优质资产可以长期产生现金流。</p>
+<p><strong>解析：</strong> 本书本质是“家庭版的挪威养老基金”：把人力收入定期变成金融资产。</p>
+<hr>
+<h2>引子：“不上班，也有钱”真的能做到</h2>
+<p>台湾一对夫妻目标40岁退休环游世界。方法三点：</p>
+<ol><li><strong>节流</strong>：极简生活，每年只花收入10%，90%存下来。</li><li><strong>开源</strong>：努力工作，10年后月收入从1.5万元增至5—6万元。</li><li><strong>投资</strong>：定投指数基金，10年攒下约650万元人民币，靠分红实现财务自由。</li></ol>
+<p>作者提炼出“双核定投体系”：</p>
+<ul><li><strong>防御武器</strong>：认真工作，打造稳定提升的现金流，并用保险保驾护航。</li><li><strong>进攻武器</strong>：把现金流定投到低估指数基金，放大收益。</li></ul>
+<p>朋友A靠人力资产出租时间赚钱；朋友B有商铺租金，收入来自资产。财务自由不是不做事，而是资产产生的现金流能覆盖生活支出，不再被迫出租自己的时间。</p>
+<p><strong>解析：</strong> 财务自由的核心不是“暴富”，而是持续把人力资产转为能生现金流的资产。</p>
+<hr>
+<h2>第1章：定投前的准备</h2>
+<h3>1. 投资要趁早</h3>
+<p>早早22岁每月定投1000元，中中27岁，晚晚32岁，假设年化8%到60岁：</p>
+<ul><li>早早约310万元；</li><li>中中约206万元；</li><li>晚晚约135万元。</li></ul>
+<p>只差5年，结果差几十万甚至上百万。中中要赶上早早，需在之后33年每月投1500元。复利需要时间，越早越好。</p>
+<h3>2. 三个理财好习惯</h3>
+<ul><li><strong>每月开支分4份</strong>：避免前半月花光。</li><li><strong>记账</strong>：知道钱花到哪里。</li><li><strong>做预算</strong>：优化未来开支；可用“生命标签”衡量消费，如一杯咖啡=3小时生命。</li></ul>
+<h3>3. 30岁前要不要买房、买车</h3>
+<ul><li>车是消费品，按需买，买便宜耐用即可。</li><li>房子有金融属性，可抗通胀，但年轻人别背太高房贷。月还款/月收入最好低于50%。</li><li>30岁前优先提升自己。本科学历带来的现金流折算年化回报可达15.2%。好学历、好工作是最优质的人力资产。</li><li>租房尽量离工作近、离钱近，节约时间用于学习成长。</li></ul>
+<h3>4. 人到中年如何规划家庭消费</h3>
+<p>核心是节流：</p>
+<ul><li><strong>可选消费降级</strong>：车、手机、旅游等可降级。</li><li><strong>必需消费走量</strong>：日用品在优惠时批量买。</li><li><strong>聚焦主业</strong>：孩子教育、个人事业都要聚焦，不盲目铺开。</li><li><strong>定期检查</strong>：防止开销不知不觉上涨。</li></ul>
+<h3>5. 穷人思维和富人思维</h3>
+<p>比尔·盖茨基金会送小鸡扶贫，因为鸡能下蛋、能繁殖，是可产生现金流的资产。但有人把鸡和饲料吃掉，说明穷人思维核心是：<strong>不耐和懒惰</strong>。</p>
+<ul><li>不耐：等不及资产产生现金流。</li><li>懒惰：不想贡献人力资产，只想不劳而获。</li></ul>
+<p><strong>解析：</strong> 第1章是心理和财务准备：早投资、控消费、提升人力资产、理解资产思维。</p>
+<hr>
+<h2>第2章：定投，做一个聪明的“懒人”</h2>
+<h3>1. 什么是定投</h3>
+<p>定投=定期投入。五险一金本质上就是定投。定投要投“能产生现金流的资产”，如股票、债券、基金、房地产、公司、人力资产。不能产生现金流的黄金、古董，长期收益较低。</p>
+<p>“金蛋”是现金，“鹅”是资产。要拥有足够多的鹅。</p>
+<h3>2. 定投的好处</h3>
+<ul><li><strong>强制储蓄，克服穷人思维</strong>：把消费转为投资。</li><li><strong>保值增值，化解人力资产风险</strong>：用资产现金流替代工资现金流。</li><li>适合四类人：上班族、大忙人、低风险投资者、为未来规划者。</li></ul>
+<p>收益案例：</p>
+<ul><li>1929年美股最高点，拉斯科布建议每月定投15美元，30年后累计6万美元以上，年化12.72%。</li><li>2003—2019年定投沪深300，每月1000元，188期投入18.8万元，市值约44.9万元，收益138.79%。</li><li>香港打工仔定投恒生指数，退休时可积累数百万甚至上千万资产。</li></ul>
+<h3>3. 定投心态像还房贷</h3>
+<p>不要预测市场。固定时间投入，避免主观情绪干扰。还房贷是纪律性完美的定投：每月固定还款，最终得到房子。定投则是每月投入，最终得到“钱生钱”的资产。</p>
+<p><strong>解析：</strong> 定投不是技巧，而是纪律；核心是持续买入能生现金流的资产。</p>
+<hr>
+<h2>第3章：要多少钱，才能实现财务自由</h2>
+<h3>1. 我们自己值多少钱</h3>
+<p>人力资产是年轻人最大资本。按市盈率20倍估算：</p>
+<ul><li>年收入20万元，人力资产约400万元。</li></ul>
+<p>稳定工作类似“债券类资产”。教育是回报极高的投资。人力资产有两类风险：</p>
+<ul><li>意外、疾病：用保险化解。</li><li>时间、衰老：用资产化解。</li></ul>
+<p>定投的实质，就是把人力资产定期转化为其他资产。</p>
+<h3>2. 延迟退休</h3>
+<p>养老从农耕时代靠儿女，变为现代社会靠资产。持有优质资产是应对老龄化和延迟退休的最好方法。活得越久，复利越有优势。</p>
+<h3>3. 攒多少资产才能财务自由</h3>
+<p><strong>4%法则</strong>：年开销÷4%=所需资产。例如年开销40万元，需1000万元。资产长期收益率必须超过4%，且能抗通胀。</p>
+<p>通胀分两层：</p>
+<ul><li>CPI约2%—3%，是必需消费通胀。</li><li>优质教育、医疗、稀缺资源价格增速更接近M2增速，约8%—9%。</li><li>家庭实际面临通胀约3%—9%。</li></ul>
+<p>抗通胀资产主要是：人力资产、房地产、股票资产。本书聚焦股票基金。</p>
+<h3>4. 财务自由不等于什么都不做</h3>
+<p>马斯洛需求五层次：生理、安全、爱和归属、尊重、自我实现。财务自由只完成人生目标一小半，仍需家庭、朋友、社会认可和自我实现。</p>
+<p><strong>解析：</strong> 财务自由=资产现金流覆盖支出；人力资产是起点，股票资产是重要终点。</p>
+<hr>
+<h2>第4章：投资必备的基础知识</h2>
+<h3>1. 银行系理财工具</h3>
+<ul><li>银行储蓄安全但收益低，活期0.35%，定期1%—3%左右。</li><li>零存整取是标准定投。</li><li>银行理财门槛较高，特殊时点收益高，小银行收益高但风险也高，期限越长收益越高，长期收益约4%—6%，难跑赢高通胀。</li></ul>
+<h3>2. 基金最适合普通投资者</h3>
+<p>基金是间接投资工具，好处：</p>
+<ul><li>基金经理专业打理；</li><li>分散风险；</li><li>省心省力。</li></ul>
+<p>分类：</p>
+<ul><li>按投资方向：股票基金、债券基金、混合基金、货币基金。</li><li>按理念：主动型、被动型。</li><li>按渠道：场内、场外。</li><li>按募集：公募、私募。</li><li>按开放：开放式、封闭式。</li></ul>
+<h3>3. B类货币基金</h3>
+<p>货币基金投短期货币工具，费用包括销售服务费、管理费、托管费。总费率越低越划算，最好控制在0.3%以下。B类货币基金费率低，但门槛原为500万元，部分已降至几百元。</p>
+<h3>4. 债券基金</h3>
+<p>纯债基金分短期、中长期。风险主要来自利率：利率上升，债券价格下跌；利率下降，债券价格上涨。</p>
+<ul><li>利率低位选短期债基或货币基金；</li><li>利率高位选长期债基；</li><li>浮亏可加仓降成本。</li></ul>
+<h3>5. 股票基金可抗通胀</h3>
+<p>2004—2017年：</p>
+<ul><li>货币基金平均年化约2.56%；</li><li>债券基金约6%；</li><li>股票基金约14.11%。</li></ul>
+<p>股票基金长期收益最高，但波动也最大，可能浮亏50%。长期能抗通胀的是股票基金。</p>
+<h3>6. 指数基金是定投主力</h3>
+<p>主动基金挑人，指数基金挑指数。巴菲特多次推荐指数基金。指数基金三大好处：</p>
+<ul><li>长生不老：成份股新陈代谢；</li><li>长期上涨：买指数就是买国运；</li><li>费用低廉。</li></ul>
+<p>还可避免：</p>
+<ul><li>个股黑天鹅；</li><li>本金永久损失；</li><li>制度风险。</li></ul>
+<p><strong>解析：</strong> 普通投资者最适合理财工具是指数基金，尤其是股票指数基金。</p>
+<hr>
+<h2>第5章：常见的宽基指数</h2>
+<h3>1. 指数分类</h3>
+<ul><li>宽基指数：不限制行业，如沪深300。</li><li>行业指数：只投某行业，如消费、医药。</li><li>市值加权：市值越大权重越高。</li><li>策略加权：按红利、基本面、价值、低波动等加权。</li></ul>
+<h3>2. A股常见宽基</h3>
+<ul><li><strong>沪深300</strong>：沪深两市规模最大、流动性最好的300只股票，A股最具代表性。选费用低、误差小或增强型。</li><li><strong>中证500</strong>：剔除沪深300和前300名后，选500只中盘股。最容易获得超额收益，因散户多、波动大。</li><li><strong>创业板指数</strong>：创业板100只龙头，盈利不稳定，暴涨暴跌。</li></ul>
+<h3>3. 港股常见宽基</h3>
+<ul><li><strong>恒生指数</strong>：港股蓝筹50只，类似上证50。盈富基金是其代表，可用QDII投资。</li><li><strong>H股指数</strong>：恒生中国企业指数，最初40只，2017年扩至50只，纳入腾讯等红筹民企，长期被称为价值洼地。</li><li><strong>香港中小指数</strong>：港股中小盘，主要投H股和红筹股，成份股150多只，分散老千股风险。</li></ul>
+<h3>4. 美股常见宽基</h3>
+<ul><li><strong>纳斯达克100</strong>：纳斯达克规模最大100家，科技股多。</li><li><strong>标普500</strong>：500只成份股，行业领导者，ROE要求高，消费医药科技占比高，弱周期，代表美股基准，美元资产可分散风险。</li></ul>
+<p><strong>解析：</strong> 宽基指数是定投入门主力，跨市场配置可分散风险。</p>
+<hr>
+<h2>第6章：策略加权指数基金：小众、收益更好</h2>
+<p>策略加权也叫聪明贝塔，不按市值，而按策略选股。</p>
+<h3>1. 红利指数</h3>
+<p>按股息率加权，高股息率股票权重高。分红是股票收益重要来源。四个主要红利指数：</p>
+<ul><li>上证红利；</li><li>中证红利；</li><li>深证红利；</li><li>红利机会。</li></ul>
+<p>优点：高股息率熊市有优势、波动低、可提供分红现金流。<br>缺点：周期股一次性大比例分红会影响稳定性。</p>
+<h3>2. 基本面指数</h3>
+<p>从营业收入、现金流、净资产、分红四个维度选股。代表：中证基本面50。长期跑赢上证50和沪深300。深证基本面60/120类似，偏制造业。</p>
+<h3>3. 价值指数</h3>
+<p>用市盈率、市净率、市现率、股息率选股。代表：沪深300价值。定期调入低估值股票，长期收益优于沪深300。</p>
+<h3>4. 低波动指数</h3>
+<p>低波动股票长期收益反而更好，行为金融解释为“彩票偏好”。代表：中证500行业中性低波动，13年上涨15倍，波动小于中证500。</p>
+<h3>5. 如何选择</h3>
+<p>策略加权指数基金长期收益更好，但资金容量小，是“小而美”。普通投资者可用来提高收益。</p>
+<p><strong>解析：</strong> 策略指数是定投优化工具，红利、基本面、价值、低波动是核心。</p>
+<hr>
+<h2>第7章：掌握优秀的行业指数基金</h2>
+<h3>1. 哪类行业天生更容易赚钱</h3>
+<p>条件：需求稳定、有护城河、再投资需求小、自由现金流多、愿意回馈股东。主要集中在消费和医药。</p>
+<h3>2. 必需消费行业</h3>
+<p>需求最稳定，食品饮料是主力，白酒占比高。中证食品饮料指数长期收益极高。代表基金：天弘中证食品饮料、国泰国证食品饮料。</p>
+<h3>3. 医药行业</h3>
+<p>优点：长牛、避险。日本失落的二十年，医药行业仍上涨。缺点：政策风险。<br>主要指数：300医药、500医药、中证医药、全指医药、中证医药100。选择时注意规模、费率、分散度。</p>
+<h3>4. 可选消费行业</h3>
+<p>有钱才消费，如汽车、家电、高档手机。特点：周期性、受益人口红利和人均消费提升、升级换代快。指数基金较少。</p>
+<h3>5. 行业指数如何选择</h3>
+<p>以优秀宽基策略指数为主，优秀行业指数为辅。行业波动更大，投资难度更高。</p>
+<p><strong>解析：</strong> 消费、医药是长期优秀行业，但只宜作为组合补充。</p>
+<hr>
+<h2>第8章：挑选指数基金的三个秘诀</h2>
+<h3>秘诀一：基金规模小于1亿元不要选</h3>
+<p>规模太小有清盘风险、固定费用占比高、流动性差。公募基金不会跑路、爆雷，因为有托管、监管、销售牌照等制度保障。基金公司倒闭也会先清盘。</p>
+<h3>秘诀二：挑选费用较低的基金</h3>
+<p>费用包括：</p>
+<ul><li>申购费、赎回费；</li><li>管理费、托管费；</li><li>交易佣金、印花税、分红税。</li></ul>
+<p>指数基金管理费约0.5%—0.8%，未来可能下降。费率低长期能提高年化收益。选低费率品种。</p>
+<h3>秘诀三：选择追踪误差较小的基金</h3>
+<p>看两个指标：</p>
+<ul><li>基金净值增长率与业绩基准收益率的差值；</li><li>净值增长率标准差与基准标准差的差值。</li></ul>
+<p>A股指数基金常因分红和打新跑赢指数。牛市大涨、熊市停牌时短期误差可能放大，不必过度担心。</p>
+<p><strong>解析：</strong> 选指数基金三要素：规模≥1亿元、费率低、追踪误差小。</p>
+<hr>
+<h2>第9章：结合估值的定投，让你赚钱更容易</h2>
+<h3>1. 为什么指数基金长期收益好，投资者却不赚钱</h3>
+<p>因为追涨杀跌，牛市高位买入。王大爷2014年买2万赚到4万，2015年高位再买10万，结果亏损。买基金和买房一样，买贵了很难赚钱。</p>
+<h3>2. 什么是估值</h3>
+<p>估值是估算投资品种大概值多少钱。估值是艺术不是科学，需要安全边际。方法分：</p>
+<ul><li>相对估值法：找参照物比较；</li><li>绝对估值法：未来现金流折现。</li></ul>
+<h3>3. 估值关注因素</h3>
+<p>奥卡姆剃刀：用最简单重要指标。博格总结：市盈率、盈利、分红，净资产也重要。</p>
+<h3>4. 市盈率</h3>
+<ul><li>静态市盈率：市值/上一年净利润；</li><li>滚动市盈率：市值/最近四季度净利润；</li><li>动态市盈率：市值/预测未来净利润；</li><li>席勒市盈率：市值/过去10年平均净利润；</li><li>中位数市盈率：指数成份股市盈率中位数。</li></ul>
+<h3>5. 市净率</h3>
+<p>PB=市值/净资产。受ROE、资产稳定性、无形资产、负债和亏损影响。适合有形资产、长期保值、盈利稳定的行业；危机时可辅助估值。</p>
+<h3>6. 股息率</h3>
+<p>股息率=现金分红/市值。分红率=现金分红/净利润。股息率不受股价涨跌影响，长期分红增长。保险资金和养老投资喜欢高股息。红利指数股息率常超3%—4%，超5%常是历史大底。</p>
+<h3>7. 不同估值方法</h3>
+<ul><li>盈利不变：看现金流收益率；</li><li>盈利稳定增长：用盈利收益率法。盈利收益率&gt;10%且&gt;国债两倍时买；&lt;6.4%卖。</li><li>盈利快速增长：用博格公式法。指数基金净值=市盈率×盈利+分红。PEG=市盈率/长期盈利增速，合理1—2。估值要和盈利增速匹配。</li></ul>
+<h3>8. 改进后的定投法</h3>
+<p>盈利收益率法是博格公式的快速判断版。螺丝钉估值表：</p>
+<ul><li>绿色低估：适合定投；</li><li>黄色正常：暂停定投，继续持有；</li><li>红色高估：开始卖出。</li></ul>
+<p>好处：收益更好、风险更低。</p>
+<p><strong>解析：</strong> 估值是本书灵魂。低估买入，是提高收益、降低风险的关键。</p>
+<hr>
+<h2>第10章：四种定投方法，哪种更适合你</h2>
+<h3>1. 定期定额在A股不适用</h3>
+<p>中国收入增长快，相同金额购买力随时间下降。日本收入不涨，定期定额尚可；中国需逐渐提高金额。</p>
+<h3>2. 定期不定额，收益更好</h3>
+<p>在“微笑曲线”左侧越跌越买。下跌时多投，上涨时少投。</p>
+<h3>3. 慧定投：基于均线</h3>
+<p>参考500日均线。低于均线多投，高于均线少投。适合沪深300、中证500、创业板。缺点：品种有限；不能解决“投什么更好”。</p>
+<h3>4. 价值平均策略：基于市值</h3>
+<p>设定每月市值增长目标。如每月增加1000元，跌了多补，涨了少投。缺点：大跌时需大量补仓，需设上限。长期年化略高于定期定额。</p>
+<h3>5. 估值定投策略：基于估值</h3>
+<p>低估多投，高估少投或不投。公式中有放大器n，n越大，低估时投得越多。n=1已不错，n=2适合资金多者。适合指数基金，不适合主动基金。估值偶尔失效时，可用多年平均盈利或市净率辅助。</p>
+<p><strong>解析：</strong> 最优策略是“基于估值的定期不定额”，但要对资金量有规划。</p>
+<hr>
+<h2>第11章：基金定投，什么时候卖出</h2>
+<h3>1. 止盈三种思路</h3>
+<ul><li>按收益率止盈；</li><li>按估值止盈；</li><li>不止盈，长期持有收分红。</li></ul>
+<h3>2. 按收益率止盈</h3>
+<p>常见设定30%。来源是可转债强制赎回条款：涨30%左右止盈。适合波动大的品种，如中证500、证券、能源。2—3年可能止盈一次。缺点：不同投资者起点不同；大牛市少赚；适合短期资金。</p>
+<h3>3. 按估值止盈</h3>
+<p>低估买，高估卖。周期7—10年。优点：牛市收益高，享受盈利增长。缺点：需极大耐心；适合优秀宽基、策略指数、优秀行业。可梯度止盈：估值越高，卖出比例越高。</p>
+<h3>4. 不止盈，长期持有</h3>
+<p>靠分红现金流生活。适合高股息指数：上证50、沪深300、恒生、H股、红利类。初始股息率越高越好，最好超4%—5%。盈富基金分红长期增长。</p>
+<h3>5. 不同方法适合不同品种</h3>
+<ul><li>盈利不稳定、估值变化大：收益率止盈；</li><li>盈利稳定增长：估值止盈；</li><li>盈利稳定、分红良好：长期持有收分红。</li></ul>
+<p><strong>解析：</strong> 会买是徒弟，会卖是师傅。卖出方法由品种特征决定。</p>
+<hr>
+<h2>第12章：手把手教你做定投</h2>
+<h3>1. 完整定投计划四步</h3>
+<ol><li>梳理现金流，确定每月定投金额；</li><li>挑选当前低估、有投资价值的指数基金；</li><li>选择渠道，构建定投计划；</li><li>定期检查、优化，做好记录。</li></ol>
+<p>计划要落在纸面上，能向别人讲明白。</p>
+<h3>2. 真实定投案例：螺丝钉指数基金组合</h3>
+<ul><li>买什么：优秀策略宽基为主，优秀行业为辅；</li><li>怎么买：低估买入＋定期不定额；</li><li>怎么卖：长期持有，牛市高估卖出。</li></ul>
+<p>2016—2019年组合跑赢上证、沪深300、中证500。</p>
+<h3>3. 帮父母养老</h3>
+<ul><li>100-年龄决定指数基金比例；</li><li>CPPI保本策略：大部分理财/债券，少部分低估指数基金；</li><li>养老定投计划：退休前定投，退休后每年提取不超过4%，适合红利指数。</li></ul>
+<h3>4. 子女教育金</h3>
+<p>用钱时间明确。距离用钱远，可定投低估指数基金；距离近，用银行理财等稳妥工具。卖出条件放宽，30%收益止盈或正常估值止盈。培养孩子财商：正确消费观、攒资产意识、投资与人生规划结合。</p>
+<h3>5. 自己加薪</h3>
+<p>收入减开支，剩余一半以下定投。越低估越买。努力提升人力资产。工作分股性和债性：</p>
+<ul><li>债性工作收入稳定，多配股票资产；</li><li>股性工作收入波动大，多配债券资产。</li></ul>
+<p><strong>解析：</strong> 定投计划要匹配人生目标：养老、教育、加薪。</p>
+<hr>
+<h2>第13章：新手定投常见的10个问题</h2>
+<ol><li><strong>基金净值高低</strong>：不影响收益。0.5元基金和2元基金，买1000元对应市值一样。</li><li><strong>ABC类区别</strong>：A前端收费，B后端收费，C销售服务费。长期选A，短期选C，7天内赎回惩罚1.5%。</li><li><strong>场内场外</strong>：场内可买卖和申赎，场外只能申赎。场内快但有折溢价和流动性风险；场外简单省心。</li><li><strong>一笔资金分批投入</strong>：分20份，低估投1份，越跌越买，10—20个月配置完。</li><li><strong>日/周/月定投</strong>：长期收益差距小。月定投省心，周定投适合急性子。</li><li><strong>定投能否降成本</strong>：有钝化效应。定投超20个月，新增资金低于总市值5%，影响变小。用定期不定额、工资比例定投、高估卖出再投解决。</li><li><strong>定投多久盈利</strong>：低估定投，通常1—3年，多数1年多。分红和盈利增长推动。</li><li><strong>看点数买基金</strong>：刻舟求剑。点数=市盈率×每股盈利，长期盈利上涨，估值有范围。</li><li><strong>完美高抛低吸</strong>：不存在。短期走势无法预测，长期估值有效。</li><li><strong>最大浮亏</strong>：宽基低估熊市跌20%—30%，定投浮亏约10%—15%；行业30%—50%；单股超50%。坚持定投可摊低成本。</li></ol>
+<hr>
+<h2>全书总结：银行螺丝钉的定投体系</h2>
+<ol><li><strong>理念</strong>：财务自由=资产现金流覆盖生活支出。人力资产是起点，优质资产是终点。</li><li><strong>工具</strong>：指数基金，尤其宽基、策略加权、优秀行业指数。</li><li><strong>挑选</strong>：规模≥1亿元，费率低，追踪误差小。</li><li><strong>买入</strong>：低估买入，定期不定额，越跌越买。</li><li><strong>卖出</strong>：按收益率止盈、按估值止盈、长期持有收分红，按品种选择。</li><li><strong>计划</strong>：匹配养老、教育、加薪等人生目标，落在纸面，定期优化。</li><li><strong>心态</strong>：不预测短期市场，坚持纪律，耐心持有，做时间的朋友。</li></ol>
+<p><strong>一句话解析：</strong> 这本书不是教人一夜暴富，而是教普通上班族用“工作＋定投低估指数基金”的方式，把人力资产逐步转化为金融资产，最终获得被动现金流和人生选择权。</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +404,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutwm8ya";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutwm8ya"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

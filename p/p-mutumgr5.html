@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>活着 · Ever Eternity</title>
 <meta name="description" content="下面按余华《活着》的正文十章，并附作者简介、前言，逐章梳理情节梗概、人物命运、核心主题与解析。全书通过福贵向“我”讲述自己一生的方式展开：他从地主少爷沦为贫苦农民，经历内战、土改、大跃……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutumgr5.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="活着">
 <meta property="og:description" content="下面按余华《活着》的正文十章，并附作者简介、前言，逐章梳理情节梗概、人物命运、核心主题与解析。全书通过福贵向“我”讲述自己一生的方式展开：他从地主少爷沦为贫苦农民，经历内战、土改、大跃……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutumgr5.html">
+<meta property="article:published_time" content="1993-11-01T00:00:00+08:00">
+<meta property="article:author" content="余华">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="活着">
+<meta name="twitter:description" content="下面按余华《活着》的正文十章，并附作者简介、前言，逐章梳理情节梗概、人物命运、核心主题与解析。全书通过福贵向“我”讲述自己一生的方式展开：他从地主少爷沦为贫苦农民，经历内战、土改、大跃……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"活着","description":"下面按余华《活着》的正文十章，并附作者简介、前言，逐章梳理情节梗概、人物命运、核心主题与解析。全书通过福贵向“我”讲述自己一生的方式展开：他从地主少爷沦为贫苦农民，经历内战、土改、大跃……","author":{"@type":"Person","name":"余华"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutumgr5.html"},"url":"https://evereternity123.github.io/p/p-mutumgr5.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":4809,"inLanguage":"zh-CN","datePublished":"1993-11-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">活着</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="1993-11-01">1993 年 11 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">余华</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">4809 字 · 约 14 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 92</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,100 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p><strong>综合评分：92 / 100（强烈推荐阅读）</strong></p>
+<p>这个分数略低于豆瓣读书的9.4分（约合94分），主要是在大众口碑的基础上，将学术批评中对“心理纵深不足”与“苦难叙事被动性”的讨论纳入考量，做了一点微调。但即便扣去这几分，《活着》依然是当代中文小说中极少数兼具<strong>可读性、情感冲击力与生存哲学追问</strong>的作品。</p>
+<h3>一、为什么它是“几乎所有人都能读完”的小说</h3>
+<p>《活着》最容易被低估的能力，是它的<strong>叙事效率</strong>。余华在90年代转向写实后，刻意追求“把故事写得更有力量，更吸引人”。小说的语言词语简单、句子平实，去掉了早期先锋写作中句子之间的“迷雾”与多重隐喻，将文本“熨平”，瞄准主线一路向前。这种写法让读者几乎感受不到阅读阻力——只要认字，就能一口气读下去。</p>
+<p>在结构上，余华采用了<strong>双重叙事</strong>：外层是采风的“我”偶遇老农福贵，内层是福贵以第一人称平静讲述自己的一生。这一设计的关键效果在于，它让苦难的呈现保持了<strong>克制与客观</strong>。福贵不是在向读者“控诉”，他只是在讲述。叙述立场的平等与尊重，使得一个底层农民的声音获得了充分的表达空间，而不是被知识分子的俯视所覆盖。</p>
+<h3>二、它真正写透的东西：不是“惨”，而是“承受之后”</h3>
+<p>很多人初读《活着》，会把它概括为“很惨”。这当然不算错——福贵先后失去了父母、儿子有庆、女儿凤霞、妻子家珍、女婿二喜、外孙苦根，每一次死亡都来得毫无预兆，有些甚至近乎荒诞（有庆抽血而死、苦根吃豆子撑死）。但如果只读到“惨”，就错过了小说的核心。</p>
+<p>余华真正追问的，是<strong>一个人在接连失去之后，为什么还能“活着”，以及这种“活着”究竟意味着什么</strong>。福贵没有变得愤世嫉俗，也没有沉溺于自怜，他只是“默默扛起所有变故，踏踏实实地继续过日子”。他把逝去亲人的名字赋予老牛，在田野间与它对话，在回忆往事时“在阳光里笑得十分生动”。小说给出的回答近乎朴素：<strong>活着本身就是意义，无需依附于任何外在的功业、结局或补偿</strong>。</p>
+<p>这也是《活着》能跨越代际持续打动读者的深层原因。它写的不是一个特殊年代的猎奇故事，而是一种在<strong>无可回避的丧失面前，仍然选择与生活保持联结的生命姿态</strong>。有读者在考研焦虑中重读此书后写道，从前以为它讲的是苦难，如今才懂得它写的是“普通人在困顿里守住生活本心的力量”。</p>
+<h3>三、必须诚实面对的争议与局限</h3>
+<p>《活着》并非没有文学上的可商榷之处。较为中肯的批评集中在两点：</p>
+<p><strong>其一，人物的“行动”多于“心理”。</strong> 有学者指出，小说中“描写行动”的成分远多于“心理活动”的纵深，福贵及其家人的内心世界相对单薄，更多依靠戏剧性事件和短促的叙述推进来支撑，而非依靠对人物内在复杂性的细致剖析。这也是部分人物（如家珍、凤霞、有庆）在道德形象上趋于“完美”的原因——他们更多承担了伦理符号的功能，而非具有充分心理厚度的个体。</p>
+<p><strong>其二，“为活着而活着”的解读存在分歧。</strong> 余华本人将福贵的态度描述为一种值得肯定的坚韧，但有评论者从文本的直观感受出发，认为小说同时写出了这种“承受”背后的<strong>可悲与可怜</strong>，两种读法之间的张力始终存在。这不是一个需要“解决”的矛盾，但它意味着《活着》所提供的生存哲学，并非没有代价，也并非所有人都能毫无保留地认同。</p>
+<h3>四、分项评分与推荐建议</h3>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th>维度</th><th>评分</th><th>说明</th></tr></thead><tbody><tr><td><strong>可读性与叙事流畅度</strong></td><td>96</td><td>极简语言+线性推进，几乎没有阅读门槛</td></tr><tr><td><strong>情感冲击力</strong></td><td>95</td><td>克制的白描反而放大了悲剧的重量</td></tr><tr><td><strong>思想深度与哲学质感</strong></td><td>88</td><td>“活着本身”的命题有力，但心理纵深受限</td></tr><tr><td><strong>人物塑造</strong></td><td>82</td><td>福贵成立，但配角偏伦理符号化</td></tr><tr><td><strong>文学史与经典化程度</strong></td><td>94</td><td>豆瓣Top250第2位，发行量超800万册，纯文学与大众市场双重认可的罕见案例</td></tr></tbody></table></div>
+<p><strong>适合谁读：</strong> 如果你想找一本<strong>能在两三个晚上读完、读完后会沉默很久</strong>的小说，《活着》几乎是最稳妥的选择。它在情感上的直接性不依赖任何文学训练，但它在“人为什么还要活下去”这个问题上的重量，又足以支撑反复重读。</p>
+<p><strong>需要留意的是：</strong> 如果你期待的是一部在心理描写和人性复杂性上具有<strong>十九世纪长篇小说式纵深</strong>的作品，《活着》的写法可能会让你感到某种“薄”。它的力量来自减法——去掉枝蔓、去掉议论、去掉心理铺陈，只留下行动与承受本身。接受这种写法，才能接受它给出的东西。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutumgr5"><p>下面按余华《活着》的正文十章，并附作者简介、前言，逐章梳理<strong>情节梗概、人物命运、核心主题与解析</strong>。全书通过福贵向“我”讲述自己一生的方式展开：他从地主少爷沦为贫苦农民，经历内战、土改、大跃进、文革等历史动荡，亲人一个个死去，最后只剩他和一头老牛。核心主题是：<strong>人是为活着本身而活着，而不是为活着之外的任何事物而活着。</strong></p>
+<hr>
+<h2>作者简介与前言</h2>
+<p><strong>作者简介：</strong>  <br>余华，浙江海盐人，1960年生于杭州，后迁居海盐。曾当牙医五年，后弃医从文，进入县文化馆和嘉兴文联。1984年开始发表小说，是中国先锋派小说代表人物之一，与叶兆言、苏童等齐名。作品有《十八岁出门远行》《世事如烟》《在细雨中呼喊》《战栗》《兄弟》等。</p>
+<p><strong>前言核心：</strong>  <br>余华说，真正的作家永远只为内心写作。他长期与现实关系紧张，曾是一个“愤怒和冷漠的作家”。后来他意识到，作家的使命不是发泄、控诉或揭露，而是向人们展示高尚——不是单纯的美好，而是对一切事物理解之后的超然，对善与恶一视同仁，用同情的目光看待世界。他听到美国民歌《老黑奴》，歌中老黑奴经历一生苦难，家人先他而去，却依然友好对待世界，没有一句抱怨。这促使他写下《活着》，写人对苦难的承受能力，对世界乐观的态度。写作过程让他明白：<strong>人是为活着本身而活着的，而不是为活着之外的任何事物所活着。</strong></p>
+<hr>
+<h1>正文逐章解析</h1>
+<h2>第一章：少爷福贵与家产败光</h2>
+<p><strong>情节梗概：</strong>  <br>“我”年轻十岁时，去乡间收集民间歌谣，遇到老人福贵。福贵向“我”讲述自己的一生。他年轻时是徐家阔少爷，家有百多亩地，父亲是远近闻名的阔老爷。福贵从小不学无术，长大后吃喝嫖赌，尤其沉迷赌博。他娶了城里米行老板的女儿家珍。福贵在青楼赌博，被龙二设局，最终把全部家产输光。家珍挺着大肚子来劝他回家，被他打骂。福贵挑着铜钱去还债，才知道钱来得千难万难。父亲被气死，家珍被丈人接回城里。福贵搬进茅屋，开始租龙二的田，成为佃户。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>福贵从富家少爷沦为穷光蛋。</li><li>赌博是败家的直接原因，龙二设局是外因。</li><li>父亲之死、家珍被接走，是福贵人生第一次重大失去。</li><li>长根（老雇工）离开，象征旧家庭的瓦解。</li><li>福贵开始劳动，心里反而踏实。</li></ul>
+<p><strong>解析：</strong>  <br>这一章是福贵命运的起点：<strong>从“靠祖上”到“靠自己”</strong>。他输掉家产看似灾难，后来却因祸得福——龙二成了地主，土改时被枪毙，福贵反而因穷活了下来。余华在这里埋下“命”的主题：祸福相依，无法预料。</p>
+<hr>
+<h2>第二章：家珍回来，有庆出生，福贵被抓壮丁</h2>
+<p><strong>情节梗概：</strong>  <br>家珍在城里生下儿子有庆，半岁后回到福贵身边。家珍穿水红旗袍、抱着有庆走十多里路回来，一家人团聚。福贵娘生病，福贵进城请郎中，却被国民党军队抓了壮丁，被迫拉大炮。他跟着炮队越走越远，到安徽被包围。在坑道里，他认识老兵老全和娃娃兵春生。国军被包围，粮食弹药靠空投，伤兵成千上万，最后全部死亡。老全中弹死去，春生去找大饼失踪。福贵被解放军俘虏，领了盘缠回家。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>家珍回归，家庭短暂完整。</li><li>福贵被抓壮丁，卷入内战。</li><li>老全、春生是战争中的同伴，老全死，春生后来成为县长。</li><li>战争场景残酷：伤兵被倒垃圾一样扔下，一夜之间全部冻死。</li><li>解放军给俘虏发盘缠回家，福贵选择回家。</li></ul>
+<p><strong>解析：</strong>  <br>这一章把个人命运放进历史洪流。福贵在战场上捡回一条命，后来龙二被枪毙，他更觉得“大难不死必有后福”。但“福”并未真正到来，只是苦难的间歇。</p>
+<hr>
+<h2>第三章：回家、土改、龙二被枪毙</h2>
+<p><strong>情节梗概：</strong>  <br>福贵回家，母亲已死，凤霞因高烧变成聋哑。土改开始，福贵分到五亩地，龙二被定为恶霸地主，枪毙。龙二死前喊：“福贵，我是替你去死啊。”福贵吓出一身冷汗，庆幸自己当年败家，否则被毙的就是自己。家珍说只求每年给福贵做一双新鞋，一家人不再分开。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>母亲去世，凤霞聋哑，家庭残缺。</li><li>土改：龙二被枪毙，福贵分到土地。</li><li>祸福逆转：败家反而保命。</li><li>家珍的愿望朴素：一家人在一起。</li></ul>
+<p><strong>解析：</strong>  <br>这一章是全书“命”的主题最明显的体现：<strong>输光家产是祸，却成了救命的原因。</strong> 历史暴力（枪毙龙二）与个人命运紧密交织。福贵开始认命，也開始珍惜“活着”。</p>
+<hr>
+<h2>第四章：人民公社、大炼钢铁、家珍病倒</h2>
+<p><strong>情节梗概：</strong>  <br>凤霞十七岁，有庆十二岁。家里为供有庆上学，曾把凤霞送人，凤霞自己跑回来，福贵再也不送她走。人民公社成立，土地、锅、羊全归公，村里办食堂。队长带人砸锅煮钢铁，有庆出主意往汽油桶里放水。家珍得了软骨病，越来越重。煮钢铁时桶底煮烂，钢铁却“煮成”了，队长去县里报喜。食堂散伙，粮食短缺，家珍进城向父亲要了一小袋米，藏在胸口带回来，一家人喝粥。家珍病重，交待后事，但又挺了过来。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>人民公社、大炼钢铁：历史荒诞剧。</li><li>家珍得软骨病，逐渐丧失劳动能力。</li><li>有庆上学、割草喂羊，懂事而可怜。</li><li>凤霞被送人又跑回，家庭无法割舍。</li><li>饥荒来临，家珍藏米，队长分走一把。</li></ul>
+<p><strong>解析：</strong>  <br>这一章写大跃进时期的荒诞与苦难。煮钢铁、砸锅、食堂、饥荒，都是历史真实。福贵一家在饥饿中挣扎，家珍的病是长期劳累和营养不良的结果。<strong>“活着”在这里意味着忍受饥饿、疾病和荒诞。</strong></p>
+<hr>
+<h2>第五章：有庆之死</h2>
+<p><strong>情节梗概：</strong>  <br>有庆五年级时，县长女人（校长）生孩子大出血，学校组织学生献血。有庆第一个跑到医院，血型对上了。医院为救县长女人，抽血不止，有庆被抽干血而死。福贵赶到医院，想杀医生，遇到县长竟是春生。福贵说：“春生，你欠了我一条命，你下辈子再还给我吧。”福贵把有庆偷偷埋在爹娘坟前，瞒着家珍。家珍后来自己察觉，让福贵背她去看有庆的坟。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>有庆之死：为救县长女人被抽血致死。</li><li>春生再现：当年战场上的娃娃兵，如今县长。</li><li>福贵与春生的恩怨：命与命的交换。</li><li>家珍的直觉：她早已知道有庆死了。</li><li>“月光照在路上，像是撒满了盐。”</li></ul>
+<p><strong>解析：</strong>  <br>这是全书最令人心碎的一章。有庆的死荒诞而残酷：<strong>一个孩子的命，抵不上县长女人的命。</strong> 福贵没有杀春生，因为春生是旧识，也因为杀人解决不了问题。家珍的平静比哭喊更痛。余华用“盐”写月光，把悲伤写得极其克制。</p>
+<hr>
+<h2>第六章：家珍病危、春生来访、文革开始</h2>
+<p><strong>情节梗概：</strong>  <br>家珍病危，队长请医生来看，医生说“准备后事”。福贵借钱给家珍打棺材，凤霞知道后拼命摇头。家珍躺了二十多天，突然好转，能坐起来要粥喝。福贵却病倒了，头发全白。春生来探望，家珍赶他走，喊：“你把有庆还给我。”春生留下二百块钱，家珍不收。文革开始，城里乱，队长被红卫兵抓走，三天后放回。春生被批斗，被打得不成样子。春生深夜来告别，说不想活了。家珍在屋里喊：“春生，你要活着。”春生答应，但一个多月后还是上吊死了。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>家珍奇迹般好转，福贵却病倒。</li><li>春生来访被拒，家珍无法原谅。</li><li>文革：队长被批斗，春生被游街毒打。</li><li>春生自杀：答应了活着，却做不到。</li><li>家珍最终说：“有庆的死不能怪春生。”</li></ul>
+<p><strong>解析：</strong>  <br>这一章写文革的疯狂与人的脆弱。春生是战争的幸存者，却死在政治运动中。家珍从仇恨到原谅，是苦难带来的理解。<strong>“你要活着”这句话，既是劝慰，也是全书的核心命题。</strong></p>
+<hr>
+<h2>第七章：凤霞出嫁</h2>
+<p><strong>情节梗概：</strong>  <br>凤霞到了出嫁年龄，因聋哑难找婆家。队长介绍城里的搬运工万二喜，是个偏头。二喜来相亲，看房子、看家珍，不说话。第二天却带人来给福贵家换茅草、粉墙，还做了小方桌。二喜和凤霞成婚，婚礼热闹，凤霞穿新衣，二喜拉着板车把她娶走。凤霞嫁到城里后，勤快、聪明，邻居都喜欢她，学织毛衣很快。福贵常进城看她，家珍在家等他说凤霞的事。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>二喜虽偏头，却实在、心好。</li><li>二喜帮福贵家换茅草、粉墙，体现诚意。</li><li>凤霞出嫁是全书少有的温暖篇章。</li><li>凤霞在城里学会织毛衣，得到邻居喜爱。</li><li>福贵和家珍对凤霞的牵挂。</li></ul>
+<p><strong>解析：</strong>  <br>这是全书最温暖的一章。凤霞虽聋哑，却找到了真心待她的二喜。余华在这里让读者喘了一口气，但温暖是短暂的——凤霞的悲剧即将到来。</p>
+<hr>
+<h2>第八章：凤霞之死，家珍之死</h2>
+<p><strong>情节梗概：</strong>  <br>凤霞怀孕，二喜疼爱她。凤霞生孩子时大出血，医生问“要大的还是小的”，二喜喊“我要凤霞”。孩子生下来了，凤霞却死了。福贵和二喜把凤霞背回家，家珍看到凤霞尸体，没有哭，只是摸着她的脸。孩子取名苦根。凤霞死后不到三个月，家珍也死了。家珍死前说：“这辈子也快过完了，你对我这么好，我也心满意足……下辈子我们还要在一起过。”家珍死得很平静，福贵亲手埋了她。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>凤霞之死：产后大出血，同一家医院。</li><li>二喜的呼喊：“我要凤霞。”</li><li>家珍的平静：没有哭，只是摸着凤霞。</li><li>家珍之死：交待后事，安心离去。</li><li>福贵送葬所有亲人。</li></ul>
+<p><strong>解析：</strong>  <br>这一章是全书最密集的死亡。有庆、凤霞、家珍接连死去，福贵一次次埋葬亲人。家珍的死写得极安静，却极痛。<strong>“下辈子我们还要在一起过”是苦难中唯一的浪漫。</strong></p>
+<hr>
+<h2>第九章：二喜之死，苦根之死</h2>
+<p><strong>情节梗概：</strong>  <br>二喜带着苦根干活，苦根在背兜里长大。苦根四岁时，二喜被两排水泥板夹死，死前大喊“苦根”。福贵把苦根带回村里。包产到户后，福贵年老体衰，苦根成了好帮手。苦根七岁时，福贵摘棉花，苦根发烧，福贵给他煮了半锅豆子，苦根吃豆子撑死。福贵埋葬了最后一个亲人，从此孤身一人。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>二喜之死：工地事故，死前喊儿子。</li><li>苦根之死：吃豆子撑死，因太穷、太少吃到豆子。</li><li>福贵埋葬所有亲人：爹、娘、有庆、凤霞、家珍、二喜、苦根。</li><li>福贵成了孤家寡人。</li></ul>
+<p><strong>解析：</strong>  <br>这一章是苦难的终点。苦根的死尤其残酷：<strong>不是饿死，而是撑死</strong>——因为太穷，难得吃豆子，一次吃太多。余华用最荒诞的方式写最深的痛。福贵送走所有人，只剩下自己。</p>
+<hr>
+<h2>第十章：买老牛，与牛相伴</h2>
+<p><strong>情节梗概：</strong>  <br>苦根死后第二年，福贵凑够钱买牛。他在牛市场看到一头老牛流泪，不忍心它被宰，就买了下来。村里人笑他老糊涂，说牛比他爹还老。福贵给牛取名“福贵”，觉得牛像自己。两个“福贵”相依为命，一起干活。福贵对牛说：“今天有庆、二喜耕了一亩，家珍、凤霞耕了也有七八分田，苦根还小都耕了半亩。你嘛，耕了多少我就不说了……”老人唱着歌：“少年去游荡，中年想掘藏，老年做和尚。”土地召唤着黑夜来临。</p>
+<p><strong>核心内容：</strong></p>
+<ul><li>福贵买下老牛，救它一命。</li><li>牛取名“福贵”，与老人同名。</li><li>福贵对牛念叨死去的亲人，仿佛他们还在。</li><li>老人唱歌，土地与黑夜的意象。</li><li>全书结尾：活着本身成为目的。</li></ul>
+<p><strong>解析：</strong>  <br>这一章是全书最平静、最超然的部分。福贵不再追求福分，不再抱怨命运。他和老牛相伴，继续活着。<strong>“少年去游荡，中年想掘藏，老年做和尚”</strong> 是福贵一生的总结：从浪荡到挣扎到放下。土地召唤黑夜，生命回归自然。</p>
+<hr>
+<h1>全书主题总结</h1>
+<ol><li><strong>活着本身</strong>  <br>福贵一生失去所有亲人，却依然活着。余华说：“人是为活着本身而活着的，而不是为活着之外的任何事物所活着。”</li><li><strong>苦难与承受</strong>  <br>福贵经历了内战、土改、大跃进、文革、饥荒、亲人接连死亡。他没有反抗，只是承受。<strong>承受苦难本身就是一种力量。</strong></li><li><strong>命运与偶然</strong>  <br>福贵败家反而保命，龙二发财却被枪毙。祸福相依，命运无常。</li><li><strong>家庭与亲情</strong>  <br>家珍、凤霞、有庆、二喜、苦根，每个亲人都是福贵活着的理由。亲人一个个死去，福贵依然记得他们。</li><li><strong>历史与个人</strong>  <br>个人命运被历史洪流裹挟，但历史不是主角，福贵才是。余华用个人故事写历史，而不是用历史写个人。</li><li><strong>平静与超然</strong>  <br>福贵讲述自己一生时，没有愤怒，没有控诉，只有平静。这种平静不是麻木，而是理解之后的超然。</li></ol>
+<p><strong>一句话总结：</strong>  <br>《活着》写的是一个人如何承受一生苦难，却依然活着。它不歌颂苦难，也不逃避苦难，而是展示<strong>活着本身的力量</strong>——人是为活着本身而活着的，而不是为活着之外的任何事物所活着。</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +255,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutumgr5";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutumgr5"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

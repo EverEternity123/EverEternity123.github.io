@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>OpenAI 发布 175 页四维挂谷猜想证明稿，这意味着什么？ · Ever Eternity</title>
 <meta name="description" content="其实最离谱是【079】局部平滑猜想，可推出挂谷猜想等其他调和分析重大猜想。 如果是在 AI 时代前，这个属于是超菲尔兹级成果： · 弱菲尔兹，达到了菲尔兹门槛，但不确定能不能得，需要和……">
+<link rel="canonical" href="https://evereternity123.github.io/p/openai-175.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="OpenAI 发布 175 页四维挂谷猜想证明稿，这意味着什么？">
 <meta property="og:description" content="其实最离谱是【079】局部平滑猜想，可推出挂谷猜想等其他调和分析重大猜想。 如果是在 AI 时代前，这个属于是超菲尔兹级成果： · 弱菲尔兹，达到了菲尔兹门槛，但不确定能不能得，需要和……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/openai-175.html">
+<meta property="article:published_time" content="2026-10-11T00:00:00+08:00">
+<meta property="article:author" content="酱紫君">
+<meta property="article:tag" content="科技">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenAI 发布 175 页四维挂谷猜想证明稿，这意味着什么？">
+<meta name="twitter:description" content="其实最离谱是【079】局部平滑猜想，可推出挂谷猜想等其他调和分析重大猜想。 如果是在 AI 时代前，这个属于是超菲尔兹级成果： · 弱菲尔兹，达到了菲尔兹门槛，但不确定能不能得，需要和……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"OpenAI 发布 175 页四维挂谷猜想证明稿，这意味着什么？","description":"其实最离谱是【079】局部平滑猜想，可推出挂谷猜想等其他调和分析重大猜想。 如果是在 AI 时代前，这个属于是超菲尔兹级成果： · 弱菲尔兹，达到了菲尔兹门槛，但不确定能不能得，需要和……","author":{"@type":"Person","name":"酱紫君"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/openai-175.html"},"url":"https://evereternity123.github.io/p/openai-175.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":2158,"inLanguage":"zh-CN","datePublished":"2026-10-11T00:00:00+08:00","keywords":["科技"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">OpenAI 发布 175 页四维挂谷猜想证明稿，这意味着什么？</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2026-10-11">2026 年 10 月 11 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">酱紫君</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">2158 字 · 约 6 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="科技">科技</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 78</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,10 +119,8 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
-      <a class="ai-source" id="post-source" href="#" target="_blank"
-         rel="noopener noreferrer" hidden>
+      <a class="ai-source" id="post-source" href="https://www.zhihu.com/question/2092197283857175132/answer/2092600836497074155?share_code=175AGyDCql1h3&amp;utm_psn=2093118541495120163" target="_blank"
+         rel="noopener noreferrer">
         <span>查看原文</span>
         <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,60 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>作者「酱紫君」以极具冲击力的笔触，论述 OpenAI 在调和分析上的突破，核心判断是：<strong>这不是已有方法的推广，而是一次思维跃迁式的质变</strong>。</p>
+<ul><li><strong>学术地位</strong> —— 若由人类做出，属「超菲尔兹级」成就：AI 从「局部平滑猜想」推出挂谷猜想等核心猜想，自下而上攻克了调和分析四大核心难题。</li><li><strong>降维打击（艾尔登法环隐喻）</strong> —— 人类几代顶尖数学家融合几何测度学派与非线性波学派，才「残血击杀」挂谷猜想通关；AI 却像 TAS 速通玩家，上线就无伤秒杀强化版 Boss，而人类逐帧复盘也看不懂它的出招与工具。</li><li><strong>创新性质</strong> —— 作者驳斥「AI 只在人类闭包内推广旧方法」：它把静态几何分类推广到带时间演化和双曲因果律的时空相空间流形，还发明了「熵余量」（Entropy Excess）的计量方式，这一跃迁不亚于爱因斯坦推广洛伦兹。</li></ul>
+<p><strong>评价</strong></p>
+<ul><li><strong>最有力</strong> —— <strong>隐喻精准、现场感强</strong>：「新手村小怪」「大树守卫」「TAS 秒杀」把数学家面对 AI 的无力感写得极生动；对两大学派交叉融合、以及 AI 生成论文「重要概念一笔带过、车轱辘话讲基础」的特征刻画得非常真实。评论区提到的「全才效应」也点到了关键 —— AI 在多个数学领域同时达到专家水平，打破了人类单一领域专家的局限。</li><li><strong>相对薄弱</strong> —— <strong>情绪盖过验证</strong>：全文带着技术奇点式的狂热，作者也坦承「除了 AI 没人能给出解读」，甚至要借 Claude 去理解 AI 写出的论文 —— 这里存在「AI 自证」的循环风险：175 页证明稿是否真的严丝合缝、有没有经过人类顶级数学家的严格同行评审，都还没有答案；至于 AI 是否真跳出了「人类已有语料的重组」，学界争议同样很大。它更像一篇宣告 AI 数学时代降临的预言书，「超菲尔兹」的定调在严谨验证落地前或许为时尚早。</li></ul>
+<p><strong>值得阅读程度：78 / 100</strong> —— 隐喻精准、现场感极强，是记录 AI 冲击下学界心态的一份鲜活标本；但情绪盖过验证，175 页证明稿的严谨性与「超菲尔兹」的定调都还未落地，宜当预言书读，不宜当结论引用。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="openai-175"><p>其实最离谱是【079】局部平滑猜想，可推出挂谷猜想等其他调和分析重大猜想。</p>
+<p>如果是在 AI 时代前，这个属于是超菲尔兹级成果：</p>
+<p>· 弱菲尔兹，达到了菲尔兹门槛，但不确定能不能得，需要和其他结果竞争<br>· 强菲尔兹，不管那几年有什么成果，肯定能获得菲尔兹<br>· 超菲尔兹，菲尔兹需要无视任何限制颁奖，以证明自己的公信力和含金量</p>
+<p>当代调和分析四大核心问题是 (不考超现代科幻级问题)：</p>
+<ol><li>挂谷猜想 + 挂谷极大函数猜想</li><li>傅里叶限制性猜想 (Stein 猜想)</li><li>博赫纳-里斯猜想</li><li>局部平滑猜想 (Sogge 猜想)</li></ol>
+<p>难度依次暴增，蕴含关系大致如下：<br>Sogge ⟹ Bochner-Riesz ⟹ { Stein<br>                              { Kakeya Maximal ⟹ Kakeya Set</p>
+<p>从前调和分析中各种难到想都不敢想的问题，现在被 AI 从上往下暴杀。</p>
+<p>其中挂谷猜想名气最大，原因类似于大树守卫和虎先锋。</p>
+<p>问题表述非常的亲民，就放在新手村门口，谁看了都以为是拿来练手的小野怪：</p>
+<p>在平面上转动一根长度为 1 的针，让它旋转 360 度，扫过的最小面积是多少？</p>
+<p>在空间里，各个方向都有一根单位长度的线段，这个集合的维数最小是多少？</p>
+<p>无数游戏高玩上去被打的头破血流，怀疑人生。</p>
+<p>终于，人类顶尖高手融合了几代人的攻略，残血击杀大树守卫，《艾尔登法环》通关！</p>
+<p>然后没几个月，突然窜出来一个 TAS，上来就把强化版龙装大树守卫秒了，然后一路无伤砍死各路见都没见过的 Boss。</p>
+<p>人类高玩猛然发现，原来大树守卫真的只是小怪啊？</p>
+<p>最要命的是，现在就算是逐帧分析，也根本看不懂 Boss 的机制和 TAS 的出招拆招。</p>
+<p>我之前也说过了，OpenAI 这些论文都是纯 AI 废料，没轻没重，重要概念解释不清。</p>
+<p>已有的东西语料多，于是 AI 惯性作用下就会用巨大篇幅讲那些你本来就懂的概念。</p>
+<p>而对于融合发明的重要的新概念则是一笔带过，很不起眼的一句话提一嘴。</p>
+<p>翻到后面看不懂了，回头看好几遍，才发现原来这句话居然是个关键大定理！</p>
+<p>现在除了 AI 给出的糖包级车轱辘废话，没有人能给出这几篇文章的解读，最多只能看个脉络，这里面的细节和全新工具根本看不懂。</p>
+<p>首先你需要同时具备几何测度学派 (以陶哲轩、王虹、Zahl、Guth 为代表) 和非线性波学派 (以 Klainerman、Rodnianski、Sogge 为代表) 的功底。</p>
+<p>AI 使用的方法追根溯源，的确全部都是已经存在的，但是融合之后还是不是同一个东西就不好说了。</p>
+<p>王虹等人做的只是静态几何分类，针对的是静态欧几里得空间中的直线。</p>
+<p>AI 融合了 Sogge 学派的技巧后，将静态几何分类推广到了带有时间演化和双曲因果律的时空相空间流形。</p>
+<p>主要成果是发明了一种名为熵余量✨ (Entropy Excess[1]) 的计量方式，然后通过基于有限相空间记录 (Finite phase-space records) 的跨尺度归纳，克服了传统调和分析中的困难。</p>
+<p>如果这套理论经过更多验证真的可行，那么这在思维上的跃迁不亚于发明相对论。</p>
+<blockquote><p>不就是在人类的闭包内，沿着人类走出来的路，推广了人类已有的方法？？？</p></blockquote>
+<p>这种论调严重低估了 AI 的突破到底是多么恐怖的质变，对原始问题的难度没有正确的认知。</p>
+<p>这都不算创新的话，那爱因斯坦也不过就是推广了洛伦兹的方法，洛伦兹也不过就是推广了笛卡尔的方法，笛卡尔也不过就是推广了阿基米德的方法，阿基米德也不过就是推广了原始人的方法。</p>
+<p>看来爱因斯坦也不过是浪得虚名之辈。</p>
+<p><strong>参考</strong></p>
+<ol><li>^ Critical local smoothing for the three-dimensional wave equation <a href="https://github.com/openai/math/blob/main/preprints/Critical-local-smoothing-for-the-three-dimensional-wave-equation-September-24-2026/paper.pdf" target="_blank" rel="noopener noreferrer">https://github.com/openai/math/blob/main/preprints/Critical-local-smoothing-for-the-three-dimensional-wave-equation-September-24-2026/paper.pdf</a></li></ol>
+<p>编辑于 2026-10-12 09:59 · 澳大利亚 · 著作权归作者所有</p>
+<hr>
+<p><strong>精选评论</strong></p>
+<p><strong>Wiener Wanker</strong> <br>一个月之内从只能摘低垂果实飞到卡门线以上了吗，GPT大人<br>昨天 15:25 · 江苏 · 热评 回复 ❤️355</p>
+<p><strong>山野竖褐</strong> <br>我预言一下：这700多篇文章是超级富矿，解读它们将成为接下来数学讨论的第一主题🤔大家做不出来，难道不好奇答案吗？<br>昨天 13:17 · 广东 · 热评 回复 ❤️158</p>
+<p><strong>小文和</strong> <br>不会的，过一个月可能再来2000篇<br>昨天 13:22 · 四川 · 热评 回复 ❤️420</p>
+<p><strong>YURIA</strong> <br>就是说AI的“全才效应”已经开始显现吧</p>
+<p>一个数学证明，过去是数学某个领域的专家用尽毕生所学去研究，但现在AI因为在数学的多个领域里都是专家水平，于是它进行的证明会比只擅长单一领域的专家更具独特视角。这也导致写出来的证明只靠单一领域专家已经无法看懂了，需要多个领域的专家联合起来研讨，甚至可能专家之间要互相上课才能一起看明白AI的证明。</p>
+<p>同样一个事，工程学大师是一个观点，社科学专家是另一个观点，艺术家可能又是一个观点。但如果有一个天才同时是工程学大师社科学专家以及艺术家，则可能会提供与所有专家都完全不同的视角。众所周知在如此广泛的领域里都是大师的人类不存在，所以哪怕AI在单项领域里依旧不如人类最聪明的天才，但它依旧有可能做出远超所有人类的事情。<br>昨天 16:51 · 日本 回复 ❤️143</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +215,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "openai-175";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "openai-175"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

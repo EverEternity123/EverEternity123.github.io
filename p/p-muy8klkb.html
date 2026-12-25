@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>伟大的博弈 · Ever Eternity</title>
 <meta name="description" content="下面按原书目录顺序，对《伟大的博弈》全书作逐章解析与总结。主线可以概括为：华尔街从一条荷兰殖民时期的“墙街”，在美国战争、铁路、工业化、技术革命和全球化中，逐步成长为世界金融帝国；其历……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-muy8klkb.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="伟大的博弈">
 <meta property="og:description" content="下面按原书目录顺序，对《伟大的博弈》全书作逐章解析与总结。主线可以概括为：华尔街从一条荷兰殖民时期的“墙街”，在美国战争、铁路、工业化、技术革命和全球化中，逐步成长为世界金融帝国；其历……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-muy8klkb.html">
+<meta property="article:published_time" content="1999-01-01T00:00:00+08:00">
+<meta property="article:author" content="约翰·S·戈登">
+<meta property="article:tag" content="投资书籍">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="伟大的博弈">
+<meta name="twitter:description" content="下面按原书目录顺序，对《伟大的博弈》全书作逐章解析与总结。主线可以概括为：华尔街从一条荷兰殖民时期的“墙街”，在美国战争、铁路、工业化、技术革命和全球化中，逐步成长为世界金融帝国；其历……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"伟大的博弈","description":"下面按原书目录顺序，对《伟大的博弈》全书作逐章解析与总结。主线可以概括为：华尔街从一条荷兰殖民时期的“墙街”，在美国战争、铁路、工业化、技术革命和全球化中，逐步成长为世界金融帝国；其历……","author":{"@type":"Person","name":"约翰·S·戈登"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-muy8klkb.html"},"url":"https://evereternity123.github.io/p/p-muy8klkb.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":7334,"inLanguage":"zh-CN","datePublished":"1999-01-01T00:00:00+08:00","keywords":["投资书籍"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">伟大的博弈</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="1999-01-01">1999 年 1 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">约翰·S·戈登</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">7334 字 · 约 21 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="投资书籍">投资书籍</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 82</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,102 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>如果只用一句话来概括：<strong>这是一部瑕不掩瑜的华尔街“史诗级入门书”，可读性极强，但在学术严谨性与分析深度上需适当降低预期。</strong>综合豆瓣、微信读书等多平台评价与专业书评，我给出的<strong>综合推荐评分为 82 / 100</strong>。</p>
+<hr>
+<h3>📊 评分依据与多平台共识</h3>
+<p>各平台评分高度集中在“优良”区间，但不同数据源略有浮动，反映了读者对其“通俗性与严谨性”权衡的不同感受。</p>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th style="text-align:left">平台 / 来源</th><th style="text-align:left">评分或推荐值</th><th style="text-align:left">样本特征 / 备注</th></tr></thead><tbody><tr><td style="text-align:left"><strong>豆瓣读书</strong>（主流版本）</td><td style="text-align:left"><strong>8.3 – 8.7</strong></td><td style="text-align:left">多个版本评分略有差异，普遍在 8 分以上</td></tr><tr><td style="text-align:left"><strong>微信读书</strong></td><td style="text-align:left"><strong>83.5% – 87.9%</strong></td><td style="text-align:left">推荐值，493人点评中“推荐”占绝大多数</td></tr><tr><td style="text-align:left"><strong>得到 APP</strong></td><td style="text-align:left"><strong>4.6 / 5</strong></td><td style="text-align:left">相当于 92 / 100 的高分</td></tr><tr><td style="text-align:left"><strong>商业史评论</strong>（学术视角）</td><td style="text-align:left">评价审慎</td><td style="text-align:left">指出其过度依赖二手文献，个别史实存在谬误</td></tr></tbody></table></div>
+<p>评分背后的核心共识是：<strong>作为“华尔街史”的入门读物，它极为出色；但若以“严谨史学研究”或“深度博弈分析”的标准衡量，它存在明显短板。</strong></p>
+<hr>
+<h3>✅ 核心优点：为什么它值得一读（加分项）</h3>
+<p><strong>1. 可读性极强，把 350 年金融史写成了“商业大片”</strong><br>作者约翰·S·戈登兼具历史学家的功底与作家的笔法，将华尔街从 17 世纪到 21 世纪初的漫长历史，浓缩在 16 个章节中，以线性叙事和大量掌故趣闻串联起来。许多读者反馈，读起来“不亚于一本精彩的小说”，节奏流畅，毫无学术著作的枯燥感。</p>
+<p><strong>2. 脉络清晰，建立了理解美国金融史的“骨架”</strong><br>对于初学者而言，它提供了一个极为友好的认知框架。书中清晰勾勒了华尔街从无序投机、野蛮操纵，到逐步建立监管、走向规范的反复过程，并始终将华尔街的兴衰置于美国经济乃至全球经济的大背景下来把握。有读者形容，读完这本书“看一书可知美国股市全貌”。</p>
+<p><strong>3. 中文译本附加了独特的对照视角</strong><br>译者祁斌（前中国证监会官员）不仅翻译，还在每章结尾补充了“同一时代的西方和东方”对照内容，使读者在阅读华尔街历史时，能同步感知中国在同一时期的位置，增加了额外的参照价值。</p>
+<hr>
+<h3>⚠️ 局限与争议：阅读前需要管理好的预期（扣分项）</h3>
+<p><strong>1. 学术严谨性有所妥协</strong><br>这是本书最受专业领域诟病的一点。《商业史评论》指出，戈登有时过度依赖二手文献，个别史实存在谬误。另有读者批评，书中部分结论的因果链条过于简单，容易让不了解背景的读者“轻信导致结果的理由是简单而单一的”，甚至带有“华尔街中心主义”的倾向，仿佛世界都在围绕华尔街运转。</p>
+<p><strong>2. “博弈”的分析深度不足，偏向叙事而非剖析</strong><br>书名虽有“博弈”二字，但不少读者反映，书中对历史事件的“描述”远多于对博弈逻辑的“分析”。有豆瓣 3 星书评直言：“描述了历史，却没有深入到历史表现的背后……对于真正博弈的分析不足”。如果期待通过此书获得深刻的博弈论或金融运作原理剖析，可能会感到失望。</p>
+<p><strong>3. 人物刻画略显脸谱化</strong><br>作者毫不掩饰自己的价值倾向（如对汉密尔顿的欣赏、对杰斐逊在经济上“一窍不通”的判断），导致部分历史人物的好坏对比过于鲜明，削弱了历史的复杂性。</p>
+<p><strong>4. 版本层面的体验问题</strong><br>部分读者指出中文版存在重复注释过多、配图印刷偏暗、偶有错别字等编辑瑕疵。此外，原著成书较早，虽有续写章节，但对近十余年金融新变化的覆盖有限。</p>
+<hr>
+<h3>🎯 适合谁读 &amp; 怎么读</h3>
+<p><strong>这本书非常适合：</strong></p>
+<ul><li>对金融、经济史<strong>完全零基础</strong>，希望获得一个清晰、有趣的整体脉络的读者。</li><li>需要一本“故事性强、能持续读下去”的通识读物，而非学术参考书的人。</li><li>希望从历史视角理解“市场与监管”长期张力的一般读者。</li></ul>
+<p><strong>这本书不太适合：</strong></p>
+<ul><li>金融/经济史专业研究者，或对史实准确性有苛刻要求的读者。</li><li>希望深度分析“博弈机制”、市场微观结构或投资策略的人。</li></ul>
+<p><strong>阅读建议：</strong> 可以将其定位为 <strong>“华尔街史的优质导览”</strong> 。享受其叙事流畅与脉络清晰的优势，同时对其中的具体史实细节和因果断言保持一份审慎；读完后若对某一时期或事件产生兴趣，再寻找更专门的学术著作进行深化，会是更有效的阅读路径。</p>
+<p><strong>82 分的意思是：它是一本优秀的“入门书”，而非一本完美的“终点书”。</strong> 如果你的目标是快速建立对华尔街与美国金融史的整体认知，并享受阅读过程，它大概率不会让你失望。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-muy8klkb"><p>下面按原书目录顺序，对《伟大的博弈》全书作逐章解析与总结。主线可以概括为：<strong>华尔街从一条荷兰殖民时期的“墙街”，在美国战争、铁路、工业化、技术革命和全球化中，逐步成长为世界金融帝国；其历史是一部投机、恐慌、危机、监管、修复与再繁荣不断循环的历史，也是汉密尔顿主义与杰斐逊主义、自由市场与政府监管、贪婪恐惧与制度约束长期博弈的历史。</strong></p>
+<hr>
+<h2>一、序言、题记与导论部分</h2>
+<h3>题记</h3>
+<p>核心：资本市场博弈牵动大国兴衰。华尔街已成为可与世界强国比肩的金融帝国，所有国家、市场和个人都必须关注它。自由市场不是零和游戏，长期看可创造巨大财富；但人性不变，投机、贪婪、恐惧会反复出现。监管只能止步于国境，而资本已全球化，因此全球监管是难题。尽管有金融危机，人类仍会进入市场，参与这场“伟大的博弈”。</p>
+<h3>尚福林再版序</h3>
+<p>强调《伟大的博弈》是一部华尔街和美国资本市场发展史。资本市场与现代经济、社会化大生产紧密相连，具有融资、公司治理、资源配置等功能。美国经济崛起中，华尔街在战争融资、铁路、重工业化、新经济转轨中作用巨大。中国资本市场起步晚、发展快，应借鉴国际经验，同时坚持服务实体经济，防止虚拟经济脱离实体经济。</p>
+<h3>易纲再版序</h3>
+<p>从阿根廷与美国对比切入，追问美国长期繁荣与发达资本市场之间的关系。华尔街为美国经济提供资金，实现资源优化配置，自身也成长为全球金融中心。金融是现代经济核心，资本市场是金融体系重要部分。中国应提高直接融资比例，推进人民币国际化，完善金融体系，同时吸取金融危机教训。</p>
+<h3>致中国读者</h3>
+<p>戈登表示，中国经济成就瞩目，资本市场对中国未来发展至关重要。华尔街历史有失误，但能从失误中学习并建立新制度。希望中国读者从中得到资本市场发展的经验与教训。</p>
+<h3>译者再版序：华尔街的辉煌与窘迫</h3>
+<p>2008年雷曼倒闭引发全球金融危机，华尔街再次成为焦点。现代金融世界杠杆更高、产品更复杂、全球联动更强，但人性中的贪婪与恐惧与350年前郁金香泡沫无异。金融史也是投机史、危机史和监管修正史。华尔街推动美国经济崛起，但危机也暴露其脆弱。中国资本市场已成为全球第二大市场，但仍需改革、开放和提升效率。</p>
+<h3>历史上的华尔街——作者和译者的对话</h3>
+<p>戈登认为美国成功根本在于自由市场经济、无历史包袱、州际无贸易壁垒、政府干预较少。汉密尔顿主张积极干预和金融体系，杰斐逊主义者则摧毁了早期央行体系，使美国长期缺乏中央银行，经历更剧烈震荡。美国资本市场是不断试错的过程，华尔街从“牛仔厮杀”走向自我约束。最大教训是：必须有一个强有力的中央银行；自由市场也需要警察和裁判。电报、电话、计算机等技术不断改变华尔街。1929年与1987年危机对比说明，央行救助和监管进步可降低灾难程度。</p>
+<h3>前言</h3>
+<p>本书讲述350多年历史，核心是华尔街如何从弱小街区成长为世界金融帝国。纽约拥有天然港口和荷兰商业精神，但成为金融中心也有偶然性。美国建国于亚当·斯密《国富论》出版同年，没有欧洲式特权束缚，州际贸易自由。自由市场需要规则和裁判，否则会自我毁灭。华尔街早期缺乏监管，后由经纪人自身利益推动规则建立。华尔街证明了“看不见的手”，也推动美国成为世界最强经济体。</p>
+<hr>
+<h2>二、正文各章核心内容</h2>
+<h3>第一章 “人性堕落的大阴沟”（1653年～1789年）</h3>
+<p><strong>核心：纽约的荷兰商业基因与华尔街起源。</strong>  <br>新阿姆斯特丹为防英军修建城墙，墙边街道后来成为“华尔街”。荷兰人带来现代资本主义制度、银行、证券、保险、有限责任公司和投机技术。郁金香泡沫是人类第一次有记载的金融泡沫，展示投机狂热的典型过程。纽约继承荷兰商业精神，成为多语言、重赚钱的贸易前站。贝壳串珠投机是北美第一次金融操纵。独立战争摧毁纽约，但战后迅速恢复。汉密尔顿成为关键人物：他主张联邦税收、发行债券偿还旧债、建立中央银行，推动美国信用和金融体系。杰斐逊主义者反对投机和央行，把纽约称为“人性堕落的大阴沟”。汉密尔顿与杰斐逊之争贯穿美国金融史。华尔街开始走向历史舞台。</p>
+<h3>第二章 “区分好人与恶棍的界线”（1789年～1807年）</h3>
+<p><strong>核心：汉密尔顿金融计划催生纽约资本市场，第一次投机狂热与恐慌。</strong>  <br>联邦政府成立，汉密尔顿发行债券，美国银行股票成为第一只“蓝筹股”，引发第一轮牛市。经纪人需要交易场所，《梧桐树协议》签订，成为纽约证券交易所源头，但本质是佣金卡特尔。威廉·杜尔利用财政部内幕信息投机，最终破产入狱，引发美国第一次金融恐慌。汉密尔顿果断救市，阻止恐慌蔓延。此后杰斐逊主义者摧毁汉密尔顿体系，华尔街在权力真空中自我发展。伯尔以自来水公司名义骗取银行特许证，建立后来大通曼哈顿银行的前身。有限责任公司和《普通公司法》逐步奠定现代企业制度。费城仍是早期金融中心，但纽约凭借伊利运河等优势后来居上。</p>
+<h3>第三章 “舔食全美国商业和金融蛋糕上奶油的舌头”（1807年～1837年）</h3>
+<p><strong>核心：伊利运河使纽约成为美国经济中心，运河股牛市与杰克逊政策终结繁荣。</strong>  <br>西部开发受交通瓶颈制约，伊利运河修建成功，使中西部物产以低成本、短时间运到纽约，纽约成为美国最大经济中心。运河概念证券引发华尔街第一轮大牛市。雅各布·利特尔成为现代投机者原型，靠短期波动和逼空莫里斯运河股票成名。杰克逊总统厌恶国债和投机，还清国债、关闭第二美国银行、推行《铸币流通令》，抑制投机却引发信用收缩。土地投机狂热后，1837年大恐慌爆发，美国进入长期萧条。费城因州债违约和银行危机受打击更重，纽约确立金融中心地位。华尔街开始“狂热—恐慌—修正—狂热”的循环。</p>
+<h3>第四章 “除了再来一场大崩溃，这一切还能以什么收场呢？”（1837年～1857年）</h3>
+<p><strong>核心：铁路与电报重塑美国经济和华尔街，1857年第一次世界性金融危机。</strong>  <br>铁路比运河更高效，不受地理和季节限制，推动统一市场和重工业发展，也产生巨大融资需求，使铁路证券成为华尔街主流。电报使纽约价格瞬间传到费城等地，其他地区性资本市场被边缘化，纽约成为美国金融中心。丹尼尔·德鲁登场，成为惯用阴谋的投机高手。1848年加州金矿发现带来黄金、移民和经济繁荣。华尔街交易量上升，但投机盛行。1857年，经济衰退、铁路过度扩张、银行欺诈、黄金船沉没等引发恐慌，欧洲市场也受波及，第一次真正意义上的世界金融危机爆发。纽约一半经纪商破产，但危机也为新一代经纪人和范德比尔特等人物登场创造条件。</p>
+<h3>第五章 “浮华世界不再是个梦想”（1857年～1867年）</h3>
+<p><strong>核心：南北战争融资推动华尔街成为世界第二大资本市场。</strong>  <br>战争需要巨额资金。北方通过征税、发行绿钞和借款融资，南方过度印钞导致恶性通胀。杰·库克革命性地向公众公开发行战争债券，使大量普通人成为债券持有人。华尔街空前繁荣，交易所和场外市场涌现，交易量激增，快餐文化也因经纪人无暇午餐而兴起。黄金投机活跃，吉尔平交易所和“黄金屋”出现，金价与战局反向波动。范德比尔特从航运转向铁路，在哈莱姆铁路和哈德逊铁路逼空战中击败老练投机商，成为华尔街巨人。伊利铁路控制权争夺战开始酝酿，德鲁、古尔德、菲斯科即将登场。</p>
+<h3>第六章 “谁能责备他们——他们只是做了他们爱做的事而已”（1867年～1869年）</h3>
+<p><strong>核心：伊利铁路控制权大战，暴露腐败、掺水股和监管缺失。</strong>  <br>范德比尔特希望铁路形成价格同盟，但德鲁控制的伊利铁路反复欺骗。范德比尔特决定收购伊利股票，德鲁则利用财务主管职权和可转换债券“制造”新股，发行大量掺水股票。双方各自控制法官，发布相反禁令；德鲁、古尔德、菲斯科带700万美元逃往新泽西，建立“泰勒堡垒”。双方在纽约、新泽西和奥尔巴尼立法机构行贿博弈。最终妥协：德鲁退出，古尔德和菲斯科控制伊利，范德比尔特收回部分损失。此战促使交易所要求股票登记和新股发行提前通知，推动上市公司信息披露和证券监管萌芽。1869年公开交易所与纽约证券交易所合并，华尔街自律加强。</p>
+<h3>第七章 “面对他们的对手，多头们得意洋洋”（1869年～1873年）</h3>
+<p><strong>核心：古尔德和菲斯科操纵黄金市场，黑色星期五；1873年大恐慌终结战后繁荣。</strong>  <br>美国尚未回归金本位，黄金与绿钞并存。古尔德计划买断纽约黄金供应，逼空国际贸易商。他通过科尔宾接近格兰特总统，并安排巴特菲尔德管理纽约国库分库。黄金价格飞涨，市场陷入疯狂。格兰特最终醒悟，财政部准备抛售黄金，菲斯科的经纪人喊出高价后，布朗卖出，市场瞬间崩溃。古尔德和菲斯科获利并逃脱法律严惩。“黑色星期五”表明复本位制下黄金投机的诱惑，推动美国最终回归金本位。菲斯科因感情纠纷被斯托克斯枪杀，葬礼盛大。1873年杰·库克银行破产，引发大恐慌，纽约证券交易所首次无限期休市。铁路过度扩张和缺乏央行使危机深重，战后繁荣结束。</p>
+<h3>第八章 “你需要做的就是低买高卖”（1873年～1884年）</h3>
+<p><strong>核心：大萧条后华尔街转型，摩根崛起，海蒂·格林与格兰特破产。</strong>  <br>1873年后市场长期低迷，欧洲投资者抛售美国证券，美国人低价买回，变相获益。经济萧条挤出泡沫，推动效率提升。美国完成大规模工业化，工业股票逐渐成为华尔街主体。J·P·摩根登场，出身贵族，信奉诚信，成为投资银行家代表。他重组铁路，促成“海盗协议”，提升华尔街声誉。海蒂·格林是极度守财奴，却是出色投资者，信奉“低买高卖”。格兰特总统退休后进入华尔街，被沃德欺骗，格兰特-沃德公司实为庞氏骗局，最终破产。格兰特名下只剩200美元，被迫写回忆录，意外成就文学杰作《格兰特回忆录》。</p>
+<h3>第九章 “您有什么建议？”（1884年～1901年）</h3>
+<p><strong>核心：白银与黄金危机，摩根拯救美元；华尔街现代化与最后一次铁路大战。</strong>  <br>19世纪80年代低迷，1893年市场崩溃。《布兰德-埃利逊法案》和《谢尔曼白银法案》导致白银贬值、黄金外流，国库黄金储备告急。克利夫兰总统被迫向摩根求援。摩根和洛希尔银行在欧洲筹集1亿美元黄金，并阻止黄金外流，稳定美元。华尔街凭自身力量成为世界巨人。90年代华尔街转型：证券清算所、道琼斯指数、现代会计制度、注册会计师出现。反犹主义也在华尔街和社会俱乐部中抬头。1901年北太平洋铁路股票大战，摩根/希尔对阵哈里曼/谢弗，疯狂逼空后达成停战。这是华尔街最后一次铁路大战，摩根和谢弗成为最后两位“牛仔”。</p>
+<h3>第十章 “为什么您不告诉他们该怎么做呢，摩根先生？”（1901年～1914年）</h3>
+<p><strong>核心：美国成为第一经济强国，1907年恐慌与摩根救市，美联储诞生。</strong>  <br>20世纪初美国取代英国成为世界第一经济强国，华尔街与伦敦一体化。摩根组建美国钢铁公司，资本额14亿美元，震动世界。罗斯福政府加强反托拉斯。1907年恐慌源于比尤特铜矿之争：海因兹和莫尔斯操纵联合铜业失败，引发银行挤兑，尼克博克斯信托银行破产。摩根召集银行家，注入流动性，阻止恐慌蔓延。1907年危机证明美国需要中央银行。1913年美联储成立，成为美国金融史分水岭。摩根同年去世，财产仅6000万美元，但其影响力巨大。1914年一战爆发，世界格局和华尔街都将彻底改变。</p>
+<h3>第十一章 “这种事情经常发生吗？”（1914年～1920年）</h3>
+<p><strong>核心：一战使美国从债务国变债权国，华尔街成为世界金融中心。</strong>  <br>一战爆发前，市场已因战争威胁动荡。1914年7月底，全球交易所纷纷闭市，纽约证券交易所第二次非正常闭市。新街和场外市场兴起。战争初期美国经济受冲击，但很快因协约国军需和农产品订单进入大繁荣。摩根银行成为英国采购总代理，并为协约国筹措巨额贷款。伯利恒钢铁等公司暴富，施瓦布拒绝德国收购。美国从最大债务国变成最大债权国，华尔街成为世界金融体系太阳，伦敦等成为行星。1918年战争突然结束，战后短暂衰退。1920年华尔街发生大爆炸，40人死亡，无政府主义嫌疑，但案件未破。爆炸仿佛是对华尔街成为世界金融中心的讽刺性道贺。</p>
+<h3>第十二章 “交易所想做什么就可以做什么”（1920年～1929年）</h3>
+<p><strong>核心：20年代牛市与交易所私人俱乐部弊端，1929年前夜。</strong>  <br>纽约证券交易所虽是世界最大，但本质仍是私人俱乐部，为会员利益服务。专门经纪人、大厅交易员、联合坐庄、对敲、卖空袭击盛行。赖恩在斯图兹汽车股票上成功逼空，但交易所修改规则、中止交易，赖恩最终被逐出交易所并破产。杜兰特创建通用汽车，却在1920年熊市中试图托市，损失9000万美元，失去公司控制权。20年代美国经济繁荣：汽车、电力、信用卡、并购、低税。股市涨幅远超实体经济，保证金交易放大风险。美联储主席斯特朗三次提高贴现率，试图抑制投机，但1928年去世。失去斯特朗的美联储无所作为，银行资金涌入股市。1929年9月3日，道指达381.17点，此后25年未再见。</p>
+<h3>第十三章 “不，他不可能那么干！”（1929年～1938年）</h3>
+<p><strong>核心：1929年股灾、大萧条、罗斯福新政与华尔街监管革命。</strong>  <br>1929年秋股市崩溃，黑色星期四和黑色星期二，道指单日跌幅22%，交易量1600万股。惠特尼象征性救市。随后胡佛政府提高关税、美联储紧缩、增税，使经济陷入大萧条。1932年道指较1929年高点跌89%。罗斯福上台后关闭银行，取消金本位，颁布《证券法》《格拉斯-斯蒂格尔法》，成立FDIC和SEC。摩根银行被拆分。肯尼迪任SEC首任主席，以老投机家身份治理华尔街。惠特尼因盗用资金入狱，纽约证券交易所保守势力瓦解，交易所改革：禁止联手坐庄、限制卖空、保证金由SEC决定、经纪与承销分离。这些改革为战后华尔街大繁荣奠定基础。</p>
+<h3>第十四章 “华尔街也是……主街”（1938年～1968年）</h3>
+<p><strong>核心：二战、美里尔革命、格雷厄姆证券分析、机构投资者崛起与战后牛市。</strong>  <br>二战结束大萧条，美国经济高速扩张，但华尔街初期低迷。美里尔将连锁店模式引入经纪业，创建美林，强调培训、固定工资、广告和公众服务，使股票投资进入中产阶级。格雷厄姆开创证券分析和价值投资，强调基本面、净流动资产和安全边际。战后养老基金、共同基金、保险公司等机构投资者崛起。1954年道指突破1929年高点，开启长期牛市。交易量激增导致后台危机。1963年安吉利斯豆油丑闻使两家经纪公司濒危，肯尼迪遇刺加剧恐慌。交易所建立风险基金，承担会员公司破产责任，体现华尔街共同利益意识。计算机和电子显示屏开始改变交易。</p>
+<h3>第十五章 “是为贪婪说句好话的时候了”（1968年～1987年）</h3>
+<p><strong>核心：滞胀、尼克松熊市、佣金自由化、纳斯达克与亨特白银案。</strong>  <br>60年代末牛市结束，机构投资者主导市场，交易量激增，后台危机严重。1970年多家经纪公司倒闭，证券投资者保护公司成立。尼克松时期通胀、越南战争、石油危机、水门事件导致熊市，“漂亮50”崩跌。华尔街灭亡论再现，交易所席位价格暴跌。1975年固定佣金制废除，纽约证券交易所私人俱乐部时代终结。《证券法修正法案》推动全美市场体系，跨市场交易系统ITS建立。1971年纳斯达克成立，计算机和微处理器改变交易。80年代初亨特兄弟试图囤积白银，银价暴涨后崩溃，“白银星期四”引发恐慌，美联储和银行紧急干预。亨特兄弟最终破产。</p>
+<h3>第十六章 “这种趋势会不会继续下去呢？”（1987年～1999年）</h3>
+<p><strong>核心：1987年股灾、格林斯潘救市、垃圾债券与互联网时代。</strong>  <br>里根和沃尔克治理通胀，1982年道指再破1000点，此后长期上升。1987年8月道指达2722点，10月19日全球股灾，道指单日跌22.6%。与1929年不同，投资者分散投资，里根态度放松，格林斯潘美联储开闸放水，成功阻止恐慌演变为经济灾难。80年代博斯基内幕交易案、密尔肯垃圾债券和杠杆收购热潮。密尔肯推动CNN、移动电话等新产业融资，但因狂妄和违法入狱。90年代新经济、互联网、在线交易、网络股泡沫。全球化使资本超越国界，但监管仍限于各国边境。道指突破万点。华尔街历史是危机与修复循环，只要有人需要资本、有人提供资本，这个市场就不会消失。</p>
+<hr>
+<h2>三、附录与跋</h2>
+<h3>附录1 华尔街上的硝烟（2000年～2004年）</h3>
+<p>网络股泡沫破灭，纳斯达克从5000点跌至1300点。2001年“9·11”事件摧毁世贸中心，纽约证券交易所闭市4天，经济衰退加深。安然、世通财务丑闻爆发，安达信倒闭。《萨班斯-奥克斯利法案》加强会计和公司治理监管。2003年减税和经济复苏，道指重回10000点。华尔街从网络泡沫、恐怖袭击和公司丑闻中迅速恢复，显示其强大生命力。</p>
+<h3>附录2 金融危机大事记（2000年～2011年）</h3>
+<p>记录从网络泡沫破灭到全球金融危机的全过程：低利率、次贷扩张、CDS爆炸、房地产泡沫、贝尔斯登倒闭、雷曼破产、美林被收购、AIG被接管、两房国有化、高盛和摩根士丹利转型银行控股、TARP救助、G20峰会、多德-弗兰克法案、欧债危机。危机暴露监管缺失、杠杆过高和全球化风险。与此同时，中国资本市场崛起，2010年成为全球最大IPO市场，并成为仅次于华尔街的第二大资本市场。</p>
+<h3>读史偶得——《伟大的博弈》再版跋</h3>
+<p>梅建平从鸦片战争和甲午战争切入：清朝GDP数倍于英日却战败，重要原因是缺乏现代资本市场和融资能力。英日可通过国债和金融市场筹资，清朝财政手段原始、腐败严重。中国1990年重建资本市场，20年发展巨大，但仍需借鉴美国经验，完善监管，促进资本有效配置。</p>
+<h3>网友精彩评论</h3>
+<p>肯定本书以生动历史叙述和人物故事呈现华尔街演变，译者导读、注释和“同一时代的西方和东方”有助于中文读者理解。核心评价：华尔街历史是不断试错、自我毁灭、自我纠错、自我完善的过程，对中国资本市场发展有借鉴意义。</p>
+<hr>
+<h2>全书总评</h2>
+<p>《伟大的博弈》的核心逻辑是：<strong>华尔街不是天生伟大的，它是在地理、政治、战争、技术、移民、投机、危机和制度修复中逐步崛起的。</strong> 它既创造财富、推动美国工业化与全球化，也不断制造泡沫、恐慌和丑闻。汉密尔顿主义与杰斐逊主义的张力、自由市场与政府监管的平衡、人性贪婪恐惧与制度约束的博弈，是贯穿全书的主线。最终结论是：资本市场虽有无数危机，但仍是现代经济资源配置的核心机制；人类仍会进入市场，参与这场“伟大的博弈”。</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +257,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-muy8klkb";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-muy8klkb"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   enhance.js — 氛围粒子 / 卡片聚光灯 / 长文目录 / 沉浸阅读+雨声 /
-                本地收藏与阅读进度记忆 / Q版猫娘陪伴挂件
+   enhance.js — 氛围粒子 / 卡片聚光灯 / 长文目录 / 本地收藏与进度记忆 /
+                划词金句 / Q版猫娘陪伴挂件
    零依赖 · 仅在前台公开页面加载（不影响写作台）
    ========================================================================== */
 (function () {
@@ -8,10 +8,15 @@
 
   var BM_KEY = 'ee-bookmarks';
   var POS_PREFIX = 'ee-readpos:';
-  var MASCOT_KEY = 'ee-mascot-hidden';
 
   function reduceMotion() {
-    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function assetPrefix() {
+    if (document.querySelector('base')) return '';
+    if (/^https?:$/.test(location.protocol)) return '/';
+    return location.pathname.indexOf('/p/') >= 0 ? '../' : '';
   }
 
   function currentPostId() {
@@ -24,6 +29,14 @@
 
   function showToast(msg) {
     var el = document.getElementById('toast');
+    if (!el && document.body) {
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
     if (!el) return;
     el.textContent = msg;
     el.classList.remove('err');
@@ -32,8 +45,27 @@
     showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2400);
   }
 
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+
   /* ----------------------------------------------------------------------
-     1. 层次氛围微粒画布（3层景深 + 滚动惯性加速拖尾 + 指针微风连线 + 4套双色和声）
+     1. 层次氛围微粒画布（3层景深 + 滚动惯性拖尾 + 指针微风连线 + 4套双色和声）
+        严格尊重 prefers-reduced-motion 与页面可见性（后台标签自动停帧）
      ---------------------------------------------------------------------- */
   function initParticles() {
     if (reduceMotion() || document.getElementById('ee-ambient-canvas')) return;
@@ -46,12 +78,24 @@
 
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = 0, h = 0, raf = 0;
+    var stopped = false;
     var isMobile = window.innerWidth < 760;
     var count = isMobile ? 26 : 52;
     var pts = [];
     var mouse = { x: -9999, y: -9999, active: false };
     var lastY = window.scrollY || 0;
     var scrollVel = 0;
+    var cachedTints = ['180, 110, 40', '88, 148, 118'];
+    var cachedDark = false;
+
+    function refreshPaletteTints() {
+      cachedDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var pal = document.documentElement.getAttribute('data-palette') || 'warm';
+      if (pal === 'aurora') cachedTints = cachedDark ? ['138, 180, 255', '88, 214, 255'] : ['99, 102, 241', '56, 189, 248'];
+      else if (pal === 'mist') cachedTints = cachedDark ? ['103, 194, 205', '132, 214, 180'] : ['29, 111, 122', '61, 145, 132'];
+      else if (pal === 'dusk') cachedTints = cachedDark ? ['238, 152, 174', '194, 158, 240'] : ['168, 75, 92', '156, 112, 188'];
+      else cachedTints = cachedDark ? ['238, 184, 118', '138, 196, 165'] : ['180, 110, 40', '88, 148, 118'];
+    }
 
     function resize() {
       w = window.innerWidth;
@@ -61,12 +105,16 @@
       canvas.style.width = w + 'px';
       canvas.style.height = h + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (var i = 0; i < pts.length; i++) {
+        if (pts[i].x > w + 16) pts[i].x = Math.random() * w;
+        if (pts[i].y > h + 20) pts[i].y = Math.random() * h;
+      }
     }
 
     function spawn() {
       pts = [];
       for (var i = 0; i < count; i++) {
-        var z = 0.35 + Math.random() * 0.65; // 景深：近大快、远小慢
+        var z = 0.35 + Math.random() * 0.65;
         pts.push({
           x: Math.random() * (w || 1200),
           y: Math.random() * (h || 800),
@@ -76,30 +124,23 @@
           vy: (-0.08 - Math.random() * 0.22) * z,
           a: (0.16 + Math.random() * 0.36) * (0.6 + z * 0.5),
           p: Math.random() * Math.PI * 2,
-          tone: i % 2 // 双色和声交替
+          tone: i % 2
         });
       }
     }
 
-    function paletteTints() {
-      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var pal = document.documentElement.getAttribute('data-palette') || 'warm';
-      if (pal === 'aurora') return dark ? ['138, 180, 255', '88, 214, 255'] : ['99, 102, 241', '56, 189, 248'];
-      if (pal === 'mist')   return dark ? ['103, 194, 205', '132, 214, 180'] : ['29, 111, 122', '61, 145, 132'];
-      if (pal === 'dusk')   return dark ? ['238, 152, 174', '194, 158, 240'] : ['168, 75, 92', '156, 112, 188'];
-      return dark ? ['238, 184, 118', '138, 196, 165'] : ['180, 110, 40', '88, 148, 118'];
-    }
+    window.addEventListener('ee:theme-change', refreshPaletteTints);
 
     window.addEventListener('scroll', function () {
       var curY = window.scrollY || 0;
       var dy = curY - lastY;
       lastY = curY;
-      // 限制最大瞬时加速度，避免瞬跳太剧烈
       scrollVel = Math.max(-42, Math.min(42, scrollVel + dy * 0.16));
     }, { passive: true });
 
     if (!isMobile) {
       window.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
         mouse.x = e.clientX;
         mouse.y = e.clientY;
         mouse.active = true;
@@ -110,17 +151,16 @@
     }
 
     function tick() {
+      if (stopped || document.hidden) { raf = 0; return; }
       ctx.clearRect(0, 0, w, h);
-      var tints = paletteTints();
-      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var tints = cachedTints;
+      var dark = cachedDark;
       var scale = dark ? 1 : 0.68;
 
-      // 阅读进度（0~1）：越往下读，粒子微光略微增强一点点
       var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       var progress = Math.max(0, Math.min(1, (window.scrollY || 0) / maxScroll));
       var progBoost = 1 + progress * 0.28;
 
-      // 惯性阻尼衰减
       scrollVel *= 0.88;
       if (Math.abs(scrollVel) < 0.04) scrollVel = 0;
       var speedMag = Math.abs(scrollVel);
@@ -129,12 +169,11 @@
         var pt = pts[i];
         var boostY = -scrollVel * pt.z * 0.45;
 
-        // 桌面端鼠标轻柔微风推斥
         if (mouse.active) {
           var dx = pt.x - mouse.x;
           var dy = pt.y - mouse.y;
           var d2 = dx * dx + dy * dy;
-          if (d2 > 1 && d2 < 12100) { // 110px 内
+          if (d2 > 1 && d2 < 12100) {
             var dist = Math.sqrt(d2);
             var force = (1 - dist / 110) * 0.55 * pt.z;
             pt.x += (dx / dist) * force;
@@ -154,7 +193,6 @@
         var rgb = tints[pt.tone];
         var alpha = Math.min(0.75, pt.a * (0.68 + 0.32 * Math.sin(pt.p)) * scale * progBoost);
 
-        // 快速滚动时拉出优雅的纵向微光速度线（星移感）
         if (speedMag > 1.2) {
           var streak = Math.min(26, speedMag * pt.z * 1.15);
           var dir = scrollVel > 0 ? 1 : -1;
@@ -172,7 +210,6 @@
         ctx.fillStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
         ctx.fill();
 
-        // 鼠标附近的极淡星光连线（仅 95px 内，克制不乱）
         if (mouse.active && pt.z > 0.55) {
           var mdx = pt.x - mouse.x;
           var mdy = pt.y - mouse.y;
@@ -190,25 +227,58 @@
       raf = window.requestAnimationFrame(tick);
     }
 
+    function startLoop() {
+      if (!stopped && !document.hidden && !raf) {
+        raf = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function stopLoop() {
+      if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    }
+
+    refreshPaletteTints();
     resize();
     spawn();
     window.addEventListener('resize', resize, { passive: true });
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) {
-        if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
-      } else if (!raf) {
-        raf = window.requestAnimationFrame(tick);
-      }
+      if (document.hidden) stopLoop();
+      else startLoop();
     });
-    raf = window.requestAnimationFrame(tick);
+
+    // 若用户运行中开启了系统「减少动态效果」，立即停帧并隐藏画布
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var onMotion = function (e) {
+        if (e.matches) {
+          stopped = true;
+          stopLoop();
+          ctx.clearRect(0, 0, w, h);
+          canvas.style.display = 'none';
+        } else {
+          stopped = false;
+          canvas.style.display = '';
+          startLoop();
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onMotion);
+      else if (mq.addListener) mq.addListener(onMotion);
+    }
+
+    startLoop();
   }
 
   /* ----------------------------------------------------------------------
-     2. 卡片鼠标聚光灯（Card Spotlight）
+     2. 卡片鼠标聚光灯（Card Spotlight，触摸屏与减少动画模式自动跳过）
      ---------------------------------------------------------------------- */
   function initSpotlight() {
-    var selector = '.hero-inner, .post-card, .year-group, .page-head, .stat-card';
+    if (reduceMotion()) return;
+    var selector = '.hero-inner, .post-card, .year-group, .page-head, .stat-card, .about-hero, .notfound-card';
     document.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
       var card = e.target && e.target.closest ? e.target.closest(selector) : null;
       if (!card) return;
       var rect = card.getBoundingClientRect();
@@ -226,12 +296,15 @@
       return Array.isArray(arr) ? arr : [];
     } catch (e) { return []; }
   }
+
   function saveBookmarks(arr) {
     try { localStorage.setItem(BM_KEY, JSON.stringify(arr)); } catch (e) { /* ignore */ }
   }
+
   function isBookmarked(id) {
     return !!id && readBookmarks().indexOf(id) >= 0;
   }
+
   function toggleBookmark(id) {
     var arr = readBookmarks();
     var i = arr.indexOf(id);
@@ -242,7 +315,7 @@
   }
 
   /* ----------------------------------------------------------------------
-     4. 文章页增强：自动目录（TOC）+ 沉浸阅读/轻雨声 + 收藏 + 阅读进度记忆
+     4. 文章页增强：自动目录（TOC）+ 收藏 + 长文阅读进度记忆
      ---------------------------------------------------------------------- */
   function buildTOC(bodyEl) {
     if (!bodyEl || document.getElementById('post-toc')) return;
@@ -278,105 +351,60 @@
 
     function syncActive() {
       var active = links[0];
-      var y = window.scrollY + 130;
       for (var k = 0; k < links.length; k++) {
-        if (links[k].el.offsetTop <= y) active = links[k];
+        if (links[k].el.getBoundingClientRect().top <= 136) active = links[k];
       }
       for (var j = 0; j < links.length; j++) {
         links[j].a.classList.toggle('active', links[j] === active);
       }
     }
     window.addEventListener('scroll', syncActive, { passive: true });
+    window.addEventListener('resize', syncActive, { passive: true });
     syncActive();
-  }
-
-  /* WebAudio 零依赖柔和雨声（粉噪 + 低通滤波） */
-  var audioCtx = null, rainNode = null, rainGain = null, rainOn = false;
-  function toggleRain(btn) {
-    if (!rainOn) {
-      try {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) { showToast('当前浏览器不支持轻声景'); return; }
-        if (!audioCtx) audioCtx = new AC();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        var bufSize = audioCtx.sampleRate * 2;
-        var buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-        var data = buf.getChannelData(0);
-        var b0 = 0, b1 = 0, b2 = 0;
-        for (var i = 0; i < bufSize; i++) {
-          var white = Math.random() * 2 - 1;
-          b0 = 0.997 * b0 + white * 0.029;
-          b1 = 0.985 * b1 + white * 0.032;
-          b2 = 0.950 * b2 + white * 0.048;
-          data[i] = (b0 + b1 + b2 + white * 0.08) * 0.4;
-        }
-        var src = audioCtx.createBufferSource();
-        src.buffer = buf;
-        src.loop = true;
-        var filter = audioCtx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 1100;
-        rainGain = audioCtx.createGain();
-        rainGain.gain.value = 0.001;
-        src.connect(filter);
-        filter.connect(rainGain);
-        rainGain.connect(audioCtx.destination);
-        src.start();
-        rainGain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 0.6);
-        rainNode = src;
-        rainOn = true;
-        btn.classList.add('is-on');
-        btn.querySelector('.lbl').textContent = '雨声开';
-        showToast('已开启轻雨声伴读 🌧️');
-      } catch (e) {
-        showToast('声景启动失败');
-      }
-    } else {
-      try {
-        if (rainGain && audioCtx) {
-          rainGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
-        }
-        setTimeout(function () {
-          try { if (rainNode) rainNode.stop(); } catch (e) { /* ignore */ }
-          rainNode = null;
-        }, 380);
-      } catch (e) { /* ignore */ }
-      rainOn = false;
-      btn.classList.remove('is-on');
-      btn.querySelector('.lbl').textContent = '轻雨声';
-    }
   }
 
   function initPostTools() {
     var bodyEl = document.getElementById('post-body');
     if (!bodyEl) return;
-    var postId = currentPostId();
 
-    function mountWhenReady() {
-      if (!bodyEl.children.length) return false;
-      buildTOC(bodyEl);
+    var mounted = false;
 
-      // 挂载 收藏 / 沉浸阅读 / 轻雨声 工具按钮
+    function isRealPostContent() {
+      var cur = document.getElementById('post-body');
+      if (!cur || !cur.children.length) return false;
+      if (cur.querySelector('.ee-skel-article')) return false;
+      return true;
+    }
+
+    function mountWhenReady(detailPost) {
+      if (mounted) return true;
+      if (!isRealPostContent()) return false;
+      mounted = true;
+
+      var curBody = document.getElementById('post-body');
+      var postId = (detailPost && detailPost.id) || currentPostId();
+
+      buildTOC(curBody);
+
+      // 挂载收藏按钮
       var tools = document.querySelector('#ai-intro .ai-tools');
-      if (tools && !document.getElementById('btn-bookmark')) {
-        if (postId) {
-          var bm = document.createElement('button');
-          bm.id = 'btn-bookmark';
-          bm.type = 'button';
-          bm.className = 'ai-share ee-tool-pill';
-          var setBm = function (on) {
-            bm.classList.toggle('is-on', on);
-            bm.innerHTML = '<span>' + (on ? '★ 已收藏' : '☆ 收藏') + '</span>';
-            bm.setAttribute('aria-pressed', on ? 'true' : 'false');
-          };
-          setBm(isBookmarked(postId));
-          bm.addEventListener('click', function () {
-            var nowOn = toggleBookmark(postId);
-            setBm(nowOn);
-            showToast(nowOn ? '已收藏到本机书签 ★' : '已取消收藏');
-          });
-          tools.appendChild(bm);
-        }
+      if (tools && postId && !document.getElementById('btn-bookmark')) {
+        var bm = document.createElement('button');
+        bm.id = 'btn-bookmark';
+        bm.type = 'button';
+        bm.className = 'ai-share ee-tool-pill';
+        var setBm = function (on) {
+          bm.classList.toggle('is-on', on);
+          bm.innerHTML = '<span>' + (on ? '★ 已收藏' : '☆ 收藏') + '</span>';
+          bm.setAttribute('aria-pressed', on ? 'true' : 'false');
+        };
+        setBm(isBookmarked(postId));
+        bm.addEventListener('click', function () {
+          var nowOn = toggleBookmark(postId);
+          setBm(nowOn);
+          showToast(nowOn ? '已收藏到本机书签 ★' : '已取消收藏');
+        });
+        tools.appendChild(bm);
       }
 
       // 记忆并恢复长文阅读进度
@@ -389,13 +417,16 @@
             pill.id = 'ee-resume-pill';
             pill.type = 'button';
             pill.className = 'ee-resume-pill';
-            pill.innerHTML = '继续阅读（' + Math.round(saved * 100) + '%） <span class="x">×</span>';
+            pill.innerHTML = '继续阅读（' + Math.round(saved * 100) + '%） <span class="x" aria-hidden="true">×</span>';
             pill.addEventListener('click', function (ev) {
               if (ev.target && ev.target.classList && ev.target.classList.contains('x')) {
                 pill.remove();
                 return;
               }
-              window.scrollTo({ top: Math.round(saved * (document.documentElement.scrollHeight - window.innerHeight)), behavior: 'smooth' });
+              window.scrollTo({
+                top: Math.round(saved * (document.documentElement.scrollHeight - window.innerHeight)),
+                behavior: 'smooth'
+              });
               pill.remove();
             });
             document.body.appendChild(pill);
@@ -424,30 +455,28 @@
       return true;
     }
 
-    if (!mountWhenReady()) {
+    // 1. 优先响应 app.js 的精准事件（支持动态页与预渲染页）
+    window.addEventListener('ee:post-rendered', function (ev) {
+      mountWhenReady(ev && ev.detail && ev.detail.post);
+    });
+
+    // 2. 兜底：若预渲染页已就绪或 DOM 变更完成
+    if (!mountWhenReady(null)) {
       var obs = new MutationObserver(function () {
-        if (mountWhenReady()) obs.disconnect();
+        if (mountWhenReady(null)) obs.disconnect();
       });
       obs.observe(bodyEl, { childList: true });
     }
   }
 
   /* ----------------------------------------------------------------------
-     5. 首页 & 归档页：我的收藏快捷入口（有收藏才出现）
-     ---------------------------------------------------------------------- */
-  function initBookmarkBar() {
-    // 收藏筛选已迁移到 app.js 的 match() 中与分页/搜索统一处理，
-    // 避免只过滤首屏 36 张 DOM 卡片导致数量对不上。
-  }
-
-  /* ----------------------------------------------------------------------
-     6. 同款常驻 Q 版猫娘陪伴挂件（参考 2612 工作台：3形态/9动作/拖拽/滚轮缩放）
+     5. 常驻 Q 版猫娘陪伴挂件（3形态 / 9动作 / 拖拽 / 滚轮缩放 / 零重叠气泡）
      ---------------------------------------------------------------------- */
   function initMascot() {
     if (document.getElementById('ee-mascot')) return;
     if (document.querySelector('main.admin')) return;
 
-    var basePrefix = location.pathname.indexOf('/p/') >= 0 ? '../' : '';
+    var basePrefix = assetPrefix();
     var MODE_KEY = 'ee-pet-mode';
     var SCALE_KEY = 'ee-pet-scale';
     var POS_KEY = 'ee-pet-pos';
@@ -456,6 +485,7 @@
     var QUIPS = [
       '喵呜~ 今天也要慢慢读、慢慢想哦 ✨',
       '摸摸头好舒服呀，紫蓝猫耳都要竖起来啦 💖',
+      '按 ⌘K / Ctrl+K 可以秒开全局搜索与快捷指令哦 ⌨️',
       '点右上角小圆球可以展开 4 套氛围配色哦 🎨',
       '长文记得试试「沉浸阅读」+「轻雨声」🌧️',
       '遇到喜欢的文章别忘了点「☆ 收藏」★',
@@ -546,15 +576,8 @@
     summon.setAttribute('aria-label', '开启猫娘');
     summon.title = '开启猫娘';
     summon.innerHTML = '🐾';
-    summon.addEventListener('click', function () {
-      root.classList.remove('is-hidden');
-      summon.classList.remove('show');
-      try { localStorage.removeItem(HIDE_KEY); } catch (e) {}
-      say('喵～我回来啦！✨');
-    });
-    document.body.appendChild(summon);
-    summon.classList.toggle('show', startHidden);
 
+    document.body.appendChild(summon);
     document.body.appendChild(root);
 
     var sayTimer = 0;
@@ -562,13 +585,16 @@
       var above = root.classList.contains('actions-above');
       var open = root.classList.contains('actions-open') || root.matches(':hover') || root.matches(':focus-within');
       if (above && open) {
-        var ah = actions.getBoundingClientRect().height || actions.offsetHeight || 42;
-        root.style.setProperty('--ee-bubble-gap', Math.ceil(ah + 16) + 'px');
+        // 优先使用未受 transform: scale(...) 影响的布局高度 offsetHeight，避免过渡帧测量偏矮导致气泡重叠
+        var ah = actions.offsetHeight || Math.ceil(actions.getBoundingClientRect().height) || 46;
+        root.style.setProperty('--ee-bubble-gap', Math.ceil(ah + 20) + 'px');
       } else {
         root.style.setProperty('--ee-bubble-gap', '14px');
       }
     }
+
     function say(text, ms) {
+      if (root.classList.contains('is-hidden')) return;
       bubble.textContent = text;
       syncBubbleOffset();
       requestAnimationFrame(syncBubbleOffset);
@@ -593,8 +619,18 @@
       say('正在加载 9 动作精灵形态…', 2200);
     }
 
+    function shouldAnimateSheet() {
+      return MODES[modeIdx].type === 'sheet' &&
+             !document.hidden &&
+             !root.classList.contains('is-hidden');
+    }
+
     function renderLoop(ts) {
-      if (MODES[modeIdx].type === 'sheet' && sheetReady && ctx) {
+      if (!shouldAnimateSheet()) {
+        rafId = 0;
+        return;
+      }
+      if (sheetReady && ctx) {
         var cfg = ANIMS[currAnim] || ANIMS.idle;
         if (ts - lastFrameTs >= 1000 / cfg.fps) {
           lastFrameTs = ts;
@@ -603,9 +639,19 @@
           frameIdx = (frameIdx + 1) % cfg.frames;
         }
       }
-      if (MODES[modeIdx].type === 'sheet') rafId = window.requestAnimationFrame(renderLoop);
-      else rafId = 0;
+      rafId = window.requestAnimationFrame(renderLoop);
     }
+
+    function syncSheetLoop() {
+      if (shouldAnimateSheet()) {
+        if (!rafId) rafId = window.requestAnimationFrame(renderLoop);
+      } else if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    document.addEventListener('visibilitychange', syncSheetLoop);
 
     function applyMode() {
       var m = MODES[modeIdx];
@@ -614,13 +660,12 @@
         ensureSheet();
         img.style.display = 'none';
         canvas.style.display = 'block';
-        if (!rafId) rafId = window.requestAnimationFrame(renderLoop);
       } else {
         img.src = m.url;
         img.style.display = 'block';
         canvas.style.display = 'none';
-        if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
       }
+      syncSheetLoop();
     }
 
     function setAnim(name, durationMs) {
@@ -639,10 +684,15 @@
     }
 
     function updateDirs(left, top, width, height) {
-      root.classList.toggle('actions-above', top + height > window.innerHeight - 76);
-      root.classList.toggle('actions-left', left < 180);
-      root.classList.toggle('actions-right', left + width > window.innerWidth - 180);
-      root.classList.toggle('bubble-right', left < 140);
+      var ah = actions.offsetHeight || 46;
+      var aw = actions.offsetWidth || 320;
+      var halfW = Math.min(185, Math.ceil(aw / 2) + 12);
+      var spaceLeft = left + width / 2;
+      var spaceRight = window.innerWidth - spaceLeft;
+      root.classList.toggle('actions-above', top + height > window.innerHeight - Math.max(80, ah + 28));
+      root.classList.toggle('actions-left', spaceLeft < halfW && spaceLeft <= spaceRight);
+      root.classList.toggle('actions-right', spaceRight < halfW && spaceRight < spaceLeft);
+      root.classList.toggle('bubble-right', left < 145);
     }
 
     var logicalLeft = null, logicalTop = null;
@@ -680,7 +730,6 @@
       try { localStorage.setItem(SCALE_KEY, petScale.toFixed(2)); } catch (e) {}
 
       if (anchorBtn) {
-        // 用逻辑目标坐标 + 锁定动作栏方向，连续狂点 +/- 按钮也绝对不飘移
         if (logicalLeft === null || logicalTop === null) {
           var r = root.getBoundingClientRect();
           logicalLeft = r.left;
@@ -695,7 +744,10 @@
         root.classList.add('is-resizing');
         clampPos(logicalLeft + dx, logicalTop + dy, true);
         clearTimeout(applyScale._rt);
-        applyScale._rt = setTimeout(function () { root.classList.remove('is-resizing'); }, 350);
+        applyScale._rt = setTimeout(function () {
+          root.classList.remove('is-resizing');
+          syncBubbleOffset();
+        }, 350);
       }
 
       wrap.style.width = newW + 'px';
@@ -712,22 +764,48 @@
       applyScale(false, anchorBtn, prev);
     }
 
-    // 恢复上次位置
+    function setHidden(hidden, silent) {
+      var hide = !!hidden;
+      root.classList.remove('actions-open');
+      root.classList.toggle('is-hidden', hide);
+      summon.classList.toggle('show', hide);
+      try {
+        if (hide) localStorage.setItem(HIDE_KEY, '1');
+        else localStorage.removeItem(HIDE_KEY);
+      } catch (e) {}
+      syncSheetLoop();
+      if (!hide) {
+        clampPos(null, null, false);
+        if (!silent) say('喵～我回来啦！✨');
+      } else if (!silent) {
+        showToast('猫娘已隐藏，点左下角 🐾 可随时开启');
+      }
+    }
+
+    summon.addEventListener('click', function () { setHidden(false); });
+    summon.classList.toggle('show', startHidden);
+
+    var savedPos = null;
     try {
-      var savedPos = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+      savedPos = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
       if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
         root.style.right = 'auto';
         root.style.bottom = 'auto';
         root.style.left = savedPos.left + 'px';
         root.style.top = savedPos.top + 'px';
+        logicalLeft = savedPos.left;
+        logicalTop = savedPos.top;
       }
-    } catch (e) {}
+    } catch (e) { savedPos = null; }
 
     applyMode();
     applyScale(true);
-    window.addEventListener('resize', function () { clampPos(null, null); }, { passive: true });
+    if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
+      clampPos(savedPos.left, savedPos.top, false);
+    }
+    window.addEventListener('resize', function () { clampPos(null, null, false); }, { passive: true });
 
-    // 滚轮调大小
+    // 滚轮缩放
     wrap.addEventListener('wheel', function (e) {
       e.preventDefault();
       adjustScale(e.deltaY < 0 ? 0.1 : -0.1);
@@ -747,7 +825,7 @@
       st = r.top;
       wrap.classList.remove('is-hop', 'is-release');
       wrap.classList.add('is-press');
-      wrap.setPointerCapture && wrap.setPointerCapture(e.pointerId);
+      try { wrap.setPointerCapture && wrap.setPointerCapture(e.pointerId); } catch (err) {}
     });
     wrap.addEventListener('pointermove', function (e) {
       if (!dragging) return;
@@ -761,14 +839,18 @@
         var tilt = Math.max(-6, Math.min(6, vx * 0.45));
         wrap.style.setProperty('--ee-tilt', tilt.toFixed(1) + 'deg');
       }
-      if (moved) clampPos(sl + dx, st + dy);
+      if (moved) clampPos(sl + dx, st + dy, false);
     });
-    function endPointer() {
+    function endPointer(e) {
       if (!dragging) return;
       dragging = false;
+      try {
+        if (e && e.pointerId != null && wrap.releasePointerCapture) {
+          wrap.releasePointerCapture(e.pointerId);
+        }
+      } catch (err) {}
       wrap.classList.remove('is-press', 'is-drag');
       wrap.style.removeProperty('--ee-tilt');
-      // 松手弹性回弹动画
       wrap.classList.remove('is-release');
       void wrap.offsetWidth;
       wrap.classList.add('is-release');
@@ -808,8 +890,8 @@
     root.addEventListener('pointerleave', hideActionsSoon);
     actions.addEventListener('pointerenter', showActions);
     actions.addEventListener('pointerleave', hideActionsSoon);
+    actions.addEventListener('transitionend', syncBubbleOffset);
 
-    // 动作按钮
     actions.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
       if (!btn) return;
@@ -818,7 +900,10 @@
         isSleeping = false;
         wrap.classList.remove('pet-sleep');
         if (MODES[modeIdx].type === 'sheet') setAnim('wave', 1800);
-        else { wrap.classList.add('pet-vibe'); setTimeout(function () { if (!isVibing) wrap.classList.remove('pet-vibe'); }, 1400); }
+        else {
+          wrap.classList.add('pet-vibe');
+          setTimeout(function () { if (!isVibing) wrap.classList.remove('pet-vibe'); }, 1400);
+        }
         spawnParticle('👋');
         say('嗨嗨！我一直陪着你呢~ ✨');
       } else if (act === 'jump') {
@@ -860,22 +945,32 @@
       } else if (act === 'grow') {
         adjustScale(0.14, btn);
       } else if (act === 'hide') {
-        root.classList.remove('actions-open');
-        root.classList.add('is-hidden');
-        summon.classList.add('show');
-        try { localStorage.setItem(HIDE_KEY, '1'); } catch (e) {}
-        showToast('猫娘已隐藏，点左下角 🐾 可随时开启');
+        setHidden(true);
       }
     });
+
+    // 暴露给命令面板（cmdk.js）控制猫娘显隐
+    window.EE_MASCOT = {
+      isHidden: function () { return root.classList.contains('is-hidden'); },
+      setHidden: setHidden,
+      toggleHidden: function () { setHidden(!root.classList.contains('is-hidden')); },
+      say: say,
+      nextMode: function () {
+        modeIdx = (modeIdx + 1) % MODES.length;
+        applyMode();
+        say('已切换为：' + MODES[modeIdx].name + ' ✨');
+      }
+    };
   }
 
+  /* ----------------------------------------------------------------------
+     6. 平滑切页过渡（不支持原生 View Transitions 时的轻度降级）
+     ---------------------------------------------------------------------- */
   function initPageTransitions() {
     if (reduceMotion()) return;
-    // 浏览器后退/前进缓存（bfcache）恢复时务必清掉离场标记
     window.addEventListener('pageshow', function () {
       document.documentElement.classList.remove('ee-page-leaving');
     });
-    // 支持原生跨文档 View Transitions API 时交给浏览器处理，避免双层动画
     if (window.CSS && CSS.supports && CSS.supports('view-transition-name', 'root')) {
       return;
     }
@@ -917,10 +1012,16 @@
     function hideBar() { bar.hidden = true; curText = ''; }
 
     function checkSel() {
+      if (document.querySelector('.ee-cmdk-backdrop.is-open, .ee-kbd-backdrop.is-open')) {
+        hideBar();
+        return;
+      }
+      var curBody = document.getElementById('post-body');
+      if (!curBody) { hideBar(); return; }
       var sel = window.getSelection && window.getSelection();
       if (!sel || sel.isCollapsed || !sel.rangeCount) { hideBar(); return; }
       var range = sel.getRangeAt(0);
-      if (!bodyEl.contains(range.commonAncestorContainer)) { hideBar(); return; }
+      if (!curBody.contains(range.commonAncestorContainer)) { hideBar(); return; }
       var txt = sel.toString().replace(/\s+/g, ' ').trim();
       if (txt.length < 6 || txt.length > 360) { hideBar(); return; }
       curText = txt;
@@ -948,7 +1049,6 @@
       var ctx = c.getContext('2d');
       ctx.font = '500 32px Georgia, "Songti SC", "Noto Serif SC", serif';
 
-      // 按像素宽度自动断行（兼容中英文）
       var maxW = W - pad * 2;
       var lines = [], line = '';
       for (var i = 0; i < quote.length; i++) {
@@ -979,24 +1079,20 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // 内边框
       ctx.strokeStyle = dark ? 'rgba(232,165,94,0.28)' : 'rgba(180,83,9,0.22)';
       ctx.lineWidth = 2;
       ctx.strokeRect(28, 28, W - 56, H - 56);
 
-      // 引号装饰
       ctx.fillStyle = dark ? 'rgba(232,165,94,0.45)' : 'rgba(180,83,9,0.32)';
       ctx.font = '700 84px Georgia, serif';
       ctx.fillText('“', pad - 8, 126);
 
-      // 正文金句
       ctx.fillStyle = dark ? '#eee8df' : '#2b2723';
       ctx.font = '500 32px Georgia, "Songti SC", "Noto Serif SC", serif';
       for (var k = 0; k < lines.length; k++) {
         ctx.fillText(lines[k], pad, 186 + k * lineH);
       }
 
-      // 分割线 + 出处
       var footY = H - 86;
       ctx.fillStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(43,39,35,0.12)';
       ctx.fillRect(pad, footY - 28, 72, 2);
@@ -1013,6 +1109,9 @@
       var dataUrl = c.toDataURL('image/png');
       var modal = document.createElement('div');
       modal.className = 'ee-quote-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', '金句卡片预览');
       modal.innerHTML =
         '<div class="ee-quote-sheet">' +
           '<img src="' + dataUrl + '" alt="金句卡片">' +
@@ -1021,11 +1120,24 @@
             '<button type="button" class="btn" data-close>关闭</button>' +
           '</div>' +
         '</div>';
+
+      function closeModal() {
+        document.removeEventListener('keydown', onModalKey);
+        if (modal.parentNode) modal.remove();
+      }
+      function onModalKey(ev) {
+        if (ev.key === 'Escape') {
+          ev.preventDefault();
+          closeModal();
+        }
+      }
+
       modal.addEventListener('click', function (ev) {
         if (ev.target === modal || (ev.target.hasAttribute && ev.target.hasAttribute('data-close'))) {
-          modal.remove();
+          closeModal();
         }
       });
+      document.addEventListener('keydown', onModalKey);
       document.body.appendChild(modal);
     }
 
@@ -1038,9 +1150,7 @@
       if (q === 'copy') {
         var title = (document.getElementById('post-title') && document.getElementById('post-title').textContent) || '';
         var clip = '「' + text + '」\n——《' + title + '》 ' + location.href;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(clip).then(function () { showToast('已复制金句 📋'); });
-        }
+        copyText(clip).then(function () { showToast('已复制金句 📋'); }, function () {});
       } else if (q === 'card') {
         renderQuoteCard(text);
       }
@@ -1052,7 +1162,6 @@
     initParticles();
     initSpotlight();
     initPostTools();
-    initBookmarkBar();
     initMascot();
     initQuoteTools();
   });

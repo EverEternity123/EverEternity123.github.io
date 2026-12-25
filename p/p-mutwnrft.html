@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>投资中最简单的事 · Ever Eternity</title>
 <meta name="description" content="下面按全书结构逐章解析总结。核心主线是：用实业眼光做投资，把复杂投资简化为“估值、品质、时机”三问；以“便宜的好公司”为立足点，重视行业格局、定价权、安全边际和逆向投资；淡化选时，警惕……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutwnrft.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="投资中最简单的事">
 <meta property="og:description" content="下面按全书结构逐章解析总结。核心主线是：用实业眼光做投资，把复杂投资简化为“估值、品质、时机”三问；以“便宜的好公司”为立足点，重视行业格局、定价权、安全边际和逆向投资；淡化选时，警惕……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutwnrft.html">
+<meta property="article:published_time" content="2014-10-01T00:00:00+08:00">
+<meta property="article:author" content="邱国鹭">
+<meta property="article:tag" content="投资书籍">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="投资中最简单的事">
+<meta name="twitter:description" content="下面按全书结构逐章解析总结。核心主线是：用实业眼光做投资，把复杂投资简化为“估值、品质、时机”三问；以“便宜的好公司”为立足点，重视行业格局、定价权、安全边际和逆向投资；淡化选时，警惕……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"投资中最简单的事","description":"下面按全书结构逐章解析总结。核心主线是：用实业眼光做投资，把复杂投资简化为“估值、品质、时机”三问；以“便宜的好公司”为立足点，重视行业格局、定价权、安全边际和逆向投资；淡化选时，警惕……","author":{"@type":"Person","name":"邱国鹭"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutwnrft.html"},"url":"https://evereternity123.github.io/p/p-mutwnrft.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":11659,"inLanguage":"zh-CN","datePublished":"2014-10-01T00:00:00+08:00","keywords":["投资书籍"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">投资中最简单的事</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2014-10-01">2014 年 10 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">邱国鹭</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">11659 字 · 约 33 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="投资书籍">投资书籍</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 78</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,245 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>综合多个平台的读者反馈与书评来看，邱国鹭的《投资中最简单的事》是一本<strong>定位清晰、优点与短板都极为鲜明的A股价值投资入门书</strong>。</p>
+<h3>📖 这本书讲了什么</h3>
+<p>全书的核心主张是：对于大多数人，价值投资是真正可学、可用的。邱国鹭将投资框架浓缩为三个可把握的要素：<strong>估值（便宜）、品质（好公司）与时机</strong>。围绕这一框架，书中提炼了几条朴素的原则：</p>
+<ul><li><strong>便宜才是硬道理</strong>：买得便宜，才能在极端情况下不出局，也是利润的源头。</li><li><strong>定价权是核心竞争力</strong>：好公司要么做“别人做不了”的事（有门槛），要么做“自己能重复做”的事（可复制）。</li><li><strong>数月亮，不数星星</strong>：投胜负已分的行业龙头，而非赌前景不明的“下一个”。</li><li><strong>人弃我取，逆向投资</strong>：不挡路、不跟随，在众人抛弃时寻找被错杀的机会。</li></ul>
+<h3>👍 值得肯定之处</h3>
+<p><strong>对A股语境有切实的贴合感。</strong> 与翻译过来的经典相比，本书最大的优势在于案例和问题意识都根植于中国市场。读者评价它“被誉为‘最适合中国投资者的价值投资入门书’”，能帮助新手建立一套“对抗市场噪音的常识体系”。得到用户也指出，如果你偏好投资A股，这本书“是一本不可错过的佳作”。</p>
+<p><strong>语言通俗，原则易于记忆。</strong> 邱国鹭善于用简洁的比喻把复杂理念讲清楚，比如用“众人夺路而逃时，不挡路、不跟随”来解释逆向投资的心态。对于尚未建立投资框架的读者，这些原则提供了清晰的抓手。</p>
+<p><strong>反复强调的“常识”确有价值。</strong> 许多读者承认，书中的道理属于“知易行难”的类型——初读觉得平淡，但在实际交过学费之后回头再看，才会被真正击中。这说明它作为一本长期陪伴型读物，有反复翻阅的价值。</p>
+<h3>👎 明显的短板</h3>
+<p><strong>内容重复与拼凑感是最大硬伤。</strong> 这是多个平台读者一致指出的问题。本书很大程度上由作者过往的专栏文章、演讲和微博内容整理而成，导致“同一个道理讲了很多遍”。一篇详细读后感直言其“内容重复严重，很多都是一模一样的话术”“缺乏系统性，拼凑明显”。另有读者表示读到后半部分“有些读不下去了，重复的内容太多了”。</p>
+<p><strong>深度有限，不适合寻求进阶的读者。</strong> 由于脱胎于短文合集，书中对具体问题的展开往往点到为止。豆瓣上有短评认为它“较多正确但没有意义的废话”，也有读者感到它“不是特别深入，干货必然不能全部告诉你”。如果你已经具备一定的价值投资基础，这本书的信息增量会比较有限。</p>
+<p><strong>个别评价存在分歧。</strong> 少数读者对作者本人的投资立场或格局提出质疑，认为其“还是有些类似于市场投机者”。这类评价属于主观判断，仅供参考，但说明本书并未在所有读者中建立起纯粹的价值投资信誉。</p>
+<h3>🎯 适合谁，不适合谁</h3>
+<p><strong>适合</strong>：初入股市、希望建立第一套可操作投资框架的A股个人投资者；读过一些经典但觉得离中国市场较远、需要“本土化翻译”的读者；寻找一本可反复翻阅、提醒自己守住常识的床头书的人。</p>
+<p><strong>不适合</strong>：已系统学习过价值投资、寻求方法论深化的进阶投资者；对书籍结构严谨性和内容原创度有较高要求的读者；期待获得具体选股清单或操作细节的人。</p>
+<h3>📊 值得阅读程度评分</h3>
+<p><strong>综合评分：78 / 100</strong></p>
+<p><strong>评分理由</strong>：在“A股价值投资入门”这个细分定位上，它完成得相当出色——框架清晰、语言好读、原则落地，豆瓣8.6–8.7分与微信读书87.4%的推荐值也印证了大众层面的认可。但作为一本书，它的结构性缺陷（重复、松散、拼凑感）拉低了完成度，限制了它从“不错的入门读物”走向“值得反复研读的经典”。<strong>78分意味着：如果你是需要第一本A股价投入门书的新手，它值得优先考虑；但如果你追求的是结构严密、信息密度高的系统性著作，它可能达不到你的预期。</strong></p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutwnrft"><p>下面按全书结构逐章解析总结。核心主线是：<strong>用实业眼光做投资，把复杂投资简化为“估值、品质、时机”三问；以“便宜的好公司”为立足点，重视行业格局、定价权、安全边际和逆向投资；淡化选时，警惕价值陷阱、成长陷阱与人性弱点。</strong></p>
+<hr>
+<h1>全书总览</h1>
+<p>邱国鹭的投资体系可以概括为：</p>
+<ol><li><strong>投资本质</strong>：买股票就是买企业的一部分，分享其未来现金流。</li><li><strong>选股三要素</strong>：估值、品质、时机。其中估值最可学，品质最重要，时机最难把握，因此要淡化选时。</li><li><strong>核心原则</strong>：<ul><li>便宜是硬道理；</li><li>定价权是核心竞争力；</li><li>胜而后求战，不要战而后求胜；</li><li>人弃我取，逆向投资。</li></ul></li><li><strong>行业选择</strong>：宁数月亮，不数星星。偏好格局清晰、胜负已分、龙头有定价权的行业。</li><li><strong>风险控制</strong>：区分真假风险、波动风险与本金永久丧失风险，重视安全边际。</li><li><strong>心理修炼</strong>：克服过度自信、羊群效应、亏损厌恶、后视镜思维等弱点。</li></ol>
+<hr>
+<h1>序言部分</h1>
+<h2>推荐序（张磊）</h2>
+<p>张磊的核心观点：</p>
+<ul><li>投资没有绝对名门正宗，只有适合不适合。</li><li>成功投资人要有自我约束力和受托人责任感。</li><li>强调“延迟满足”，不被即时满足诱惑。</li><li>“我宁愿丢掉客户，也不愿丢掉客户的钱”，体现极致的受托人理念。</li><li>坚持“守正用奇”：坚持价值投资，同时保持质疑和求证。</li><li>投资游戏第一条规则是“留在游戏中”，再好的理念也要经实践验证。</li><li>长期投资、逆向投资最大的敌人是价值陷阱。</li><li>能否控制错误代价，是成熟投资人的关键。</li><li>投资最后反映的是个人性情和价值观。</li></ul>
+<p><strong>解析</strong>：张磊序言为全书定调：价值投资不是教条，而是理念、纪律、风险控制和长期实践的结合。</p>
+<h2>再版序</h2>
+<p>邱国鹭回顾本书出版5年后的验证：</p>
+<ul><li>本书试图讲述投资本质中简单、普适的规律。</li><li>两条原则得到验证：<ol><li><strong>投资应该数月亮，胜而后求战</strong>：行业集中度提升，赢家通吃，龙头成为核心资产。</li><li><strong>便宜是硬道理</strong>：低估值是超额收益来源；好公司若被合理定价，也难有超额收益。</li></ol></li><li>投资本质是价值发现：标的生命周期内创造的现金流要能覆盖投资者付出的价格。</li><li>高毅资产的成长源于一群热爱投资、专注长期价值的人。</li><li>做投资如庖丁解牛，要找到行业内在规律和优质公司成长路径。</li><li>价值投资在中国越来越被认同。</li><li>本书献给先父，强调读书改变命运和教育事业。</li></ul>
+<p><strong>解析</strong>：再版序强调，市场风格会变，但投资本质和规律不变；要屏蔽噪声，关注行业规律、公司核心竞争力。</p>
+<h2>初版序</h2>
+<p>核心内容：</p>
+<ul><li>投资表面复杂：宏观、中观、微观因素无数。</li><li>但可以化繁为简，追问投资本质。</li><li>作者经历多种方法：打听消息、跟庄、技术分析、基本面、成长投资、价值投资等。</li><li>结论：对大多数人而言，价值投资真正可学、可用、可掌握。</li><li>价值投资与成长投资并非割裂：<ul><li>价值投资：P0 &lt;&lt; V0 &lt; Vn；</li><li>成长投资：P0 &lt; V0 &lt;&lt; Vn；</li><li>共同点：以五毛钱买未来一元钱。</li></ul></li><li>价值投资更注重现在，难度相对小；成长投资需预测未来，极少数人能做到。</li><li>选股简化为估值、品质、时机，淡化时机。</li><li>四原则：<ol><li>便宜是硬道理；</li><li>定价权是核心竞争力；</li><li>胜而后求战；</li><li>人弃我取，逆向投资。</li></ol></li><li>规律性东西看似简单，却是投资中最本质的。</li><li>本书献给父亲。</li></ul>
+<p><strong>解析</strong>：初版序是全书方法论总纲：承认能力边界，寻找简单有效规律，长期坚持。</p>
+<hr>
+<h1>第一部分 投资理念</h1>
+<h2>01 以实业的眼光做投资</h2>
+<p><strong>核心命题</strong>：把二级市场股票投资当作一级市场实业投资来分析。</p>
+<h3>1. 这是不是一门好生意？</h3>
+<ul><li>好生意要看行业本质。</li><li>反例：手机游戏行业。<ul><li>竞争者极多，成功者极少；</li><li>产品生命周期短，3—6个月；</li><li>平台商拿走大部分收入；</li><li>内容开发商议价权弱。</li></ul></li><li>长期牛股常出在行业集中度持续提高的行业。</li><li>有门槛、有先发优势，后浪难以颠覆前浪。</li></ul>
+<h3>2. 商业模式和现金流状况</h3>
+<ul><li>做生意最终要赚现金流。</li><li>反例：电影行业。<ul><li>先投入，后回收；</li><li>现金流差；</li><li>定价权在导演、演员手里；</li><li>米高梅、梦工厂都可能因大片失败破产。</li></ul></li><li>对比房地产：<ul><li>挖坑、沙盘即可预售；</li><li>用客户的钱盖房子；</li><li>现金流模式更好。</li></ul></li><li>好公司两个标准：<ol><li>别人做不了——门槛；</li><li>自己可以重复做——可复制成长。</li></ol></li><li>宁要有门槛的低增长，不要没门槛的高增长。</li></ul>
+<h3>3. 行业竞争格局和比较优势</h3>
+<ul><li>后来者要颠覆龙头，必须提供不可比拟的价值。</li><li>互联网金融案例：<ul><li>网上银行在欧美日韩未成功；</li><li>银行本质是“钱生钱”，二八现象显著，得大户者得天下；</li><li>互联网本质是“人生人”，得散户者得天下；</li><li>中国线下银行集中且强大，互联网银行颠覆难度大；</li><li>中国基金行业较弱，互联网金融更可能先从基金突破。</li></ul></li><li>寡头垄断行业利润增长常超预期；分散行业易恶性竞争。</li><li>投资制造业关注工程机械、核心汽配、白电等寡头行业。</li></ul>
+<h3>4. 喜新厌旧和皇帝的新衣</h3>
+<ul><li>风电、光伏、LED、电子书、锂电池等新兴行业受扶持却常不赚钱。</li><li>银行地产被压制却常赚得盆满钵满。</li><li>背后是经济规律、行业格局、供需关系、商业模式。</li><li>研究“不以人的意志为转移”的规律，而非猜测情绪。</li><li>理性只会迟到，不会缺席。</li></ul>
+<h3>当下思考</h3>
+<p>2013年创业板大涨，影视、手游、互联网金融受追捧，银行地产被抛弃。回头看，银行地产龙头大涨，影视手游多数下跌，P2P一地鸡毛。长期起决定作用的是行业竞争格局、公司竞争优势和定价权。</p>
+<p><strong>解析</strong>：本章是全书价值观起点：股票不是筹码，而是企业；好行业、好格局、好现金流、好定价权，比短期概念重要。</p>
+<hr>
+<h2>02 人弃我取，逆向投资的关键</h2>
+<p><strong>核心命题</strong>：逆向投资是超额收益的重要来源，但不是所有下跌股票都能买。</p>
+<h3>1. 逆向投资的关键三点</h3>
+<ol><li><strong>估值是否够低，是否已过度反映坏消息。</strong><ul><li>高估值股票下跌可能戴维斯双杀。</li></ul></li><li><strong>遭遇的问题是短期问题还是长期问题，是否可解决。</strong><ul><li>零售受网购冲击是长期问题；</li><li>食品安全事件往往短期冲击。</li></ul></li><li><strong>股价暴跌是否会导致基本面进一步恶化，即反身性。</strong><ul><li>贝尔斯登、雷曼有反身性，不能越跌越买；</li><li>中国银行业有政府隐性担保，无反身性，可逆向投资。</li></ul></li></ol>
+<h3>2. 不是每个行业都适合逆向投资</h3>
+<ul><li>有色煤炭：跟趋势；</li><li>钢铁等夕阳行业：可能是价值陷阱；</li><li>计算机、通信、电子等技术变化快：不适合越跌越买；</li><li>食品饮料：适合逆向投资。</li><li>食品安全事故往往是龙头买入点。</li><li>判断问题：<ul><li>有无替代品；</li><li>个股问题还是行业问题；</li><li>主动添加还是被动中枪；</li><li>是否容易解决；</li><li>企业根基是否扎实；</li><li>是否有突出受害者个例。</li></ul></li></ul>
+<h3>3. 最一致的时候就是最危险的时候</h3>
+<ul><li>基金公司整体配置在极端时也可能错。</li><li>2014年初TMT、医药超配，金融地产低配达十年之最。</li><li>2010年银行与医药比较：医药比银行贵3倍，增长不可能快3倍。</li><li>医改核心是限制药价和用量，医药从利润中心变成本中心。</li><li>小股票与大股票相对估值达10年高点，之后小股票长期跑输。</li><li>逆向投资要远离高估板块，买入低估公司。</li><li>趋势初期和末期，真理在少数人手里。</li></ul>
+<h3>4. 逆向投资是未来超额收益重要源泉</h3>
+<ul><li>逆向投资短板：经常买早或卖早。</li><li>买早了要熬得住。</li><li>顶部和底部是区域，不是点。</li><li>只有熬得住的投资者才适合逆向投资。</li><li>躲冷门行业好处：不被踩踏。</li></ul>
+<h3>当下思考</h3>
+<p>2012年底白酒塑化剂事件，投资者恐慌抛售。但白酒仍是最好的商业模式之一。2013年白酒大跌主因是八项规定，而非塑化剂。优质公司遇短期问题，往往是较好投资时点。</p>
+<p><strong>解析</strong>：逆向投资不是与市场对着干，而是在估值、问题性质、反身性三重判断下，承担“假风险”，避开“真风险”。</p>
+<hr>
+<h2>03 便宜是硬道理</h2>
+<p><strong>核心命题</strong>：估值和流动性是影响股价最重要的两点；买得便宜是投资安全的核心。</p>
+<h3>1. 价格本质上是一种货币现象</h3>
+<ul><li>影响股价因素无穷，最重要是估值和流动性。</li><li>估值决定上涨空间，流动性决定涨跌时间。</li><li>M2增速与名义GDP关系影响市场流动性。</li><li>流动性收紧，股票、房地产、红酒、白银等价格都撑不住。</li><li>所有价格本质是货币现象。</li></ul>
+<h3>2. 买的时候足够便宜，就不用担心做傻瓜</h3>
+<ul><li>2001年A股50倍市盈率，2014年蓝筹10倍。</li><li>过去10年不涨，说明现在价值比10年前高。</li><li>长期投资没赚钱，常因为买时估值太高。</li><li>日本1990年70倍市盈率，若10倍买，成本在日经6000点。</li><li>沃尔玛创始人：“你只要买得便宜，就可以卖得便宜。”</li><li>公司四类：好的、平庸的、烂的、看不懂的；</li><li>股票四类：低估、合理、高估、估不准。</li><li>能找到被低估的平庸公司或合理价位好公司已不易。</li></ul>
+<h3>3. 要牢牢抓住定价权</h3>
+<ul><li>投资就是牢牢抓住定价权。</li><li>空调行业2000—2005年增长快但价格战，股价差；2006—2010年增速降但格局变双寡头，龙头涨10倍。</li><li>选股票先选行业：有门槛、有积累、有定价权。</li><li>门槛来源：执照、品牌、专利、资源、稀缺资产。</li><li>定价权来源：垄断、品牌、技术专利、资源矿产。</li><li>“傍大款”式增长不可持续。</li><li>技术变化快的行业难积累；可口可乐配方百年不变。</li><li>投资方法：快进快出零和博弈，或找企业长期增长正和博弈。</li><li>适合自己最好。</li></ul>
+<h3>4. 三个层次的悲观</h3>
+<ol><li><strong>流动性和供求关系悲观</strong>：短期，可改善。</li><li><strong>基本面悲观</strong>：担心顶峰利润。作者认为很多行业格局已改善，净利润率提高有原因。</li><li><strong>长期悲观</strong>：担心中国增长模式不可持续。作者认为日韩经验可参考，中国仍有城镇化、中西部开发、产业升级空间。</li></ol>
+<ul><li>过去10年涨得好，不代表未来10年。</li><li>关键看是否物有所值。</li><li>本金永久性丧失风险 vs 价格波动风险。</li><li>永久性亏钱原因：市盈率永久压缩；利润在历史高点。</li><li>当前价格波动风险大，但本金永久丧失风险不大。</li><li>做投资要保持判断独立性。</li><li>市场越悲观，越可能柳暗花明。</li></ul>
+<p><strong>解析</strong>：便宜不是唯一，但没有便宜就没有安全边际。低估值提供保护，定价权提供长期盈利。</p>
+<hr>
+<h2>投资随想录</h2>
+<h3>硬币的两面</h3>
+<ul><li>同一件事，看多者和看空者解释不同。</li><li>你看到的是你想看到的；</li><li>你证明的是你想证明的；</li><li>你听到的是你想听到的。</li><li>时间跨度不同，结论不同。</li></ul>
+<h3>遛狗理论</h3>
+<ul><li>价格围绕价值波动，像狗围绕主人。</li><li>趋势投资者追狗，价值投资者跟人。</li><li>狗可能跑远，但绳索不会断。</li><li>上证10年回到原点，但人前进了：10年前50倍，如今11倍。</li></ul>
+<h3>个例与规律</h3>
+<ul><li>社会学规律都有反例。</li><li>规律提高成功率，不是百战百胜。</li><li>个例令人景仰，但难复制。</li><li>价值股平均跑赢成长股是规律；</li><li>高估值成长股出大牛股是个例。</li><li>不赌小概率，坚持按规律投资。</li></ul>
+<p><strong>解析</strong>：随想录强调投资要区分规律与个例、价格与价值、短期与长期。</p>
+<hr>
+<h1>第二部分 投资方法</h1>
+<h2>04 投资的三个基本问题</h2>
+<p><strong>核心命题</strong>：投资分析根本回答三个问题：为什么便宜？为什么好？为什么现在买？</p>
+<h3>问题1：估值</h3>
+<ul><li>估值最接近科学，最容易学。</li><li>便宜提高赚钱概率。</li><li>正确方法不是每年有效；10年中6—7年跑赢已很好。</li><li>价值投资有效，但不是每年有效；正因如此才长期有效。</li><li>区分“赌赢了”和“赌对了”。</li><li>工具：<ol><li>波特五力：上下游议价权、竞争对手比较优势、进入门槛；</li><li>杜邦分析：高利润、高周转还是高杠杆；</li><li>估值分析：同业横比、历史纵比、市值与成长空间比。</li></ol></li><li>“下一个伟大公司”难找。</li><li>A股大多数公司普通，必须强调估值。</li><li>1999年美国泡沫：坚持价值投资，泡沫破灭后业绩优异。</li><li>不要为普通公司付太贵价钱。</li><li>股票回报取决于未来增长比当前股价反映的预期更快还是更慢。</li></ul>
+<h3>问题2：品质</h3>
+<ul><li>品质最重要，但估值最容易。</li><li>马和骑师：大公司选马，小公司骑师更重要。</li><li>判断品质：<ol><li><strong>好行业</strong>：行业格局、竞争是否激烈、定价权。</li><li><strong>差异化竞争</strong>：<ul><li>品牌，尤其请客送礼品牌；</li><li>回头客、用户黏度高；</li><li>单价不要太高；</li><li>转换成本高；</li><li>服务网络；</li><li>销售半径小；</li><li>先发优势。</li></ul></li></ol></li><li>政府扶持的新兴行业要谨慎：增加供应、地方保护、产能过剩。</li><li>好行业判断核心：是不是好生意，有没有定价权，是不是容易赚钱。</li><li>填空题：得___者得天下。<ul><li>基金业：得人才者得天下；</li><li>高端消费：得品牌者得天下；</li><li>低端消费：得渠道者得天下；</li><li>无差异中间品：得成本者得天下；</li><li>制造业：得规模者得天下；</li><li>大宗品：得资源者得天下。</li></ul></li></ul>
+<h3>问题3：时机</h3>
+<ul><li>选时最接近艺术，只可意会。</li><li>技术指标大多50%正确率，扣成本后无利可图。</li><li>判别选时能力需54年。</li><li>避免把大量时间用于抄底逃顶。</li><li>长期选时方法：<ol><li>看估值：低估值高仓位，高估值低仓位；</li><li>看领先滞后关系；</li><li>看市场情绪和逆向思考。</li></ol></li><li>历史见底信号：<ul><li>估值历史低位；</li><li>M1见底回升；</li><li>降准降息；</li><li>成交量极度萎缩；</li><li>社保汇金入市；</li><li>大股东高管增持；</li><li>机构超配非周期；</li><li>强周期股跌时抗跌涨时领涨；</li><li>机构仓位历史低点；</li><li>新股停发或降印花税。</li></ul></li></ul>
+<h3>共性、本质、规律性分析</h3>
+<ul><li>估值分析和基本面分析长期有效。</li><li>重视静态、本质、规律性信息。</li><li>管理层素质：可信、行业认识、执行力。</li><li>大公司靠机制文化，小公司靠管理层。</li><li>投资理念是线，具体知识是珠子。</li><li>杀鸡用牛刀：集中兵力深度调研。</li></ul>
+<p><strong>解析</strong>：本章是全书方法论核心。估值解决“便宜”，品质解决“好”，时机解决“现在买”。三者中，估值和品质可控，时机尽量淡化。</p>
+<hr>
+<h2>05 宁数月亮，不数星星</h2>
+<p><strong>核心命题</strong>：选择竞争格局清晰、胜负已分的行业，投资龙头，胜而后求战。</p>
+<h3>1. 为何“数月亮”</h3>
+<ul><li>数星星：行业集中度低，竞争者多，研究难。</li><li>数月亮：行业集中度高，龙头清晰，研究简单。</li><li>数月亮的行业常战胜数星星的行业。</li><li>竞争格局类型：<ol><li>月朗星稀：一家独大，最好；</li><li>一超多强：老大优势明显；</li><li>两分天下、三足鼎立；</li><li>百花齐放、百舸争流：最差。</li></ol></li><li>寡头垄断：<ul><li>国家给的常伴价格管制；</li><li>市场洗牌产生的才有定价权。</li></ul></li><li>细分子行业和区域市场也可“数月亮”。</li><li>啤酒、水泥、房地产有销售半径，区域市场可形成局部月亮。</li><li>投资收益与智商无关，简单机会往往最赚钱。</li></ul>
+<h3>2. 如何“数月亮”</h3>
+<p>四原则：</p>
+<ol><li><strong>便宜是硬道理</strong>；</li><li><strong>定价权是核心竞争力</strong>；</li><li><strong>胜而后求战，不要战而后求胜</strong>；</li><li><strong>人弃我取，逆向投资</strong>。</li></ol>
+<ul><li>判断行业是否胜负已分：月朗星稀。</li><li>头部效应是商业史常态。</li><li>行业格局往往决定结局。</li><li>好行业格局分散也难赚钱；差行业集中度高也可能赚钱。</li><li>关键：先发优势、规模优势、网络效应。</li><li>问：这个行业是越大越强还是越大越难？</li><li>定价权是分水岭。</li><li>寻找初升的月亮、被质疑的月亮、正在产生的月亮。</li></ul>
+<h3>案例</h3>
+<ul><li>家装：高度分散，非标，难整合。</li><li>银行保险：持牌门槛，头部优质公司较优。</li><li>快递：可能逐步形成月亮。</li><li>教育：K12需求大，但全国化扩张难。</li><li>定制家具：对成品家具降维打击，规模化壁垒较高。</li></ul>
+<p><strong>解析</strong>：本章是行业选择方法。不要赌百舸争流中的赢家，等胜负已分后买龙头，仍有长期回报。</p>
+<hr>
+<h2>06 经验就像旧衣服</h2>
+<p><strong>核心命题</strong>：投资原则普适，但分析方法和指标要因国别、行业、风格而异。</p>
+<ul><li>格林布拉特重视资本回报率和EV/EBIT；</li><li>芒格反感EBITDA；</li><li>EBITDA未考虑所有成本，但并非毫无意义；</li><li>市盈率是万金油；</li><li>企业估值倍数适合制造业和周期性行业；</li><li>自由现金流在亚洲制造业可能不好用，因为扩张期资本开支大；</li><li>美国制造业萎缩，自由现金流差的公司表现差；</li><li>投资经验像旧衣服，于己合身，于人未必合适；</li><li>要找到适合自己的投资之路。</li></ul>
+<h3>投资随想录</h3>
+<h4>扑克与投资</h4>
+<ul><li>德州扑克与投资相通：概率、不完全信息、下注、风险控制、读人。</li><li>价值投资者赌手里牌，成长投资者赌将摸的牌。</li><li>数牌=均值回归；</li><li>数人=当大家集中抱团，空间有限；大家避之不及，跌得差不多。</li><li>站在人少的一边。</li></ul>
+<h4>投资眼光</h4>
+<ul><li>四个选择：便宜好公司、昂贵好公司、便宜烂公司、昂贵烂公司。</li><li>贵不一定好，便宜不一定差，关键看眼光。</li><li>A股投机客多，不能卖空，昂贵烂公司常被游资炒作。</li><li>便宜好公司安全边际高；昂贵好公司若错就是昂贵烂公司。</li><li>市场底部，便宜好公司俯拾皆是，但有钱的没胆，有胆的没钱。</li></ul>
+<h4>股票式债券</h4>
+<ul><li>债券下跌后人们看到机会，股票下跌后人们只看到风险。</li><li>股票和债券一样，价格跌后预期收益率上升。</li><li>巴菲特：股票是穿着股票外衣、长期资本回报率12%的债券。</li><li>想清楚这点，逆向思维更容易。</li></ul>
+<p><strong>解析</strong>：本章强调工具适用性和个人化经验；投资没有万能指标，只有适合自己且经市场检验的方法。</p>
+<hr>
+<h1>第三部分 投资风险</h1>
+<h2>07 价值陷阱与成长陷阱</h2>
+<p><strong>核心命题</strong>：价值投资最怕坚守不该坚守的；成长投资最怕为不可持续成长付高价。</p>
+<h3>价值陷阱</h3>
+<p>再便宜也不该买的股票，因为基本面持续恶化，越跌越贵。</p>
+<p>六类：</p>
+<ol><li><strong>被技术进步淘汰</strong>：柯达、诺基亚、黑莓。</li><li><strong>赢家通吃行业里的小公司</strong>：搜索、互联网平台。</li><li><strong>分散的、重资产的夕阳行业</strong>：需求不增长，产能难退出，价格战。</li><li><strong>景气顶点的周期股</strong>：顶峰利润不可持续。</li><li><strong>会计欺诈</strong>：国内甚至赤裸裸造假。</li><li><strong>人不行、捧着金饭碗讨饭</strong>：组织不行，吃老本。</li></ol>
+<h3>成长陷阱</h3>
+<ol><li>估值过高；</li><li>技术路径踏空；</li><li>无利润增长；</li><li>成长性破产；</li><li>盲目多元化；</li><li>树大招风；</li><li>新产品风险；</li><li>寄生式增长；</li><li>强弩之末；</li><li>会计造假。</li></ol>
+<p>共性：</p>
+<ul><li>价值陷阱：利润不可持续；</li><li>成长陷阱：成长不可持续；</li><li>成长本身不是陷阱，人性对成长过高预期和过高估值才是陷阱。</li></ul>
+<h3>“黄金坑”还是“融化中的冰棒”</h3>
+<ul><li>便宜有原因。</li><li>区分永久性下跌和暂时性调整。</li><li>内在逻辑破坏、护城河丧失：价值陷阱。</li><li>短期业绩问题：黄金坑。</li><li>估值太高回归：永久性下跌。</li><li>价值投资需强者思维：判断市场错还是自己错，止错而非止损。</li><li>趋势投资可止损，价值投资缺乏自我纠错，风险更大。</li></ul>
+<p><strong>解析</strong>：本章是风险识别核心。投资不仅要找便宜，还要判断便宜是机会还是陷阱。</p>
+<hr>
+<h2>08 真假风险与安全边际</h2>
+<p><strong>核心命题</strong>：风险有真假，安全边际是风险控制的核心。</p>
+<h3>真假风险</h3>
+<ol><li><strong>感受到的风险 vs 真实的风险</strong><ul><li>暴涨后真实风险上升，感受风险下降；</li><li>暴跌后真实风险下降，感受风险上升。</li></ul></li><li><strong>暴露的风险 vs 隐藏的风险</strong><ul><li>承担暴露风险有高回报；</li><li>避开隐藏风险，因为未被定价。</li></ul></li><li><strong>价格波动风险 vs 本金永久性丧失风险</strong><ul><li>5000点：波动风险小，本金永久丧失风险大；</li><li>2000点：波动风险大，本金永久丧失风险小。</li><li>很多人底部斩仓，是把波动风险误认为本金永久丧失风险。</li></ul></li></ol>
+<h3>安全边际</h3>
+<p>有安全边际的公司特点：</p>
+<ol><li><strong>东方不亮西方亮，给点阳光就灿烂</strong>：多种情景下一种实现就赚钱。</li><li><strong>估值低到足以反映大多数坏情况</strong>：低估值是安全边际重要来源。</li><li><strong>有冗余设计、备用系统限制下跌空间</strong>：警惕毁灭性风险。</li><li><strong>价值易估，不具反身性，可越跌越买</strong>：可口可乐跌不影响卖饮料；贝尔斯登有反身性。</li></ol>
+<h3>止损</h3>
+<ul><li>卖股票三个理由：<ol><li>基本面恶化；</li><li>价格达到目标价；</li><li>有更好其他投资。</li></ol></li><li>与是否亏损无关。</li><li>忘掉成本是成功投资第一步。</li><li>不止损前提：<ul><li>避开价值陷阱；</li><li>足够安全边际；</li><li>只承担价格波动风险，非本金永久丧失风险。</li></ul></li><li>收缩战线：市场调整时集中到核心优势最强、估值最低、研究最透、敢越跌越买的10—15只股票。</li></ul>
+<p><strong>解析</strong>：风险不是波动本身，而是本金永久丧失。安全边际来自低估值、多情景受益、冗余和可越跌越买。</p>
+<hr>
+<h2>09 价值投资的局限性</h2>
+<p><strong>核心命题</strong>：价值投资有适用条件，不是无条件放之四海而皆准。</p>
+<p>四个基本条件：</p>
+<ol><li><strong>内在价值相对容易确定</strong>：<ul><li>巴菲特买可口可乐、宝洁等稳定消费；</li><li>有色、外汇等内在价值难确定，更适合趋势投资。</li></ul></li><li><strong>内在价值相对独立于股票价格</strong>：<ul><li>可口可乐股价跌不影响业务；</li><li>贝尔斯登、雷曼有反身性，越跌越买危险。</li></ul></li><li><strong>在合适市场阶段采用</strong>：<ul><li>牛市上半段适合价值投资；</li><li>牛市下半场价值投资者可能提前清仓；</li><li>熊市中场容易抄底抄在半山腰。</li></ul></li><li><strong>选取合适投资期限</strong>：<ul><li>价值投资更适合长线；</li><li>趋势投资更适合中短线。</li></ul></li></ol>
+<ul><li>三种风格：价值投资、成长投资、GARP。</li><li>价值投资两种定义：<ol><li>相对于投机，强调价格低于价值；</li><li>相对于成长，强调现有资产、利润、现金流。</li></ol></li></ul>
+<p><strong>解析</strong>：认识价值投资局限性，才能因地制宜、因时而异，提高应用有效性。</p>
+<hr>
+<h2>10 四种周期、三种杠杆，行业轮动时机的把握</h2>
+<p><strong>核心命题</strong>：行业配置看估值、品质、时机；时机可用四周期三杠杆分析。</p>
+<h3>四种周期</h3>
+<ol><li>政策周期；</li><li>市场周期（估值周期）；</li><li>经济周期；</li><li>盈利周期。</li></ol>
+<p>熊末牛初顺序：</p>
+<ul><li>政策周期领先市场周期；</li><li>市场周期领先经济周期；</li><li>经济周期领先盈利周期；</li><li>资金面和政策面是领先指标，基本面是滞后指标。</li></ul>
+<h3>三种杠杆</h3>
+<ol><li><strong>财务杠杆</strong>：对利率弹性；</li><li><strong>运营杠杆</strong>：对经济弹性；</li><li><strong>估值杠杆</strong>：对剩余流动性弹性。</li></ol>
+<p>阶段轮动：</p>
+<ul><li>第一阶段：熊市见底，高财务杠杆企业先见底；</li><li>第二阶段：经济复苏，高运营杠杆行业领涨；</li><li>第三阶段：经济繁荣，估值扩张，想象空间股票领涨；</li><li>第四阶段：熊牛替换，关注股票对改善因素的弹性。</li></ul>
+<h3>周期分析</h3>
+<ul><li>投资周期股：炮火中买进，烟花中卖出。</li><li>消费者信心低迷时买可选消费。</li><li>大跌到合理估值后，不必过度担忧基本面，翻越忧虑之墙。</li><li>2008年政策底、市场底、经济底、盈利底依次验证。</li><li>2012年政策底与市场底间隔长，因政策放松低于预期。</li><li>运营杠杆高的行业常是低盈利、高波动、没定价权的烂行业，只能做波段。</li><li>金融地产性价比高。</li><li>单纯行业轮动吃力不讨好，应结合估值和品质，淡化时机。</li></ul>
+<h3>投资随想录</h3>
+<h4>往事如烟</h4>
+<ul><li>互联网泡沫、好汉不赢头盘棋、淡定、芒格择业三建议、宏观重要、逻辑性强的策略常没用、价值投资者节俭、会计造假、山外有山等。</li><li>核心：历史读多，见怪不怪；逆境中坚持理念。</li></ul>
+<h4>几句废话</h4>
+<ul><li>股市是政策与经济博弈；</li><li>政策最终常胜出；</li><li>A股是政策市；</li><li>政策底领先市场底，市场底领先经济底；</li><li>经济差成共识时，关注政策；</li><li>信贷增速关键。</li></ul>
+<h4>投资大白话</h4>
+<ul><li>别人恐惧时贪婪，别人贪婪时恐惧——本质是估值低时贪婪，估值高时恐惧。</li><li>留得青山在，不怕没柴烧——区分波动风险和本金永久丧失风险。</li><li>二鸟在林不如一鸟在手——未来成长常被过高预期，现有价值常被忽视。</li></ul>
+<h4>国家竞争优势</h4>
+<ul><li>波特四阶段：生产要素导向、投资导向、创新导向、财富导向。</li><li>中国整体处于阶段2中期。</li><li>日本、韩国路径更值得参考。</li><li>伟大企业是竞争出来的，不是补贴出来的。</li><li>中国比较优势行业：本土市场巨大、国内寡头、产业链整合、规模性价比优势。</li></ul>
+<h4>《美国士兵守则》的投资解读</h4>
+<ul><li>原文以军规类比投资，强调生存第一、遵守纪律、风险控制、避免毁灭性风险。电子版此部分主要为图片，未提供可提取文字。</li></ul>
+<p><strong>解析</strong>：本章提供宏观与行业轮动框架，但作者仍强调时机难把握，最终要回到估值和品质。</p>
+<hr>
+<h1>第四部分 投资心理学</h1>
+<h2>11 人性的弱点：投资者常见的心理误区</h2>
+<p>12条：</p>
+<ol><li><strong>家花不如野花香</strong>：低估现有价值，高估未来成长。</li><li><strong>过度自信</strong>：多数人认为自己比平均水平强10倍。</li><li><strong>仓位思维</strong>：有仓位后，确认偏误，屁股决定脑袋。</li><li><strong>锚固偏见</strong>：把原有股价当合理锚点；便宜与否看估值。</li><li><strong>短期趋势长期化</strong>：过度外推，把不可持续当可持续。</li><li><strong>亏损厌恶症</strong>：厌恶亏损，涨回成本就抛，亏损就扛。</li><li><strong>标题党</strong>：对新闻标题过度反应。</li><li><strong>榔头症</strong>：生搬硬套同种模式。</li><li><strong>选择性记忆</strong>：记得牛股，忘记地雷。</li><li><strong>差点就赢</strong>：与成功擦肩而过更让人上瘾。</li><li><strong>羊群效应</strong>：最一致时最危险。</li><li><strong>心理账户</strong>：把本钱和赚来的钱分开，风险偏好不同。</li></ol>
+<p><strong>解析</strong>：投资失败往往不是知识不足，而是人性弱点重复作用。</p>
+<hr>
+<h2>12 后视镜</h2>
+<ul><li>投资者总想今天做昨天应该做的事。</li><li>2008、2009、2010、2011年风格不断变化。</li><li>大类资产轮动以10年、20年为单位。</li><li>没有只涨不跌的资产。</li><li>根据过去10年经验断言未来，是后视镜。</li><li>应跑向球将要去的地方，而不是球现在所在的地方。</li></ul>
+<p><strong>解析</strong>：不要用后视镜总结市场，要前瞻性思考。</p>
+<hr>
+<h2>13 傻瓜定价说</h2>
+<ul><li>极端价格由最大傻瓜决定。</li><li>底部时最恐慌的人决定价格。</li><li>价值投资者应感激非理性，因为没有超跌就没有超额收益。</li><li>聪明人常低估傻瓜傻的程度。</li><li>长期资本管理公司被极端市场打死。</li><li>对市场敬畏但不屈服，逆市场而动但自我保护。</li><li>抄底注意安全边际，不用杠杆，避开价值陷阱和反身性，分批加仓。</li></ul>
+<p><strong>解析</strong>：市场非理性可能比你能承受的更长、更极端，必须活下来。</p>
+<hr>
+<h2>14 这次不同了</h2>
+<ul><li>“这次不同了”是英语中最昂贵的四个词。</li><li>经济周期和市场周期周而复始。</li><li>市场高峰附近总有“这次不同了”来解释高估值；</li><li>市场低谷附近也有“这次不同了”来解释低估值。</li><li>历史读多，见怪不怪。</li><li>每次危机看似史无前例，其实只是历史长河浪花。</li><li>投资者悲哀：轻易放弃和错误坚持。</li></ul>
+<p><strong>解析</strong>：不要被短期叙事迷惑，周期和人性不变。</p>
+<hr>
+<h2>15 树动风动心动</h2>
+<ul><li>短期：心在动，情绪博弈，难预测。</li><li>中期：风在动，政策面决定。</li><li>长期：树在动，基本面决定。</li><li>研究心动：零和游戏；</li><li>研究树动：正和游戏，赚企业成长的钱。</li></ul>
+<p><strong>解析</strong>：长期投资要关注基本面，不被短期情绪和政策噪声主导。</p>
+<hr>
+<h2>16 知易行难</h2>
+<ul><li>市场持续不理性时间可长过你不破产、客户不赎回、信托不清盘、风控不平仓。</li><li>马科维茨自己资产配置也是一半股票一半债券。</li><li>1979年美国股市市盈率7倍时，价值投资者也在向客户解释净值缩水。</li><li>价值投资知易行难。</li></ul>
+<p><strong>解析</strong>：理念简单，执行极难；难在熬得住、坚持住。</p>
+<hr>
+<h1>附录 投资访谈：顺应规律投资，才能事半功倍</h1>
+<p>核心内容：</p>
+<h2>打造高毅资产</h2>
+<ul><li>优秀基金经理创业艰辛，平台可提供支持。</li><li>高毅是平台式、合伙制，以基金经理为核心。</li><li>合伙人相互投缘、人品好、投资能力强。</li><li>共同研究行业和公司基本面，而非争论市场涨跌。</li><li>机制：股权激励、业绩分成、奖金递延。</li><li>冲突处理：<ol><li>公司利益 vs 客户利益：客户优先；</li><li>业务拓展 vs 合规：合规优先；</li><li>规模 vs 业绩：业绩优先。</li></ol></li><li>资产管理公司成功：好机制吸引人才，创造优秀业绩，再有理想规模。</li><li>参与高礼价值投资研究院，培养人才。</li></ul>
+<h2>对股市前景不悲观</h2>
+<ul><li>系统性风险三来源：<ol><li>估值泡沫；</li><li>基本面大恶化；</li><li>央行大幅收紧流动性。</li></ol></li><li>2018年底估值较低，基本面泡沫不大，政策走向放松。</li><li>中国经济有韧性，政府有资产端资源，地方债可控。</li></ul>
+<h2>早期经历</h2>
+<ul><li>父亲邱华炳是启蒙老师。</li><li>1992年参与厦门股票认购证，第一次股市和衍生品交易。</li><li>1999年加入美国韦奇资本，做策略和定量分析。</li><li>定量测试技术指标，大多无效。</li><li>第一任老板是铁杆价值投资者，影响巨大。</li><li>2005年创业奥泰尔领航者对冲基金。</li><li>2008年充分对冲，获两位数正收益。</li><li>2008年回国加盟南方基金。</li></ul>
+<h2>能力圈与投资方法</h2>
+<ul><li>三大领域：金融地产、品牌消费、先进制造。</li><li>行业格局清晰，月亮已出来。</li><li>偏好胜负已分、龙头有定价权。</li><li>数月亮，不数星星。</li><li>不追求研究特别难的东西，追求把握大。</li><li>估值、品质、时机三要素，淡化时机。</li><li>便宜是硬道理，低估值买优秀公司。</li><li>白酒、安防等案例。</li><li>逆向投资是品格，不是技能。</li><li>买早卖早是常态，要熬得住。</li><li>2015年用风险预算控制回撤。</li><li>未来大部分时间高仓位，明显泡沫时轻仓。</li><li>创业板也买，但更偏好胜负已分龙头。</li><li>顺规律而为，不计较短期得失。</li></ul>
+<p><strong>解析</strong>：访谈是全书理念的实践版：平台、人才、机制、能力圈、逆向、估值、行业格局、长期主义。</p>
+<hr>
+<h1>后记</h1>
+<p>核心内容：</p>
+<p>为什么美国科技股过去50年表现优异，但长期大师多对科技股谨慎？</p>
+<p>三个原因：</p>
+<ol><li><strong>科技进步内在突变性</strong>：技术更替可能颠覆护城河，投资人业绩不可延续。</li><li><strong>科学技术不断变化，人性不变</strong>：新技术人人想要，估值过高，透支未来收益。</li><li><strong>初期行业格局散乱</strong>：难以事前判断最终赢家。</li></ol>
+<p>结论：</p>
+<ul><li>成长性重要，但未来不确定；估值确定、可把握。</li><li>对多数人，应买相对于资产、现金流、盈利能力被严重低估的股票。</li><li>知道能力边界，发挥优势，买便宜好公司，注意安全边际，注重定价权，人弃我取，在胜负已分行业找赢家。</li><li>这些是投资中最简单的事，也是最本质的东西。</li></ul>
+<hr>
+<h1>全书总结：邱国鹭的投资体系</h1>
+<ol><li><strong>投资观</strong>：以实业眼光做投资，买股票就是买企业。</li><li><strong>方法论</strong>：估值、品质、时机三问；淡化时机，聚焦便宜的好公司。</li><li><strong>行业观</strong>：宁数月亮，不数星星；选择格局清晰、胜负已分、龙头有定价权的行业。</li><li><strong>选股观</strong>：便宜是硬道理；定价权是核心竞争力；胜而后求战；人弃我取。</li><li><strong>风险观</strong>：区分真假风险、波动风险与本金永久丧失风险；重视安全边际；避开价值陷阱和成长陷阱。</li><li><strong>心理观</strong>：克服过度自信、羊群效应、亏损厌恶、后视镜、这次不同了等人性弱点。</li><li><strong>实践观</strong>：知易行难，长期坚持，顺规律而为，做时间的朋友。</li></ol></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +400,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutwnrft";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutwnrft"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

@@ -3,52 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>为什么很多人讲AI毁了围棋，却较少人讲AI毁了象棋？ · Ever Eternity</title>
 <meta name="description" content="很多同时下过围棋和象棋的人，都会隐约有一种感受：象棋学上三年，明显能感觉自己变强了；围棋却常常是下了十年，才突然意识到好像刚刚入门。这种差异并不来自天赋，也不只是“围棋更复杂”这么简单……">
+<link rel="canonical" href="https://evereternity123.github.io/p/ai-ai.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="为什么很多人讲AI毁了围棋，却较少人讲AI毁了象棋？">
 <meta property="og:description" content="很多同时下过围棋和象棋的人，都会隐约有一种感受：象棋学上三年，明显能感觉自己变强了；围棋却常常是下了十年，才突然意识到好像刚刚入门。这种差异并不来自天赋，也不只是“围棋更复杂”这么简单……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/ai-ai.html">
+<meta property="article:published_time" content="2026-02-09T00:00:00+08:00">
+<meta property="article:author" content="愚者书斋">
+<meta property="article:tag" content="科技">
+<meta property="article:tag" content="站长推荐">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="为什么很多人讲AI毁了围棋，却较少人讲AI毁了象棋？">
+<meta name="twitter:description" content="很多同时下过围棋和象棋的人，都会隐约有一种感受：象棋学上三年，明显能感觉自己变强了；围棋却常常是下了十年，才突然意识到好像刚刚入门。这种差异并不来自天赋，也不只是“围棋更复杂”这么简单……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"为什么很多人讲AI毁了围棋，却较少人讲AI毁了象棋？","description":"很多同时下过围棋和象棋的人，都会隐约有一种感受：象棋学上三年，明显能感觉自己变强了；围棋却常常是下了十年，才突然意识到好像刚刚入门。这种差异并不来自天赋，也不只是“围棋更复杂”这么简单……","author":{"@type":"Person","name":"愚者书斋"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/ai-ai.html"},"url":"https://evereternity123.github.io/p/ai-ai.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":3649,"inLanguage":"zh-CN","datePublished":"2026-02-09T00:00:00+08:00","keywords":["科技","站长推荐"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +61,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">为什么很多人讲AI毁了围棋，却较少人讲AI毁了象棋？</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2026-02-09">2026 年 2 月 9 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">愚者书斋</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">3649 字 · 约 10 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="科技">科技</span><span class="tag" data-tag="站长推荐">站长推荐</span></span></span>
       <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,10 +120,8 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
-      <a class="ai-source" id="post-source" href="#" target="_blank"
-         rel="noopener noreferrer" hidden>
+      <a class="ai-source" id="post-source" href="https://www.zhihu.com/question/624469957/answer/2004303730737170179?share_code=hfhplREB6F4V&amp;utm_psn=2085855169506555657" target="_blank"
+         rel="noopener noreferrer">
         <span>查看原文</span>
         <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -140,9 +130,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +140,46 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>文章比较象棋与围棋学习曲线的差异，回答为何有「象棋三年见效、围棋十年入门」的说法。作者认为根源不在天赋，而在两种棋的<strong>复杂度结构</strong>：</p>
+<ul><li><strong>象棋</strong>是高度结构化的离散博弈，问题局部、可指认，算得更准就马上少送子，<strong>反馈高密度、低延迟</strong>，学棋像是在不断增加赢棋手段；</li><li><strong>围棋</strong>则是连续空间系统，局部与全局高度耦合，一手棋的价值取决于几十手后的形态，错误往往是方向性的，不会立刻惩罚你，而是在中盘、官子时<strong>一次性把账算清</strong>。</li></ul>
+<p>由此推出学习机制的差别：围棋前期几乎全在减少失败方式，改进当下不可见，所以门槛不在规则而在<strong>方向感</strong> —— 规则只是地图，读懂地形要靠大量对局和复盘积累出的直觉。作者把「我好像入门了」理解为一次认知跃迁，像学画画而非学解题。</p>
+<p>后半篇回应「AI 毁了围棋」。作者不认同这个结论，反而认为 AI 拉快了人类学棋的速度，因为它击中围棋学习最痛的几点：把模糊的方向判断变成可比校的选择题（左手胜率 55%、右手 48%），把几十手后的延迟因果拉直成即时复盘反馈，动摇依赖经验的审美标准，让学习从「模仿人」转向「对齐原则」，并给失败一个可定位的坐标系。结论是 <strong>AI 没让围棋变简单，而是把最不适合人类学习的部分改成人脑能接受的格式</strong>；塔尖棋手确实被拉下神坛，广大基层棋手反而受益。</p>
+<p><strong>评价</strong></p>
+<ul><li><strong>最有力</strong> —— 前半段对<strong>「延迟因果」</strong>的刻画：围棋的错不是这一步下错了，而是十几步方向都不太对，要等到数目时才一次算清 —— 这比笼统说「围棋更复杂」具体得多。</li><li><strong>相对薄弱</strong> —— 转入 AI 之后论证明显变松：五六个好处并列铺开，除「55% 对 48%」这一处，其余多是断言，缺少可核对的例子；结尾「五六年走完过去十年」也只是估计，没有依据。另外文章只算学习效率的账，对围棋观赏性与文化层面的损失没有回应。</li></ul></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="ai-ai"><p>很多同时下过围棋和象棋的人，都会隐约有一种感受：象棋学上三年，明显能感觉自己变强了；围棋却常常是下了十年，才突然意识到好像刚刚入门。这种差异并不来自天赋，也不只是“围棋更复杂”这么简单，而是两种棋在复杂度结构、变量性质以及人类学习机制上的根本不同。</p>
+<p>从系统本身看，中国象棋是一个高度结构化、离散的博弈。棋盘只有九路十行，棋子数量固定，每个棋子都有明确功能和相对稳定的价值，胜负路径也异常清晰——一切都围绕着“将死对方”展开。因此，棋局中的问题往往是局部的，可指认的。这一步漏算了，那一步交换吃亏了，某个杀法没看到。学象棋，本质上是在不断强化计算能力、战术识别能力和规则内的最优选择。努力和结果之间的关系非常直接。你算得更准了，马上就少送子；你学会了一套杀法，下一盘就可能用出来；你理解了子力交换原则，胜率立刻有所体现。这种高密度、低延迟的反馈，让“进步”变成一种非常可感知的体验。</p>
+<p>围棋则完全是另一片天地。只有黑白两种棋子，没有将帅这种核心角色，没有明确的终极目标点，一手棋的价值往往并不取决于当下，而取决于几十手后的形态变化。围棋不是由一系列离散事件组成的，而更像一个连续空间系统：局部与全局高度耦合，厚薄、效率、先手、潜在目数，这些变量相互缠绕，很难被单独抽离出来判断好坏。也正因为如此，围棋里的错误往往不是“你这一步下错了”，而是“你这十几步的方向都不太对”。它们不会立刻惩罚你，却会在中盘，官子甚至数目时，一次性地把账算清。</p>
+<p>这种差异在人类高手与新手之间体现得尤为明显。象棋新手输棋，往往输得明明白白：少算一步，漏看将军，送了关键子，新手自己通常也知道“我就是这里不行”。错误是局部的，也是高度可逆的，只要对手稍有失误，局面就可能被拉回来。因此，在象棋里，新手偶尔爆冷击败高手并不罕见，尤其是在快棋中。而围棋的新手，常常经历一种更困惑的失败：前半盘感觉还行，棋也没死多少，甚至觉得局面挺舒服，结果数目一看却差了二三十目。你很难指出哪一手是致命错误，只能模糊地意识到，自己似乎从很早就开始在“慢慢吃亏”。</p>
+<p>这正是“象棋三年见效，围棋十年入门”的心理根源。象棋的学习过程是在不断增加“赢棋手段”，而围棋的学习过程，前期几乎完全是在减少“失败方式”。你学到的不是如何立刻得分，而是如何不下缓手、不把棋下薄、不在方向上吃亏。这些改进在当下往往是不可见的，甚至会让你产生一种错觉：我下得更保守了，怎么反而赢得没以前多？但事实上，你只是开始从“乱赢乱输”，过渡到“稳定但尚未高效”的阶段。</p>
+<p>围棋真正的门槛，恰恰不在规则，而在方向感。象棋中，理解规则几乎就等于站在门口，你很快就知道该攻哪、该守哪；而围棋中，规则只是地图，真正困难的是读懂地形：这一步该下左边还是右边？是现在动手，还是先补一手？哪一块将来会成为负担，哪一步价值投入了太多。这些判断很难通过计算得出，也无法通过背口诀解决，只能依赖大量对局和复盘，在长期的模式积累中慢慢形成直觉。很多人正是在下了七八年、甚至十年之后，才第一次真正意识到：原来以前的很多棋，看起来都“能下”，但方向几乎全是错的。</p>
+<p>所以，当一个围棋爱好者说“我好像入门了”，往往并不是自谦，而是因为他终于开始看懂高手在做什么，也终于意识到自己不知道什么。这是一种认知层面的跃迁，而不是段位或胜率的线性提升。从这个意义上说，围棋的学习更像学画画而不是学解题——画了很多年，某一天才突然明白透视和结构，此前的努力并没有白费，只是都在为“开眼”做准备。</p>
+<p>最终你会发现，并不是围棋进步慢，而是它的进步，长期不让你看到；也不是象棋更容易，而是它更善于奖励那些可被明确表达、可被立刻验证的能力。于是，三年见效与十年入门，并不是时间的差距，而是两种完全不同的学习曲线。</p>
+<p>说回 AI，本人其实不是很认同说 AI 毁了围棋这个结论。有一个很有意思也很反直觉的现象：围棋是最晚被 AI 攻克的棋类之一，但一旦被攻克，人类的学习速度反而被彻底拉快了。原因不在于 AI 更强，而在于它恰好击中了围棋学习中最难、最痛的那几个点。</p>
+<p>在 AI 出现之前，围棋学习有一个天然的瓶颈：绝大多数关键判断都是“不可见的”。老师会告诉你“这步棋方向不对”“这块棋太薄了”“这里应该忍”，但对初中级棋手来说，这些话往往既对、又没法用。你既看不到立刻的损失，也不知道如果换一种下法，未来会具体好在哪里。于是学习长期停留在“听懂了道理，却下不出来”的状态，进步极慢。</p>
+<p>AI 的出现，第一次系统性地改变了这种信息不对称。它做的最重要的一件事，并不是告诉你“唯一正确的着法”，而是把原本模糊的方向问题，变成了可比校的选择题。过去你只能模糊地感觉“左边好像比右边好”，现在 AI 会直接告诉你：左边这手胜率 55%，右边那手 48%。哪怕你不理解为什么，只要反复看到这种差异，你的大脑就会开始自动修正方向感。围棋学习中最难建立的那种“隐性直觉”，第一次有了清晰、稳定的反馈来源。</p>
+<p>第二个改变在于，AI 极大缩短了围棋学习中最折磨人的“延迟因果”。传统围棋的问题是：你这步棋亏了，但要到几十手后、甚至数目时才知道自己错了，而且还不知道错在哪里。AI 复盘把这条因果链硬生生拉直了。你下完一盘棋，马上就能看到：哪几步是明显掉胜率的，掉了多少，是方向错了，还是次序慢了。这种即时反馈，恰恰是围棋过去最缺乏、却最重要的学习条件。</p>
+<p>更重要的是，AI 改变了围棋“什么叫做得好”的审美标准。人类传统围棋教学，长期依赖经验和语言总结，很多内容其实带有时代和风格的局限性，比如过度强调厚薄、保守、避免风险。AI 则毫不在意这些叙事，它用大量实战结果证明：很多看起来“稳妥”的棋，其实效率极低；很多过去被认为“形不好”的下法，只要方向对、效率高，就是好棋。这种去权威化的判断方式，让学习者不必再完全依赖段位、头衔或老师的“感觉”，而是可以直接对着结果修正自己的判断体系。</p>
+<p>还有一个常被低估的变化是，AI 让围棋学习从“模仿人”变成了“对齐原则”。过去学棋，很容易陷入“学谁”的问题：学哪个老师、学哪个流派、学哪个时代的棋谱。但 AI 的棋不是某一个人的风格，而是一种高度一致的效率导向。你在长期使用 AI 复盘的过程中，会逐渐发现一些稳定出现的原则：哪里要抢，哪里要忍，什么时候必须先手，什么时候可以让。这种原则感，恰恰是围棋真正的基础能力，而不是具体的定式或手段。</p>
+<p>从心理层面看，AI 还显著降低了围棋学习的挫败感。过去，很多人下了多年围棋，始终搞不清自己为什么赢、为什么输，只能靠模糊的“感觉”来解释失败。而 AI 至少给了一个相对客观的坐标系：你现在大概是什么水平、这盘棋输在什么阶段，这些错误是方向性的还是技术性的。哪怕你一时改不了，也能清楚地知道自己卡在哪里。这种“可定位的无力感”，远比“完全不知道发生了什么”要容易承受得多。</p>
+<p>所以说，AI 并没有让围棋变简单，而是把围棋最不适合人类学习的部分，重新包装成了人脑能接受的格式。它让方向有了刻度，让长期因果变成了短期信号。正因如此，今天开始学围棋的人，可能五六年，就能走完过去需要十年甚至更久才能走完的路。</p>
+<p>如果把目光聚焦在人类金字塔尖的那部分棋手，他们确实被 AI 拉下神坛了。但至少现在，对广大基层和底层棋手而言，越来越多的人终于不用再“耗”，才能等到那一刻的开眼了。</p>
+<p>发布于 2026-02-09 21:20 · 天津 · 著作权归作者所有</p>
+<hr>
+<p><strong>精选评论</strong></p>
+<p><strong>走不过回忆</strong><br>赞同。过去有一段时间，我学国际象棋，学围棋，花了一段时间，把国际象棋的规则学会了，感觉就跟象棋一样，反馈及时，能够快速进步，但是围棋，学了一段时间，还是不知道怎么回事，不知道自己怎么就输了，学了一段时间，太难受了，就放弃了。<br>02-14 · 海南 ❤️​31</p>
+<p><strong>永远的利物浦</strong><br>象棋从小学，下到过接近市冠的水平；围棋小时候也尝试学过，但始终不得要领，浅尝辄止了。答主的表达非常准确，围棋的优劣判断没有象棋那么直观，最终圈地的目标与每一手之间的关联也小，新手学起来只能做做死活题，背背定式（往往还不知道为什么要这么走），而象棋的新手入门则是要简单多了——把敌人将死，或者暂时压制住就行<br>02-14 · 北京 ❤️​35</p>
+<p><strong>一只咸鱼</strong><br>答主这个说法 感觉跟我在股票市场的经验类似 一笔交易要在彻底结束后 再去复盘 才能最直观地看到自己错在哪里（对的不太 有太多人把蒙对当成自己做对 并形成错误的经验） 甚至早期完全不知道错在哪里</p>
+<p>是基本面分析错了？还是心态管理资金管理错了？还是走势判断错了？亦或者是过于关注板块和个股 忽略了大局势的不好？等等</p>
+<p>只有经历过海量实盘观察和操作 明确知道自己每次错在哪里 短板补完或者能主动避开自己不擅长的短板 才会开始稳定盈利</p>
+<p>但跟围棋不同的是 往往一轮牛熊后 经验值够了 还没亏完 还有钱真正去稳定盈利的人 百不存一…也就是试错成本几乎没几个人能抗住 既有自身资金不足的问题 也有资金管理不足的问题</p>
+<p>我个人认为 赌徒和投资或投机者 唯一的区别就在于能不能做好心理管理和资金管理 做好了是在投资 做不好 就是换了个地方的赌徒<br>02-14 · 湖南 ❤️88</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +202,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "ai-ai";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "ai-ai"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

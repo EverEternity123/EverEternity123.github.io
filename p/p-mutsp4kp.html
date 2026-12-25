@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>人类简史 · Ever Eternity</title>
 <meta name="description" content="下面按中信版《人类简史》的目录，逐章梳理核心内容，并在每章后点出作者真正想论证的“历史机制”。全书主线可概括为：智人靠“虚构故事”实现大规模合作，先后经历认知革命、农业革命、科学革命；……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutsp4kp.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="人类简史">
 <meta property="og:description" content="下面按中信版《人类简史》的目录，逐章梳理核心内容，并在每章后点出作者真正想论证的“历史机制”。全书主线可概括为：智人靠“虚构故事”实现大规模合作，先后经历认知革命、农业革命、科学革命；……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutsp4kp.html">
+<meta property="article:published_time" content="2014-11-01T00:00:00+08:00">
+<meta property="article:author" content="尤瓦尔·赫拉利">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="人类简史">
+<meta name="twitter:description" content="下面按中信版《人类简史》的目录，逐章梳理核心内容，并在每章后点出作者真正想论证的“历史机制”。全书主线可概括为：智人靠“虚构故事”实现大规模合作，先后经历认知革命、农业革命、科学革命；……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"人类简史","description":"下面按中信版《人类简史》的目录，逐章梳理核心内容，并在每章后点出作者真正想论证的“历史机制”。全书主线可概括为：智人靠“虚构故事”实现大规模合作，先后经历认知革命、农业革命、科学革命；……","author":{"@type":"Person","name":"尤瓦尔·赫拉利"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutsp4kp.html"},"url":"https://evereternity123.github.io/p/p-mutsp4kp.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":6609,"inLanguage":"zh-CN","datePublished":"2014-11-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">人类简史</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2014-11-01">2014 年 11 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">尤瓦尔·赫拉利</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">6609 字 · 约 19 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 85</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,149 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>关于尤瓦尔·赫拉利的《人类简史》，一个比较中肯的<strong>综合阅读评分大约是 85 / 100</strong>。但这个分数需要拆开来看：<strong>作为一本启发思考的“认知入门书”，它接近 90 分；作为一本严谨的“历史学著作”，它可能只有 60 分左右。</strong> 它的价值与缺陷，几乎源于同一个特征——用极度简化的宏大叙事，去撬动极其复杂的人类历史。</p>
+<h3>📊 基础数据：口碑与影响力</h3>
+<p>这本书的市场表现和读者口碑呈现出高度的一致性，但也伴随着明显的分歧。</p>
+<ul><li><strong>豆瓣评分</strong>：<strong>9.1分</strong>（超过21万人评价），长期位居豆瓣图书Top250之列。</li><li><strong>Goodreads评分</strong>：约<strong>4.35 / 5</strong>（超过130万条评价），在英文大众阅读市场同样表现优异。</li><li><strong>全球影响力</strong>：被翻译成65种语言，全球销量超过<strong>2600万册</strong>（系列销量更高），获得了比尔·盖茨、奥巴马、马克·扎克伯格等人的公开推荐，并曾获中国文津图书奖。</li></ul>
+<p>这些数据说明，它首先是一本<strong>极其成功的现象级畅销书</strong>，在“让普通读者对人类历史产生兴趣”这一点上，能力毋庸置疑。</p>
+<h3>✅ 值得阅读的理由：它做对了什么</h3>
+<p>这本书的核心竞争力不在于学术原创性，而在于<strong>无与伦比的整合力与叙事效率</strong>。</p>
+<ul><li><strong>提供了极佳的“认知框架”</strong>：赫拉利将人类历史压缩为“认知革命—农业革命—科学革命”三个阶段，并用“虚构故事”（货币、国家、宗教）这一核心概念贯穿始终。对于知识碎片化、渴望建立整体理解的读者来说，这种框架的吸引力是巨大的。</li><li><strong>叙事流畅，几乎零门槛</strong>：它被形容为“在卫星上看世界”，视角恢宏，语言通俗，没有学术黑话。有读者说，它让人第一次觉得“历史原来可以这么有意思”。</li><li><strong>跨学科的视野冲击</strong>：赫拉利将生物学、人类学、经济学、心理学等领域的素材熔于一炉，尽管是“拿来主义”，但这种跨学科串联本身就能带来强烈的思维激荡，迫使读者重新审视许多习以为常的观念。</li><li><strong>核心定位是“提问者”而非“解答者”</strong>：它最大的价值或许不在于给出的答案有多正确，而在于它<strong>问对了一些根本性的问题</strong>——人类真的更幸福了吗？“进步”是必然的吗？这种追问本身具有持久的启发性。</li></ul>
+<h3>⚠️ 必须警惕的缺陷：批评与争议</h3>
+<p>来自历史学界和专业读者的批评同样尖锐，且大多指向其<strong>学术严谨性的根本缺失</strong>。</p>
+<ul><li><strong>简化到近乎“历史爽文”</strong>：为了保持叙事的清晰与戏剧性，赫拉利砍掉了大量“messy”的历史细节，将复杂问题处理成清晰的对错判断。这使得阅读体验极佳，但代价是牺牲了历史的复杂性与偶然性。</li><li><strong>论证不严谨，概念使用随意</strong>：例如，书中的核心概念“认知革命”在时间界定（七万年前）和“革命”的性质上，与主流研究存在出入，被批评为为了理论框架的整齐而“生造”概念。</li><li><strong>观点借鉴多于原创，且缺乏注释</strong>：有书评指出，书中大量借鉴了贾雷德·戴蒙德《枪炮、病菌与钢铁》的原创观点，但在借鉴过程中丢失了原书关键的地理生态分析，导致农业的起源在书中成了一个“谜”。此外，全书<strong>没有任何史料考证和注释</strong>，这在严肃历史写作中是严重缺失。</li><li><strong>深层逻辑冲突</strong>：书评人魏阳指出，赫拉利的“生物学决定论”（人类行为由生物属性决定）与他本人对历史的“道德解读”（发出先知般的评价）之间存在强烈的逻辑冲突，削弱了思想力度。</li><li><strong>“科学民粹主义”的批评</strong>：有学者将其写作风格概括为“科学民粹主义”——讲故事的天才，但用激动人心的科学口号包装缺乏实证基础的论断，迎合而非挑战大众的认知习惯。</li></ul>
+<h3>💡 阅读建议与特别警示</h3>
+<p><strong>适合谁读</strong>：如果你是<strong>历史入门者</strong>，或者想找一本能<strong>重塑你观察世界框架</strong>的书，它非常值得一读。但如果你期待的是严谨的史实考证或专业的学术论述，它可能会让你失望。</p>
+<p><strong>如何读</strong>：把它当作一本 <strong>“思想启发录”</strong> 而非“历史教科书”来读。享受它提出的问题和框架，但对书中给出的具体事实和因果判断，保持一份清醒的审慎。</p>
+<p><strong>⚠️ 一个必须避开的陷阱</strong>：市面上存在一本<strong>同名山寨书</strong>，作者署名“亚特伍德”（由九州出版社出版）。该书被指内容拼凑自百度百科和纪录片，豆瓣评分仅<strong>2.5分</strong>，与赫拉利的正版作品毫无关系。购买或借阅时，请务必认准作者为<strong>尤瓦尔·赫拉利</strong>、译者为<strong>林俊宏</strong>、出版社为<strong>中信出版社</strong>的版本。</p>
+<p>总结来说，《人类简史》是一本<strong>以牺牲学术严谨性为代价，换取了巨大思想冲击力和传播效率</strong>的书。如果你能接受这种“交易”，它会是一段非常过瘾的阅读旅程；如果你无法容忍它对历史的简化，那么它的高分对你而言可能就缺乏意义。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutsp4kp"><p>下面按中信版《人类简史》的目录，逐章梳理核心内容，并在每章后点出作者真正想论证的“历史机制”。全书主线可概括为：<strong>智人靠“虚构故事”实现大规模合作，先后经历认知革命、农业革命、科学革命；金钱、帝国、宗教把人类推向全球统一；但能力增长不等于幸福，未来可能进入“智慧设计”取代自然选择的智人末日。</strong></p>
+<hr>
+<h2>推荐序：高毅</h2>
+<p>高毅认为《人类简史》是一部“奇书”：作者赫拉利从极宏观的世界史视角出发，跨越物理、化学、生物、人类学、政治、经济、心理等学科，写的不只是历史，更接近历史哲学。书中批判“人类中心主义”，痛恨人类对动物和生态的残酷，也忧虑基因工程、永生计划会把智人带向自我毁灭。核心态度是：智人能力越来越像神，但未必更明智、更幸福。</p>
+<hr>
+<h1>第一部分 认知革命</h1>
+<h2>第一章 人类：一种也没什么特别的动物</h2>
+<p><strong>核心内容：</strong>  <br>约135亿年前宇宙大爆炸，随后有物理、化学、生物学；约7万年前智人产生文化，历史学开始。人类历史有三大革命：认知革命、农业革命、科学革命。</p>
+<p>智人并非唯一“人类”。过去地球上同时存在多种人属物种，如尼安德特人、直立人、梭罗人、弗洛里斯人、丹尼索瓦人等。智人只是其中一支。大脑变大带来能量消耗和肌肉退化；直立行走带来背痛、分娩困难、早产，也促成强大社会关系和教育可塑性。人类长期处于食物链中段，直到约10万年前才跃居顶端。火与烹饪让人类缩短肠道、扩大大脑，并首次控制强大自然力。</p>
+<p><strong>关键争论：</strong>  <br>智人与尼安德特人等是“混种繁衍”还是“替代”？基因研究显示现代人含少量尼安德特人和丹尼索瓦人DNA，但智人仍占绝对主导。作者认为智人胜出的关键是独特语言能力，引出第二章。</p>
+<p><strong>解析：</strong>  <br>本章破除“人类天生特殊且唯一”的幻觉：智人只是演化偶然产物，真正特别之处在认知能力。</p>
+<hr>
+<h2>第二章 知善恶树</h2>
+<p><strong>核心内容：</strong>  <br>约7万年前，智人出现“认知革命”。语言最独特之处不是传递狮子、野牛等信息，也不是八卦，而是能谈论<strong>根本不存在的事物</strong>：神、国家、公司、人权、法律、正义。</p>
+<p>虚构故事让陌生人可以共同相信同一套秩序，从而大规模灵活合作。黑猩猩最多几十只群体合作，智人却能形成城市、王国、帝国。作者用“标致公司”说明：公司不是实体，而是法律拟制、集体想象；神父把面包变成基督身体、律师注册公司，本质都是讲故事并让人相信。</p>
+<p><strong>重要区分：</strong>  <br>“想象现实”不等于说谎。只要人人相信，它就能影响世界。认知革命后，智人生活在双重现实中：客观现实（河流、树木、狮子）和想象现实（神、国家、企业）。文化演化取代基因演化，成为快速改变行为的方式。</p>
+<p><strong>解析：</strong>  <br>本章是全书理论基石：<strong>大规模合作靠共同想象，而非单纯基因或暴力。</strong></p>
+<hr>
+<h2>第三章 亚当和夏娃的一天</h2>
+<p><strong>核心内容：</strong>  <br>认知革命到农业革命之间，智人主要靠狩猎采集为生。演化心理学认为，现代人的许多心理和欲望仍停留在采集时代，如嗜甜、嗜高热量。关于远古采集社会是一夫一妻核心家庭，还是“远古公社”共有教养，争议很大，证据不足。</p>
+<p>采集社会并非单一模式，而是文化多样。一般来说，他们生活在几十到几百人的小部落中，饮食多样、工作较短、较少传染病，可能比早期农民更健康，被称为“最初的富裕社会”。但也有暴力、杀婴、弃老、献祭等黑暗面。狗约15000年前被驯化，是例外。</p>
+<p>宗教上可能是泛神论：万物有灵，人与动物、植物、石头、鬼魂可直接沟通。社会政治结构则几乎无法确定。松希尔墓葬显示3万年前已有社会地位和复杂葬礼。战争在采集社会是否存在，仍有争议。</p>
+<p><strong>解析：</strong>  <br>本章强调：远古采集生活既非天堂也非地狱，而是多样、复杂、我们难以真正还原的“沉默帷幕”。</p>
+<hr>
+<h2>第四章 毁天灭地的人类洪水</h2>
+<p><strong>核心内容：</strong>  <br>智人走出亚非后，成为生态杀手。约45000年前殖民澳大利亚，随后澳大利亚24种50公斤以上大型动物中23种灭绝。气候变迁不足以完全解释，人类狩猎、火耕、生态系统脆弱共同导致。</p>
+<p>约16000年前智人抵达美洲，随后北美47属大型哺乳动物中34属消失，南美60属中50属消失。类似灭绝也发生在马达加斯加、太平洋岛屿、新西兰等地。第一波灭绝来自采集者扩张，第二波来自农民扩张，第三波则是工业活动。</p>
+<p><strong>解析：</strong>  <br>作者把智人称为“史上最致命物种”。人类并非与自然和谐共处的天使，早在工业革命前就造成巨大生态浩劫。</p>
+<hr>
+<h1>第二部分 农业革命</h1>
+<h2>第五章 史上最大骗局</h2>
+<p><strong>核心内容：</strong>  <br>约1万年前，农业革命在中东、中国、中美洲等地独立出现。传统叙事说农业让人类进步、轻松、富足；作者认为这是“史上最大骗局”。不是人类驯化了小麦，而是小麦驯化了人类：小麦让人类定居、弯腰除草、挑水施肥、担心旱灾虫害，换来人口爆炸、健康恶化和更辛苦的生活。</p>
+<p>农业让食物总量增加，但不代表个人更幸福。人口增长抵消剩余，精英阶层靠农民剩余养活。儿童死亡率高，暴力频繁，农民被土地和财产绑死。奢侈生活陷阱：一开始为方便，后来成为依赖，无法回头。哥贝克力石阵暗示，可能是先有信仰中心，再有农业村落。</p>
+<p>家畜驯化同样残酷：牛、猪、鸡等被阉割、圈养、强制繁殖，个体痛苦巨大。演化成功不等于个体幸福。</p>
+<p><strong>解析：</strong>  <br>本章核心：<strong>农业革命是物种层面的成功，个体层面的灾难。</strong></p>
+<hr>
+<h2>第六章 盖起金字塔</h2>
+<p><strong>核心内容：</strong>  <br>农业社会人口增长，出现村落、城市、王国、帝国。人类活动空间缩小，时间感拉长，开始为未来储粮、忧虑。剩余粮食养活国王、官僚、军队、祭司、艺术家，历史多写精英，农民则默默挑水耕田。</p>
+<p>大规模合作需要“由想象所建构的秩序”。《汉谟拉比法典》把社会分为上等人、平民、奴隶；美国《独立宣言》宣称人人生而平等。两者都声称普遍永恒正义，但本质都是虚构故事。作者用生物学解构“平等、权利、自由、幸福”：演化没有平等，生物没有权利，自由和有限公司一样是想象。</p>
+<p>想象秩序为何难以看破？一，它融入真实世界和建筑；二，它塑造欲望；三，它存在于主体之间，即千千万万人共同相信。想改变秩序，就得用另一套想象秩序取代。</p>
+<p><strong>解析：</strong>  <br>本章说明：<strong>社会秩序既非自然，也非必然，而是靠共同相信维持的虚构结构。</strong></p>
+<hr>
+<h2>第七章 记忆过载</h2>
+<p><strong>核心内容：</strong>  <br>大脑不擅长储存和处理大量数字信息。农业帝国需要税收、库存、交易记录，于是苏美尔人约公元前3500—前3000年发明文字。最早文字是部分表意，用于记账：“29086单位大麦37个月库辛”。结绳语在安第斯文明中用于行政数据。</p>
+<p>文字最初不是写诗，而是官僚和会计工具。随后发展出完整表意文字：楔形文字、埃及象形文字、中国文字、中美洲文字。官僚制度要求分类、编目、检索，改变人类思维：从自由联想、整体思考，转向分割思考、文件柜式思考。阿拉伯数字和二进制进一步让数字语言统治世界。</p>
+<p><strong>解析：</strong>  <br>文字让人类突破大脑限制，建立大型帝国；但也让计算机式、官僚式思维反过来塑造人类。</p>
+<hr>
+<h2>第八章 历史从无正义</h2>
+<p><strong>核心内容：</strong>  <br>想象秩序总把人分成等级：上等人/平民/奴隶、白人/黑人、富人/穷人、婆罗门/首陀罗。这些分类没有客观生物学基础，却通过法律、宗教、教育、暴力固化。印度种姓制度、美洲奴隶制、美国种族隔离都是“历史偶然+虚构故事+恶性循环”的产物。</p>
+<p>性别问题更复杂：生物学区分“性”（sex），文化区分“性别”（gender）。“男人”“女人”该怎样，多由文化定义。父权制几乎普遍存在，作者检验三种解释：肌肉理论、流氓理论、父权基因理论，认为都不充分。20世纪性别角色发生巨变，说明父权并非生物必然。</p>
+<p><strong>解析：</strong>  <br>本章核心：<strong>历史没有正义，许多不平等只是被权力和故事自然化。</strong></p>
+<hr>
+<h1>第三部分 人类的融合统一</h1>
+<h2>第九章 历史的方向</h2>
+<p><strong>核心内容：</strong>  <br>文化不断流动、矛盾、变化，认知失调反而是文化引擎。历史大方向是“分久必合”：从数千个文明到少数大文明，再到全球单一文化。公元1450年，亚非世界已紧密相连，其他还有中美洲、安第斯、澳大利亚、大洋洲四个世界。之后300年，亚非世界吞噬其他世界。</p>
+<p>全球文化单一但非同质，彼此争辩用同一套概念：国家、资本主义、人权、科学。纯正文化不存在，异国饮食、印第安骑马都是全球化产物。推动全球统一的三種秩序：货币、帝国、宗教。</p>
+<p><strong>解析：</strong>  <br>本章为第三部分总纲：<strong>金钱、帝国、宗教是三大统一力量。</strong></p>
+<hr>
+<h2>第十章 金钱的味道</h2>
+<p><strong>核心内容：</strong>  <br>金钱是有史以来最普遍、最有效的互信系统。以物易物困难，金钱让价值比较、交换、储存、运输变得容易。金钱不是物质现实，而是心理想象和主体间现实。贝壳、香烟、大麦、银舍客勒、硬币、电子货币都如此。</p>
+<p>金钱两大原则：万物可换、万众相信。它跨越宗教、种族、性别，让陌生人合作。但金钱也有黑暗面：冲垮传统、亲密关系、道德价值，让世界变成冷酷市场。</p>
+<p><strong>解析：</strong>  <br>金钱的力量不在黄金本身，而在<strong>人人都相信别人会相信</strong>。</p>
+<hr>
+<h2>第十一章 帝国的愿景</h2>
+<p><strong>核心内容：</strong>  <br>帝国定义：统治多个不同民族，疆界可灵活扩张。帝国是历史上最常见、稳定的政治形式。帝国常伴随屠杀、奴役、压迫，但也传播语言、法律、文字、货币、基础设施、文化。努曼西亚被罗马消灭，但西班牙后来却以罗马文化为荣。</p>
+<p>居鲁士、秦始皇等发展出“普世帝国”思想：统治世界是为全人类福祉。帝国让“他们”逐渐变成“我们”。现代全球帝国正在形成，由多民族精英、全球市场和共同文化统治。</p>
+<p><strong>解析：</strong>  <br>作者不简单把帝国判为善恶：<strong>现代世界许多文化成就和框架都来自帝国遗产。</strong></p>
+<hr>
+<h2>第十二章 宗教的法则</h2>
+<p><strong>核心内容：</strong>  <br>宗教是“建立在超人类秩序之上的人类规范与价值观系统”。宗教让脆弱的社会秩序获得超人类合法性。农业革命后，泛神论让位给多神教，再发展出一神教、二元论、自然法则宗教和人文主义。</p>
+<p>多神教较宽容；一神教更排他、热衷传教。基督教、伊斯兰教成为全球宗教。二元论解决“恶的难题”，如祆教、摩尼教。现实中宗教常“综摄”：一神论也吸收多神、二元、泛神元素。佛教等自然法则宗教崇拜自然法则而非神。现代人文主义崇拜“人性”，分自由人文主义、社会人文主义、演化人文主义。纳粹是演化人文主义的极端。生命科学正在挑战自由人文主义的人性观。</p>
+<p><strong>解析：</strong>  <br>宗教既统一人类，也制造分裂；现代意识形态如自由主义、社会主义、纳粹主义，本质也是“信仰系统”。</p>
+<hr>
+<h2>第十三章 成功的秘密</h2>
+<p><strong>核心内容：</strong>  <br>历史不是必然，也不是为了人类利益。历史是“二级混沌系统”：预测会影响结果，因此无法准确预测。事后看似乎必然，当时却充满偶然。基督教、伊斯兰教、苏联革命等都不是注定发生。</p>
+<p>文化像迷因或寄生虫，传播不考虑宿主幸福。军备竞赛、民族主义等可能对所有人有害却仍扩散。历史演进不保证人类福祉。科学革命为何发生在西欧，仍是谜。</p>
+<p><strong>解析：</strong>  <br>本章是全书历史哲学转折：<strong>历史没有终极目的，成功文化不等于好文化。</strong></p>
+<hr>
+<h1>第四部分 科学革命</h1>
+<h2>第十四章 发现自己的无知</h2>
+<p><strong>核心内容：</strong>  <br>过去500年人类力量爆炸式增长。现代科学三大特点：承认无知、以观察和数学为中心、追求新能力。科学革命不是知识革命，而是“无知的革命”。前现代知识体系认为重要问题已知；现代科学承认整套体系对最重要问题无知。</p>
+<p>进步论让人类相信可以靠知识解决贫困、疾病、战争、死亡。吉尔伽美什计划追求永生。死亡被看作技术问题。但科学研究受政治、经济、宗教利益影响，科学无法自行决定优先级和使用方式。</p>
+<p><strong>解析：</strong>  <br>现代科学的力量来自承认无知；但它必须与意识形态、帝国、资本结盟才能发展。</p>
+<hr>
+<h2>第十五章 科学与帝国的联姻</h2>
+<p><strong>核心内容：</strong>  <br>库克船长远征既科学又帝国：观测金星凌日、研究坏血病、绘制地图，也为英国占领澳大利亚、新西兰铺路。欧洲现代帝国与古代帝国不同：它们承认无知，渴望探索新知识，同时征服领土。</p>
+<p>地图上的空白象征科学心态。哥伦布至死以为到亚洲，韦斯普奇和瓦尔德泽米勒才确认新大陆。郑和下西洋规模大却未殖民，欧洲胜在探索征服野心。阿兹特克、印加因视野狭隘被少数西班牙人征服。帝国资助语言学、考古学、植物学，科学为帝国提供合法性。种族主义后来被文化主义取代。</p>
+<p><strong>解析：</strong>  <br>科学与帝国互相成就：<strong>没有帝国资源，现代科学难发展；没有科学，欧洲帝国也难称霸。</strong></p>
+<hr>
+<h2>第十六章 资本主义教条</h2>
+<p><strong>核心内容：</strong>  <br>现代经济核心是“成长”。信贷基于对未来的信任。银行能创造信用，因为相信未来资源更多。亚当·斯密提出利己即利他，利润再投资生产。资本主义伦理：利润必须再投资提高产量。</p>
+<p>哥伦布靠西班牙王室投资；荷兰靠信贷、法治、私有财产保护建立帝国；东印度公司、西印度公司、华尔街、密西西比泡沫、鸦片战争、苏伊士运河、希腊独立债券都展示资本与帝国、战争结合。自由市场并不完全自由，需要政治维护信任。资本主义也造成奴隶贸易、刚果暴行等灾难。</p>
+<p><strong>解析：</strong>  <br>资本主义把“未来会更好”变成经济引擎，但成长也可能带来冷漠、剥削和不平等。</p>
+<hr>
+<h2>第十七章 工业的巨轮</h2>
+<p><strong>核心内容：</strong>  <br>工业革命核心是能源转换。人类从依赖植物和肌肉，转向蒸汽机、内燃机、电力、核能。能源和原料看似有限，实则因科技不断发现新来源。铝从贵比黄金变成廉价材料，护手霜成分几乎全是近两世纪发明。</p>
+<p>工业革命也是第二次农业革命：机械化、化肥、杀虫剂、激素让农业产量暴增，释放人力进入工厂和办公室。动物被当成机器，工业化养殖造成巨大痛苦。生产过剩后，消费主义兴起：有钱人投资，普通人购买。资本/消费主义成为现代伦理。</p>
+<p><strong>解析：</strong>  <br>工业革命不只是机器革命，更是能源、农业、动物、消费和日常生活的全面革命。</p>
+<hr>
+<h2>第十八章 一场永远的革命</h2>
+<p><strong>核心内容：</strong>  <br>工业革命后，人类越来越不受自然摆布，却越来越受国家和市场支配。时间被标准化，全球统一时刻表。家庭和社群崩溃，国家和市场取代其功能，个人被解放但也更孤独。民族和消费大众成为“想象的社群”。</p>
+<p>社会变动不休，但暴力反而下降。国家制度、法院、警察减少地方暴力。帝国和平退位，苏联解体相对和平。核武器使大国战争成本过高，和平利润上升，全球政治文化反对战争。我们处于天堂与地狱岔路口。</p>
+<p><strong>解析：</strong>  <br>现代性既带来个人自由、和平与繁荣，也带来孤独、生态危机和全球性风险。</p>
+<hr>
+<h2>第十九章 从此过着幸福快乐的日子</h2>
+<p><strong>核心内容：</strong>  <br>历史学家很少问：人类是否更快乐？物质进步不等于幸福。主观幸福感研究发现：金钱有限度、疾病短期影响、家庭社群婚姻重要、期望影响快乐。生物学认为快乐由血清素、多巴胺等生化机制决定，有“恒温空调”设定。</p>
+<p>但快乐也可能来自意义。自由主义者认为快乐是主观感受；佛教认为快乐不在追求快感或意义，而在放下对主观感受的执著。苦的根源是不断追求感受。历史理解最大空白，是快乐的历史。</p>
+<p><strong>解析：</strong>  <br>本章是全书的伦理核心：<strong>能力增长、财富增长、自由增长，都不自动带来幸福。</strong></p>
+<hr>
+<h2>第二十章 智人末日</h2>
+<p><strong>核心内容：</strong>  <br>自然选择可能被“智慧设计”取代。三种路径：生物工程、仿生工程、无机生命工程。例子：发光兔、长毛象复活、尼安德特人复活、生化手、脑机接口、蓝脑计划、计算机病毒。未来可能出现超人类、生化人、数字心灵。</p>
+<p>这可能是下一个“奇异点”：我们无法理解之后的世界。科学怪人预言：智人可能被自己创造的更优秀物种取代。真正问题不是“我们想变成什么”，而是“我们希望自己想要什么”。</p>
+<p><strong>解析：</strong>  <br>作者警告：吉尔伽美什计划（永生）和弗兰肯斯坦计划（改造生命）正在结合，智人历史可能谢幕。</p>
+<hr>
+<h2>后记 变成神的这种动物</h2>
+<p>智人从微不足道的动物变成地球主人，甚至可能成神。但我们仍不知想要什么，也不负责任、贪得无厌。拥有神的能力，却无神的责任与智慧，这是最大危险。</p>
+<hr>
+<h1>全书核心逻辑链</h1>
+<ol><li><strong>认知革命</strong>：智人靠虚构故事实现大规模灵活合作。  </li><li><strong>农业革命</strong>：人口与权力增长，但个体生活更辛苦，社会靠想象秩序维持。  </li><li><strong>融合统一</strong>：金钱、帝国、宗教把人类推向全球单一体系。  </li><li><strong>科学革命</strong>：承认无知、结合帝国与资本主义，带来巨大力量。  </li><li><strong>现代困境</strong>：力量、自由、财富增长，不等于幸福；生态、动物、战争、意义问题仍在。  </li><li><strong>未来危机</strong>：智慧设计可能取代自然选择，智人可能被超人类取代。</li></ol>
+<p><strong>一句话总结：</strong>  <br>《人类简史》讲的是智人如何靠“共同想象”统治世界，又如何在力量膨胀中迷失方向；它既是一部人类崛起史，也是一部对人类中心主义的深刻警告。</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +304,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutsp4kp";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutsp4kp"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

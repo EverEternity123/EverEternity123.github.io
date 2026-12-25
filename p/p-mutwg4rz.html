@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>思考，快与慢 · Ever Eternity</title>
 <meta name="description" content="以下按原书目录逐章梳理核心内容。全书主线可概括为：大脑有两套系统——系统1快速、自动、直觉、省力但易犯系统性错误；系统2缓慢、费力、受控、理性但懒惰。 卡尼曼用启发法、偏见、前景理论、……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutwg4rz.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="思考，快与慢">
 <meta property="og:description" content="以下按原书目录逐章梳理核心内容。全书主线可概括为：大脑有两套系统——系统1快速、自动、直觉、省力但易犯系统性错误；系统2缓慢、费力、受控、理性但懒惰。 卡尼曼用启发法、偏见、前景理论、……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutwg4rz.html">
+<meta property="article:published_time" content="2011-10-25T00:00:00+08:00">
+<meta property="article:author" content="丹尼尔·卡尼曼">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="思考，快与慢">
+<meta name="twitter:description" content="以下按原书目录逐章梳理核心内容。全书主线可概括为：大脑有两套系统——系统1快速、自动、直觉、省力但易犯系统性错误；系统2缓慢、费力、受控、理性但懒惰。 卡尼曼用启发法、偏见、前景理论、……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"思考，快与慢","description":"以下按原书目录逐章梳理核心内容。全书主线可概括为：大脑有两套系统——系统1快速、自动、直觉、省力但易犯系统性错误；系统2缓慢、费力、受控、理性但懒惰。 卡尼曼用启发法、偏见、前景理论、……","author":{"@type":"Person","name":"丹尼尔·卡尼曼"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutwg4rz.html"},"url":"https://evereternity123.github.io/p/p-mutwg4rz.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":7487,"inLanguage":"zh-CN","datePublished":"2011-10-25T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">思考，快与慢</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2011-10-25">2011 年 10 月 25 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">丹尼尔·卡尼曼</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">7487 字 · 约 21 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 82</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,150 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>综合豆瓣多个版本与大量读者反馈，《思考，快与慢》是一部<strong>思想价值极高，但阅读门槛也同样显著</strong>的经典之作。若以100分为满分，它的<strong>综合值得阅读程度约为82分</strong>。这个分数意味着：它值得几乎所有对思维和决策感兴趣的人<strong>尝试</strong>，但并非每个人都能轻松<strong>读完并获益</strong>。</p>
+<h3>📊 评分拆解：为什么是82分？</h3>
+<p>这个分数是对书籍“内在价值”与“阅读体验”加权后的结果：</p>
+<ul><li><strong>思想价值与启发性（约95分）</strong>：作为诺贝尔经济学奖得主丹尼尔·卡尼曼的集大成之作，它系统性地揭示了人类思维中“系统1（快思考）”与“系统2（慢思考）”的运作机制。书中对<strong>锚定效应、损失厌恶、可得性启发</strong>等认知偏差的剖析，具有强大的“祛魅”效果，能从根本上改变你看待自身决策和世界的方式。比尔·盖茨将其列入年度书单，也印证了其非凡的思想分量。</li><li><strong>阅读体验与易读性（约65分）</strong>：这是拉低总分的主要原因。全书近450页，信息密度极大，结构被不少读者批评为“略显稀碎”或“东一锤西一棒”。更普遍的抱怨集中在<strong>翻译质量</strong>上，大量读者反映译文“错误、歧义、不通之处比比皆是”，严重影响了阅读流畅度。</li><li><strong>内容时效性与争议（约70分）</strong>：书中引用的部分心理学实验（尤其是启动效应研究）在后来的“可复制性危机”中受到了挑战，卡尼曼本人也对此表达过担忧。此外，有批评指出“系统1/系统2”的二分法可能是一个过于简化的模型，其背后隐含了“系统2理性等于正确”的规范性预设。</li></ul>
+<h3>📖 这本书的核心价值是什么？</h3>
+<p>抛开阅读的艰涩，它的核心洞见是极具颠覆性的：</p>
+<p><strong>你以为的“理性思考”，很多时候只是系统2在事后为系统1的直觉冲动寻找理由。</strong> 我们大脑的默认设置是“认知吝啬鬼”，倾向于用最省力的方式（系统1）快速判断。这本书的价值在于为你戴上一副“防骗眼镜”：你开始能识别商家如何利用<strong>锚定效应</strong>（先标高价再打折）操纵你的价格感知，理解自己为何在股票下跌时因<strong>损失厌恶</strong>而死扛，并意识到<strong>可得性启发</strong>如何让你对飞机失事的恐惧远大于车祸。这种自我觉察，是做出更优决策的起点。</p>
+<h3>⚖️ 优缺点一览</h3>
+<p><strong>👍 主要优点</strong></p>
+<ul><li><strong>里程碑式的思想框架</strong>：双系统理论提供了一个理解人类判断的强大且通用的底层逻辑。</li><li><strong>改变视角的“镜子”</strong>：它不提供一劳永逸的“解药”，但能让你对自己和他人决策中的非理性保持一份温和的怀疑与警惕。</li><li><strong>丰富的经典实验</strong>：书中对锚定、损失厌恶等实验的叙述生动，读来常有“后背发凉”的顿悟感。</li></ul>
+<p><strong>👎 主要缺点与争议</strong></p>
+<ul><li><strong>阅读门槛高，翻译拖累</strong>：翻译质量问题是被反复提及的硬伤，可能对非专业读者造成不小的挫败感。</li><li><strong>结构松散，信息过载</strong>：作为学者毕生研究的总结，全书枝蔓较多，部分章节（尤其涉及统计概率的）对普通读者不够友好。</li><li><strong>部分结论受到后续研究挑战</strong>：如前所述，书中部分实验证据的稳健性在心理学可复制性危机中受到了质疑。</li><li><strong>不提供简单的“解药”</strong>：卡尼曼坦诚地指出，许多认知偏差根深蒂固，即使知道也难以根除。如果你寻求的是立竿见影的“决策优化技巧”，可能会失望。</li></ul>
+<h3>🎯 适合谁，不适合谁？</h3>
+<p><strong>强烈建议以下人群尝试阅读：</strong></p>
+<ul><li><strong>决策者与管理者</strong>：需要提升判断质量，避免重大决策失误。</li><li><strong>对“认知”本身着迷的读者</strong>：享受拆解思维过程、了解大脑“后台运行机制”的乐趣。</li><li><strong>有耐心的深度阅读者</strong>：愿意花15-20小时，慢慢啃读一本思想密度极高的书。</li></ul>
+<p><strong>以下情况需要谨慎考虑或调整阅读策略：</strong></p>
+<ul><li><strong>寻求轻松阅读或实用技巧手册的人</strong>：这本书更像一本厚重的“思维病理学”教材，而非“操作指南”。</li><li><strong>对翻译质量极度敏感、缺乏耐心的读者</strong>：可能会在阅读前几章就感到沮丧。</li><li><strong>希望获得“绝对正确”的科学结论的人</strong>：需要了解书中部分研究的争议性，并以一种更审慎的态度看待其结论。</li></ul>
+<h3>💎 最终建议</h3>
+<p>如果你决定挑战这本书，一个更友好的策略是：<strong>不必强求一次读完</strong>。将它视为一本可以随时翻开、读几章、合上思考片刻的“思维健身房”。优先阅读关于<strong>锚定效应、损失厌恶、可得性启发</strong>以及<strong>“两个自我”（峰终定律）</strong>的章节，这些内容与现实生活的连接最为紧密，也最可能带来即刻的认知冲击。对于涉及复杂统计或你不感兴趣的部分，适度跳过并不会影响对全书核心框架的理解。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutwg4rz"><p>以下按原书目录逐章梳理核心内容。全书主线可概括为：<strong>大脑有两套系统——系统1快速、自动、直觉、省力但易犯系统性错误；系统2缓慢、费力、受控、理性但懒惰。</strong> 卡尼曼用启发法、偏见、前景理论、心理账户、框架效应和“两个自我”解释人如何在判断、选择、风险与幸福中偏离理性经济人模型。</p>
+<hr>
+<h2>序言</h2>
+<p>卡尼曼说明本书源于他与阿莫斯·特沃斯基的合作：研究人在不确定下如何判断和决策。核心目标不是否定人类智慧，而是提供更精确的词汇，帮助识别他人和自己的判断失误。书中强调：大多数印象、直觉、决策在意识之外自动发生；我们常自信过度，而旁观者更容易发现我们的错误。</p>
+<hr>
+<h1>第一部分 系统1，系统2</h1>
+<h2>第1章 一张愤怒的脸和一道乘法题</h2>
+<p>提出双系统框架：</p>
+<ul><li><strong>系统1</strong>：无意识、快速、自动、不费力，如识别愤怒的脸、理解简单句子、2+2=？</li><li><strong>系统2</strong>：需要注意力、缓慢、费力、受控，如17×24、填税表、复杂比较。</li></ul>
+<p>系统1不断提供印象、直觉和冲动，系统2通常懒惰地接受；遇到冲突、惊讶或困难时才介入。缪勒-莱耶错觉说明：即使知道真相，直觉仍难以改变。认知错觉类似。系统1和系统2是虚拟角色，不是大脑实体。</p>
+<h2>第2章 电影的主角与配角</h2>
+<p>系统2自认为是主角，实际常是配角。瞳孔大小可反映认知努力：加1、加3任务越难，瞳孔越大。大脑遵循“最省力法则”，注意力是有限资源。系统2能处理多重任务、抑制冲动、按规则比较，但容量有限。系统1擅长自动识别熟悉情境，系统2负责需要努力的控制。</p>
+<h2>第3章 惰性思维与延迟满足的矛盾</h2>
+<p>认知努力与自我控制共享有限资源。心流状态中，注意力高度集中却不费力。自我损耗实验表明：抑制情绪、抵抗诱惑、做选择都会消耗自我控制，之后更容易屈服、放弃或自私。以色列保释官研究发现：餐前疲劳饥饿时批准率下降，餐后上升。球拍和球问题说明系统2懒惰，很多人接受直觉错误答案。延迟满足实验表明：幼儿自我控制能力与日后认知、智力表现相关。系统1冲动，系统2谨慎但懒。</p>
+<h2>第4章 联想的神奇力量</h2>
+<p>联想记忆是系统1的核心。看到“香蕉 呕吐”会自动引发情感、生理和行为反应。联想激活具有连贯性、自我强化。<strong>启动效应</strong>：一个概念会激活相关概念和行为。巴奇“佛罗里达效应”中，老年人相关词汇让学生走路变慢。铅笔咬住可诱发微笑或皱眉，影响幽默评价和情感反应。钱的概念引发个人主义、独立、自私。诚实盒实验：贴眼睛图片时投钱更多。启动效应说明情境可无意识地影响判断和行为。</p>
+<h2>第5章 你的直觉有可能只是错觉</h2>
+<p>认知放松 vs 认知紧张：放松时感觉熟悉、真实、愉快，倾向相信直觉；紧张时更警觉、怀疑、投入更多努力。熟悉感可造成“真理错觉”：重复、押韵、字体清晰、名字上口都会提高可信度。曝光效应：重复接触增加喜欢。股票代码上口与短期回报相关。远隔联想测验表明：好心情、认知放松、直觉和创造力相互关联。坏心情则引发怀疑和分析。</p>
+<h2>第6章 意料之外与情理之中</h2>
+<p>系统1维护个人世界的常态模式。惊喜取决于期望。重复事件会变成常态，第二次遇到类似事件不再惊讶。<strong>常态理论</strong>：非正常事件若重复，会被联系成合理模式。“摩西错觉”说明大脑自动把摩西和方舟联系起来。系统1擅长因果解释和意向性归因。米乔特因果错觉、海德三角实验表明：人天生倾向于看到因果、意图和故事。</p>
+<h2>第7章 字母“B”与数字“13”</h2>
+<p>同一形状在字母环境中被看成B，在数字环境中被看成13，说明情境决定解释。系统1自动选择一种解释，意识不到歧义。吉尔伯特：理解陈述时先相信，再怀疑；系统2负责不信任，但常懒惰。<strong>光环效应</strong>：喜欢一个人就倾向喜欢其一切。<strong>WYSIATI（眼见即为事实）</strong>：根据已有信息构建连贯故事，忽略缺失信息。导致过度自信、框架效应、比率忽略。</p>
+<h2>第8章 我们究竟是如何作出判断的？</h2>
+<p>系统1不断进行基本评估：好/坏、安全/威胁、朋友/敌人。看脸可在0.1秒预测选举胜出者，准确率约70%，能力评估比可爱程度更有效。系统1能评估平均长度，但不能计算总长度。<strong>强度匹配</strong>：不同维度可相互匹配，如犯罪严重性与惩罚强度、朱莉阅读能力与GPA。思维发散性：系统1会做超出任务要求的评估。</p>
+<h2>第9章 目标问题与启发性问题形影不离</h2>
+<p><strong>替代</strong>：遇到难题时，系统1用更简单的问题替代。目标问题是你想回答的；启发式问题是实际回答的。例如：你愿意为濒危物种捐多少钱？→ 想到垂死海豚时情绪多强？立体启发法：远处物体看起来更高大。约会与幸福实验：先问约会次数，再问幸福，会改变幸福判断。<strong>情感启发式</strong>：喜欢就认为风险小、收益大。系统1特点：生成印象、快速、自主、联想连贯、忽略歧义、夸大一致性、眼见为实、用简单问题替代难题。</p>
+<hr>
+<h1>第二部分 启发法与偏见</h1>
+<h2>第10章 大数法则与小数定律</h2>
+<p>肾癌发病率极端县多为人口稀少乡村，原因不是生活方式，而是<strong>小样本更容易出现极端结果</strong>。人们知道大样本更准确，但直觉上仍相信小样本。小数定律：人们错误地认为小样本也高度代表总体。随机事件被赋予因果解释。篮球“投篮顺手”是错觉。盖茨基金会误以为小规模院校更成功，也是小样本假象。</p>
+<h2>第11章 锚定效应在生活中随处可见</h2>
+<p>幸运轮盘实验：随机数字10或65影响对非洲国家比例的估计。锚定有两种机制：系统2调整不足；系统1暗示与联想激活。高锚定值激活相关记忆，低锚定值激活另一套。房地产经纪人、法官骰子、红杉树、捐款、房价都受锚定影响。随机锚定也有效。抵制锚定：激活系统2，为对方着想，搜寻反证。</p>
+<h2>第12章 科学地利用可得性启发法</h2>
+<p><strong>可得性启发</strong>：用想到实例的轻松程度判断频率或概率。媒体、生动画面、亲身经历、近期事件会提高可得性。夫妻都认为自己贡献超过50%，因为更容易回忆自己的付出。施瓦茨：列举6件果断事 vs 12件，前者觉得自己更果断；12件困难，顺畅性下降，反而觉得自己不果断。顺畅性被解释后，判断改变。可得性偏见影响自我、他人和风险判断。</p>
+<h2>第13章 焦虑情绪与风险政策的设计</h2>
+<p>风险判断受媒体和情绪影响。人们高估戏剧性、罕见、可怕事件，低估常见但平淡风险。斯洛维克：情绪启发式，喜欢/讨厌决定风险与收益判断。<strong>效用层叠</strong>：媒体报道→公众恐慌→更多报道→政策反应。拉夫运河、艾拉恐慌说明小风险被放大。桑斯坦：概率忽视。恐怖主义直接对话系统1。专家与公众风险观不同，政策需兼顾专家知识和公众情感。</p>
+<h2>第14章 猜一下，汤姆的专业是什么？</h2>
+<p>汤姆描述符合计算机科学、工程学等低基础比率专业，但人们忽略基础比率，按<strong>典型性</strong>排序。典型性启发两宗罪：</p>
+<ol><li>喜爱预测低基础比率事件；</li><li>对证据质量不敏感。</li></ol>
+<p>贝叶斯定理要求结合基础比率与证据。皱眉实验表明：激活系统2可提高对基础比率的敏感度。魔球：用统计数据选球员优于球探直觉。</p>
+<h2>第15章 琳达问题的社会效应</h2>
+<p>琳达：31岁、哲学、关心歧视和社会公正、参加反核游行。人们认为“女权主义银行出纳”比“银行出纳”更可能，违反合取规则。<strong>合取谬误</strong>：两个事件联合出现被认为比单个事件更可能。典型性击败概率逻辑。餐具实验“少即是多”：多出破损餐具反而降低整套价值。温网、骰子实验同样。概率是总体变量，系统1取平均值。联合评估有时可纠正，但琳达问题中直觉常胜逻辑。</p>
+<h2>第16章 因果关系比统计学信息更具说服力</h2>
+<p>出租车问题：85%绿色、15%蓝色，目击者80%准确。人们忽略统计学基础比率，只关注目击者。若基础比率有因果形式（绿色出租车司机肇事率高5倍），人们会使用它，并形成思维定式。<strong>统计学基础比率</strong>常被忽视；<strong>因果关系基础比率</strong>改变对个体的看法。帮助实验：责任分散降低救助率。学生知道统计结果却不改变对个体判断；只有惊讶于具体个体案例时才学到东西。</p>
+<h2>第17章 所有表现都会回归平均值</h2>
+<p>飞行教练发现表扬后表现变差、惩罚后变好，其实是<strong>回归平均值</strong>。极端表现后，下一次更接近平均。高尔顿研究身高回归。相关系数不完美时，回归必然出现。体育画报诅咒、高尔夫、冬奥会解说都是错误因果解释。抑郁儿童喝功能饮料后改善，也可能是回归。预测2012销售额时，差店应预测更高增长，好店应预测更低增长。</p>
+<h2>第18章 如何让直觉性预测更恰当有效？</h2>
+<p>朱莉4岁阅读，预测GPA。直觉预测与证据一样极端，忽略回归。修正四步：</p>
+<ol><li>估测基准平均值；</li><li>根据证据作出直觉预测；</li><li>估计证据与预测目标的关联度；</li><li>从基准向直觉调整，调整幅度等于关联度。</li></ol>
+<p>教授候选人：金面试好但信息少，简成果多但面试一般；应选简，因金的小样本更易极端。风险投资中，若目标是寻找极端成功，可接受高估风险。</p>
+<hr>
+<h1>第三部分 过度自信与决策失误</h1>
+<h2>第19章 “知道”的错觉</h2>
+<p>塔勒布<strong>叙事谬误</strong>：好故事使过去看似可解释、未来可预测。谷歌成功故事夸大技能、低估运气。后见之明：“我早就知道”。结果偏见：以结果好坏评价决策。后见之明使决策者更保守。企业成功书籍如《基业长青》《追求卓越》受光环效应和结果偏见影响，成功难复制，回归平均值不可避免。</p>
+<h2>第20章 未来是不可预测的</h2>
+<p>以色列士兵测评：障碍训练表现与军官学校成绩几乎无关，但评估者仍自信。<strong>有效性错觉</strong>。投资股票：奥登发现个人交易者卖掉股票比买进股票表现更好；男性交易更频繁、收益更差。对冲基金年度表现相关系数近零。专家预测：泰特罗克20年研究，专家预测不如简单平均，刺猬型专家更自信、更易错；狐狸型更好。长期未来不可预测，主观自信不是准确性指标。</p>
+<h2>第21章 直觉判断与公式运算，孰优孰劣？</h2>
+<p>保罗·米尔：临床预测 vs 统计预测，约60%研究支持运算更准，其余相近。简单等权公式常优于专家直觉。阿申菲尔特用天气预测波尔多酒价格。阿普加评分挽救婴儿。专家不一致、易受情境影响。反对运算多因情感和道德，而非事实。以色列军队：分开评估6项特质，公式整合优于整体印象；“闭眼”直觉也有价值。招聘建议：选6项独立特质，分别打分，加总，选最高分。</p>
+<h2>第22章 什么时候可以相信专家的直觉？</h2>
+<p>与克莱因合作：专家直觉可信需两个条件：</p>
+<ol><li>环境有规律可循；</li><li>有长期练习和快速有效反馈。</li></ol>
+<p>消防员、象棋大师、麻醉师可有有效直觉。股票投资者、政治预测者、长期临床预测者环境低效度，直觉不可信。主观自信不能作为准确性标准。技能习得需要反馈质量和速度。专家可能不知道自身局限。</p>
+<h2>第23章 努力养成采纳外部意见的决策习惯</h2>
+<p>课程编写项目：内部意见预测约2年，外部意见显示40%失败、成功者需7-10年，最终8年才完成。<strong>规划谬误</strong>：不切实际接近理想，忽视类似案例数据。<strong>外部意见/参考类别预测</strong>：识别参考类别，获取统计数据，作基准预测，再按具体信息调整。沉没成本导致非理性坚持。组织应奖励准确计划，处罚忽视困难。</p>
+<h2>第24章 乐观主义是一柄双刃剑</h2>
+<p>乐观偏见普遍且有益：更快乐、健康、长寿、抗挫。但导致过度自信、冒险。企业家高估成功率，竞争忽略：只关注自己计划，忽视他人竞争。高于均数效应。财务总监对市场预测置信区间过窄，过度自信。事前验尸：设想一年后惨败，写下原因，可抑制集体思考和乐观。乐观对经济活力有益，但对投资者有害。</p>
+<hr>
+<h1>第四部分 选择与风险</h1>
+<h2>第25章 事关风险与财富的抉择</h2>
+<p>伯努利期望效用理论：财富效用对数函数，解释风险规避、保险。但忽略参照点。杰克和吉尔、安东尼和贝蒂说明：同样财富状态，因参照点不同，感受和选择不同。效用取决于得失，而非绝对财富。理论诱导的盲区使经济学家长期忽视缺陷。</p>
+<h2>第26章 更人性化的前景理论</h2>
+<p>前景理论三特征：</p>
+<ol><li>评估与中性参照点相关；</li><li>对得失敏感度递减；</li><li>损失厌恶：损失比等量收益影响更大。</li></ol>
+<p>价值函数S形，损失侧更陡。问题3/4：相同最终财富状态，因参照点不同，选择风险规避或冒险。损失厌恶系数约1.5-2.5。拉宾证明财富效用解释小损失厌恶荒谬。前景理论无法应对失望和后悔，但仍是行为经济学基础。</p>
+<h2>第27章 禀赋效应与市场交易</h2>
+<p>禀赋效应：拥有某物会提高其价值。R教授葡萄酒：最低卖价远高于最高买价。杯子实验：卖方7.12美元，选择者3.12，买方2.87。损失厌恶解释。市场交易中，用于交换的商品无禀赋效应；用于使用的商品有。经验丰富商人禀赋效应减弱。穷人处于损失中，花钱即损失。</p>
+<h2>第28章 公平性—经济交易的参照点</h2>
+<p>损失厌恶是行为经济学核心贡献。负面比正面更强势。公平性以参照点为基础：雪铲大雪后涨价不公平；高失业时降低现有雇员工资不公平，但新雇员低工资可接受。公司可保护自身权利，但不能利用市场力量强加损失。利他惩罚有奖赏。法律中，实际损失赔偿与利润损失不同。</p>
+<h2>第29章 对结果可能性的权衡</h2>
+<p><strong>可能性效应</strong>：小概率被高估，如彩票。<strong>确定性效应</strong>：几乎确定的结果被低估，确定结果被过高重视。阿莱斯悖论。决策权重表：0→0，1%→5.5，50%→42.1，95%→79.3，100%→100。四重模式：</p>
+<ul><li>高概率收益：风险规避；</li><li>低概率收益：冒险买彩票；</li><li>高概率损失：冒险；</li><li>低概率损失：买保险。</li></ul>
+<p>诉讼中原告胜算大时规避风险，被告败诉可能大时冒险。</p>
+<h2>第30章 被过分关注的罕见事件</h2>
+<p>罕见事件可能被忽视或过度重视。以色列巴士炸弹：极低概率影响行为。福克斯NBA研究：8支球队概率相加240%。生动画面、媒体、具体描述提高决策权重。分母忽视：1/1000比0.1%更吓人。频率格式影响风险感知。经验选择中罕见事件权重较低。注意力决定担忧和权重。</p>
+<h2>第31章 能带来长远收益的风险政策</h2>
+<p>宽框架 vs 窄框架。萨缪尔森朋友拒绝单次赌局但接受100次。多次独立小赌降低风险，损失厌恶影响减弱。窄框架导致损失厌恶代价。风险政策如“总是选最高免赔额”“绝不买延长保险”。外部意见和风险政策可纠正规划谬误和损失厌恶。聪明的投资者不每天看行情。</p>
+<h2>第32章 心理账户是如何影响我们的选择的？</h2>
+<p>心理账户：把钱分门别类。球赛门票：自己买票更愿冒暴风雪。处置效应：卖赢利股、留亏损股。沉没成本悖论：因已投入而继续错误项目。后悔：行动导致坏结果比不行动更后悔。默认选择影响大。疫苗/杀虫剂：人们拒绝用健康换钱。禁忌权衡。心理免疫系统：后悔实际不如预想严重。</p>
+<h2>第33章 评估结果的逆转</h2>
+<p>抢劫案：若受害者去不常去的商店中弹，赔偿更高。<strong>偏好逆转</strong>：单独评估与联合评估不同。利希滕斯坦/斯洛维克赌注实验。格雷瑟/普莱特引发经济学与心理学交流。海豚 vs 雇农：单独评估海豚捐款多，联合评估雇农更多，因为“雇农是人”。词典实验：词条数在联合评估中更重要。惩罚性赔偿：单独评估锚定金额，联合评估同情个体。</p>
+<h2>第34章 善用框架效应，让生活更美好</h2>
+<p>框架效应：同一事实不同表述导致不同选择。亚洲疾病：拯救200人 vs 400人死亡。肺癌治疗：存活率90% vs 死亡率10%。神经经济学：框架与情绪脑区、冲突脑区、额叶理性相关。器官捐献：默认捐献 vs 默认不捐献，捐献率天差地别。每加仑英里数 vs 每英里耗油量。选择架构和助推。理性代理理论忽视框架，行为经济学重视。</p>
+<hr>
+<h1>第五部分 两个自我</h1>
+<h2>第35章 体验效用与决策效用的不一致</h2>
+<p><strong>体验效用</strong>：实际快乐/痛苦。<strong>决策效用</strong>：选择中体现的偏好。结肠镜实验：峰终定律——整体记忆由最糟糕时刻和结束时刻决定；过程忽视——持续时间不影响记忆。冰手实验：受试者愿选择更长时间但结尾较好的痛苦，因记忆自我选择。经验自我与记忆自我冲突。记忆自我专制，决策由记忆做出。</p>
+<h2>第36章 人生如戏</h2>
+<p>茶花女：我们关注结局，忽略过程长度。人生如故事，记忆自我编故事并保存。简的一生：延长5年还算幸福反而降低整体评价，少即是多。假期：人们为记忆拍照、选择可回忆的体验。失忆思考实验：若记忆被消除，旅行价值降低。经验自我常被忽视，记忆自我主导选择。</p>
+<h2>第37章 你有多幸福？</h2>
+<p>幸福需区分经验自我和记忆自我。经验取样法、昨日重现法测量即时体验。U指数：不愉快时间比例。活动U指数：通勤、工作、照顾孩子较高；社交、看电视、做爱较低。法国女性比美国女性更享受吃饭。收入提高经验幸福有限，超过约7.5万美元后不再提升；生活满意度可随收入提高。贫穷放大痛苦。幸福可通过分配时间、减少消极休闲、社交锻炼提升。</p>
+<h2>第38章 思考生活</h2>
+<p>婚姻满意度图：结婚前后高，婚后下降。生活满意度问题依赖启发式，受当前情绪和焦点影响。<strong>聚焦错觉</strong>：思考某件事时放大其重要性。加州气候：人们高估气候对幸福影响。半身瘫痪者适应，认识者估测更准。结肠造口术：经验幸福与生活评估不同。错误想法：情感预测错误。时间被忽略。幸福是记忆自我与经验自我的综合体。</p>
+<hr>
+<h1>结语</h1>
+<p>总结三组概念：</p>
+<ol><li><strong>两个自我</strong>：经验自我感受当下，记忆自我记录、讲故事、做选择。两者冲突，政策需兼顾。</li><li><strong>经济人与人类</strong>：经济人理性一致，人类受启发法、框架、损失厌恶影响。自由家长制/助推在不剥夺自由下帮助人做更好决策，如“为明天储蓄更多”、默认选项、信息简化。</li><li><strong>两个系统</strong>：系统1自动快速，系统2受控费力。系统1是许多错误来源，也是技能和直觉来源。系统2懒惰、能力有限。机构可通过检查表、外部意见、事前验尸、丰富词汇提高决策质量。</li></ol>
+<hr>
+<h1>附录A 不确定性下的判断：启发法和偏见</h1>
+<p>总结三种启发法：</p>
+<ol><li><strong>代表性</strong>：用相似性判断概率。导致忽视先验概率、样本大小、可预测性、回归性，产生效度错觉、赌徒谬误、小数法则。</li><li><strong>可得性</strong>：用想到例子的容易程度判断频率。导致媒体、生动性、近期性、搜索集合、想象力、相关性错觉等偏见。</li><li><strong>锚定与调整</strong>：从初始值调整不足。影响概率估计、连续/非连续事件、主观概率分布。认知偏见普遍，专家也难避免。主观概率需与整体信念相容。</li></ol>
+<h1>附录B 选择、价值以及框架</h1>
+<p>总结风险选择、前景理论、概率心理物理学、公式化效应、交易与心理账户：</p>
+<ul><li>价值函数S形，损失厌恶。</li><li>决策权重非线性：小概率高估，中高概率低估，确定性效应。</li><li>框架效应违背不变性。</li><li>心理账户影响交易、保险、消费、损失与成本。</li><li>决策价值与体验价值常不一致。</li><li>理性选择要求主导性和不变性，但人类常违背。</li></ul>
+<hr>
+<h2>全书总纲</h2>
+<p>《思考，快与慢》可视为三组对立统一：</p>
+<ol><li><strong>系统1 vs 系统2</strong>：直觉与理性、自动与控制、快与慢。</li><li><strong>经济人 vs 人类</strong>：理性一致模型与真实心理偏差。</li><li><strong>经验自我 vs 记忆自我</strong>：当下体验与事后记忆、决策效用与体验效用。</li></ol>
+<p>核心结论：人类不是非理性，而是<strong>有限理性</strong>；直觉常有效但可预测地出错；幸福、风险和选择都受参照点、框架、损失厌恶和记忆支配。理解这些机制，可改善个人判断、组织决策和公共政策。</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +305,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutwg4rz";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutwg4rz"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

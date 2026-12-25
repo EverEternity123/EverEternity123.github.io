@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>芯片战争 · Ever Eternity</title>
 <meta name="description" content="下面按原书结构逐章总结，并点出每章在全书中承担的论证作用。先给一条全书主线，便于把握： 全书主线：芯片不是普通商品，而是现代经济、军事与地缘政治的核心算力基础。美国通过军方订单、风险资……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mvoq3lxh.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="芯片战争">
 <meta property="og:description" content="下面按原书结构逐章总结，并点出每章在全书中承担的论证作用。先给一条全书主线，便于把握： 全书主线：芯片不是普通商品，而是现代经济、军事与地缘政治的核心算力基础。美国通过军方订单、风险资……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mvoq3lxh.html">
+<meta property="article:published_time" content="2023-05-01T00:00:00+08:00">
+<meta property="article:author" content="克里斯·米勒">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="芯片战争">
+<meta name="twitter:description" content="下面按原书结构逐章总结，并点出每章在全书中承担的论证作用。先给一条全书主线，便于把握： 全书主线：芯片不是普通商品，而是现代经济、军事与地缘政治的核心算力基础。美国通过军方订单、风险资……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"芯片战争","description":"下面按原书结构逐章总结，并点出每章在全书中承担的论证作用。先给一条全书主线，便于把握： 全书主线：芯片不是普通商品，而是现代经济、军事与地缘政治的核心算力基础。美国通过军方订单、风险资……","author":{"@type":"Person","name":"克里斯·米勒"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mvoq3lxh.html"},"url":"https://evereternity123.github.io/p/p-mvoq3lxh.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":6594,"inLanguage":"zh-CN","datePublished":"2023-05-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">芯片战争</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2023-05-01">2023 年 5 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">克里斯·米勒</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">6594 字 · 约 19 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 82</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,101 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>克里斯·米勒的《芯片战争》是一部<strong>可读性极强、视野宏阔的地缘政治叙事作品，而非一部无懈可击的技术或学术专著</strong>。它在普及「芯片为何成为战略资源」这一认知上近乎无可替代，但也因写作时机、史料视野和叙事侧重受到实质性质疑。</p>
+<p>全书的核心论点是：<strong>芯片已经取代石油，成为现代世界最稀缺、最具有战略决定性的资源，而全球芯片供应链的极度集中化（尤其是先进制造集中于中国台湾地区）制造了前所未有的地缘政治脆弱性</strong>。它以编年史与人物故事穿插的方式，从冷战时期贝尔实验室的晶体管发明，一路写到日本、韩国、中国台湾地区半导体产业的崛起，以及中美在出口管制与技术封锁上的正面对抗。作者是塔夫茨大学国际史学者而非工程师或产业界人士，这决定了全书的长处与短板：擅长把技术议题翻译成权力叙事，却较少深入制程、设备与材料的硬核细节。</p>
+<p>口碑与专业评价都相当亮眼：豆瓣中文版 <strong>8.3 分（6422 人评价）</strong>、五星与四星合计超 83%，英文版约 <strong>8.8 分</strong>；获《金融时报》2022 年度最佳商业图书、《经济学人》年度最佳图书、《纽约时报》畅销书，被译为二十余种语言。称赞集中在<strong>叙事转化能力</strong> —— 《金融时报》记者德米特里·塞瓦斯托普洛肯定他让复杂主题变得易于理解，哈佛经济学家格里高利·曼昆称其为「半导体行业的迷人历史」；有中文读者形容「像章回小说，一章只有短短六到八页，让人读得停不下来」。这种短章节、强叙事的设计，正是它能穿透专业壁垒、进入大众阅读视野的关键。</p>
+<p>但争议同样集中在几个<strong>结构性层面</strong>，而非细枝末节：</p>
+<ol><li><strong>成书时间造成的分析滞后</strong> —— 英文原版 2022 年 10 月出版，完稿在美国最新一轮对华芯片出口管制措施落地之前。经济学家巴里·艾肯格林在《外交》的书评中肯定其叙事，却明确指出米勒没能回答关键问题：这些管制究竟能否真正抑制中国半导体产业的成长，还是反而迫使中国加倍扶植本土产业、甚至对台湾地区采取更激进姿态。对一个以「当代博弈」为卖点的题材，这个时间差是实质性的。</li><li><strong>史料视野的偏狭</strong> —— 科技史学者 W·派翠克·麦克雷在《洛杉矶书评》批评该书对制造迁移过程的分析不够细致，且<strong>缺乏对中、日、韩原文史料的征引</strong>；关于东亚半导体崛起的叙述，很大程度依赖英文材料与二手报道。有中文读者因此直言「信息过于碎片化」，更接近「芯片发展拾遗」而非完整发展史。</li><li><strong>对中国追赶能力的评估引发分歧</strong> —— 迈克尔·霍奇伯格与伦纳德·霍奇伯格在《亚洲时报》提出了一个值得认真对待的反驳：米勒以先进晶圆厂和极紫外光刻设备的高昂成本为由，倾向认为中国复制尖端制造能力的前景受限；但两位评论者指出，<strong>数百亿美元的建厂成本仅在能获取西方供应链的前提下才成立，一旦被全面屏蔽，自建完整生态的成本将跃升至数万亿美元量级</strong>。换言之，成本本身并非可靠的阻绝屏障，米勒可能低估了全生态自主的难度与代价。</li><li><strong>视角的「美国中心」属性</strong> —— 中文读者感受最强烈。有豆瓣用户将米勒版与余盛的同名中文著作对比后认为，米勒版「以美国为中心」，读后容易让人产生「被西方封锁围剿是理所当然」的错觉，余盛版则提供了中国半导体产业「血腥突围」的视角与拼搏感；两本书的豆瓣评分（8.3 与 8.5）也微妙反映了这一感知差异。这不是说米勒写得不客观，而是<strong>任何单一国家视角的叙事，都不足以完整解释一场涉及多极的产业博弈</strong>。</li></ol>
+<p>此外，台积电创办人张忠谋本人曾公开表示，该书高估了台湾地区当局在半导体产业早期发展中的角色，实际政府投入远不足以解释台积电后来的成功。当事者的异议，也为书中部分章节的准确性投下了阴影。</p>
+<p><strong>评价</strong></p>
+<ul><li><strong>最有力</strong> —— <strong>把技术议题译成了权力叙事</strong>：用编年史加人物故事，把「谁控制了什么节点、为什么这些节点如此脆弱、历史如何走到这一步」讲成一张清晰的「权力地图」；短章节、强叙事让普通读者也能以较低成本建立全局框架，在同类题材里近乎无可替代。</li><li><strong>相对薄弱</strong> —— <strong>时机、史料与视角三重局限</strong>：完稿早于最新一轮出口管制，最该回答的政策效果问题留了白；缺中、日、韩一手文献，东亚部分依赖英文二手材料；美国中心的取景框让中国半导体产业自身的突围叙事基本缺席，加上作者是国际史学者而非工程师，制程、设备、材料的硬核细节也着墨不多。张忠谋的异议更给部分章节的准确性投下了阴影。</li></ul>
+<p><strong>值得阅读程度：82 / 100</strong> —— 最适合对芯片地缘政治缺乏系统认知、希望用较低阅读成本建立全局框架的政策研究者、商业人士、科技行业非技术岗位从业者，以及关心国际关系的普通读者；若寻求的是半导体技术的深入解析（制程演进、设备原理、材料与供应链细节）、想要更完整的中国视角，或想看清最新出口管制的实际效果，单靠这一本书远远不够，还得另找技术专著与本土著作对照着读。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mvoq3lxh"><p>下面按原书结构逐章总结，并点出每章在全书中承担的论证作用。先给一条全书主线，便于把握：</p>
+<p><strong>全书主线</strong>：芯片不是普通商品，而是现代经济、军事与地缘政治的核心算力基础。美国通过军方订单、风险资本、全球供应链和设计生态建立起半导体霸权；日本、韩国、中国台湾地区、中国大陆相继以不同方式进入并冲击这一体系。半导体供应链看似“全球化”，实则高度集中，形成少数“瓶颈”——设计软件、设备、材料、光刻机、先进制造。谁控制瓶颈，谁就能把相互依赖“武器化”。全书最终落点是：美中竞争、台积电的关键地位、出口管制与中国自主化努力，将共同塑造未来。</p>
+<hr>
+<h2>前置部分</h2>
+<p><strong>推荐序（万维钢）</strong>：提出读本书要纠正三个错误认知：高科技不是靠“堆积资源”就能做成；创新不应由政府主导；完全“独立自主”在全球化芯片生态中不现实。核心是理解芯片竞争背后是创新文化、市场制度、供应链生态和冒险精神。  <br><strong>译者前言</strong>：强调半导体是大国博弈筹码，本书有助于从西方视角理解芯片武器化、美国《芯片和法案》及对华管制逻辑。  <br><strong>中文版序</strong>：米勒说明美国《芯片和科学法案》的补贴与限制双重逻辑：在本土增加制造能力作为“战时保险”，并迫使全球芯片公司在中美之间选边。  <br><strong>引言</strong>：以美国军舰穿越台湾海峡、美国对华为实体清单为切口，说明芯片扼制、台积电地位、摩尔定律、全球供应链瓶颈，以及芯片如何决定军事和经济力量。</p>
+<hr>
+<h2>第一部分 冷战时期的筹码</h2>
+<p><strong>1. 从钢铁到硅片</strong>：二战是工业消耗战，但新技术——雷达、火箭、原子弹、计算机——显示未来战争取决于计算与电子。真空管计算机ENIAC庞大不可靠，迫切需要更小更可靠的“开关”。  <br><strong>解析</strong>：奠定全书问题意识：芯片起源不是消费电子，而是战争、计算和国家竞争。</p>
+<p><strong>2. 开关</strong>：贝尔实验室的肖克利、巴丁、布喇顿发明晶体管；肖克利理论强但管理差。晶体管取代真空管，成为数字世界的微型开关。  <br><strong>解析</strong>：说明科学发明只是起点，真正难点在制造和商业化。</p>
+<p><strong>3. 诺伊斯、基尔比和集成电路</strong>：基尔比在TI用同一半导体材料制造多个元件；诺伊斯在仙童用平面工艺把晶体管和导线做在同一硅片上。集成电路即“芯片”诞生。  <br><strong>解析</strong>：芯片革命的核心是把复杂电路微型化、集成化。</p>
+<p><strong>4. 起飞</strong>：苏联发射人造卫星引发美国危机，NASA阿波罗计划和“民兵II号”导弹给芯片早期大订单；仙童和TI借军方与太空项目实现规模化。  <br><strong>解析</strong>：冷战需求是芯片产业第一推动力。</p>
+<p><strong>5. 迫击炮和规模生产</strong>：莱思罗普发明光刻，用光把图案缩印到半导体上；TI解决光刻胶、掩模、硅片纯度和试错生产问题；张忠谋、玛丽·安妮·波特等提升良率。  <br><strong>解析</strong>：光刻和良率工程是芯片从实验室走向产业的关键。</p>
+<p><strong>6. “我……要……发……财”</strong>：诺伊斯判断民用计算机市场更大，主动降价开拓商业市场；仙童员工因股权和财富激励纷纷创业，硅谷生态形成。  <br><strong>解析</strong>：芯片产业从军方驱动转向民用计算机驱动，风险资本与创业文化登场。</p>
+<hr>
+<h2>第二部分 美国世界的电路</h2>
+<p><strong>7. 苏联硅谷</strong>：苏联派交换生学习半导体，建泽列诺格勒“绿色城市”；巴尔、萨兰特等帮助苏联建立微电子体系。  <br><strong>解析</strong>：苏联意识到芯片重要性，但其体制与硅谷生态不同。</p>
+<p><strong>8. “复制”策略</strong>：肖金要求苏联工程师复制美国芯片，但复制芯片不等于掌握制造工艺；设备、材料、良率、迭代速度都跟不上摩尔定律。  <br><strong>解析</strong>：揭示“逆向工程”无法弥补产业生态差距。</p>
+<p><strong>9. 晶体管推销员</strong>：日本盛田昭夫从贝尔实验室获得晶体管许可，索尼做晶体管收音机并打开美国市场；日本被纳入美国主导的半导体体系。  <br><strong>解析</strong>：日本不是简单复制，而是通过消费产品、质量与营销嵌入全球市场。</p>
+<p><strong>10. “晶体管女孩”</strong>：芯片组装大量使用亚洲女性廉价劳动力；仙童在香港、新加坡、马来西亚等地设组装厂，形成离岸供应链。  <br><strong>解析</strong>：摩尔定律的成本下降不仅靠技术，也靠全球劳动力套利和供应链分工。</p>
+<p><strong>11. 精准打击</strong>：TI的沃德与戴维斯上校开发激光制导“宝石路”炸弹，用简单硅传感器和机翼把普通炸弹变成精确武器；清化大桥被摧毁。  <br><strong>解析</strong>：芯片开始直接改变战争形态，精确制导成为美国军事优势核心。</p>
+<p><strong>12. 供应链策略</strong>：TI在台湾设厂，李国鼎以半导体组装推动台湾工业化并加强与美国经济联系；新加坡、韩国、东南亚加入组装供应链。  <br><strong>解析</strong>：美国芯片公司将亚洲盟友嵌入供应链，既降低成本，也形成地缘政治纽带。</p>
+<p><strong>13. 英特尔的革命</strong>：诺伊斯、摩尔离开仙童创办英特尔，先做DRAM存储芯片，又因日本计算器公司需求开发微处理器4004。  <br><strong>解析</strong>：存储芯片和微处理器两条主线奠定英特尔时代。</p>
+<p><strong>14. 五角大楼的抵消战略</strong>：佩里、马歇尔推动用芯片、传感器、通信和精确制导“抵消”苏联数量优势；越南战争后期和后续武器系统验证这一思路。  <br><strong>解析</strong>：美国军事优势开始建立在硅芯片和计算能力上。</p>
+<hr>
+<h2>第三部分 失去领导能力？</h2>
+<p><strong>15. “竞争很激烈”</strong>：惠普的安德森发现日本DRAM芯片故障率远低于美国芯片；日本质量与制造效率冲击硅谷。  <br><strong>解析</strong>：美国第一次真正面对日本半导体挑战。</p>
+<p><strong>16. “与日本的战争”</strong>：桑德斯、斯波克等指责日本受保护市场、政府补贴、廉价资本支持；日本VLSI计划、银行信贷和DRAM投资挤压美国公司。  <br><strong>解析</strong>：芯片竞争不仅是企业竞争，也是产业政策、金融体系和贸易体系竞争。</p>
+<p><strong>17. “运送垃圾”</strong>：美国光刻机龙头GCA因管理混乱、客户服务差、错判周期和尼康竞争而衰落；日本尼康、佳能崛起。  <br><strong>解析</strong>：美国在半导体设备这一关键瓶颈上开始失守。</p>
+<p><strong>18. 20世纪80年代的原油</strong>：桑德斯把芯片称为“80年代的原油”；硅谷成立SIA游说华盛顿，五角大楼担心美国军事依赖外国芯片。  <br><strong>解析</strong>：芯片被正式“安全化”，从商业问题变成国家安全问题。</p>
+<p><strong>19. 死亡螺旋</strong>：美日贸易协议、关税威胁、Sematech等试图拯救美国半导体；诺伊斯领导Sematech，但GCA最终仍失败。  <br><strong>解析</strong>：政府协调能缓解问题，但无法替代企业竞争力和正确商业判断。</p>
+<p><strong>20. 日本可以说“不”</strong>：盛田昭夫与石原慎太郎合著书，宣称日本芯片对美国军事至关重要；美国对日本技术崛起感到焦虑。  <br><strong>解析</strong>：日本DRAM优势达到顶峰，也暴露美日同盟中的技术紧张。</p>
+<hr>
+<h2>第四部分 美国复兴</h2>
+<p><strong>21. 芯片之王</strong>：爱达荷土豆大亨辛普劳投资美光；美光在DRAM低谷中靠低成本、简化工艺和工程效率生存，最终成为美国存储芯片幸存者。  <br><strong>解析</strong>：美国复兴不是靠保护主义，而靠企业家精神、成本创新和细分市场。</p>
+<p><strong>22. 颠覆英特尔</strong>：格鲁夫承认DRAM败给日本，痛苦地放弃存储芯片，转向个人电脑微处理器；用“精确复制”、裁员、制造纪律重塑英特尔。  <br><strong>解析</strong>：企业必须自我颠覆；英特尔靠x86生态获得新霸权。</p>
+<p><strong>23. “敌人的敌人”：韩国崛起</strong>：三星李秉喆在政府信贷支持下发誓做半导体；美国把韩国视为削弱日本的合作者，向三星等转让技术。  <br><strong>解析</strong>：美国用韩国制衡日本，韩国以国家资本+美国技术进入DRAM。</p>
+<p><strong>24. “这就是未来”</strong>：米德和康维推动芯片设计自动化与“设计规则”，DARPA和SRC资助EDA、芯片设计教育；高通等看到微处理器与无线通信结合的未来。  <br><strong>解析</strong>：美国复兴的关键不只是制造，还有设计软件、大学研究和创新生态。</p>
+<p><strong>25. 克格勃T局</strong>：苏联通过克格勃T局大规模搜集西方芯片和設備技术；“告别”间谍维特罗夫暴露苏联技术窃取体系，但复制仍无法解决制造落后。  <br><strong>解析</strong>：情报能缩短差距，却不能替代产业体系。</p>
+<p><strong>26. “大规模毁灭性武器”：抵消战略的影响</strong>：苏联奥加科夫元帅认识到美国精确制导、传感器、反潜和指挥控制优势威胁苏联核与常规力量；苏联芯片落后使其武器“变笨”。  <br><strong>解析</strong>：芯片差距转化为军事差距，抵消战略奏效。</p>
+<p><strong>27. 战争英雄</strong>：海湾战争中“宝石路”激光制导炸弹和“战斧”巡航导弹表现突出，美国以芯片支持的精确打击摧毁伊拉克体系。  <br><strong>解析</strong>：1991年海湾战争成为美国半导体军事优势的公开验证。</p>
+<p><strong>28. “冷战结束了，你们赢了”</strong>：日本泡沫破裂、DRAM过度投资、错过个人电脑微处理器；苏联崩溃，戈尔巴乔夫访硅谷。奥加科夫承认美国在计算机上领先。  <br><strong>解析</strong>：日本和苏联两个挑战者衰落，硅谷赢得冷战后期技术竞争。</p>
+<hr>
+<h2>第五部分 集成电路，集成世界？</h2>
+<p><strong>29. “台湾想要一个半导体产业”</strong>：李国鼎请张忠谋领导台湾芯片产业；张忠谋创立台积电，提出“只代工、不设计”的纯代工模式，飞利浦提供技术和投资。  <br><strong>解析</strong>：台积电模式降低芯片创业门槛，重塑全球半导体分工。</p>
+<p><strong>30. “所有人都必须制造半导体”</strong>：中国大陆因“文化大革命”等错失半导体黄金期；改革开放后华为等企业起步，但严重依赖外国芯片。  <br><strong>解析</strong>：中国后来加入全球电子组装，却在核心芯片上受制于人。</p>
+<p><strong>31. “与中国人分享上帝的爱”</strong>：张汝京创立中芯国际，从海外融资、雇台湾和境外工程师、引进设备，试图把先进制造带到中国大陆；但受制于技术、诉讼和补贴模式。  <br><strong>解析</strong>：中国开始以政府支持+海外人才+技术引进追赶代工制造。</p>
+<p><strong>32. 光刻战争</strong>：英特尔资助EUV研究；美国因GCA衰落、硅谷集团落后，最终让荷兰ASML整合EUV供应链；尼康佳能被排除，ASML收购硅谷集团。  <br><strong>解析</strong>：EUV是芯片制造最关键瓶颈，也是美国盟友体系与全球化决策的产物。</p>
+<p><strong>33. 创新者的困境</strong>：英特尔在x86个人电脑和服务器芯片上利润丰厚，拒绝为iPhone造芯片；Arm在移动设备节能架构上崛起。  <br><strong>解析</strong>：英特尔因短期利润和既有护城河错过移动时代。</p>
+<p><strong>34. 跑得更快？</strong>：格鲁夫警告美国离岸外包会失去制造能力；华盛顿主流仍相信全球化与“跑得更快”；范阿塔报告警告美国尖端芯片依赖外国。  <br><strong>解析</strong>：美国政策共识埋下后来供应链安全危机的种子。</p>
+<p><strong>35. “真正的男人要有晶圆厂”</strong>：桑德斯坚持AMD拥有晶圆厂；但芯片分为逻辑、存储、模拟/射频等，先进逻辑制造越来越资本密集，外包趋势增强。  <br><strong>解析</strong>：制造与设计分离成为产业大势，但存储和先进逻辑仍高度集中。</p>
+<p><strong>36. “无晶圆厂的革命”</strong>：Chips and Technologies开创无晶圆厂模式；英伟达做GPU并以CUDA构建生态；高通做无线通信芯片和专利授权。  <br><strong>解析</strong>：台积电代工使无晶圆厂设计公司繁荣，美国强化设计优势。</p>
+<p><strong>37. 张忠谋的大联盟</strong>：台积电以中立代工厂身份协调客户、设备商、IP商，形成“大联盟”；金融危机中张忠谋重新掌权、逆势投资，押注智能手机。  <br><strong>解析</strong>：台积电从代工者变成全球半导体生态的组织者。</p>
+<p><strong>38. 苹果硅</strong>：苹果收购PA Semi，自研A系列处理器，由台积电/三星代工；苹果控制芯片设计，把高价值环节留在美国，把制造放在东亚。  <br><strong>解析</strong>：智能手机时代形成“美国设计—东亚制造—中国组装”的供应链。</p>
+<p><strong>39. EUV光刻机</strong>：ASML整合西盟锡滴光源、通快激光、蔡司反射镜等数十万部件；EUV是史上最复杂的大规模生产机器。  <br><strong>解析</strong>：先进芯片制造依赖极端复杂的跨国供应链和少数不可替代公司。</p>
+<p><strong>40. “没有B计划”</strong>：台积电蒋尚义、严涛南等押注EUV；格芯因成本和风险退出7纳米以下先进逻辑竞争。  <br><strong>解析</strong>：先进制造玩家从多家缩减到台积电、三星、英特尔少数几家。</p>
+<p><strong>41. 英特尔如何遗忘创新</strong>：英特尔错过AI GPU浪潮、代工业务失败、10纳米/7纳米延期、EUV采用落后；台积电和三星领先。  <br><strong>解析</strong>：美国最先进芯片制造商陷入困境，美国制造优势被削弱。</p>
+<hr>
+<h2>第六部分 中国的挑战</h2>
+<p><strong>42. 中国制造</strong>：中国领导人强调核心技术不能依赖外国；中国进口芯片花费超过石油，个人电脑、手机、数据中心依赖美国芯片和软件。  <br><strong>解析</strong>：中国把半导体自主化提升为国家安全与产业升级核心。</p>
+<p><strong>43. “把冲锋号吹起来”</strong>：习近平在网络安全和信息化座谈会号召核心技术攻坚；中国设“大基金”、《中国制造2025》目标降低芯片进口依赖；地方政府和国企大举投资。  <br><strong>解析</strong>：中国采用国家资本+产业政策+市场规模追赶，但面临低效和骗补风险。</p>
+<p><strong>44. 技术转让</strong>：IBM、高通、AMD、Arm等以合资、许可、出售子公司股权等方式进入中国市场；中国以市场准入换取技术学习。  <br><strong>解析</strong>：跨国公司商业逻辑与中国技术追赶目标交织，引发美国安全担忧。</p>
+<p><strong>45. “并购势必发生”</strong>：紫光集团大举并购展讯、锐迪科，试图投资美光、西数、莱迪思、台湾封测和联发科/台积电；多数境外收购被美国或台湾地区阻止。  <br><strong>解析</strong>：中国试图用资本并购获取技术，但遇到国家安全审查壁垒。</p>
+<p><strong>46. 华为的崛起</strong>：任正非从代理交换机转向自主研发，重金投入研发，请IBM改造流程，形成“狼性文化”；海思设计手机和基站芯片，由台积电制造。  <br><strong>解析</strong>：华为最接近三星式路径：全球市场、研发投入、自主设计、外包制造。</p>
+<p><strong>47. 5G未来</strong>：5G依赖更多射频、调制解调器和计算芯片，波束成形等技术把更多数据塞进频谱；华为5G设备领先，但仍依赖美国芯片和台积电制造。  <br><strong>解析</strong>：5G把通信基础设施与半导体霸权直接连接。</p>
+<p><strong>48. 下一个抵消战略</strong>：中国军方追求“信息化/智能化”战争，人工智能需要数据、算法、算力；美国启动第三次抵消战略和DARPA电子复兴计划，但美国制造依赖台积电。  <br><strong>解析</strong>：未来军事优势取决于AI芯片与计算供应链，而美国供应链存在脆弱性。</p>
+<hr>
+<h2>第七部分 芯片瓶颈</h2>
+<p><strong>49. “我们正在竞争的一切”</strong>：英特尔CEO克扎尼奇向美国政府警告中国芯片补贴；奥巴马政府后期开始关注半导体，但全球化共识仍强；特朗普时期国家安全团队转向零和竞争。  <br><strong>解析</strong>：华盛顿从“跑得更快”转向出口管制和供应链武器化。</p>
+<p><strong>50. 福建晋华</strong>：晋华联合联电进军DRAM，被美光起诉；美国以芯片制造设备出口管制打击晋华，日本配合，晋华生产停滞。  <br><strong>解析</strong>：美国发现可通过设备瓶颈让中国芯片厂瘫痪。</p>
+<p><strong>51. 打击华为</strong>：美国实体清单和“外国直接产品规则”限制华为获取美国技术制造的芯片；台积电遵守，华为手机和5G受挫；荷兰EUV对华出口也受限。  <br><strong>解析</strong>：“武器化的相互依赖”成为美国对华科技战核心工具。</p>
+<p><strong>52. 中国的人造卫星时刻？</strong>：美国制裁刺激中国加大芯片投入；长江存储疫情期间继续运转，但武汉弘芯骗局、紫光债务显示低效；中国难以复制EUV全供应链，转向RISC-V、旧节点、碳化硅等差异化路径。  <br><strong>解析</strong>：中国不会追求完全国产化，而会减少瓶颈依赖、扩大非尖端份额。</p>
+<p><strong>53. 短缺和供应链</strong>：2021年芯片短缺主要因疫情后需求波动和汽车厂商取消订单，不是供应链彻底失败；各国纷纷补贴本土制造，台积电、三星、英特尔成焦点。  <br><strong>解析</strong>：芯片短缺强化各国“制造本土化”和安全化趋势。</p>
+<p><strong>54. 台湾困境</strong>：台积电太关键，台海风险成为全球经济最大单点风险之一；若台积电停产，全球计算能力将损失约37%逻辑芯片，经济损失以万亿美元计；“硅盾”既增强台湾地区重要性，也集中风险。  <br><strong>解析</strong>：全书把地缘政治风险落到台积电和台湾海峡这一不可替代瓶颈上。</p>
+<hr>
+<h2>结论</h2>
+<p><strong>结论</strong>：芯片史是科学、工程、市场、金融、供应链管理和国家战略共同作用的结果。摩尔定律未必永续，但专用芯片、异构计算、AI芯片和新封装仍在推动创新。美国仍强于设计软件、设备、IP和部分制造设备，但先进制造集中在东亚；中国大举投资将重塑供应链。未来关键不是单一技术，而是谁掌握瓶颈、谁维持创新生态、谁能在相互依赖中占据有利位置。</p>
+<hr>
+<h3>全书论证链一句话版</h3>
+<p><strong>军方需求催生芯片 → 美国形成硅谷生态 → 日本以DRAM和制造质量挑战 → 美国通过英特尔转型、美光、韩国代工和设计革命复兴 → 台积电代工模式重塑全球分工 → 中国以国家资本和市场规模追赶 → 美国转向出口管制和供应链武器化 → 台积电与台海成为全球芯片体系最大瓶颈。</strong></p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +256,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mvoq3lxh";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mvoq3lxh"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>如何快速了解一个行业 · Ever Eternity</title>
 <meta name="description" content="下面按原书结构逐章解析总结。全书主线是：以产业生命周期为核心框架，把商业模式、市场规模、护城河、竞争格局、估值、外部因素、景气度等维度串起来，形成一套可复用的行业研究方法论；再落到实战……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-muy8b1pj.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="如何快速了解一个行业">
 <meta property="og:description" content="下面按原书结构逐章解析总结。全书主线是：以产业生命周期为核心框架，把商业模式、市场规模、护城河、竞争格局、估值、外部因素、景气度等维度串起来，形成一套可复用的行业研究方法论；再落到实战……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-muy8b1pj.html">
+<meta property="article:published_time" content="2025-08-01T00:00:00+08:00">
+<meta property="article:author" content="肖璟">
+<meta property="article:tag" content="投资书籍">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何快速了解一个行业">
+<meta name="twitter:description" content="下面按原书结构逐章解析总结。全书主线是：以产业生命周期为核心框架，把商业模式、市场规模、护城河、竞争格局、估值、外部因素、景气度等维度串起来，形成一套可复用的行业研究方法论；再落到实战……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"如何快速了解一个行业","description":"下面按原书结构逐章解析总结。全书主线是：以产业生命周期为核心框架，把商业模式、市场规模、护城河、竞争格局、估值、外部因素、景气度等维度串起来，形成一套可复用的行业研究方法论；再落到实战……","author":{"@type":"Person","name":"肖璟"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-muy8b1pj.html"},"url":"https://evereternity123.github.io/p/p-muy8b1pj.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":9045,"inLanguage":"zh-CN","datePublished":"2025-08-01T00:00:00+08:00","keywords":["投资书籍"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">如何快速了解一个行业</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2025-08-01">2025 年 8 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">肖璟</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">9045 字 · 约 26 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="投资书籍">投资书籍</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 85</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,381 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>关于肖璟的《如何快速了解一个行业》，这本书的<strong>豆瓣评分存在波动，综合来看在8.2分至9.0分之间</strong>。评分差异主要源于不同时间点的样本和版本。例如，有来源在2026年初记录为<strong>8.8分</strong>，也有记录显示为<strong>8.5分</strong>或<strong>9.0分</strong>，而稍晚近（2026年5月）的数据则稳定在<strong>8.2分</strong>左右。微信读书的推荐值则高达<strong>91.0%</strong>。</p>
+<h3>📊 值得阅读程度评分：<strong>85 / 100分</strong></h3>
+<p>这是一个很高的分数，表明这本书对于目标读者而言，是一本<strong>实用价值远超其书名可能带来的“速成”误解</strong>的优秀工具书。扣分项主要在于它对完全零基础、寻求“一步到位”答案的读者可能不够友好，且其方法论的有效性高度依赖于读者的亲身实践。</p>
+<h3>📖 这本书的核心价值在哪里？</h3>
+<p>这本书的价值不在于教你“三天成为专家”的速成技巧，而在于提供了一套源自麦肯锡、又被创业经历淬炼过的<strong>结构化“行业研究操作系统”</strong> 。</p>
+<ul><li><strong>动态的分析框架，而非静态清单</strong>：它最核心的洞察是，行业研究的难点在于<strong>“在什么时候看什么”</strong>。书中以<strong>产业生命周期</strong>（导入期、成长期、成熟期、衰退期）为主轴，为每个阶段设定了截然不同的核心问题：导入期问“能不能跑通？”，成长期问“能长多大？”，成熟期则关注“谁能守住？”。这避免了用同一套模板去分析所有行业的常见误区。</li><li><strong>从理论到落地的“六步拆解法”</strong>：书中提供了具体的操作路径。例如，它提出了一个清晰的<strong>“六步拆解法”</strong>，将行业洞察分解为可执行的标准化动作。同时，它引入量化的<strong>“渗透率标尺”</strong>（如用15%-20%界定成长期，35%-40%预警成熟期），将模糊的定性判断变得更具操作性。</li><li><strong>贴近当下的实战与工具导向</strong>：作者结合了自己在麦肯锡的分析师训练和近十年的创业经验，书中包含<strong>200多张图表</strong>和以新能源汽车等行业为例的实战分析。特别值得一提的是，它专门探讨了如何利用<strong>AI工具</strong>辅助信息搜集和整理，并提醒读者在AI时代，<strong>“矛盾分析法”</strong>和构建“问题树”的能力才是人类分析者的核心壁垒。</li></ul>
+<h3>🎯 谁最适合读，谁可能会失望？</h3>
+<p><strong>这本书非常适合你，如果：</strong></p>
+<ul><li>你是需要快速了解陌生行业的<strong>投资人、分析师、咨询顾问或创业者</strong>。</li><li>你是考虑<strong>转行、选择副业</strong>，需要一个理性框架来评估目标行业的职场人。</li><li>你是一个<strong>“问题解决爱好者”</strong>，享受通过结构化分析来理清复杂问题。</li></ul>
+<p><strong>你可能会感到失望，如果：</strong></p>
+<ul><li>你期待一本<strong>“速成秘籍”</strong>，希望读完立刻成为行业专家。这本书提供的是思考框架和行动路径，而非现成答案。</li><li>你寻求的是非常深入、针对某一特定行业的<strong>学术性研究</strong>。本书重点在于通用的方法论。</li></ul>
+<h3>💎 简单总结</h3>
+<p><strong>《如何快速了解一个行业》是一本被书名“耽误”了的优质商业分析操作手册</strong>。它的核心贡献在于，将顶级咨询公司厚重的行业研究方法论，转化为一套普通人也能上手、可一步步执行的轻量级工具。如果你愿意投入时间去练习书中的框架，它能显著提升你面对陌生领域时的分析效率和决策质量。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-muy8b1pj"><p>下面按原书结构逐章解析总结。全书主线是：<strong>以产业生命周期为核心框架，把商业模式、市场规模、护城河、竞争格局、估值、外部因素、景气度等维度串起来，形成一套可复用的行业研究方法论；再落到实战案例、研究方法、研究工具和生成式AI应用。</strong></p>
+<hr>
+<h2>全书总览</h2>
+<p>本书要回答的问题是：<strong>如何快速了解一个行业？</strong>  <br>作者肖璟的背景是麦肯锡咨询顾问、投资人、创业者，因此本书既有咨询公司的结构化方法论，也有投资研究的实战视角。全书分为四部分：</p>
+<ol><li><strong>行研框架篇</strong>：第1—8章，建立通用行业分析框架。</li><li><strong>行研实战篇</strong>：第9章，以新能源汽车为例完整演示。</li><li><strong>研究方法篇</strong>：第10—11章，讲研究本质、信息差、假设驱动、金字塔原理、SCQR表达框架。</li><li><strong>研究工具篇</strong>：第12—13章，讲常用资讯源、数据库、专家网络、生成式AI。</li></ol>
+<p>核心逻辑可以概括为：</p>
+<blockquote><p><strong>行业研究 = 产业生命周期定位 + 四维度基本面分析 + 估值判断 + 外部因素跟踪 + 景气度验证。</strong></p></blockquote>
+<p>其中四维度是：</p>
+<ul><li><strong>可行性</strong>：商业模式能不能跑通；</li><li><strong>规模性</strong>：市场空间够不够大；</li><li><strong>防守性</strong>：护城河够不够宽；</li><li><strong>盈利性</strong>：竞争格局能不能让企业赚到钱。</li></ul>
+<p>不同生命周期阶段，分析重点不同：</p>
+<ul><li>导入期：重点看商业模式可行性；</li><li>成长期：重点看市场规模和景气度；</li><li>成熟期：重点看护城河、竞争格局、盈利性；</li><li>衰退期：重点看替代品、第二增长曲线或供给收缩。</li></ul>
+<hr>
+<h1>内容提要、赞誉与前言</h1>
+<h2>内容提要</h2>
+<p>本书旨在帮助读者迅速掌握行业分析方法论，包括行业生命周期、商业模式、市场规模、竞争格局、PEST分析、景气度指标等。适合投资者、金融从业者、创业者、咨询顾问和问题解决爱好者。</p>
+<h2>赞誉</h2>
+<p>多位推荐人强调：</p>
+<ul><li>本书提供底层分析框架；</li><li>图表多、系统化、实操性强；</li><li>融合麦肯锡训练与博主经验；</li><li>对一级、二级市场投资都有帮助；</li><li>包含对生成式AI等新趋势的思考。</li></ul>
+<h2>前言：为什么分析师们无所不知</h2>
+<p>作者认为，分析师并非天生无所不知，而是掌握了<strong>正确、系统的方法论</strong>。麦肯锡项目制工作常要求在一两周内快速摸透新行业，因此形成了快速研究能力。</p>
+<p>本书的写作动机很直接：<strong>赚钱</strong>。赚钱分为被动收入（投资）和主动收入（工作/创业）。行业研究对两者都重要：</p>
+<ul><li>投资：行业配置、预判机构动向、避免被割韭菜；</li><li>工作：择业、战略分析、咨询、金融岗位；</li><li>创业：找方向、找资金、找人才。</li></ul>
+<p>本书结构：</p>
+<ul><li>行研框架篇：第1—8章；</li><li>行研实战篇：第9章；</li><li>研究方法篇：第10—11章；</li><li>研究工具篇：第12—13章。</li></ul>
+<p>本书用法：</p>
+<ul><li>作为模板；</li><li>作为地图；</li><li>作为培训材料；</li><li>作为案例集。</li></ul>
+<p>配套还有“名词卡牌”。</p>
+<hr>
+<h1>第一部分 行研框架篇</h1>
+<h2>第1章 主框架：行业不同发展阶段的分析重点</h2>
+<h3>1. 研究对象：行业研究到底研究什么</h3>
+<p>“行业”边界不固定，要考虑<strong>颗粒度</strong>。横向可分食品饮料、宠物、日化，也可统称快消品；纵向如半导体分设计、制造、封测。</p>
+<p>常见分类标准：</p>
+<ul><li>国家标准：《国民经济行业分类》；</li><li>中国证监会：《上市公司行业分类指引》；</li><li>市场常用：《申万行业分类标准》；</li><li>海外常用：GICS。</li></ul>
+<h3>2. 传统产业生命周期理论</h3>
+<p>传统理论把产业分为：</p>
+<ul><li>导入期；</li><li>成长期；</li><li>成熟期；</li><li>衰退期。</li></ul>
+<p>背后是创新扩散理论，用户分为：</p>
+<ul><li>创新者；</li><li>早期采用者；</li><li>早期大众；</li><li>后期大众；</li><li>落后者。</li></ul>
+<p>但传统理论缺乏实操性，因为很难用时间或曲线斜率判断阶段。</p>
+<h3>3. 真实产业生命周期：用渗透率划分</h3>
+<p>作者主张用<strong>渗透率</strong>判断阶段：</p>
+<ul><li>渗透率 15%—20%：行业进入快速提升期，对应成长期；</li><li>渗透率 35%—40%：行业开始放慢，对应成熟期。</li></ul>
+<p>智能手机是典型案例：iPhone 4后渗透率突破20%，随后快速提升。</p>
+<p>但真实产业生命周期不是统一S曲线，可能有：</p>
+<ul><li>创业失败；</li><li>规模不及预期；</li><li>稳定市场周期化；</li><li>第二增长曲线。</li></ul>
+<h3>4. 不同阶段研究重点</h3>
+<ul><li>导入期：商业模式可行性；</li><li>成长期：市场规模、规模性；</li><li>成熟期：护城河、防守性、竞争格局、盈利性；</li><li>衰退期：替代品威胁。</li></ul>
+<h3>5. 不同阶段估值方法</h3>
+<p>公司市值 = 净利润 × 估值倍数。  <br>市盈率可理解为回本周期。  <br>不同阶段估值逻辑不同：</p>
+<ul><li>导入期：VC评估方式；</li><li>成长期：成长股逻辑；</li><li>成熟期：周期股或龙头进阶；</li><li>衰退期：估值低但未必值得买。</li></ul>
+<h3>6. 动态追踪</h3>
+<p>外部因素用PEST分析，景气度要高频跟踪。  <br>本章核心结论：<strong>以产业生命周期为主框架，不同阶段赋予不同维度权重。</strong></p>
+<hr>
+<h2>第2章 可行性：既然知道会输，那为何要“下注”</h2>
+<h3>1. 商业模式是什么</h3>
+<p>商业模式没有统一共识，可理解为：</p>
+<blockquote><p>对生产力要素和生产关系要素的各种排列组合。</p></blockquote>
+<p>生产力三要素：劳动者、劳动资料、劳动对象。  <br>生产关系三要素：所有制形式、人们在生产中的地位及关系、产品分配方式。</p>
+<p>商业模式画布可用于梳理：</p>
+<ul><li>目标客户；</li><li>价值主张；</li><li>渠道；</li><li>客户关系；</li><li>收入来源；</li><li>核心资源；</li><li>关键业务；</li><li>重要伙伴；</li><li>成本结构。</li></ul>
+<p>商业模式没有标准答案，同一行业、同一公司都可能有多种模式。</p>
+<h3>2. 验证方法</h3>
+<p>理论上有穷举法，但实操中常用：</p>
+<ul><li><strong>调研法</strong>：问卷、观察、焦点访谈；</li><li><strong>试错法</strong>：创业者亲自试，VC投赛道而非赛手；</li><li><strong>赛道投资</strong>：红杉资本式，投多个团队验证不同模式；</li><li><strong>二级市场</strong>：投快速迭代能力强的企业，或买行业ETF。</li></ul>
+<h3>3. 可行性评估</h3>
+<p>分两步：</p>
+<h4>销售可行性</h4>
+<p>判断需求是否真实。方法：</p>
+<ul><li><strong>时间对标法</strong>：需求永恒，产品和服务在变。例如“在家快速吃饭”从干粮到方便面到外卖。</li><li><strong>空间对标法</strong>：对标成熟市场。如Copy to China、时光机理论。</li></ul>
+<p>反例：共享篮球、Clubhouse跟风。</p>
+<h4>利润可行性</h4>
+<p>收入层面：</p>
+<ul><li>需求频次高；</li><li>需求弹性小。</li></ul>
+<p>二者至少取其一。</p>
+<p>成本层面：</p>
+<ul><li>标准化程度越高，成本越低；</li><li>但标准化也可能限制定价。</li></ul>
+<p>定量分析：<strong>UE模型</strong>（单位经济模型）。</p>
+<ul><li>餐饮：单店模型；</li><li>网约车：一辆车；</li><li>美妆：一种单品；</li><li>外卖：一个订单；</li><li>密室逃脱：单客模型。</li></ul>
+<p>关键指标决定模型质量。海底捞单店模型关键指标是翻台率。  <br>UE模型当前亏损不一定不可行，要看终局能否改善。外卖、共享单车都是例子。</p>
+<h3>4. 无法收费的商业模式</h3>
+<p>微信难向用户收费，但通过广告、商家、支付等由第三方付费。关注ARPU。</p>
+<h3>5. 创新层级</h3>
+<p>创新分：</p>
+<ul><li>基础层；</li><li>中间层；</li><li>应用层。</li></ul>
+<p>通常先基础层，再中间层，最后应用层。硬科技投资热正因如此。</p>
+<hr>
+<h2>第3章 规模性：为什么有些公司上不了市</h2>
+<h3>1. 为什么要测算市场规模</h3>
+<p>因为企业上市需要营收门槛。行业规模太小，很难孕育上市公司。  <br>三种需要手动测算的情形：</p>
+<ul><li>来不及：行业太新；</li><li>没动力：行业太小；</li><li>做不到：行业不透明。</li></ul>
+<h3>2. 三种市场规模口径</h3>
+<ul><li><strong>TAM</strong>：潜在市场，潜在需求有多大；</li><li><strong>SAM</strong>：可服务市场，现在已满足多少需求；</li><li><strong>SOM</strong>：可获得市场，某公司拿下了多少。</li></ul>
+<p>关系：</p>
+<ul><li>SAM / TAM ≈ 渗透率；</li><li>SOM / SAM ≈ 市场份额。</li></ul>
+<p>不同阶段关注不同：</p>
+<ul><li>导入期：TAM；</li><li>成长期：TAM和SAM；</li><li>成熟期：SAM和SOM。</li></ul>
+<h3>3. 测算方法</h3>
+<p>核心原则：<strong>把难获得的变量拆成容易获得的变量。</strong></p>
+<h4>需求导向</h4>
+<p>公式：</p>
+<blockquote><p>市场规模 = 目标客户数 × 渗透率 × 客均订单量 × 客单价。</p></blockquote>
+<p>案例：猪肉、北京地毯、现制茶饮。  <br>家庭需求要以户数而非人口计算。</p>
+<h4>供给导向</h4>
+<p>适合估算SOM。找供给瓶颈。  <br>案例：蜜雪冰城，瓶颈在制作环节；优化员工配置后测算日销量。</p>
+<h4>供需匹配</h4>
+<p>适合成熟期或供需稳定比例行业。</p>
+<ul><li>以小见大：香港ATM数量；</li><li>以大见小：某县级市金融从业者数量。</li></ul>
+<p>注意供需比例会变化。</p>
+<h3>4. 提高精度</h3>
+<ul><li>更细颗粒度：分区域、分城市层级、分年龄；</li><li>更可靠假设：对标成熟市场、调研、专家访谈。</li></ul>
+<p>案例：中国住宅电梯保有量、2030年现制茶饮市场规模。  <br>关键假设不同，结果差异巨大。通常设乐观、中性、悲观三种情形。</p>
+<hr>
+<h2>第4章 防守性：这个行业会被替代吗</h2>
+<h3>1. 护城河是什么</h3>
+<p>巴菲特强调护城河。帕特·多尔西总结四要素，但作者认为不够系统。  <br>作者提出两种构建方式：</p>
+<ul><li><strong>独占生产要素 → 资源垄断护城河</strong>；</li><li><strong>独占生产关系 → 网络效应护城河</strong>。</li></ul>
+<h3>2. 资源垄断：独占生产要素</h3>
+<p>生产要素包括：</p>
+<ul><li>劳动力；</li><li>土地；</li><li>资本；</li><li>技术；</li><li>数据。</li></ul>
+<h4>劳动力</h4>
+<p>大多数劳动力可替代。例外：明星、网红、名师、艺术家、企业家。但靠合同和股权绑定，护城河脆弱。</p>
+<h4>土地</h4>
+<p>不仅是地皮，还包括：</p>
+<ul><li>资源禀赋：矿产、气候、茅台镇、沙特阿美；</li><li>位置优势：产业集群、华强北、新加坡船舶修理。</li></ul>
+<h4>资本</h4>
+<p>重资产行业资金门槛高，且有马太效应。很多护城河可以用钱绕开。</p>
+<h4>技术</h4>
+<ul><li>专利：EDA、芯片；</li><li>版权：米老鼠；</li><li>Know-how：锂电池配比；</li><li>秘方：可口可乐、片仔癀、云南白药。</li></ul>
+<p>技术更新快的行业，专利护城河不持久。</p>
+<h4>数据</h4>
+<p>AI依赖数据，数据积累形成护城河。作者GradChef项目被收购就是案例。</p>
+<h3>3. 网络效应：独占生产关系</h3>
+<p>四类关系：</p>
+<ul><li>与政府：牌照、特许权；</li><li>与同行：价格联盟、行业标准；</li><li>与供应商：独家供货、规模议价；</li><li>与客户：品牌、渠道、转换成本。</li></ul>
+<p>客户关系三环节：</p>
+<ul><li>决策：降低决策成本；</li><li>购买：降低购买成本；</li><li>使用：提高转换成本。</li></ul>
+<p>手段：</p>
+<ul><li>打造品牌；</li><li>稳固渠道；</li><li>提高转换成本。</li></ul>
+<p>转换成本来源：社交关系、用户习惯、学习成本、数据沉淀、会员体系、长期合同。</p>
+<p>网络效应案例：Windows Phone失败，京东自营破局。  <br>技术迭代可能降维打击，护城河会变窄。</p>
+<hr>
+<h2>第5章 盈利性：行业的头部公司能分到多少钱</h2>
+<h3>1. 竞争格局分横向和纵向</h3>
+<ul><li>横向：同行之间怎么分蛋糕；</li><li>纵向：上下游之间怎么分蛋糕。</li></ul>
+<h3>2. 横向格局</h3>
+<p>关键指标：</p>
+<ul><li>市占率；</li><li>行业集中度 CRn。</li></ul>
+<p>市场结构：</p>
+<ul><li>分散竞争型：CR8 &lt; 20%；</li><li>低集中竞争型：20%—40%；</li><li>低集中寡占型：40%—70%；</li><li>极高寡占型：70%—100%。</li></ul>
+<p>行业集中度与盈利能力正相关。  <br>但数据终端CRn只统计上市公司，可能失真。</p>
+<p>变化主因：</p>
+<ul><li>宏观经济反向变动：经济下行，集中度提升；</li><li>政策：刺激需求可能降低集中度，限制供给提高集中度；</li><li>生命周期：先降后升；</li><li>天花板：不同行业不同；</li><li>稳定市场周期化后，主要看产能周期。</li></ul>
+<h3>3. 产能周期</h3>
+<p>四阶段：</p>
+<ul><li>供不应求；</li><li>产能激增；</li><li>产能出清；</li><li>格局改善。</li></ul>
+<p>产能扩张三阶段：</p>
+<ul><li>龙头被动扩产能；</li><li>龙头主动扩产能；</li><li>外来者无序扩产能。</li></ul>
+<p>判断方法：</p>
+<ul><li>定性：龙头减产、玩家退出、分析师不推荐 → 底部；</li><li>定量：资本性支出 / 折旧摊销、库存；</li><li>辅助：卖方观点。</li></ul>
+<p>例外：</p>
+<ul><li>龙头逆势扩张；</li><li>龙头主动打价格战。</li></ul>
+<h3>4. 纵向格局</h3>
+<p>产业链分析。  <br>利润分配取决于：</p>
+<ul><li>议价意愿：价值占比、周期阶段；</li><li>议价能力：行业集中度、供需情况。</li></ul>
+<p>判断指标：</p>
+<ul><li>毛利率；</li><li>占用上下游资金能力。</li></ul>
+<p>光伏案例说明：最供不应求、技术含量高的环节拿走利润大头。</p>
+<hr>
+<h2>第6章 估值：行业不同阶段的估值特征</h2>
+<h3>1. 股票收益来源</h3>
+<p>股票收益 = 股利所得 + 资本利得。  <br>资本利得 = 盈利增长 + 估值变化。</p>
+<p>估值变化在20年尺度内也很重要。  <br>A股2009—2022年，估值变化对收益影响显著。</p>
+<h3>2. 估值影响因素</h3>
+<p>从投资者和资产两端看：</p>
+<ul><li>投资者：能力（钱多不多）、意愿（风险偏好）；</li><li>资产：赔率、概率。</li></ul>
+<p>赔率和概率对应四维度：</p>
+<ul><li>可行性 → 概率；</li><li>规模性 → 赔率；</li><li>防守性 → 概率；</li><li>盈利性 → 赔率。</li></ul>
+<h3>3. 不同阶段估值特征</h3>
+<ul><li>导入期：看梦想、故事，市梦率；</li><li>成长前期：业绩超预期，戴维斯双击，但注意交易拥挤度；</li><li>成长后期：增速放缓，估值顶部常出现；</li><li>成熟期：估值收缩，但龙头进阶可能提升估值；</li><li>衰退期：第二增长曲线、稳定市场周期化、被替代三种结局。</li></ul>
+<p>案例：</p>
+<ul><li>空调行业：导入期估值大起大落，成长期价格战，成熟期龙头进阶；</li><li>智能手机零部件：导入期高估值，成长期分化，成熟期估值回落。</li></ul>
+<hr>
+<h2>第7章 外部因素：引爆行业还缺哪根导火线</h2>
+<p>用PEST分析：</p>
+<ul><li>Political 政治；</li><li>Economic 经济；</li><li>Socio-cultural 社会文化；</li><li>Technological 技术。</li></ul>
+<h3>1. 政治</h3>
+<p>国内：</p>
+<ul><li>扶持性政策：口头鼓励、补贴减税、直接投资、强制使用；</li><li>限制性政策：限制准入、供给、价格、受众。</li></ul>
+<p>国际：</p>
+<ul><li>美国货币政策：影响全球估值和基本面；</li><li>美国外交政策：逆全球化、国产替代。</li></ul>
+<p>两条主线：</p>
+<ul><li>绿色发展、环境保护；</li><li>逆全球化中的国产替代。</li></ul>
+<h3>2. 经济</h3>
+<p>量：经济周期、经济发展水平。  <br>不同板块受经济周期影响：金融 &gt; 周期 &gt; 消费 &gt; 成长。</p>
+<p>价：货币三种价格：</p>
+<ul><li>货币购买力：通胀；</li><li>利率：影响估值和商业模式；</li><li>汇率：影响进出口。</li></ul>
+<h3>3. 社会文化</h3>
+<p>人口统计学：老龄化、自动化、工程师红利。  <br>文化变迁：健康意识、国潮。</p>
+<h3>4. 技术</h3>
+<p>作用：</p>
+<ul><li>让新商业模式可行；</li><li>降本增效、替代旧品类；</li><li>创造新渠道。</li></ul>
+<p>需考虑技术成熟度，参考Gartner曲线。  <br>创新层级金字塔：基础设施 → 硬件 → 操作系统 → 应用程序 → 生态参与者。</p>
+<hr>
+<h2>第8章 景气度：如何预判业绩增速</h2>
+<h3>1. 景气度价值</h3>
+<p>景气度是行业繁荣程度。  <br>景气度指标需满足：</p>
+<ul><li>反映行业基本面；</li><li>更新频次高。</li></ul>
+<p>用于验证中长期判断，预判季度业绩。</p>
+<h3>2. 两种确认方法</h3>
+<ul><li>通过产业链上下游；</li><li>通过本行业关键指标。</li></ul>
+<p>产业链核心驱动环节：</p>
+<ul><li>新能源汽车：下游整车；</li><li>5G：中游基站；</li><li>房地产：中游房地产。</li></ul>
+<h3>3. 行业关键指标</h3>
+<ul><li>上游原材料：价格、库存；</li><li>中游制造：产销量；</li><li>大消费：必选看通胀，可选看房地产；</li><li>服务业：宏观经济；</li><li>TMT：自身产业周期。</li></ul>
+<h3>4. 白酒案例</h3>
+<p>核心指标：<strong>批价</strong>，如飞天茅台散瓶批价。<br>批价优势：</p>
+<ul><li>数据可得性强；</li><li>及时反映供需；</li><li>直接影响业绩；</li><li>体现品牌力；</li><li>决定次高端天花板。</li></ul>
+<p>其他指标：</p>
+<ul><li>经销商库存；</li><li>经销商打款情况；</li><li>开瓶率。</li></ul>
+<p>要理解指标背后逻辑，不能刻舟求剑。</p>
+<hr>
+<h1>第二部分 行研实战篇</h1>
+<h2>第9章 案例：新能源汽车研究框架</h2>
+<h3>1. 生命周期</h3>
+<p>新能源汽车包括纯电、插混、燃料电池。  <br>用新车渗透率看：2022年后稳定30%以上，2023年突破40%。  <br>但销量同比增速仍两位数，因此处于<strong>从导入期向成长期过渡</strong>。</p>
+<h3>2. 商业模式</h3>
+<p>主流是卖车卖服务。  <br>换电模式值得关注：多方共赢。</p>
+<ul><li>换电站：坪效高、慢充延长电池寿命；</li><li>电网：功率低；</li><li>车主：电池租赁、保值、降低购车成本。</li></ul>
+<h3>3. 市场规模</h3>
+<p>测算2030年：</p>
+<ul><li>乘用车总销量约4400万辆；</li><li>新能源渗透率约50%；</li><li>新能源乘用车销量约2200万辆。</li></ul>
+<p>商用车也有增长空间。</p>
+<h3>4. 护城河</h3>
+<p>燃油车难以构建针对新能源车的护城河：</p>
+<ul><li>生产要素：资本优势可被绕过；</li><li>生产关系：政府、供应商、客户都不利燃油车。</li></ul>
+<p>新能源车也可能被小型航空器替代，需警惕。</p>
+<h3>5. 竞争格局</h3>
+<p>横向：比亚迪领先，CR4超50%。  <br>纵向：中上游更赚钱，采矿、隔膜、电解液毛利率较高；整车制造毛利率平平。</p>
+<h3>6. 估值</h3>
+<p>成长期关注景气度。  <br>注意：</p>
+<ul><li>交易拥挤度；</li><li>龙头主动价格战。</li></ul>
+<h3>7. 外部因素</h3>
+<ul><li>经济：油价；</li><li>社会文化：实用主义、环保意识；</li><li>技术：电池、充电、智能化。</li></ul>
+<h3>8. 景气度</h3>
+<p>最重要指标：新能源汽车销量。  <br>“量”：销量、电池装车量、充电桩保有量；  <br>“价”：锂、钴、四大材料、电池价格。</p>
+<hr>
+<h1>第三部分 研究方法篇</h1>
+<h2>第10章 研究基础：关于研究本质的思考</h2>
+<h3>1. 研究本质</h3>
+<p>研究 = <strong>输入—处理—输出资讯</strong>。</p>
+<h3>2. 如何通过研究持续创造财富</h3>
+<p>三种信息差：</p>
+<ul><li><strong>时间差</strong>：更快获知信息。另类数据、爬虫、遥感、草根调研。</li><li><strong>广度差</strong>：知识面更广。芒格多元思维模型。但不要轻易追求广度，先深耕。</li><li><strong>深度差</strong>：认知更深。供给侧懂行业、懂公司；需求侧懂用户、懂市场。深度差是持续盈利的保证。</li></ul>
+<h3>3. 资讯类型</h3>
+<p>按深度：DIKW模型：</p>
+<ul><li>Data 数据；</li><li>Information 信息；</li><li>Knowledge 知识；</li><li>Wisdom 智慧。</li></ul>
+<p>事实判断 vs 价值判断：</p>
+<ul><li>事实判断回答“是什么”；</li><li>价值判断回答“应该怎样”。</li></ul>
+<p>高质量价值判断需要事实判断支撑。</p>
+<p>按广度：</p>
+<ul><li>宏观资讯；</li><li>中观资讯；</li><li>微观资讯。</li></ul>
+<hr>
+<h2>第11章 研究进阶：麦肯锡分析师的“资讯料理法”</h2>
+<p>把研究比作做菜：</p>
+<ul><li>备菜：输入资讯；</li><li>烹饪：处理资讯；</li><li>摆盘：输出资讯。</li></ul>
+<h3>1. 备菜：如何输入资讯</h3>
+<p>两个难点：</p>
+<ul><li>信息过载；</li><li>观点极化。</li></ul>
+<h4>信息过载</h4>
+<p>用<strong>假设驱动</strong>：</p>
+<ol><li>做出假设；</li><li>拆解假设，遵循MECE原则；</li><li>验证子假设。</li></ol>
+<p>案例：研究消费降级，拆成主动收入、被动收入、应付本息、投资等子假设。</p>
+<h4>观点极化</h4>
+<p>三步：</p>
+<ol><li>拓宽输入渠道：关闭算法推荐，关注不同观点；</li><li>做好资讯拣选：区分事实判断和价值判断；</li><li>理性赋权资讯：用系统2而非系统1。</li></ol>
+<h3>2. 烹饪：如何处理资讯</h3>
+<p>用<strong>金字塔原理</strong>：</p>
+<ul><li>罗列资讯；</li><li>寻找规律；</li><li>提炼要点；</li><li>归纳核心。</li></ul>
+<p>要求：</p>
+<ul><li>有深度：区分总结与提炼，多问“So what？”；</li><li>有逻辑：归纳推理、演绎推理、排序。</li></ul>
+<h3>3. 摆盘：如何输出资讯</h3>
+<p>用<strong>SCQR框架</strong>：</p>
+<ul><li>Situation 情景；</li><li>Complication 冲突；</li><li>Question 问题；</li><li>Resolution 解答。</li></ul>
+<p>中文对应“空雨湿伞”。</p>
+<p>根据受众调整：</p>
+<ul><li>路人：CQSR；</li><li>观众：SCQR；</li><li>大老板：RSCQ；</li><li>直属领导：直接给解答。</li></ul>
+<hr>
+<h1>第四部分 研究工具篇</h1>
+<h2>第12章 研究工具箱：常用的研究资讯源</h2>
+<h3>1. 统计机构</h3>
+<p>官方机构：</p>
+<ul><li>国家统计局、央行、发改委、工信部、财政部等；</li><li>国际：世界银行、IMF、OECD、BIS、IEA、FAO。</li></ul>
+<p>调研机构：</p>
+<ul><li>艾瑞、艾媒、克而瑞、七麦、窄门餐眼、今日酒价、猫眼、奥维云网、上海有色网、益普索、欧睿、IHS Markit、Preqin。</li></ul>
+<p>注意：</p>
+<ul><li>搞清楚数据定义；</li><li>注意数据提供方立场；</li><li>交叉验证。</li></ul>
+<h3>2. 信息检索工具</h3>
+<p>搜索引擎：</p>
+<ul><li>百度、搜狗、Bing、i问财、Perplexity、秘塔AI搜索、Wolfram|Alpha、百度学术。</li></ul>
+<p>技巧：</p>
+<ul><li>site:；</li><li>filetype:；</li><li>双引号；</li><li>减号；</li><li>通配符；</li><li>指定时间范围。</li></ul>
+<p>百科工具：</p>
+<ul><li>百度百科、维基百科、MBA智库百科、Investopedia。</li></ul>
+<p>不要直接引用百科，要看底部来源。</p>
+<h3>3. 社交网络</h3>
+<p>社交媒体：微信公众号、雪球、经管之家、丁香园、技术社区、量化社区。  <br>专家网络：凯盛融英、商霖华通、格理集团、高临、在行。  <br>专家访谈注意：</p>
+<ul><li>先掌握基础知识；</li><li>判断专家能力圈；</li><li>拟定提问大纲；</li><li>追问事实依据；</li><li>不要迷信专家对未来的判断。</li></ul>
+<h3>4. 研究机构</h3>
+<ul><li>官方研究部门；</li><li>学术研究机构；</li><li>咨询公司；</li><li>买方机构；</li><li>卖方机构。</li></ul>
+<p>券商研报分类：</p>
+<ul><li>宏观研报；</li><li>策略研报；</li><li>行业研报；</li><li>公司研报。</li></ul>
+<p>筛选研报：</p>
+<ul><li>看热度；</li><li>看团队；</li><li>看推荐；</li><li>看内容。</li></ul>
+<p>注意研报报喜不报忧。</p>
+<h3>5. 专业数据库</h3>
+<p>金融数据库：</p>
+<ul><li>Wind、Choice、iFinD、CEIC、慧博、萝卜投研、天眼查、企查查、IT桔子、彭博、Capital IQ、Factiva。</li></ul>
+<p>学术数据库：</p>
+<ul><li>知网、维普、万方、JSTOR、ResearchGate、Elsevier。</li></ul>
+<p>优先用谷歌学术、百度学术。</p>
+<hr>
+<h2>第13章 研究的新时代：如何借助生成式AI进行研究</h2>
+<h3>1. 生成式AI对行业冲击</h3>
+<p>ChatGPT等改变内容工作流程。  <br>裁员潮出现在软件、媒体、翻译、游戏原画等领域。  <br>高盛预测3亿全职岗位可能被取代，麦肯锡预测2045年一半工作被AI接管。</p>
+<h3>2. 大语言模型类型</h3>
+<ul><li>开源大模型：通义千问、DeepSeek、百川、Llama；</li><li>闭源大模型：ChatGPT、Claude、Gemini、文心一言、Kimi、智谱清言、讯飞星火。</li></ul>
+<h3>3. 原理与局限</h3>
+<p>原理：基于概率预测下一个字/词。  <br>局限：</p>
+<ul><li>回答不稳定：可调温度值；</li><li>不具备深度推理能力：AI幻觉；</li><li>不可避免“变笨”：训练数据滞后、训练成本高。</li></ul>
+<p>优化：微调、RAG、联网。</p>
+<h3>4. 在研究中的应用</h3>
+<h4>资讯输入</h4>
+<ul><li>用TermsAI快速熟悉行业术语；</li><li>音视频转文字：剪映、飞书妙记、BibiGPT、讯飞听见、腾讯会议、ChatAudio；</li><li>总结网页和文档：ChatPDF、ChatDoc、文心一言、Kimi等；</li><li>数据录入：OCR、ChatGLM整理图表和手写体。</li></ul>
+<h4>资讯处理</h4>
+<ul><li>ChatGPT高级数据分析；</li><li>智谱清言数据分析；</li><li>搭建金融模型、随机森林等。</li></ul>
+<h4>资讯输出</h4>
+<ul><li>生成文稿；</li><li>生成PPT：<a href="https://Gamma.ai" target="_blank" rel="noopener noreferrer">Gamma.ai</a>、WPS AI、讯飞星火、<a href="https://AiPPT.cn" target="_blank" rel="noopener noreferrer">AiPPT.cn</a>。</li></ul>
+<h3>5. 使用建议</h3>
+<p>早期采用者多为高收入群体和学生。  <br>把AI当作“刚毕业的优秀大学生”，需要明确指令。  <br>控制期望，AI不能解决所有问题。</p>
+<hr>
+<h1>结语、致谢与附录</h1>
+<h2>结语：一切仍没有结束</h2>
+<p>读完书不等于掌握，要靠<strong>高频练习</strong>形成肌肉记忆。  <br>同时要<strong>持续学习</strong>，因为技术日新月异，研究流程和方法论不断被重塑。</p>
+<h2>致谢</h2>
+<p>感谢麦肯锡前辈、读者、团队分析师茅晓杰等。</p>
+<h2>附录：名词解释</h2>
+<p>汇总重要概念：<br>行业分类、三大产业、创新扩散理论、产业生命周期、稳定市场周期化、第二增长曲线、市值、市盈率、商业模式、调头能力、时间对标、空间对标、赛道投资、UE模型、创新层级金字塔、TAM/SAM/SOM、护城河、生产要素、网络效应、马太效应、规模经济、转换成本、行业集中度、产能、产能利用率、产业链、股票收益、赔率与概率、估值、分部估值法、货币价格、交易拥挤度、PEST、景气度、另类数据、草根调研、FOMO、DIKW、事实判断与价值判断、假设驱动、MECE、信息茧房、系统1与系统2、金字塔原理、SCQR、专家网络、研报、大语言模型、开源/闭源、AI幻觉等。</p>
+<hr>
+<h1>全书核心总结</h1>
+<p>这本书的独特价值在于：  <br>它没有把行业研究讲成零散模型集合，而是用<strong>产业生命周期</strong>作为主线，把商业模式、市场规模、护城河、竞争格局、估值、外部因素、景气度串成一个动态系统。</p>
+<p>最终方法论可以记成一句话：</p>
+<blockquote><p><strong>先定位行业处在生命周期哪个阶段，再判断该阶段最重要的分析维度；用可行性、规模性、防守性、盈利性四个维度做基本面分析，用估值判断价格，用PEST跟踪外部变化，用景气度高频验证；研究过程则遵循“输入—处理—输出”，用假设驱动、MECE、金字塔原理和SCQR框架提高效率；最后善用资讯源、数据库、专家网络和生成式AI。</strong></p></blockquote>
+<p>作者反复强调：</p>
+<ul><li>不要刻舟求剑；</li><li>不要生搬硬套模型；</li><li>要动态追踪、交叉验证；</li><li>要追求深度差；</li><li>要持续练习和持续学习。</li></ul></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +536,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-muy8b1pj";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-muy8b1pj"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

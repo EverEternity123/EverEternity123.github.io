@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>漫步华尔街 · Ever Eternity</title>
 <meta name="description" content="下面按原书目录顺序，对《漫步华尔街》（原书第12版）逐章梳理核心内容、论证逻辑与投资启示。全书主线可概括为：市场短期近似随机漫步，绝大多数主动管理难以持续战胜低成本指数基金；投资者应依……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-muy8mbwt.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="漫步华尔街">
 <meta property="og:description" content="下面按原书目录顺序，对《漫步华尔街》（原书第12版）逐章梳理核心内容、论证逻辑与投资启示。全书主线可概括为：市场短期近似随机漫步，绝大多数主动管理难以持续战胜低成本指数基金；投资者应依……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-muy8mbwt.html">
+<meta property="article:published_time" content="1973-01-01T00:00:00+08:00">
+<meta property="article:author" content="伯顿·G·马尔基尔">
+<meta property="article:tag" content="投资书籍">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="漫步华尔街">
+<meta name="twitter:description" content="下面按原书目录顺序，对《漫步华尔街》（原书第12版）逐章梳理核心内容、论证逻辑与投资启示。全书主线可概括为：市场短期近似随机漫步，绝大多数主动管理难以持续战胜低成本指数基金；投资者应依……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"漫步华尔街","description":"下面按原书目录顺序，对《漫步华尔街》（原书第12版）逐章梳理核心内容、论证逻辑与投资启示。全书主线可概括为：市场短期近似随机漫步，绝大多数主动管理难以持续战胜低成本指数基金；投资者应依……","author":{"@type":"Person","name":"伯顿·G·马尔基尔"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-muy8mbwt.html"},"url":"https://evereternity123.github.io/p/p-muy8mbwt.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":8144,"inLanguage":"zh-CN","datePublished":"1973-01-01T00:00:00+08:00","keywords":["投资书籍"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">漫步华尔街</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="1973-01-01">1973 年 1 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">伯顿·G·马尔基尔</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">8144 字 · 约 23 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="投资书籍">投资书籍</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 92</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,142 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>综合豆瓣等平台的读者评价来看，《漫步华尔街》是一部历经时间考验、立场鲜明且极为实用的投资经典。对于绝大多数普通投资者而言，它的价值在于提供了一套<strong>清醒、可执行且能长期坚持的投资框架</strong>。</p>
+<h3>📊 核心评价数据一览</h3>
+<p>不同版本和平台的评分虽有细微差异，但整体评价高度一致。</p>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th style="text-align:left">数据来源/版本</th><th style="text-align:left">评分</th><th style="text-align:left">评价人数/备注</th></tr></thead><tbody><tr><td style="text-align:left"><strong>豆瓣 (第13版)</strong></td><td style="text-align:left"><strong>8.4 / 10</strong></td><td style="text-align:left">573人评价，50.4%给予5星力荐</td></tr><tr><td style="text-align:left"><strong>豆瓣 (第11版)</strong></td><td style="text-align:left"><strong>8.3 / 10</strong></td><td style="text-align:left">基于1195人评价</td></tr><tr><td style="text-align:left"><strong>豆瓣 (第12版)</strong></td><td style="text-align:left"><strong>8.6 / 10</strong></td><td style="text-align:left">468人评价</td></tr><tr><td style="text-align:left"><strong>得到App (第11版)</strong></td><td style="text-align:left"><strong>4.6 / 5</strong></td><td style="text-align:left">专家推荐指数</td></tr></tbody></table></div>
+<h3>🎯 核心价值：一套“反直觉”的投资哲学</h3>
+<p>这本书的核心思想建立在<strong>随机漫步理论</strong>与<strong>有效市场假说</strong>之上，它毫不客气地指出一个事实：<strong>对于绝大多数人而言，试图“战胜市场”是一场注定失败的游戏</strong>。</p>
+<ul><li><strong>市场不可预测</strong>：股价的短期波动是随机的，如同醉汉漫步，无论是技术分析的“图表规律”，还是基本面分析对未来的精确预测，在马尔基尔看来都近乎徒劳。他甚至辛辣地讽刺，长期图表分析和占星术没有本质区别。</li><li><strong>解构两大主流方法</strong>：书中系统性地论证了，普通投资者试图通过<strong>技术分析</strong>（看K线图）或<strong>基本面分析</strong>（研究公司财报）来获取超额收益是极其困难的。因为所有公开信息早已反映在股价中，且专业基金经理的长期业绩也大多跑不赢指数。</li><li><strong>给出明确出路</strong>：既然主动“战胜”市场如此困难，马尔基尔的建议是<strong>转而“跟随”市场</strong>。其核心策略是：<strong>定期买入并长期持有低成本的宽基指数基金</strong>，并根据年龄和风险承受能力进行资产配置（即“生命周期投资法”）。这能让你以极低的成本和极高的概率，获得市场平均回报，长期来看反而能跑赢大部分主动型基金。</li></ul>
+<h3>⚖️ 优点与争议：一本立场鲜明的“双刃剑”</h3>
+<p>它的价值恰恰源于其鲜明的立场，但这同时也构成了争议的来源。</p>
+<p><strong>👍 核心优点</strong></p>
+<ul><li><strong>经典地位与实用性</strong>：出版50余年，被视为金融投资入门经典，并被美国多所大学MBA课程列为指定参考书，其“指数基金”的核心建议经过了长期市场验证。</li><li><strong>深入浅出，引人入胜</strong>：作者文笔诙谐，擅长用历史上的投机泡沫（如郁金香狂热、互联网泡沫）故事来阐释道理，阅读体验流畅，对非专业读者友好。</li><li><strong>与时俱进</strong>：新版（如第13版）会更新最新案例（如加密货币、模因股），确保内容不脱节，核心结论在近50年后依然坚固。</li></ul>
+<p><strong>👎 主要争议与局限</strong></p>
+<ul><li><strong>对技术分析的彻底否定</strong>：这是最集中的批评点。部分读者认为，虽然技术分析大多无效，但完全否定其价值过于绝对，在特定条件下某些指标组合可能有效。</li><li><strong>“知行合一”的挑战</strong>：它的策略（长期持有、无视波动）在理论上简单，但在实践中极度考验心性。有读者指出，对于缺乏知识储备的新手，书中观点可能让人陷入“既然无法战胜市场，那努力也无用”的虚无主义，而彼得·林奇的书可能更能激发行动力。</li><li><strong>对短线交易者价值有限</strong>：有交易者认为，该书的资产配置策略更适合大资金长期布局，而非指导具体的短线交易。</li></ul>
+<h3>👥 适合谁读？</h3>
+<p>这本书并非“万能钥匙”，它的价值高度依赖于你的投资目标和风格。</p>
+<ul><li><strong>极力推荐</strong>：<strong>投资入门者、被各种理财信息搞得焦虑的工薪族</strong>，以及<strong>希望为自己的长期储蓄（如养老金）寻找一个稳健、省心方案的人</strong>。它会帮你建立一个扎实、理性的认知基础，避免被市场的噪音和“快速致富”的幻想收割。</li><li><strong>需要辩证看待</strong>：<strong>对技术分析有信仰的短线交易者</strong>，可能会对书中的观点感到被冒犯。你可以吸收其风险意识和长期视角，但不必完全认同其对技术分析的彻底否定。</li><li><strong>可以补充阅读</strong>：如果你在认同其理念后，仍希望了解如何主动选股，可以进一步阅读彼得·林奇或沃伦·巴菲特的相关著作，作为对“被动投资”框架的补充。</li></ul>
+<h3>💎 值得阅读程度评分：92/100</h3>
+<p>这是一个很高的分数，反映了它在<strong>投资思想启蒙和提供可执行方案</strong>上的卓越贡献。</p>
+<p>扣除的8分主要基于其<strong>立场上的绝对化</strong>（对技术分析的全盘否定）以及<strong>对读者“知行合一”能力的高要求</strong>。它指出的道路是对的，但走这条路所需要的耐心和纪律，需要读者在书本之外自行修炼。</p>
+<p>如果你是一位寻求建立长期、理性投资框架的普通人，这本书几乎是必读的。它最大的价值不在于教你“如何赢”，而在于让你清醒地认识到“不输”本身就是一种巨大的胜利。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-muy8mbwt"><p>下面按原书目录顺序，对《漫步华尔街》（原书第12版）逐章梳理核心内容、论证逻辑与投资启示。全书主线可概括为：<strong>市场短期近似随机漫步，绝大多数主动管理难以持续战胜低成本指数基金；投资者应依靠多样化、低成本、长期持有、定期再平衡和生命周期资产配置来稳步致富。</strong></p>
+<hr>
+<h2>前言、作者简介与致谢</h2>
+<p><strong>核心内容：</strong></p>
+<ul><li>作者伯顿·马尔基尔既是学者，也是华尔街实践者。本书第1版以来四十多年，核心观点未变：<strong>买入并持有指数基金，长期业绩大概率优于主动管理型基金。</strong></li><li>数据例证：1969年初投资1万美元于标普500指数基金，股利再投资，到2018年4月约值109.2万美元；同期投资中等主动管理基金仅约81.8万美元，差距超过27万美元。</li><li>第12版更新了金融创新、行为金融学、“聪明的β”、风险平价、退休投资、加密货币泡沫等内容。</li><li>致谢部分主要是对研究助手、出版方、同行和妻子的感谢，不涉及核心投资理论。</li></ul>
+<p><strong>解析：</strong><br>前言奠定全书基调：不是教人一夜暴富，而是教人“稳步致富”。作者承认市场会犯错、会泡沫化，但认为投资者无法持续利用这些错误战胜市场，最佳策略仍是低成本指数化。</p>
+<hr>
+<h2>第一部分 股票及其价值</h2>
+<h3>第1章 坚实基础与空中楼阁</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>投资与投机的区别</strong><ul><li>投资：购买资产，期望获得可合理预期的股利、利息、租金及长期增值。</li><li>投机：希望短期买卖获利，预测短期价格波动。</li></ul></li><li><strong>两种估值理论</strong><ul><li><strong>坚实基础理论</strong>：股票有内在价值，由未来股利、盈利、增长率、风险、利率决定。价格低于内在价值时买入，高于时卖出。代表：格雷厄姆、多德、巴菲特。</li><li><strong>空中楼阁理论</strong>：关注大众心理，认为价值取决于他人愿意支付的价格。凯恩斯“选美比赛”和“博傻理论”是代表。罗伯特·希勒、卡尼曼等行为金融学也支持心理因素重要。</li></ul></li><li><strong>随机漫步</strong><ul><li>股价短期波动无法根据历史预测。随机漫步不等于市场无规律，而是指短期不可预测。</li></ul></li><li><strong>通货膨胀侵蚀购买力</strong><ul><li>即使温和通胀，长期也会严重削弱现金购买力，因此必须投资以维持实际购买力。</li></ul></li></ol>
+<p><strong>解析：</strong><br>本章是全书理论基石：投资界长期在“内在价值”与“大众心理”之间摇摆。作者认为两者都能解释部分现象，但都难以让普通投资者持续战胜市场。</p>
+<hr>
+<h3>第2章 大众疯狂</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>荷兰郁金香球茎热</strong><ul><li>17世纪荷兰，稀有郁金香球茎被疯狂炒作，出现期权杠杆，最终崩盘，价格一落千丈。</li></ul></li><li><strong>英国南海泡沫</strong><ul><li>南海公司获南美贸易垄断权，股价从130英镑涨到1000英镑，大量荒诞新股发行。内部人抛售后崩盘，牛顿也亏损。</li></ul></li><li><strong>1929年美国股市崩盘</strong><ul><li>20世纪20年代全民投机，保证金交易、联手坐庄、内幕交易盛行。1929年10月黑色星期四、黑色星期二，股市崩溃，随后大萧条。</li></ul></li><li><strong>共同模式</strong><ul><li>贪婪、杠杆、博傻、媒体与大众狂热、内部人先跑、最终价格回归。</li></ul></li></ol>
+<p><strong>解析：</strong><br>历史泡沫反复出现，说明大众和专业人士都难逃群体疯狂。教训是：<strong>不要参与短期快速致富的投机狂欢。</strong></p>
+<hr>
+<h3>第3章 20世纪60～90年代的投机泡沫</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>机构并非理性</strong><ul><li>20世纪90年代机构交易占比超90%，但机构同样参与投机。</li></ul></li><li><strong>20世纪60年代</strong><ul><li>电子热、新股发行热：公司改名带“电子”就能暴涨。</li><li>集团企业浪潮：通过并购制造每股盈利增长，市盈率套利，最终崩盘。</li><li>业绩为王与概念股：冒险基金、年轻枪手、全美学生营销等概念股泡沫。</li></ul></li><li><strong>20世纪70年代“漂亮50”</strong><ul><li>IBM、施乐、雅芳、柯达、麦当劳等蓝筹被追捧到80～90倍市盈率，最终崩盘。</li></ul></li><li><strong>20世纪80年代</strong><ul><li>高科技新股热、生物技术热。</li><li>ZZZZ Best公司：巴里·明克地毯清洁公司造假、庞氏骗局，最终入狱。</li></ul></li><li><strong>日本房地产和股市泡沫</strong><ul><li>1955～1990年日本房价涨75倍以上，日经指数1989年近40000点，市盈率60多倍。1990年后崩盘，日经指数1992年跌至14309点，长期低迷。</li></ul></li></ol>
+<p><strong>解析：</strong><br>专业机构也会追逐热门故事和趋势。教训：<strong>热门新股、高市盈率增长股、并购魔法、蓝筹崇拜都可能变成陷阱。</strong></p>
+<hr>
+<h3>第4章 21世纪初的超级泡沫</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>互联网泡沫</strong><ul><li>纳斯达克1998～2000年涨2倍以上，科技股市盈率超100倍。</li><li>新股发行热：Digiscents、Flooz、<a href="https://Pets.com" target="_blank" rel="noopener noreferrer">Pets.com</a>等荒诞公司。</li><li>环球网络公司IPO首日暴涨，标志泡沫病态化。</li><li>分析师：玛丽·米克、布洛杰特、格鲁布曼等推波助澜，研究部门与投行利益冲突。</li><li>新估值标准：“眼球”“有购买意向顾客”“心理份额”“光缆英里数”等。</li><li>媒体、CNBC、网上经纪、超短线交易推波助澜。</li><li>安然、世通等会计欺诈。</li></ul></li><li><strong>美国住房市场泡沫</strong><ul><li>银行业从“发放并持有”转向“发放并分销”，抵押贷款证券化、分级、信用违约互换、SIV。</li><li>信贷标准宽松：零首付、NINJA贷款、无证明文件贷款。</li><li>政府政策也推动房贷扩张。</li><li>房价经通胀调整后翻倍，2007～2009年崩盘，引发全球金融危机。</li></ul></li><li><strong>泡沫与经济活动</strong><ul><li>与信贷、杠杆相关的泡沫危害最大。正反馈环上升，反转时负反馈环导致衰退。</li></ul></li><li><strong>有效市场反思</strong><ul><li>市场会犯错，但最终会自我修正。没人能持续准确判断高估或低估。</li></ul></li><li><strong>加密货币泡沫</strong><ul><li>比特币、区块链：技术可能真实，但价格暴涨暴跌具有经典泡沫特征。</li><li>比特币不完全满足货币三大功能：交换媒介、计价单位、价值贮藏。</li><li>政府打击、交易平台关闭、鲸鱼操纵、竞争币无限供应等风险。</li><li>技术革命不保证投资者获利。</li></ul></li></ol>
+<p><strong>解析：</strong><br>21世纪泡沫说明：<strong>新技术、新金融工具、新估值标准、宽松信贷和群体疯狂结合，会制造巨大灾难。</strong> 投资者应警惕“这次不一样”的叙事。</p>
+<hr>
+<h2>第二部分 专业人士如何参与城里这种最大的游戏</h2>
+<h3>第5章 技术分析与基本面分析</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>技术分析</strong><ul><li>通过图表、趋势、成交量预测股价。理论基础是空中楼阁和心理博弈。</li><li>图表形态：趋势通道、阻力位、支撑位、头肩顶、空头陷阱等。</li><li>基本依据：从众、信息不平等获取、反应不足。</li><li>为何可能不管用：趋势确认太晚、策略流行后自我毁灭、市场迅速反映信息。</li></ul></li><li><strong>基本面分析</strong><ul><li>研究公司内在价值：盈利、股利、增长率、风险、利率。</li><li>四个决定因素：<ol><li>预期增长率越高，价格越高；</li><li>股利支付率越高，价格越高；</li><li>风险越低，价格越高；</li><li>市场利率越低，价格越高。</li></ol></li></ul></li><li><strong>三条警示</strong><ul><li>未来预期无法证明；</li><li>不确定信息无法得到精确估值；</li><li>市场对增长的估值会变化。</li></ul></li><li><strong>为何基本面分析可能不管用</strong><ul><li>信息可能错误；</li><li>内在价值估计可能错误；</li><li>价格可能不向估计值收敛。</li></ul></li><li><strong>综合使用三规则</strong><ul><li>只买盈利增长能连续五年以上超平均的公司；</li><li>不付超过坚实基础价值的价格；</li><li>寻找能在大众心中建立空中楼阁的增长故事。</li></ul></li></ol>
+<p><strong>解析：</strong><br>技术分析偏心理，基本面分析偏价值。作者认为两者都有缺陷，但基本面分析若结合低市盈率增长股和大众心理，可提高胜算。</p>
+<hr>
+<h3>第6章 技术分析与随机漫步理论</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>技术分析难以奏效</strong><ul><li>股价过去走势不能可靠预测未来。</li><li>趋势存在但不可靠，交易成本和税收会吞噬利润。</li></ul></li><li><strong>随机漫步</strong><ul><li>用抛硬币模拟股价图，也能出现头肩顶、三重顶等形态。</li><li>人类天生难以接受随机性，喜欢在随机中寻找模式。</li></ul></li><li><strong>检验多种技术策略</strong><ul><li>过滤系统、道氏理论、相对强弱、量价系统、技术形态识别等，均无法持续战胜买入持有。</li><li>热手效应是错觉。</li></ul></li><li><strong>其他技术理论</strong><ul><li>裙摆指标、超级碗指标、零股理论、道指狗、1月效应等，或无效，或无法利用。</li></ul></li><li><strong>对投资者启示</strong><ul><li>择时危险，可能错过少数大涨日。</li><li>买入持有、多样化、低成本更优。</li></ul></li></ol>
+<p><strong>解析：</strong><br>弱式有效市场假说：<strong>过去股价信息不能带来持续超额收益。</strong> 技术分析最多有趣，不能作为可靠投资方法。</p>
+<hr>
+<h3>第7章 基本面分析究竟有多出色和有效市场理论</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>华尔街 vs 学术界</strong><ul><li>华尔街认为基本面分析强大；学术界认为分析师难以持续选出好股票。</li></ul></li><li><strong>分析师预测盈利为何差</strong><ul><li>随机事件影响；</li><li>公司使用“寻机性”会计处理；</li><li>分析师自身出错；</li><li>最佳分析师流向销售、投资组合或对冲基金；</li><li>研究部门与投行利益冲突。</li></ul></li><li><strong>共同基金业绩</strong><ul><li>长期看，多数主动管理基金跑不赢指数。</li><li>过去业绩不能预测未来业绩。</li><li>概率法则可解释少数持续成功者。</li></ul></li><li><strong>有效市场假说</strong><ul><li>弱式有效：技术分析无效；</li><li>半强式有效：公开基本面信息无效；</li><li>强式有效：内幕信息也无效。</li></ul></li><li><strong>格雷厄姆、林奇、巴菲特</strong><ul><li>格雷厄姆晚年支持有效市场；</li><li>林奇承认多数投资者买指数基金更好；</li><li>巴菲特也赞同指数化。</li></ul></li></ol>
+<p><strong>解析：</strong><br>本章是全书核心论证：<strong>基本面分析也不能保证持续战胜市场。</strong> 对普通投资者，指数基金是最合理选择。</p>
+<hr>
+<h2>第三部分 新投资技术</h2>
+<h3>第8章 新款漫步鞋：现代投资组合理论</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>风险定义</strong><ul><li>风险=收益率的离散度，用方差或标准差衡量。</li></ul></li><li><strong>长期研究</strong><ul><li>1926～2018年，股票收益高于债券和短期国债，但波动更大。</li><li>高风险高收益是长期规律。</li></ul></li><li><strong>马科维茨现代投资组合理论</strong><ul><li>多样化可降低风险，只要资产不是完全正相关。</li><li>协方差/相关系数决定多样化效果。</li><li>50只左右充分多样化的股票可大幅降低非系统性风险。</li></ul></li><li><strong>国际多样化</strong><ul><li>加入外国股票可提高收益并降低风险。</li><li>全球多样化仍有效，但危机时相关性上升。</li></ul></li><li><strong>债券作用</strong><ul><li>债券在2008～2009年危机中提供保护，是有效多样化工具。</li></ul></li></ol>
+<p><strong>解析：</strong><br>现代投资组合理论证明：<strong>多样化是免费午餐。</strong> 投资者应广泛分散于国内外股票、债券、房地产等资产。</p>
+<hr>
+<h3>第9章 不冒风险，焉得财富</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>β与系统性风险</strong><ul><li>β衡量单只股票对市场波动的敏感性。</li><li>非系统性风险可通过多样化消除；系统性风险不能。</li></ul></li><li><strong>资本资产定价模型（CAPM）</strong><ul><li>只有系统性风险获得风险溢价。</li><li>高β应带来高预期收益。</li></ul></li><li><strong>证据</strong><ul><li>法玛和弗伦奇研究显示，β与收益之间关系很弱。</li><li>β作为风险测算工具不完美。</li></ul></li><li><strong>套利定价理论（APT）</strong><ul><li>风险受多个系统性因素影响：国民收入、利率、通胀等。</li></ul></li><li><strong>法玛—弗伦奇三因素模型</strong><ul><li>市场β、公司规模、市净率。</li><li>小市值和价值型股票历史上收益更高，但可能反映更高风险。</li></ul></li></ol>
+<p><strong>解析：</strong><br>没有完美的风险测算方法。β不能当作预测收益的捷径。投资者应理解风险多维度，不能迷信单一指标。</p>
+<hr>
+<h3>第10章 行为金融学</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>非理性行为</strong><ul><li>过度自信；</li><li>判断偏差；</li><li>羊群效应；</li><li>损失厌恶。</li></ul></li><li><strong>前景理论</strong><ul><li>损失痛苦约为等值收益快乐的2.5倍。</li><li>框定效应影响决策。</li><li>自豪与悔恨导致处置效应：卖赚钱股，抱亏钱股。</li></ul></li><li><strong>行为金融学与储蓄</strong><ul><li>自动加入401(k)、“明天会储蓄更多”计划可提高储蓄率。</li></ul></li><li><strong>套利限制</strong><ul><li>套利有风险，可能无法纠正误定价。</li><li>对冲基金在互联网泡沫中反而助长泡沫。</li></ul></li><li><strong>给投资者的教训</strong><ul><li>避免跟风；</li><li>避免过度交易；</li><li>卖出赔钱股票而非赚钱股票；</li><li>提防新股、热门建议、万无一失策略；</li><li>警惕庞氏骗局。</li></ul></li></ol>
+<p><strong>解析：</strong><br>投资者最大敌人常是自己。行为金融学解释市场为何会非理性，也告诉个人如何避免系统性心理错误。</p>
+<hr>
+<h3>第11章 构建投资组合的新方法：“聪明的β”与风险平价</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>“聪明的β”</strong><ul><li>通过向价值、小市值、趋势、低β等因素倾斜，试图提高风险调整后收益。</li><li>单一因素基金表现参差不齐，多因素混合可能改善。</li><li>DFA、RAFI、高盛、等权重等实践。</li><li>核心仍应是指数基金，卫星可少量配置多因素基金。</li></ul></li><li><strong>风险平价</strong><ul><li>瑞·达利欧与桥水“全天候基金”。</li><li>对低风险资产加杠杆，提高收益和风险至目标水平。</li><li>与60/40组合比较，风险平价可能提供更好风险收益平衡。</li><li>风险：杠杆、债券低收益、商品滚动收益下降。</li></ul></li><li><strong>总结评价</strong><ul><li>高净值投资者可考虑多因素基金或风险平价。</li><li>多数人核心仍应是低成本整体股市指数基金。</li></ul></li></ol>
+<p><strong>解析：</strong><br>“聪明的β”和风险平价是学术与实务结合的新工具，但不是万能。投资者应理解其风险来源，不要被营销迷惑。</p>
+<hr>
+<h2>第四部分 随机漫步者及其他投资者的实务指南</h2>
+<h3>第12章 随机漫步者及其他投资者的健身手册</h3>
+<p><strong>核心内容：十个练习</strong></p>
+<ol><li><strong>收集漫步必需品</strong>：尽早定期储蓄，复利力量巨大。</li><li><strong>现金储备和保险</strong>：保留3个月生活费用；购买定期寿险、房屋、汽车、健康保险；避免高保费综合保险。</li><li><strong>让现金储备收益率跟上通胀</strong>：货币基金、银行存单、网上银行、短期国债、免税货币基金。</li><li><strong>学会避税</strong>：IRA、Roth IRA、401(k)、403(b)、SEP IRA、529计划。</li><li><strong>认清投资目标</strong>：风险承受能力、睡眠状况、税收等级、当前收入需求。</li><li><strong>从自己家里开始漫步</strong>：买房有税收和强制储蓄优势；REITs可投资商业地产。</li><li><strong>债券领域漫步</strong>：零息债券、债券基金、免税债券、TIPS、垃圾债、外国债；金融压制时可用股利增长股替代部分债券。</li><li><strong>黄金、收藏品及其他投资品</strong>：黄金可少量配置；收藏品、商品期货、对冲基金、私募股权、风险投资对普通投资者多不适宜。</li><li><strong>佣金成本</strong>：低成本指数基金和折扣经纪；避免包管账户。</li><li><strong>多样化</strong>：避免塌陷区和绊脚石，广泛分散。</li></ol>
+<p><strong>解析：</strong><br>本章是投资前的“热身”：储蓄、保险、现金、税收、目标、房产、债券、另类投资、成本、多样化。核心是<strong>先保住本金和购买力，再谈增值。</strong></p>
+<hr>
+<h3>第13章 金融竞赛的障碍：理解、预测股票和债券收益</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>股票长期收益公式</strong><ul><li>股票长期收益率 ≈ 初始股利收益率 + 盈利/股利增长率。</li><li>短期还受估值变化影响。</li></ul></li><li><strong>债券长期收益</strong><ul><li>长期≈初始到期收益率。</li><li>未持有到期时，利率变化影响价格。</li></ul></li><li><strong>金融市场四个时代</strong><ul><li>1947～1968：舒适安逸，股票高收益，债券低收益；</li><li>1969～1981：焦虑不安，通胀高，股债实际收益差；</li><li>1982～2000：精神焕发，股债黄金时代；</li><li>2000～2009：感到幻灭，“失落的10年”；</li><li>2009～2018：股票和债券表现良好。</li></ul></li><li><strong>未来收益</strong><ul><li>2018年债券收益率低，股票预期约7%或更低。</li><li>高CAPE预示未来长期收益可能偏低。</li><li>不要用后视镜投资。</li></ul></li></ol>
+<p><strong>解析：</strong><br>收益由初始收益率、增长率和估值变化决定。投资者应降低长期收益预期，不能假设过去高收益会简单重演。</p>
+<hr>
+<h3>第14章 生命周期投资指南</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>资产配置五原则</strong><ul><li>风险与收益相关；</li><li>持有期越长，风险越低；</li><li>定期等额平均成本投资法；</li><li>重新调整资产权重；</li><li>区分风险态度与风险承受能力。</li></ul></li><li><strong>三条一般准则</strong><ul><li>特定需求用专用资产匹配；</li><li>认清风险承受能力；</li><li>固定账户持续储蓄。</li></ul></li><li><strong>生命周期投资指南</strong><ul><li>年轻人：激进，股票占比高，国际多样化；</li><li>中年人：逐步增加债券、REITs、股利增长股；</li><li>退休前后：偏重债券和债券替代品，但保留部分股票抗通胀。</li></ul></li><li><strong>生命周期基金</strong><ul><li>自动调整资产配置，随年龄变保守。</li></ul></li><li><strong>退休后投资管理</strong><ul><li>年金：可提供终身收入，但成本高、灵活性差、无遗赠；</li><li>4%解决方案：每年提取不超过资产4%，并按通胀调整；</li><li>提款顺序：先应税账户，再延迟纳税账户，最后Roth。</li></ul></li></ol>
+<p><strong>解析：</strong><br>投资不是一套组合打天下。年龄、收入、风险承受能力决定资产配置。退休规划核心是<strong>可持续提款，避免长寿风险。</strong></p>
+<hr>
+<h3>第15章 三种步伐漫步华尔街</h3>
+<p><strong>核心内容：</strong></p>
+<ol><li><strong>省心省力漫步法：指数基金</strong><ul><li>购买广泛多样化指数基金，低成本、税收优势、长期持有。</li><li>推荐整体股市指数、国际指数、新兴市场、REITs、债券指数。</li><li>ETF适合一次性投资，共同基金适合定投。</li></ul></li><li><strong>亲力亲为漫步法：选股规则</strong><ul><li>规则1：买盈利增长至少连续五年超平均的公司；</li><li>规则2：不付超过坚实基础价值的价格；</li><li>规则3：寻找能建立空中楼阁的增长故事；</li><li>规则4：尽可能少交易，卖亏损股抵税。</li></ul></li><li><strong>使用替身漫步法：专业顾问</strong><ul><li>主动基金过去业绩不能预测未来；</li><li>低费率、低换手率是少数可靠预测变量；</li><li>自动导航式顾问、TLH抵税技巧；</li><li>传统顾问费用高、利益冲突。</li></ul></li><li><strong>总结</strong><ul><li>核心组合指数化；</li><li>卫星部分可主动选股或配置多因素基金；</li><li>长期坚持、多样化、再平衡。</li></ul></li></ol>
+<p><strong>解析：</strong><br>三种步伐对应三类投资者：完全被动、主动选股、委托顾问。作者最推荐指数化核心，主动部分只应用输得起的钱。</p>
+<hr>
+<h2>附录A 衍生品基础知识</h2>
+<p><strong>核心内容：</strong></p>
+<ul><li>衍生品：期货、期权，价值衍生于标的资产。</li><li>期货：未来以固定价格买卖商品的义务；可转移风险，也可高杠杆投机。</li><li>期权：看涨、看跌、备兑、无担保期权。</li><li>历史案例：郁金香期权、亨特兄弟白银逼仓、宝洁、巴林银行、长期资本管理公司。</li><li>风险：杠杆、交易成本、对手方风险、可能巨亏。</li><li>个人规则：<ol><li>95%指数基金，5%可投机；</li><li>卖出期权增强组合收益；</li><li>指数期货对冲。</li></ol></li></ul>
+<p><strong>解析：</strong><br>衍生品是高风险工具，普通投资者应极度谨慎。技术可用于对冲，但不应作为快速致富手段。</p>
+<hr>
+<h2>附录B 期货和期权市场的价格决定因素</h2>
+<p><strong>核心内容：</strong></p>
+<ul><li>期货价格取决于：现货价格、利率、储存成本、便利收益。</li><li>期权价格五因素：行权价、股票价格、到期日、股票波动性、利率。</li><li>布莱克—斯科尔斯模型、二项式期权定价模型。</li><li>二项式模型用简单例子说明完全对冲组合与无风险利率。</li></ul>
+<p><strong>解析：</strong><br>期权定价有科学模型，但个人投资者难以获得机构级成本和信息优势。</p>
+<hr>
+<h2>附录C 随机漫步者的共同基金、交易所交易基金参考指南</h2>
+<p><strong>核心内容：</strong></p>
+<ul><li>表C-1至C-9列出：<ul><li>应税货币市场基金；</li><li>全国免税货币市场基金；</li><li>一般股票指数基金及ETF；</li><li>房地产基金及ETF；</li><li>国际指数基金及ETF；</li><li>公司债券、外国债券基金及ETF；</li><li>股利增长型基金及ETF；</li><li>“聪明的β”基金及ETF；</li><li>封闭式市政债券基金。</li></ul></li><li>目的是为随机漫步者提供低成本、多样化工具参考。</li></ul>
+<p><strong>解析：</strong><br>附录是工具清单，核心仍是低成本、广泛多样化、税收效率。</p>
+<hr>
+<h2>后记</h2>
+<p><strong>核心内容：</strong></p>
+<ul><li>2016年后，资金持续从主动基金流向指数基金，指数基金占比超过40%。</li><li>主动管理批评指数基金：搭便车、造成所有权集中、可能损害市场有效性。</li><li>作者回应：<ul><li>主动交易者仍会使价格反映信息；</li><li>指数基金没有动力鼓励反竞争；</li><li>指数化降低费用，改善数百万投资者退休储蓄；</li><li>指数基金对社会有益。</li></ul></li></ul>
+<p><strong>解析：</strong><br>后记重申全书立场：指数化不是市场缺陷，而是市场经济中搭便车的正常现象。指数基金仍是普通投资者的最佳核心工具。</p>
+<hr>
+<h1>全书核心结论与行动清单</h1>
+<ol><li><strong>市场短期不可预测，长期由盈利、股利、估值和利率驱动。</strong></li><li><strong>绝大多数主动管理型基金长期跑不赢低成本指数基金。</strong></li><li><strong>技术分析不可靠，基本面分析也难以持续创造超额收益。</strong></li><li><strong>泡沫反复出现：郁金香、南海、1929、电子热、漂亮50、日本、互联网、房市、加密货币。</strong></li><li><strong>投资者最大敌人是自己：过度自信、跟风、过度交易、损失厌恶、追逐热门。</strong></li><li><strong>资产配置比选股更重要：股票、债券、房地产、国际资产广泛多样化。</strong></li><li><strong>生命周期决定风险承受力：年轻人多股票，年长者多债券和收入型资产。</strong></li><li><strong>低成本、税收优势、定期再平衡、长期持有是制胜关键。</strong></li><li><strong>核心组合应指数化；卫星部分可用输得起的钱主动选股或尝试“聪明的β”。</strong></li><li><strong>退休规划：尽早储蓄、持续定投、控制提款率，必要时使用年金和4%解决方案。</strong></li></ol>
+<p><strong>一句话总结：</strong><br>《漫步华尔街》不是教人战胜市场，而是教人<strong>不要被市场战胜</strong>：通过指数化、多样化、低成本、长期持有和生命周期配置，普通投资者可以获得可靠而体面的长期回报。</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +297,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-muy8mbwt";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-muy8mbwt"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

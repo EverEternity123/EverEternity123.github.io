@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-palette="warm">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>写作台 · Ever Eternity</title>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf7f2">
+<meta name="theme-color" content="#faf6ef">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://evereternity123.github.io; base-uri 'self'; object-src 'none';">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
@@ -20,19 +20,38 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/write.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
-<link rel="stylesheet" href="assets/css/admin.css?v=f295a8db">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="stylesheet" href="assets/css/admin.css?v=fb3f0fc2">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    var theme = saved || sys;
+    root.setAttribute('data-theme', theme);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') {
+      root.setAttribute('data-palette', pal);
+    } else {
+      pal = 'warm';
+      root.setAttribute('data-palette', pal);
+    }
+    var colors = {
+      warm: { light: '#faf6ef', dark: '#151210' },
+      aurora: { light: '#f2f5ff', dark: '#0b0f1a' },
+      mist: { light: '#f2f7f7', dark: '#0f1617' },
+      dusk: { light: '#faf4f5', dark: '#141013' }
+    };
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && colors[pal]) meta.setAttribute('content', colors[pal][theme] || colors[pal].light);
   } catch (e) { /* ignore */ }
 })();
 </script>
 </head>
 <body>
+
+<a class="skip-link" href="#admin-main">跳到主内容</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -40,10 +59,8 @@
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="写作台导航">
       <a href="index.html">看博客</a>
-      <!-- 写作台自己也会被 Pages 缓存 10 分钟（改了布局/字段手机上打开还是老样子），
-           所以前台那五个页面有的这个按钮，这里也要有。处理在 admin.js 的 initSync()。 -->
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
@@ -55,13 +72,14 @@
   </div>
 </header>
 
-<main class="admin">
+<main class="admin" id="admin-main">
 
   <!-- ================= 连接 ================= -->
   <section id="view-connect" hidden>
-    <div class="admin-card">
+    <div class="admin-card connect-card">
+      <div class="card-kicker">WRITING DESK · 直连发布</div>
       <h1>写作台</h1>
-      <p class="lead">连上你的 GitHub 仓库之后，就能在手机上直接写文章。保存会提交到仓库，网站大约 1 分钟后自动更新。</p>
+      <p class="lead">连上你的 GitHub 仓库之后，就能在浏览器里直接写文章、实时分屏预览并原子发布。保存会直连提交到仓库，网站大约 1 分钟后自动更新。</p>
 
       <div class="repo-info" id="repo-info"></div>
 
@@ -78,8 +96,7 @@
           <input type="password" id="f-token" autocomplete="off"
                  placeholder="github_pat_… 或 ghp_…" spellcheck="false">
         </label>
-        <button class="btn btn-primary btn-block" id="btn-connect">连接</button>
-        <!-- 2026-12-15 主人说「打开慢而且没有进度条」：给登录过程一个看得见的进度条 -->
+        <button class="btn btn-primary btn-block" id="btn-connect" type="button">连接仓库</button>
         <div class="login-prog" id="login-prog" hidden>
           <div class="login-prog-bar"><i id="login-prog-fill"></i></div>
           <p class="login-prog-text" id="login-prog-text"></p>
@@ -88,11 +105,11 @@
         <details class="howto">
           <summary>怎么拿到这个令牌？</summary>
           <ol>
-            <li>手机上打开
+            <li>打开
               <a href="https://github.com/settings/personal-access-tokens/new"
                  target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a>
               （需要先登录 GitHub）</li>
-            <li>Token name 随便填，比如 <code>everternity-blog</code></li>
+            <li>Token name 随便填，比如 <code>evereternity-blog</code></li>
             <li>Expiration 选一个期限，比如 1 年</li>
             <li><b>Repository access</b> 选 <b>Only select repositories</b>，
               只勾选放博客的那个仓库</li>
@@ -101,8 +118,8 @@
             <li>点最下面 <b>Generate token</b>，复制生成的 <code>github_pat_…</code> 贴到上面</li>
           </ol>
           <p class="howto-note">
-            令牌只保存在你这台设备的浏览器里，不会上传到任何地方。
-            但它等同于这个仓库的写权限，别分享给别人；换手机需要重新贴一次。
+            令牌只保存在你这台设备的浏览器里，不会上传到任何第三方服务器。
+            但它等同于这个仓库的写权限，别分享给别人；换设备需要重新贴一次。
           </p>
         </details>
       </div>
@@ -112,28 +129,25 @@
   <!-- ================= 文章列表 ================= -->
   <section id="view-list" hidden>
     <div class="admin-bar">
-      <h1>我的文章</h1>
-      <div class="group">
+      <div class="bar-title-wrap">
+        <h1>我的文章</h1>
         <span class="pill" id="count-pill">—</span>
-        <button class="btn" id="btn-tags">标签总览</button>
-        <button class="btn" id="btn-site">站点信息</button>
-        <button class="btn" id="btn-drafts">草稿箱</button>
-        <button class="btn btn-primary" id="btn-new">＋ 写新的</button>
+      </div>
+      <div class="group">
+        <button class="btn" id="btn-tags" type="button">标签总览</button>
+        <button class="btn" id="btn-site" type="button">站点信息</button>
+        <button class="btn" id="btn-drafts" type="button">草稿箱</button>
+        <button class="btn btn-primary" id="btn-new" type="button">＋ 写新的</button>
       </div>
     </div>
 
-    <!-- 别让人以为写作台只能发文章。「站点信息」原本在列表最下面，
-         文章一多就得滚很久才看得见，所以挪到顶栏，再补这一句说明。 -->
     <p class="admin-hint">
-      首页的介绍、关于页、页脚落款不在文章里 —— 点上面的「站点信息」改。
-      想调标签的先后、改名或合并，点「标签总览」；没写完 / 没保存的稿子在「草稿箱」里。
+      首页介绍、关于页与页脚落款在「站点信息」里修改；调整标签顺序、改名或合并点「标签总览」；本地未发布的稿子与删除备份保存在「草稿箱」。
     </p>
 
     <div class="repo-strip" id="repo-strip"></div>
     <div class="banner banner-warn" id="token-exp-banner" hidden></div>
 
-    <!-- 搜索：跟站外首页同一个口径（标题 / 摘要 / 正文 / 标签），
-         外加「作者」—— 写作台里常要按作者找（2026-10-07 主人要求）。 -->
     <div class="admin-search">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input type="search" id="admin-search" autocomplete="off" spellcheck="false"
@@ -142,11 +156,8 @@
               aria-label="清空搜索">×</button>
     </div>
 
-    <!-- 按标签筛文章：标签多了以后靠它找文章，交互和首页的标签栏一致 -->
     <div class="tagbar admin-tagbar" id="admin-tagbar" hidden></div>
 
-    <!-- 批量编辑模式：排序 + 改标签 + 隐藏，改完点「保存全部改动」一次提交。
-         新文章不用管，它会按日期自动落到对应的位置 -->
     <div class="batch-bar" id="batch-bar" hidden>
       <div class="batch-note">
         <span class="hint-fine"><b>按住任意一行直接拖</b>调顺序。标签点 <b>×</b> 删掉、
@@ -154,13 +165,12 @@
         <span class="hint-coarse"><b>按住左边的序号拖</b>调顺序，也可以用
           <b>↑</b> <b>↓</b> 置顶。标签点 <b>×</b> 删掉、在「＋标签」里回车加上；
           右边按钮切换公开 / 隐藏。改完点「保存全部改动」。</span>
-        <span class="batch-tip">新发的文章不用管，它会自动排在所有文章最前面。
-          想调首页标签栏里标签的先后，点「标签总览」拖。</span>
+        <span class="batch-tip">新发的文章会自动按日期落位。想调首页标签栏先后，点「标签总览」拖。</span>
       </div>
       <div class="batch-ops">
-        <button class="btn" id="btn-batch-tags">标签总览</button>
-        <button class="btn btn-primary" id="btn-batch-save">保存全部改动</button>
-        <button class="btn" id="btn-batch-cancel">取消</button>
+        <button class="btn" id="btn-batch-tags" type="button">标签总览</button>
+        <button class="btn btn-primary" id="btn-batch-save" type="button">保存全部改动</button>
+        <button class="btn" id="btn-batch-cancel" type="button">取消</button>
       </div>
     </div>
 
@@ -169,254 +179,258 @@
     <ul class="admin-list" id="list"></ul>
     <div class="empty-note" id="list-empty" hidden>还没有文章，点右上角开始写第一篇。</div>
 
+    <div class="rebuild-prog" id="rebuild-prog" hidden>
+      <div class="login-prog-bar"><i id="rebuild-prog-fill"></i></div>
+      <p class="login-prog-text" id="rebuild-prog-text"></p>
+    </div>
+
     <div class="admin-actions">
-      <button class="btn" id="btn-batch">批量编辑文章</button>
-      <button class="btn" id="btn-refresh">刷新</button>
-      <button class="btn" id="btn-export">导出备份</button>
-      <button class="btn btn-ghost" id="btn-disconnect">断开连接</button>
+      <button class="btn" id="btn-batch" type="button">批量编辑文章</button>
+      <button class="btn" id="btn-refresh" type="button">刷新</button>
+      <button class="btn btn-rebuild" id="btn-rebuild" type="button"
+              title="重新生成所有公开文章的 p/*.html 静态页、data/c/*.json、data/index.json、data/search.json、feed.xml、sitemap.xml，并清理已隐藏或已删除的残留文件">一键重建全站静态页与索引</button>
+      <button class="btn" id="btn-export" type="button">导出备份</button>
+      <button class="btn btn-ghost" id="btn-disconnect" type="button">断开连接</button>
     </div>
   </section>
 
   <!-- ================= 编辑器 ================= -->
   <section id="view-edit" hidden>
-    <div class="admin-bar">
-      <button class="btn btn-ghost" id="btn-back">← 返回列表</button>
-      <div class="group">
+    <div class="admin-bar edit-sticky-bar">
+      <div class="group edit-bar-left">
+        <button class="btn btn-ghost" id="btn-back" type="button">← 返回列表</button>
         <span class="pill" id="edit-mode">新文章</span>
+      </div>
+      <div class="group edit-bar-right">
+        <div class="edit-mode-switch" id="edit-mode-switch" role="group" aria-label="切换编辑与预览布局">
+          <span class="ems-thumb" aria-hidden="true"></span>
+          <button type="button" data-mode="write" aria-pressed="false">专注写作</button>
+          <button type="button" data-mode="split" aria-pressed="false">分屏预览</button>
+          <button type="button" data-mode="preview" aria-pressed="false">全屏预览</button>
+        </div>
       </div>
     </div>
 
     <div class="banner" id="draft-banner" hidden>
       <span class="grow" id="draft-text">检测到一份未保存的草稿</span>
-      <button class="btn" id="btn-draft-restore">恢复</button>
-      <button class="btn btn-ghost" id="btn-draft-discard">丢弃</button>
+      <button class="btn" id="btn-draft-restore" type="button">恢复</button>
+      <button class="btn btn-ghost" id="btn-draft-discard" type="button">丢弃</button>
     </div>
 
-    <!-- 2026-10-06 主人最终定的布局：**两行、每行三个文本框、三列等宽**。
-         第 1 行 标题|作者|日期，第 2 行 原文链接|标签|值得阅读程度
-         （按字段顺序三三切开，主人选的）。
-         ⚠️ 演变过程别再走回头路：
-            ① 最早「一行三个」（.cols-3）；
-            ② 主人要「一行两个」→ 三行两列；
-            ③ 试过「按内容给宽度」（.wide-left / .wide-right）→ 主人说太丑；
-            ④ 改成三行两列等宽 → 主人又要「两行每行三个」→ 就是现在这样。
-            结论：主人要的是**整齐的等宽网格**，别再加比例修饰类、别再擅自改列数。 -->
-    <div class="field-row cols-3">
-      <label class="field">
-        <span>标题</span>
-        <input type="text" id="f-title" placeholder="今天想写点什么" maxlength="120">
-      </label>
-      <label class="field">
-        <span>作者</span>
-        <input type="text" id="f-author" placeholder="留空 = Ever Eternity" maxlength="60"
-               autocomplete="off" spellcheck="false">
-      </label>
-      <!-- ⚠️ .field-date 给日期框一个 min-width —— 三列等宽时它只占 1/3，
-          真被压到 150px 以下时至少还能显示完整「2026/10/06」（2026-10-04 踩过）。 -->
-      <label class="field field-date">
-        <span>日期</span>
-        <input type="date" id="f-date">
-      </label>
-    </div>
-
-    <!-- 第 2 行：原文链接|标签|值得阅读程度。
-         原文链接 = 文章页「AI 摘要与评价」旁边那个「查看原文」按钮。
-         2026-10-04 之前它是写在正文第一行的 [查看原文](url)，已批量搬到这个字段。
-         留空 = 文章页不显示那个按钮（纯原创的文章就是这样）。
-         用 text + inputmode=url：手机上照样弹网址键盘，但不会被浏览器的
-         原生 url 校验拦下来（粘贴来的地址里带空格、带中文都常见）。
-
-         · 值得阅读程度 = 0–100 的整数（主人 2026-10-05 要求）。填了 → 首页卡片和
-           「全部文章」列表上多一个「评分 NN」的小胶囊，**不用点进文章**就看得见；
-           留空 → 这个键根本不写进 JSON，前台什么都不显示。
-           ⚠️ 它是 posts.json 里的**独立字段** `score`，跟上面那块 AI 摘要**没有关系** ——
-              摘要最后那段「值得阅读程度：NN / 100 —— 理由」是摘要自己的文字，
-              在这里改分数**不会**去动它（主人明确说过那段不用删，别自作主张）。
-           用 text + inputmode=numeric 而不是 number：手机上一样弹数字键盘，
-           但 number 输入框带上下箭头、还会因为 `e` / `-` 之类字符判成空值，不值当。
-         ⚠️ 标签那格必须是 <div class="field"> 不能是 <label> —— 它下面紧跟着一排
-            「点一下就选上」的已有标签按钮，套在 label 里点按钮会连带触发 label 的
-            默认行为（把焦点抢回输入框）。
-         ⚠️ #tag-picks 那排按钮**放在这两行外面**（下面紧跟着）—— 它是横向排开的
-            一堆按钮，塞进三列里会把这一行撑变形。 -->
-    <div class="field-row cols-3">
-      <label class="field">
-        <span>原文链接</span>
-        <input type="text" id="f-source" inputmode="url"
-               placeholder="可留空；留空则文章页不显示「查看原文」">
-      </label>
-      <div class="field field-tags">
-        <span>标签</span>
-        <input type="text" id="f-tags" placeholder="生活, 随笔">
+    <!-- 文章元信息面板（可按需收起，专注分屏写作） -->
+    <div class="editor-meta-card" id="editor-meta-card">
+      <div class="meta-card-head">
+        <span class="meta-card-title">文章信息</span>
+        <button class="btn btn-ghost btn-meta-toggle" id="btn-meta-toggle" type="button"
+                aria-expanded="true" aria-controls="editor-meta-body">收起元信息</button>
       </div>
-      <label class="field">
-        <span>值得阅读程度</span>
-        <input type="text" id="f-score" inputmode="numeric" maxlength="3"
-               placeholder="0–100，留空就不显示">
-      </label>
-    </div>
+      <div class="editor-meta-body" id="editor-meta-body">
+        <!-- 两行、每行三个文本框、三列等宽（2026-10-06 定稿） -->
+        <div class="field-row cols-3">
+          <label class="field">
+            <span>标题</span>
+            <input type="text" id="f-title" placeholder="今天想写点什么" maxlength="120">
+          </label>
+          <label class="field">
+            <span>作者</span>
+            <input type="text" id="f-author" placeholder="留空 = Ever Eternity" maxlength="60"
+                   autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field field-date">
+            <span>日期</span>
+            <input type="date" id="f-date">
+          </label>
+        </div>
 
-    <!-- 已有标签按钮由 assets/js/admin.js 的 renderTagPicks() 渲染。
-         默认藏着，一个可选的标签都没有时不占位置。 -->
-    <div class="tag-picks" id="tag-picks" hidden></div>
+        <div class="field-row cols-3">
+          <label class="field">
+            <span>原文链接</span>
+            <input type="text" id="f-source" inputmode="url"
+                   placeholder="可留空；留空则文章页不显示「查看原文」">
+          </label>
+          <div class="field field-tags">
+            <span>标签</span>
+            <input type="text" id="f-tags" placeholder="生活, 随笔">
+          </div>
+          <label class="field">
+            <span>值得阅读程度</span>
+            <input type="text" id="f-score" inputmode="numeric" maxlength="3"
+                   placeholder="0–100，留空就不显示">
+          </label>
+        </div>
 
-    <!-- 文章状态：三个开关并成一排（2026-10-04 主人要求 —— 原来三个各占一整行、
-         每个还带一段说明，太占地方）。现在只留开关本身，勾没勾上一眼看得出。
-         ⚠️ 里面仍然是 <label class="check"> 包着真的 <input type="checkbox">：
-            点哪儿都能切换、键盘也能切，无障碍和测试脚本用的
-            `label.check:has(#f-hidden)` 选择器都继续有效 —— **别改成 <button>**。
-         以后要加开关，往 .check-row 里再塞一个 <label class="check"> 就行。 -->
-    <div class="check-row">
-      <label class="check">
-        <input type="checkbox" id="f-hidden">
-        <span class="check-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-               stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-        </span>
-        <span class="check-text">隐藏文章</span>
-      </label>
-      <label class="check">
-        <input type="checkbox" id="f-ai-on" checked>
-        <span class="check-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-               stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-        </span>
-        <span class="check-text">显示 AI 摘要</span>
-      </label>
-      <label class="check">
-        <input type="checkbox" id="f-source-gone">
-        <span class="check-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-               stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-        </span>
-        <span class="check-text">原文已删除</span>
-      </label>
-    </div>
+        <div class="tag-picks" id="tag-picks" hidden></div>
 
-    <!-- 原文已删除：有些知乎回答 / 公众号文章后来被作者删了，链接打不开。
-         按钮照样显示（好让人知道这篇是有出处的），但点了不跳转、弹个提示。
-         开关本身在上面那排 .check-row 里（id 是 #f-source-gone，
-         写进 JSON 是 sourceGone: true）。地址找不回来的话，上面的链接留空也行。 -->
+        <div class="check-row">
+          <label class="check">
+            <input type="checkbox" id="f-hidden">
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span class="check-text">隐藏文章</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="f-ai-on" checked>
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span class="check-text">显示 AI 摘要</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="f-source-gone">
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span class="check-text">原文已删除</span>
+          </label>
+        </div>
 
-    <!-- AI 摘要与评价：**支持 Markdown**（2026-10-06 起）。
-         文章页上由 app.js 的 MD.render() 渲染，所以 `**粗体**`、`*斜体*`、`- 列表`、
-         `[链接](网址)` 这些都会生效 —— 跟正文是**同一个渲染器**，写法完全一致。
-         段落之间空一行即可；留空 = 那块根本不出现；文章页默认收起，点了才展开。
-         长度给得宽一点 —— 长文的摘要 + 评价会写到三四百字。
-         ⚠️ 旁边那个「显示 AI 摘要」开关只管**显不显示**，不会删掉这里写的文字
-            （写进 JSON 是 aiOff: true）；关掉时输入框会变灰，逻辑在 admin.js 的
-            syncAiSwitch()。开关本身在上面那排 .check-row 里。
-         ⚠️ 这里是**纯文本框、没有实时预览**（正文那个编辑器才有工具栏）。
-            别为了「所见即所得」把 textarea 换成 contenteditable —— 保存路径读的是
-            `$('#f-ai').value`，换了就等于把整条保存链子重写一遍。 -->
-    <label class="field">
-      <span>总结与评价（可留空）</span>
-      <textarea id="f-ai" rows="4" maxlength="3000"
-                placeholder="摘要写一段；空一行，再用 **评价** 起头写评价。短文可以只写评价。"></textarea>
-      <!-- ⚠️ 选择器要写成 `.field .field-hint`（见 admin.css）才压得过 `.field > span`
-          （那是字段名的样式，字号 13px）—— 不然这条提示跟字段名长得一模一样。 -->
-      <span class="field-hint">支持 Markdown：**加粗**、*斜体*、`代码`、[链接](网址)、- 列表、&gt; 引用</span>
-    </label>
-
-    <!-- 「隐藏文章」开关也在上面那排 .check-row 里（id 是 #f-hidden）。
-         勾上 = 首页、全部文章、标签里都不出现，别人翻不到；用链接
-         post.html?p=… 打开仍然能看到。 -->
-
-    <!-- 正文：这里是 div 不是 label —— 里面要塞「插入图片」按钮和一个
-         file input，套在 label 里的话点按钮会连带触发 label 的默认行为。 -->
-    <div class="field">
-      <span>正文 · 支持 Markdown</span>
-      <div class="editor-tools">
-        <button class="btn btn-tool" id="btn-image" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="16" rx="2.5"/>
-            <circle cx="8.6" cy="9.6" r="1.6"/>
-            <path d="M4 17.5l4.6-4.3a1.6 1.6 0 0 1 2.2 0L20 20"/>
-          </svg>
-          插入图片
-        </button>
-        <span class="tool-hint" id="image-hint">照片会自动压到长边 1600px 以内再传</span>
-        <!-- 字数 / 阅读时长。数字由 admin.js 的 updateCount() 填，
-             格式走 markdown.js 的 MD.readingLabel() —— 和文章页**同一份**，别在这写死。 -->
-        <span class="tool-hint count-hint" id="f-count"
-              title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">0 字 · 约 1 分钟读完</span>
+        <label class="field field-ai-wrap">
+          <span>总结与评价（可留空）</span>
+          <textarea id="f-ai" rows="3" maxlength="3000"
+                    placeholder="摘要写一段；空一行，再用 **评价** 起头写评价。短文可以只写评价。"></textarea>
+          <span class="field-hint">支持 Markdown 与 LaTeX：**加粗**、*斜体*、`代码`、[链接](网址)、$公式$、- 列表、&gt; 引用</span>
+        </label>
       </div>
-
-      <!-- 手机上系统自带的文字菜单常常只给「复制/粘贴」，剪切和删除要翻二级菜单，
-           还经常被键盘顶掉 —— 所以自己给一排按钮。
-           ⚠️ 选区要**提前记下来**（点按钮时 textarea 会失焦，浏览器可能把选区清掉），
-              删除走 execCommand('delete') 以保住浏览器的撤销栈。
-           逻辑在 assets/js/admin.js 的 initTextTools()。 -->
-      <div class="editor-tools text-tools">
-        <button class="btn btn-tool" id="btn-cut" type="button">剪切</button>
-        <button class="btn btn-tool" id="btn-copy" type="button">复制</button>
-        <button class="btn btn-tool" id="btn-paste" type="button">粘贴</button>
-        <button class="btn btn-tool" id="btn-del" type="button">删除</button>
-        <span class="tool-hint sel-hint" id="sel-hint">未选中文字</span>
-        <button class="btn btn-tool" id="btn-undo" type="button">撤销</button>
-        <button class="btn btn-tool" id="btn-redo" type="button">重做</button>
-      </div>
-      <textarea id="f-content" placeholder="直接写就行。
-
-## 小标题
-**粗体**、*斜体*、> 引用、- 列表 都支持。
-
-空行分段，段落内换行会保留。"></textarea>
-      <!-- 图片走同一个 GitHub Contents API 传到 assets/img/post/，跟文章一起发布 -->
-      <input type="file" id="f-image" accept="image/*" multiple hidden>
     </div>
 
-    <div id="preview-wrap" hidden>
-      <div class="preview-label">预览</div>
-      <!-- AI 摘要与评价（2026-10-07 加）。位置跟文章页一致：正文**上面**。
-           内容由 admin.js 的 renderPreviewAi() 填。
-           ⚠️ 结构**照抄文章页**（post.html 的 #ai-intro）—— 主人 2026-10-07 要求
-              「预览里的 AI 摘要也要能折叠收纳」。折叠动画全靠 style.css 的
-              `.ai-intro.open .ai-intro-body { grid-template-rows: 1fr }`，
-              自己另起一套（比如 max-height）迟早跟文章页长得不一样。
-           ⚠️ 默认给 `open`：预览的用途就是「看内容」，收起态会让人以为摘要没渲染出来。
-              （文章页默认收起是为了不占正文位置，预览没这个顾虑。）
-           ⚠️ 开关关掉时只留一条灰字说明、不渲染内容 —— 文章页那时也不显示，
-              不然预览会骗人。 -->
-      <div id="preview-ai" hidden>
-        <div class="ai-intro open" id="preview-ai-box">
-          <div class="ai-tools">
-            <button class="ai-toggle" id="preview-ai-toggle" type="button"
-                    aria-expanded="true" aria-controls="preview-ai-body">
-              <span class="ai-label">总结与评价</span>
-              <svg class="ai-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                   aria-hidden="true">
-                <path d="M6 9l6 6 6-6"/>
+    <!-- 正文分屏工作区：左编辑 / 右实时预览 -->
+    <div class="editor-workspace" id="editor-workspace" data-mode="write">
+      <div class="editor-pane" id="editor-pane">
+        <div class="editor-drop-mask" id="editor-drop-mask" aria-hidden="true">
+          <div class="drop-mask-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.6" cy="9.6" r="1.6"/><path d="M4 17.5l4.6-4.3a1.6 1.6 0 0 1 2.2 0L20 20"/></svg>
+            <span>松手上传图片（自动转 WebP 优化）</span>
+          </div>
+        </div>
+
+        <!-- Markdown 格式化工具栏 -->
+        <div class="md-toolbar" id="md-toolbar" role="toolbar" aria-label="Markdown 格式工具栏">
+          <div class="tb-group">
+            <button class="tb-btn" type="button" data-fmt="h2" title="二级标题 (## )">H2</button>
+            <button class="tb-btn" type="button" data-fmt="h3" title="三级标题 (### )">H3</button>
+          </div>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <div class="tb-group">
+            <button class="tb-btn tb-bold" type="button" data-fmt="bold" title="粗体 (Ctrl/Cmd+B)">B</button>
+            <button class="tb-btn tb-italic" type="button" data-fmt="italic" title="斜体 (Ctrl/Cmd+I)">I</button>
+            <button class="tb-btn tb-strike" type="button" data-fmt="strike" title="删除线 (~~text~~)">S</button>
+          </div>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <div class="tb-group">
+            <button class="tb-btn" type="button" data-fmt="quote" title="引用块 (> )">引用</button>
+            <div class="callout-picker">
+              <button class="tb-btn" type="button" id="btn-callout" data-fmt="callout-menu" aria-haspopup="menu" aria-expanded="false" title="插入提示块 (Callout)">提示块 ▾</button>
+              <div class="callout-menu" id="callout-menu" role="menu" hidden>
+                <button type="button" role="menuitem" data-callout="NOTE">NOTE · 备注</button>
+                <button type="button" role="menuitem" data-callout="TIP">TIP · 技巧</button>
+                <button type="button" role="menuitem" data-callout="IMPORTANT">IMPORTANT · 重要</button>
+                <button type="button" role="menuitem" data-callout="WARNING">WARNING · 警告</button>
+                <button type="button" role="menuitem" data-callout="CAUTION">CAUTION · 注意</button>
+              </div>
+            </div>
+            <button class="tb-btn tb-mono" type="button" data-fmt="code" title="代码块 (```)">&lt;/&gt;</button>
+          </div>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <div class="tb-group">
+            <button class="tb-btn tb-mono" type="button" data-fmt="math-inline" title="行内 LaTeX 公式 ($...$)">$</button>
+            <button class="tb-btn tb-mono" type="button" data-fmt="math-block" title="块级 LaTeX 公式 ($$...$$)">$$</button>
+            <button class="tb-btn" type="button" data-fmt="table" title="插入 Markdown 表格">表格</button>
+          </div>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <div class="tb-group">
+            <button class="tb-btn" type="button" data-fmt="link" title="插入链接 (Ctrl/Cmd+K)">链接</button>
+            <button class="tb-btn tb-image" id="btn-image" type="button" title="上传并插入图片（自动转 WebP 优化）">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                <circle cx="8.6" cy="9.6" r="1.6"/>
+                <path d="M4 17.5l4.6-4.3a1.6 1.6 0 0 1 2.2 0L20 20"/>
               </svg>
+              <span>图片</span>
             </button>
           </div>
-          <div class="ai-intro-body" id="preview-ai-body">
-            <div class="ai-intro-clip">
-              <div class="ai-intro-inner" id="preview-ai-inner"></div>
-            </div>
+        </div>
+
+        <!-- 选区快捷编辑 + 字数/上传提示栏 -->
+        <div class="editor-subbar">
+          <div class="editor-tools text-tools">
+            <button class="btn btn-tool" id="btn-cut" type="button">剪切</button>
+            <button class="btn btn-tool" id="btn-copy" type="button">复制</button>
+            <button class="btn btn-tool" id="btn-paste" type="button">粘贴</button>
+            <button class="btn btn-tool" id="btn-del" type="button">删除</button>
+            <button class="btn btn-tool" id="btn-undo" type="button">撤销</button>
+            <button class="btn btn-tool" id="btn-redo" type="button">重做</button>
+            <span class="tool-hint sel-hint" id="sel-hint">未选中文字</span>
+          </div>
+          <div class="editor-stats">
+            <span class="tool-hint" id="image-hint">支持粘贴/拖拽图片 · 自动转 WebP 优化（最大宽 1920px）</span>
+            <span class="tool-hint count-hint" id="f-count"
+                  title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">0 字 · 约 1 分钟读完</span>
           </div>
         </div>
-        <div class="preview-note" id="preview-ai-off" hidden>
-          这篇关掉了「显示 AI 摘要与评价」—— 文章页不会出现这一块（文字还在，随时能勾回来）。
+
+        <textarea id="f-content" placeholder="直接写就行。
+
+## 小标题
+**粗体**、*斜体*、~~删除线~~、> 引用、> [!TIP] 提示块、$E=mc^2$ 公式、代码块与表格都支持。
+
+可直接粘贴截图或拖拽图片到此处自动压缩上传。"></textarea>
+        <input type="file" id="f-image" accept="image/*" multiple hidden>
+      </div>
+
+      <!-- 实时预览面板 -->
+      <div class="preview-pane" id="preview-wrap" hidden>
+        <div class="preview-head">
+          <span class="preview-label">实时预览</span>
+          <button class="sync-pill on" id="btn-scroll-sync" type="button" aria-pressed="true"
+                  title="编辑框与预览框按比例同步滚动">同步滚动</button>
+        </div>
+        <div class="preview-scroll" id="preview-scroll">
+          <header class="preview-article-head" id="preview-header"></header>
+          <div id="preview-ai" hidden>
+            <div class="ai-intro open" id="preview-ai-box">
+              <div class="ai-tools">
+                <button class="ai-toggle" id="preview-ai-toggle" type="button"
+                        aria-expanded="true" aria-controls="preview-ai-body">
+                  <span class="ai-label">总结与评价</span>
+                  <svg class="ai-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true">
+                    <path d="M6 9l6 6 6-6"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="ai-intro-body" id="preview-ai-body">
+                <div class="ai-intro-clip">
+                  <div class="ai-intro-inner" id="preview-ai-inner"></div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-note" id="preview-ai-off" hidden>
+              这篇关掉了「显示 AI 摘要与评价」—— 文章页不会出现这一块（文字还在，随时能勾回来）。
+            </div>
+          </div>
+          <article class="post-body preview-body" id="preview"></article>
         </div>
       </div>
-      <div class="post-body preview" id="preview"></div>
     </div>
 
     <div class="edit-actions">
       <div class="inner">
-        <button class="btn" id="btn-preview">预览</button>
-        <button class="btn btn-primary" id="btn-save">保存并发布</button>
+        <button class="btn" id="btn-preview" type="button">预览</button>
+        <button class="btn btn-primary" id="btn-save" type="button">保存并发布</button>
       </div>
     </div>
   </section>
+
   <!-- ================= 站点信息 ================= -->
-  <!-- 首页介绍、关于页、页脚落款。改的是 data/site.json，同样一次 commit 就上线。 -->
   <section id="view-site" hidden>
     <div class="admin-bar">
-      <button class="btn btn-ghost" id="btn-site-back">← 返回列表</button>
+      <button class="btn btn-ghost" id="btn-site-back" type="button">← 返回列表</button>
       <div class="group">
         <span class="pill" id="site-state">站点信息</span>
       </div>
@@ -429,72 +443,74 @@
     <p class="lead">这里是博客的固定页面：首页那段自我介绍、关于页、页脚落款。
       保存会提交到仓库，网站大约 1 分钟后更新。</p>
 
-    <h2 class="form-head">首页</h2>
+    <div class="admin-panel">
+      <h2 class="form-head">首页</h2>
 
-    <label class="field">
-      <span>大标题</span>
-      <input type="text" id="s-hero-title" maxlength="60" placeholder="从何时你也学会不要离群">
-    </label>
+      <label class="field">
+        <span>大标题</span>
+        <input type="text" id="s-hero-title" maxlength="60" placeholder="从何时你也学会不要离群">
+      </label>
 
-    <label class="field">
-      <span>一句话介绍</span>
-      <textarea id="s-hero-tagline" rows="3" maxlength="400"
-        placeholder="这里是 …… 的自留地。记录一些没什么用、但舍不得忘的事。"></textarea>
-    </label>
+      <label class="field">
+        <span>一句话介绍</span>
+        <textarea id="s-hero-tagline" rows="3" maxlength="400"
+          placeholder="这里是 …… 的自留地。记录一些没什么用、但舍不得忘的事。"></textarea>
+      </label>
 
-    <label class="field">
-      <span>小标签（逗号分隔，可以留空）</span>
-      <input type="text" id="s-hero-chips" placeholder="生活随笔, 更新不规律">
-    </label>
+      <label class="field">
+        <span>小标签（逗号分隔，可以留空）</span>
+        <input type="text" id="s-hero-chips" placeholder="生活随笔, 更新不规律">
+      </label>
 
-    <h2 class="form-head">关于页</h2>
+      <h2 class="form-head">关于页</h2>
 
-    <label class="field">
-      <span>副标题</span>
-      <input type="text" id="s-about-sub" maxlength="80" placeholder="一个不太擅长自我介绍的人">
-    </label>
+      <label class="field">
+        <span>副标题</span>
+        <input type="text" id="s-about-sub" maxlength="80" placeholder="一个不太擅长自我介绍的人">
+      </label>
 
-    <label class="field">
-      <span>「此刻」卡片标题（留空 = 不显示这张卡片）</span>
-      <input type="text" id="s-now-title" maxlength="60" placeholder="此刻（2026 年 9 月）">
-    </label>
+      <label class="field">
+        <span>「此刻」卡片标题（留空 = 不显示这张卡片）</span>
+        <input type="text" id="s-now-title" maxlength="60" placeholder="此刻（2026 年 9 月）">
+      </label>
 
-    <label class="field">
-      <span>「此刻」内容 · 每行一条，写成「名称 | 内容」</span>
-      <textarea id="s-now-items" rows="5"
-        placeholder="在读 | 一本翻了很多次都没读完的散文集&#10;在练 | 走路不戴耳机"></textarea>
-    </label>
+      <label class="field">
+        <span>「此刻」内容 · 每行一条，写成「名称 | 内容」</span>
+        <textarea id="s-now-items" rows="5"
+          placeholder="在读 | 一本翻了很多次都没读完的散文集&#10;在练 | 走路不戴耳机"></textarea>
+      </label>
 
-    <label class="field">
-      <span>正文 · 支持 Markdown</span>
-      <textarea id="s-about-body" rows="14"
-        placeholder="你好，我是 **Ever Eternity**。&#10;&#10;## 小标题&#10;&#10;- 列表&#10;&#10;单独一行写 {{此刻}}，卡片就放在那个位置。"></textarea>
-    </label>
+      <label class="field">
+        <span>正文 · 支持 Markdown</span>
+        <textarea id="s-about-body" rows="14"
+          placeholder="你好，我是 **Ever Eternity**。&#10;&#10;## 小标题&#10;&#10;- 列表&#10;&#10;单独一行写 {{此刻}}，卡片就放在那个位置。"></textarea>
+      </label>
 
-    <div id="site-preview-wrap" hidden>
-      <div class="preview-label">预览</div>
-      <div class="post-body about-body preview" id="site-preview"></div>
+      <div id="site-preview-wrap" hidden>
+        <div class="preview-label">关于页预览</div>
+        <div class="post-body about-body preview" id="site-preview"></div>
+      </div>
+
+      <h2 class="form-head">页脚</h2>
+
+      <label class="field">
+        <span>落款（页脚显示成「© 2026 Ever Eternity · 这里」）</span>
+        <input type="text" id="s-footer-note" maxlength="60" placeholder="从何时你也学会不要离群">
+      </label>
     </div>
-
-    <h2 class="form-head">页脚</h2>
-
-    <label class="field">
-      <span>落款（页脚显示成「© 2026 Ever Eternity · 这里」）</span>
-      <input type="text" id="s-footer-note" maxlength="60" placeholder="从何时你也学会不要离群">
-    </label>
 
     <div class="edit-actions">
       <div class="inner">
-        <button class="btn" id="btn-site-preview">预览关于页</button>
-        <button class="btn btn-primary" id="btn-site-save">保存并发布</button>
+        <button class="btn" id="btn-site-preview" type="button">预览关于页</button>
+        <button class="btn btn-primary" id="btn-site-save" type="button">保存并发布</button>
       </div>
     </div>
   </section>
 
-  <!-- ================= 标签总览：拖动排序 + 全局改名 / 合并 / 移除 ================= -->
+  <!-- ================= 标签总览 ================= -->
   <section id="view-tags" hidden>
     <div class="admin-bar">
-      <button class="btn btn-ghost" id="btn-tags-back">← 回到文章列表</button>
+      <button class="btn btn-ghost" id="btn-tags-back" type="button">← 回到文章列表</button>
       <div class="group">
         <span class="pill" id="tags-state">标签总览</span>
       </div>
@@ -503,30 +519,28 @@
     <p class="lead"><b>按住左边的把手拖动</b>就能调整标签的先后 ——
       这个顺序就是首页标签栏和「全部文章」页标签云里的顺序。<br>
       改名字会<b>一次性改掉所有文章</b>上的这个标签（包括未公开的）：
-      改成另一个已有标签的名字就是<b>合并</b>，留空就是<b>从所有文章上移除</b>。<br>
-      改完点「应用到列表」，再回到列表点「保存全部改动」才真正提交。</p>
+      改成另一个已有标签的名字就是<b>合并</b>，留空就是<b>从所有文章上移除</b>。</p>
 
-    <ul class="tag-edit-list" id="tag-edit-list"></ul>
-    <div class="empty-note" id="tags-empty" hidden>还没有任何标签。</div>
+    <div class="admin-panel">
+      <ul class="tag-edit-list" id="tag-edit-list"></ul>
+      <div class="empty-note" id="tags-empty" hidden>还没有任何标签。</div>
 
-    <!-- 未分类：一篇标签都没有的文章（2026-10-08 主人要求）。
-         别的标签是「有文章才出现」，这个必须常驻 —— 0 篇时也要显示，
-         否则标签一多就没人知道还有没有漏标的文章。 -->
-    <div class="tag-uncat" id="tag-uncat">
-      <div class="tag-uncat-head">
-        <span class="tag-uncat-name">未分类</span>
-        <span class="tag-count" id="tag-uncat-count">0 篇</span>
+      <div class="tag-uncat" id="tag-uncat">
+        <div class="tag-uncat-head">
+          <span class="tag-uncat-name">未分类</span>
+          <span class="tag-count" id="tag-uncat-count">0 篇</span>
+        </div>
+        <p class="tag-uncat-note" id="tag-uncat-note">还没有标签的文章会列在这里。</p>
+        <ul class="tag-uncat-list" id="tag-uncat-list" hidden></ul>
       </div>
-      <p class="tag-uncat-note" id="tag-uncat-note">还没有标签的文章会列在这里。</p>
-      <ul class="tag-uncat-list" id="tag-uncat-list" hidden></ul>
     </div>
 
     <div class="banner banner-warn" id="tags-summary" hidden></div>
 
     <div class="edit-actions">
       <div class="inner">
-        <button class="btn btn-primary" id="btn-tags-save">保存并发布</button>
-        <button class="btn" id="btn-tags-cancel">取消</button>
+        <button class="btn btn-primary" id="btn-tags-save" type="button">保存并发布</button>
+        <button class="btn" id="btn-tags-cancel" type="button">取消</button>
       </div>
     </div>
   </section>
@@ -534,7 +548,7 @@
   <!-- ================= 草稿箱 ================= -->
   <section id="view-drafts" hidden>
     <div class="admin-bar">
-      <button class="btn btn-ghost" id="btn-drafts-back">← 回到文章列表</button>
+      <button class="btn btn-ghost" id="btn-drafts-back" type="button">← 回到文章列表</button>
       <div class="group">
         <span class="pill" id="drafts-count">草稿箱</span>
       </div>
@@ -544,23 +558,25 @@
     <div class="drafts-batch-bar" id="drafts-batch-bar" hidden>
       <label class="draft-all-chk"><input type="checkbox" id="draft-check-all"> 全选</label>
       <div class="group">
-        <button class="btn btn-danger" id="btn-drafts-del-sel" disabled>删除所选</button>
-        <button class="btn btn-ghost" id="btn-drafts-clear">清空全部</button>
+        <button class="btn btn-danger" id="btn-drafts-del-sel" type="button" disabled>删除所选</button>
+        <button class="btn btn-ghost" id="btn-drafts-clear" type="button">清空全部</button>
       </div>
     </div>
-    <ul class="draft-list" id="draft-list"></ul>
-    <div class="empty-note" id="drafts-empty" hidden>还没有草稿。</div>
+    <div class="admin-panel">
+      <ul class="draft-list" id="draft-list"></ul>
+      <div class="empty-note" id="drafts-empty" hidden>还没有草稿。</div>
+    </div>
   </section>
 
 </main>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=e1578372"></script>
-<script src="assets/js/site.js?v=90aea257"></script>
-<script src="assets/js/order.js?v=11e7041a"></script>
-<script src="assets/js/theme.js?v=492339a6"></script>
-<script src="write.config.js?v=afeedfa0"></script>
-<script src="assets/js/admin.js?v=23eaf859"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/admin.js?v=1be44c48"></script>
 </body>
 </html>

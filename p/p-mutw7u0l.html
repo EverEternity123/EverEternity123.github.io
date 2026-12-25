@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>沉默的大多数 · Ever Eternity</title>
 <meta name="description" content="下面按目录顺序，对《沉默的大多数》全书各章核心内容作逐篇梳理，最后再作总体评价。王小波这本杂文集的主线可以概括为：反对愚蠢、反对无趣、反对假正经；提倡思维的乐趣、参差多态、个人尊严和诚……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutw7u0l.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="沉默的大多数">
 <meta property="og:description" content="下面按目录顺序，对《沉默的大多数》全书各章核心内容作逐篇梳理，最后再作总体评价。王小波这本杂文集的主线可以概括为：反对愚蠢、反对无趣、反对假正经；提倡思维的乐趣、参差多态、个人尊严和诚……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutw7u0l.html">
+<meta property="article:published_time" content="1997-10-01T00:00:00+08:00">
+<meta property="article:author" content="王小波">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="沉默的大多数">
+<meta name="twitter:description" content="下面按目录顺序，对《沉默的大多数》全书各章核心内容作逐篇梳理，最后再作总体评价。王小波这本杂文集的主线可以概括为：反对愚蠢、反对无趣、反对假正经；提倡思维的乐趣、参差多态、个人尊严和诚……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"沉默的大多数","description":"下面按目录顺序，对《沉默的大多数》全书各章核心内容作逐篇梳理，最后再作总体评价。王小波这本杂文集的主线可以概括为：反对愚蠢、反对无趣、反对假正经；提倡思维的乐趣、参差多态、个人尊严和诚……","author":{"@type":"Person","name":"王小波"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutw7u0l.html"},"url":"https://evereternity123.github.io/p/p-mutw7u0l.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":6309,"inLanguage":"zh-CN","datePublished":"1997-10-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">沉默的大多数</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="1997-10-01">1997 年 10 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">王小波</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">6309 字 · 约 18 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 87</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,119 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>《沉默的大多数》是一部思想价值远大于文学精巧度的杂文集。它的豆瓣评分稳定在高位，但口碑存在清晰的分野：<strong>作为“启蒙读物”它近乎满分，作为“文学作品”则偶有重复与絮叨的瑕疵。</strong></p>
+<h3>📊 评分概览：主流版本9.1分，经典地位稳固</h3>
+<p>这本书版本众多，评分略有浮动，但核心结论一致。其中最具代表性、评价人数最多的<strong>中国青年出版社1997版</strong>，在豆瓣上长期稳定在 <strong>9.1分</strong>，参与评价人数超过<strong>16万</strong>，属于豆瓣图书Top250级别的作品。其他版本如上海三联珍藏版评分为9.0分，部分新版的评分则在8.8—9.2分之间波动。</p>
+<p>高分的构成也能说明问题：在某一版本的评分分布中，<strong>5星占比超过60%</strong>，4星超过30%，1星和2星合计不足1%。这意味着它在主流读者群中获得了压倒性的认可，差评声量极小。</p>
+<h3>✨ 核心价值：为什么被推上神坛</h3>
+<p>读者对这本书的赞誉，高度集中在它<strong>作为思想启蒙工具</strong>的功能上。</p>
+<ul><li><strong>“嘴替”效应与独立思考的唤醒</strong>：许多读者形容它是“精神疫苗”或“书籍中的嘴替”。王小波用杂文拆解话语权力、道德绑架和集体无意识，核心是<strong>倡导“有脑子的说话”</strong>，即理性、自由与宽容。在信息喧嚣或众声沉默的环境里，这种对独立思考的坚持具有持久的吸引力。</li><li><strong>独特的表达方式：幽默作为刃，逻辑作为底</strong>：他的幽默不是油滑的段子，而是建立在严密逻辑之上的反讽与自嘲。有读者精准地概括：“<strong>每句都是讽刺</strong>”，但背后是“<strong>不仅仅做到自洽，还能有余力搏击各种反对谬论</strong>”的思辨力。</li><li><strong>超越时代的议题适配性</strong>：尽管写于上世纪90年代，但书中对“话语圈”的虚伪、对“设置生活”的反抗、对“沉默”形态的剖析，被许多读者认为精准预言了当下社交媒体时代的精神困境——从“不敢说”演变为“不屑说”或“在点赞转发中失语”。</li></ul>
+<h3>⚠️ 主要争议与局限：批评集中在何处</h3>
+<p>它的高分并非没有杂音，差评和中评指向的问题同样具体。</p>
+<ul><li><strong>篇目间的重复与同质化</strong>：这是最常见的批评。作为杂文合集，多篇文章围绕高度相似的主题展开，“<strong>连举例也反复运用</strong>”，导致连续阅读时触动感会递减，产生“<strong>内容比较寡淡</strong>”或“枯燥”的感受。</li><li><strong>思想深度与文学性的争议</strong>：部分读者将其与鲁迅对比后感到失望，认为其剖析人性的深度和文字的精度“<strong>云泥之差</strong>”。也有观点认为他的自我批判流于浅薄，而对“他所欣赏的东西推太高”。</li><li><strong>“崇洋媚外”的指责与辩护</strong>：网络上存在一种批评，认为他“一味推崇国外、贬损本土”。但辩护者指出，他的批判从未脱离其亲历的时代创伤，本质是“<strong>望子成龙般的赤诚</strong>”，是为旧疾“刮骨疗毒”，而非简单的文化贬损。</li></ul>
+<h3>📖 适合谁读，不适合谁读</h3>
+<p><strong>非常适合你，如果：</strong></p>
+<ul><li>你正处于<strong>价值观塑形期</strong>，或对周遭的“理所当然”感到隐隐不安，需要一套清晰、有力的语言来梳理困惑。</li><li>你欣赏<strong>以逻辑为骨架、以幽默为皮肉</strong>的表达，享受在会心一笑后被刺一下的阅读体验。</li><li>你希望获得一种<strong>思想上的“提神”感</strong>，而非沉浸式的文学审美。</li></ul>
+<p><strong>可能不适合你，如果：</strong></p>
+<ul><li>你追求的是<strong>高度凝练、篇篇精粹</strong>的文学经典，对主题和例证的重复零容忍。</li><li>你已系统读过更艰深的思想著作，可能会觉得他的杂文停留在“把常识说透”的层面，<strong>思想增量有限</strong>。</li><li>你更偏爱小说（如《黄金时代》）中那种更具肉身感与文学张力的王小波。</li></ul>
+<h3>💎 综合推荐指数：87 / 100</h3>
+<p>这个分数试图平衡它的<strong>思想史地位</strong>与<strong>作为一本书的阅读体验</strong>。单论思想启蒙的锐度与时代穿透力，它可以逼近95分；但考虑到杂文集不可避免的重复感，以及部分篇目时效性带来的隔阂，作为“一本书”的整体完成度需要扣减。</p>
+<p><strong>阅读建议</strong>：不必追求一口气读完。把它放在手边，<strong>一次读两三篇</strong>，让那些关于“沉默”与“话语”的论述在间隔中沉淀，比连续吞服更能体会其力道。如果你读完喜欢这种风格，《思维的乐趣》和《一只特立独行的猪》是同一脉络下值得延伸的选择。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutw7u0l"><p>下面按目录顺序，对《沉默的大多数》全书各章核心内容作逐篇梳理，最后再作总体评价。王小波这本杂文集的主线可以概括为：<strong>反对愚蠢、反对无趣、反对假正经；提倡思维的乐趣、参差多态、个人尊严和诚实的理性。</strong></p>
+<hr>
+<h2>一、逐章核心内容</h2>
+<h3>1. 自序</h3>
+<p>王小波借萧伯纳《巴巴拉少校》中“明辨是非”的戏，说明年轻时不愿做那种一无所能却自以为能明辨是非的人，因此长期沉默。后来他意识到，伦理问题重要，若明理者沉默，开口的便多是浅薄狂妄之辈。于是他开始写杂文：反对愚蠢，反对装傻，反对无趣和庄严肃穆的假正经；他的人生要求很低——明白些道理，遇见些有趣的事。此书既为他自己，也代表“沉默的大多数”。</p>
+<h3>2. 思维的乐趣</h3>
+<p>从插队时无书可读、思想被军代表统一管制写起，说明最大的痛苦不是物质匮乏，而是思想乐趣被剥夺。父亲作为哲学教授一生在官方思想体系中找位置，也得不到思维乐趣。王小波主张：思想本身能带来快乐，科学、艺术和智慧至高产物才有这种快乐；反对功利性地“灌输”思想、消灭参差多态。低智、偏执、思想贫乏是最大邪恶。</p>
+<h3>3. 沉默的大多数</h3>
+<p>核心是“沉默是一种生活方式”。话语即权力，权力即话语；从小在高音喇叭、饥饿和“文革”话语中长大，他对讲出来的话天然怀疑。他在沉默中学到人性，也发现所谓弱势群体，就是有些话没有说出来的人。沉默的大多数包括没能力、没机会、有隐情或厌恶话语圈的人。后来他走出沉默，开始写作，但不是为了交“话语税”，而是出于另一种责任感。</p>
+<h3>4. 花剌子模信使问题</h3>
+<p>借花剌子模君王把坏消息信使喂老虎的传说，比喻学者和知识分子的处境：报告不受欢迎的结论会倒霉。马寅初新人口论、同性恋研究都说明，坏消息本身不是信使造成的，反对不幸应反对事实，而非消灭信息。学术在政治和效益压力下容易变滑头，真正学术和艺术会远离，等待“文艺复兴”。但复兴应召唤古希腊，不是召唤花剌子模。</p>
+<h3>5. 论战与道德</h3>
+<p>批评中国式论战常从平等讨论变成“谁好谁坏”的道德批判。逻辑讨论被扯成资产阶级/无产阶级，文革两派互相证明对方反动、道德败坏，当代文化争论也常变成人品、爱国心、羞耻心之争。作者认为艺术欣赏不应承担道德风险；文化界若赌人品、爱国心，就让人裹足不前。他宁愿逃到安全距离之外。</p>
+<h3>6. 理想国与哲人王</h3>
+<p>借罗素对柏拉图《理想国》的评价，批评“哲人王”和“莱库格斯”式人物：想设计一整套制度、价值观和生活方式，让别人在其中幸福生活。乌托邦规定幸福，哲人王打量人，使人有“行货感”。哲学结论常无证据却极严重。作者主张伦理原则应把人人同等看待，不愿把自己的未来交给任何哲人王。</p>
+<h3>7. 东西方快乐观区别之我见</h3>
+<p>用控制论“正反馈/自激”解释快乐观：西方沉迷物欲，舒服了还要更舒服，导致掠夺自然；东方精于人际关系，也可能因忠孝节义、节烈、忠字舞而自激走火入魔。需要本身不过分，社会起哄才使需要膨胀。真正幸福是在法理公德约束下自觉自愿生活，少起哄，对自己负责，对别人少起哄。</p>
+<h3>8. 我看国学</h3>
+<p>读孔孟程朱后的感想：孔子可爱但见解一般，孟子偏执，朱熹格物简单。国学内容有限，多是人际关系加阴阳五行，却被两千年读书人反复钻研。四书五经再好，也不能几千年换着人嚼，像口香糖。民族重大传统不是孔孟程朱，而是过度钻研几本书的精神；世界不应被塞进几本书里。</p>
+<h3>9. 智慧与国学</h3>
+<p>以“驴马”比喻西方智慧进入中国，搅乱旧有马群。中国传统文化重实用、学以致用，西方智者追求智慧本身，不问好处。学习在中国常被看作痛苦，在西方可以是快乐。智慧本身就是好的。中国人常自以为拥有超级知识，像傻大姐学会缝扣子便狂喜；人文学者弄学问常“大山临盆，生下耗子”。</p>
+<h3>10. 对中国文化的布罗代尔式考证</h3>
+<p>从山东插队时“人取代驴送粪”写起，算经济账：人吃粮，驴吃草，人力替代畜力并不上算。布罗代尔指出中国役畜少，对水风利用不充分，存在人与自然的古怪竞争：不是驾驭自然力、兽力，而是以人力取代之。传统文化只求活着，不定义快乐幸福，提倡吃苦耐劳、消极忍耐，不提倡用脑，结果造成潜在贫困。</p>
+<h3>11. 人性的逆转</h3>
+<p>贫穷和追求愚蠢都可以是一种生活方式。洛克认为人趋乐避苦，但七十年代学大寨式无价值劳动加暴力威胁，会逆转人性，使人把痛苦当成崇高。弗洛伊德解释受虐狂：无力改变痛苦，就爱上痛苦。作者认为七十年代许多牺牲无价值，不该美化为崇高；中国长期受有害哲学影响，需要改变物质生活的原动力。</p>
+<h3>12. 弗洛伊德和受虐狂</h3>
+<p>从弗洛伊德“人人都有点歇斯底里”谈起，批评把痛苦说成幸福、把屈辱说成崇高、把权势面前屈膝说成幸福的精神状态。中国传统文化缺少个人体面、尊严、平等、自由。文革、上山下乡虚耗青春，却被说成“青春无悔”，这是一种价值观逆转。作者反对这种“痰气”，主张自由、体面、尊严是好的。</p>
+<h3>13. 椰子树与平等</h3>
+<p>借诸葛亮砍云南椰子树的传说谈平等：平等有向上拉平和向下拉平。向上拉平难，向下拉平易，只需把正常人打残。最大不平等不是有无椰子树，而是知识、聪明、幸福能力的差异。消除优越感的办法常是给聪明人一闷棍，或一旦聪明人与傻人争执就说傻人有理。这是反智的“向下拉平”。</p>
+<h3>14. 体验生活</h3>
+<p>讽刺“体验生活”常被理解为专门去吃苦。云南插队时做忆苦饭：芭蕉树芯、芋头秆、南瓜藤、碎稻壳，吃后全队腹泻。作者认为，人要想受罪很容易，在家拿头撞门框即可，不必特别去体验。忆苦思甜往往不是教育，而是折腾人。</p>
+<h3>15. 有与无</h3>
+<p>“没有生活”的说法带有意识形态气味。通过南方山村修椅子坟、社会规范（norm）说明：只有集体生活、没有个人生活，人会像笼养鸡猪。做爱做的事才是“有”，做自己也不知为什么要做的事则是“无”。作者说自己写作是因为爱，不向虚无投降，会一直战斗到死。</p>
+<h3>16. 拒绝恭维</h3>
+<p>从考斯比误以为自己是耶稣的笑话，写到文革小将、工人师傅、军代表、贫下中农晚汇报等被恭维后撒癔症的现象。人经不起恭维，越是生活无趣味、看不到希望的人，越爱听于己有利的说法。从民族、文化、社会阶层、性别上编造优越说法，是险恶煽动。作者承认自己也经不起恭维。</p>
+<h3>17. 谦卑学习班</h3>
+<p>讲洛杉矶名人“谦卑学习班”的荒唐故事：过气名人花两千元住破学校、吃素汉堡、受封闭管理，最后讲师只说一句“You are an asshole”。讽刺人花钱受罪、听名人骂，也讽刺名人崇拜。结论：用不着花很多钱、受很多罪去听别人说你是傻×，自己知道就够了。</p>
+<h3>18. 关于格调</h3>
+<p>从孟子“礼与色”谈到格调高低。格调若只是定序尺度，就难处理“事急从权”；若定比，则像礼比色一百比一，生活变成得分游戏。爱情电影里喊“I love my motherland”格调高却离题。作者反对把一切统一到格调上，认为写性不等于格调低；真正色情文学常出在“格调最高”的时代，是对假正经的反击。</p>
+<h3>19. 关于“媚雅”</h3>
+<p>“媚俗”是艺术家取悦大众，“媚雅”则是大众被误导去追求自己消受不了的高雅。作者讲听布鲁克纳交响曲如晕船，听巴赫合唱时老太太假牙飞出。结论：高雅艺术也有功力水平之分，不能一入高雅门槛就无条件好；媚雅对俗人有更大害处。</p>
+<h3>20. 关于崇高</h3>
+<p>从洪水冲走电线杆、知青下水淹死被表彰写起，质疑“一条命抵不抵一根木头”。社会常分两种人：编脚本的和演脚本的。崇高不总是对的，虚伪的崇高比堕落还坏。人有权拒绝虚伪的崇高。伦理不能只煽情不讲道理；宋明理学和七十年代高调都导致虚伪。</p>
+<h3>21. 荷兰牧场与父老乡亲</h3>
+<p>荷兰十七世纪的风车、运河、牧场井然有序，是工程师和能工巧匠的作品。山东老家却用独轮车推粪上山，路差、活累、无效功多。作者认为，一个民族可以选择用智慧营造舒服生活，而不是只靠吃苦耐劳、缺少心计。个人未必能选，但民族有正途。</p>
+<h3>22. 洋鬼子与辜鸿铭</h3>
+<p>讲一个双性恋性虐待狂洋鬼子在中国找到“快乐”，喜欢辫子、缠足、磕头、打屁股。辜鸿铭也赞成缠足、辫子和良民宗教。作者指出，中国密室与西方S/M密室神似：无限雌伏、无限谄媚。清王朝垮台后这种精神仍在，文革达到顶峰。他讽刺把辜鸿铭捧为文化怪杰。</p>
+<h3>23. 高考经历</h3>
+<p>1978年考大学，只上过一年中学，却考理科。最怕背“十次路线斗争”等名分提法，左右都记混。考友背功了得，能背页数、段落、标点。数学没学过却及格。京郊某中学学生数学全零，老师也零，说明死记硬背的荒唐。作者庆幸没考文科，否则可能被考傻。</p>
+<h3>24. 盛装舞步</h3>
+<p>大学同宿舍“年兄”，两人挽臂散步、跳“盛装舞步”，被上海同学误认为同性恋。作者借此事说：不同文化、价值观之间会产生误解；孟夫子“推己及人”的方法有错，推己往往及不了人。批评要靠谱才听。既然谁都不明白谁在说什么，就应互不答理。</p>
+<h3>25. 我怎样做青年的思想工作</h3>
+<p>外甥是清华摇滚青年，想以音乐为生。作者用黑色幽默说服他：痛苦是艺术源泉，但不必是你的痛苦；柴科夫斯基不是小伊万，玛瑞·凯瑞没种过棉花，别人的痛苦才是你艺术的源泉，你去受苦只会成为别人的艺术源泉。外甥被说服，决定进公司挣大钱。思想工作可正面说服加黑色幽默。</p>
+<h3>26. 我看“老三届”</h3>
+<p>身为“老三届”，对上山下乡有个人感情，但讨论历史应有平常心。上山下乡是大坏事，是飞来的横祸；坏事就是坏事。有人可能因苦难得益，但不能因此美化灾难。作者反对“老三届”优越论，也反对“老三届”恶劣论，主张把人人当寻常人看，尊重“那人”即尊重自己。</p>
+<h3>27. 我对国产片的看法</h3>
+<p>国产片常不妥当，还培养不妥当的观众。编导像墨索里尼，总是有理。张艺谋、陈凯歌等在国际得奖，但作品常惨咧咧、苦兮兮，对人体充满仇恨。莫泊桑为少数出类拔萃读者写作；作者希望编导凭本心拍片，别再扒人皮。艺术是永恒的，此时此地谈这些如疯话，但他一本正经。</p>
+<h3>28. 我为什么要写作</h3>
+<p>登山家说“因为山在那里”。写作对作者是减熵过程：不热门、不挣钱，还要倒贴。家训不让孩子学文科，因老舍、胡风、王实味等前例。他插队时写故事泄愤，后来抑制不住写作。美国经商热也不解释他的行为。最终回答：相信自己有文学才能，应该做这件事。</p>
+<h3>29. 用一生来学习艺术</h3>
+<p>科学判断真伪，艺术追求好；艺术修养无法传授，只能潜移默化。美国人读文学少，一部《廊桥遗梦》就如痴如狂；法国有最好作品才能满足。作者推崇杜拉斯《情人》和王道乾译本、穆旦译《青铜骑士》，认为文字是用来读的，有筋骨和韵律。文学前辈是他真正敬爱的人。</p>
+<h3>30. 我对小说的看法</h3>
+<p>现代小说和古典小说区别如汽车与马车。杜拉斯《情人》第一句“我已经老了”带来无限沧桑，现代小说名篇信息多、极端精美，让读小说的人狂喜，让写小说的人害怕。作者曾因此放弃写小说十年，近四十岁再尝试。认为现代小说成就在不多几个名篇；《黄金时代》最满意，但还没达到理想水准。</p>
+<h3>31. 生活和小说</h3>
+<p>罗素说从假前提可推出一切，作者认为这就是小说实质：小说可以虚构。上山下乡像从错误前提出发的推理，把过去当小说看，心情会好。现在人爱看纪实文学，因为生活有趣而带毛病；小说若被要求正确、合理、激励向上，就无趣。现实世界的合理性里本应包括有趣的小说和电影。</p>
+<h3>32. 小说的艺术</h3>
+<p>读昆德拉《被背叛的遗嘱》。作者不满昆德拉不提卡尔维诺、尤瑟娜尔、格拉斯、莫迪阿诺、杜拉斯等现代小说成就。昆德拉说“不懂开心的人不会懂得任何小说艺术”，作者同意。杂文是讲理，小说需要虚构之美和无中生有。道义责任不是小说艺术标准。张爱玲有才能，但后来把病态当才能；傅雷的遗嘱被背叛。</p>
+<h3>33. 王朔的作品</h3>
+<p>王朔相关影视有乌迪·艾伦风格，也有套话。艺术标准各地不同：欧洲深刻，美国浅薄；中国有五千年文明，人民最深刻。真善美是老旧标准，新标准是漂亮、有技巧、有能力。批判现实主义是艺术一支。王朔属批判现实主义，若向主流靠拢、披主旋律外衣，作者感到忧虑，可能两样都丢。</p>
+<h3>34. 萧伯纳的《巴巴拉少校》</h3>
+<p>介绍剧情：军火大王安德谢夫、儿子斯泰芬自称“会明辨是非”、女儿巴巴拉参加救世军、教授柯森斯成为继承人。核心是“明辨是非”问题：接受伦理体系比接受真理体系容易；儿童和无知者仿佛更会明辨是非，但这不构成能力。伦理体系只到小学四年级，科学和接触世界才毕生学习。明辨是非不是接近真理的方法。</p>
+<h3>35. 盖茨的紧身衣</h3>
+<p>盖茨《未来之路》设想VR紧身衣，可模拟视觉、听觉、触觉，甚至气味。若这种技术普及，文本阅读是否还有必要？法国新小说家曾面对电影时代问“小说怎么写”。作者认为小说该写内在感觉并组成韵律。杜拉斯《情人》写出人生韵律，解决的是小说自身疑惑。他不羡慕电影镜头和盖茨紧身衣，仍珍视书写文本。</p>
+<h3>36. 个人尊严</h3>
+<p>国外看时事有国家/社会尊严与个人尊严两条线；中国缺个人尊严。历史上廷杖、文革、春运硬座、公厕脏乱都说明个人尊严被忽视。知识分子常言必称天下，不以个人面目出现。罗素、费孝通、龙应台都指出中国重私德、差序格局、不重公德。尊严判据：被当人还是东西。个人是尊严的基本单位。</p>
+<h3>37. 君子的尊严</h3>
+<p>君子有文化有道德，但太文弱、窝囊、受欺。君子不言利、不争、动口不动手、独善其身，结果没有尊严。地铁加塞、围观流氓无人制止，都是君子规范作祟。英国绅士保持个人荣誉和尊严，敢争敢战。中国君子独善其身，尊严空间被压缩。尊严要靠自己捍卫：敢争、敢打官司、敢动手。</p>
+<h3>38. 居住环境与尊严</h3>
+<p>住高层，楼道脏乱，垃圾道外溢，楼梯无灯，扶手一手灰。不敢让外国人到家里来，因为门外环境丢尊严。国外个人对住处周围既有权利也有义务；中国只在家里和单位负责，出门既无权利也无义务，公利公德全靠政府。结果到处乱糟糟。大多数人受到重视后，行为会好。</p>
+<h3>39. 饮食卫生与尊严</h3>
+<p>早点摊洗碗水如泔水；外地打工者患肝炎还卖熟肉；作者因穿破旧被售票员和乘客轻视，感到若别人不尊重我，我也没法尊重别人。城乡接合部平房区污水、垃圾、尿臊气严重。作者认为，人在生活条件和人际关系上有尊严，才会按有尊严的人标准行事。做餐饮的人应像君子一样行事，让顾客放心。</p>
+<hr>
+<h2>二、全书简要评价</h2>
+<p>《沉默的大多数》不是一本系统哲学著作，而是一本以杂文、随笔、评论构成的“思想解毒剂”。它的核心关怀非常清楚：</p>
+<ol><li><strong>反愚蠢、反装傻</strong>：王小波最痛恨的是把愚蠢当善良、把装傻当策略、把低智当美德。他认为聪明、达观、多知的人更堪信任。</li><li><strong>反无趣、反假正经</strong>：他反复引用罗素“参差多态乃是幸福的本源”，反对单一机械、庄严肃穆的假正经，维护有趣、幽默和思想快乐。</li><li><strong>反权威、反哲人王</strong>：他警惕一切想替别人设计生活方式的人，无论是古代圣贤、军代表、道德教师，还是现代哲人王。</li><li><strong>捍卫个人尊严</strong>：从个人尊严、君子尊严、居住环境、饮食卫生等篇章看，他关心的不是抽象国家尊严，而是具体的人是否被当人看待。</li><li><strong>为沉默的大多数发声</strong>：他承认自己长期沉默，也理解沉默者的怯懦、厌恶和无奈；但他最终选择说话，是因为伦理问题太重要，不能让浅薄狂妄者独占话语。</li></ol>
+<p>艺术风格上，王小波擅长用<strong>黑色幽默、自嘲、生活经验和逻辑拆解</strong>来说理。他常从一个荒诞故事、插队经历或日常场景切入，最后落到自由、理性、尊严等大问题。文字看似痞、贫、玩笑，内里却严肃、清醒、诚实。</p>
+<p>局限也很明显：篇章之间有重复，部分论证以例代论、情绪化、以偏概全；对传统文化和国学的批判有时过于激烈、简化；其自由主义和个人主义立场在九十年代语境中有强烈针对性，但也未必能回答所有复杂问题。</p>
+<p>总体而言，这本书的价值不在提供完美答案，而在提供一种态度：<strong>不装傻，不媚俗，不媚雅，不被崇高绑架，不向虚无投降；明白些道理，遇见些有趣的事。</strong> 它是一本清醒、有趣、诚实的杂文集，也是理解王小波思想与九十年代中国思想氛围的重要文本。</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +274,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutw7u0l";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutw7u0l"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

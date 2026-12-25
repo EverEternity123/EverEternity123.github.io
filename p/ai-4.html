@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>为什么这波 AI 浪潮没有带来大量的就业岗位？ · Ever Eternity</title>
 <meta name="description" content="这就是当下最大的错觉。很多人误以为所有的技术革命都会带来就业爆发，这是一种极为线性的历史误读。 这一波 AI 浪潮的本质，是资本对智力劳动的替代，而非对智力劳动的扩张。 钱去哪了？钱没……">
+<link rel="canonical" href="https://evereternity123.github.io/p/ai-4.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="为什么这波 AI 浪潮没有带来大量的就业岗位？">
 <meta property="og:description" content="这就是当下最大的错觉。很多人误以为所有的技术革命都会带来就业爆发，这是一种极为线性的历史误读。 这一波 AI 浪潮的本质，是资本对智力劳动的替代，而非对智力劳动的扩张。 钱去哪了？钱没……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/ai-4.html">
+<meta property="article:published_time" content="2026-01-04T00:00:00+08:00">
+<meta property="article:author" content="跑酱er">
+<meta property="article:tag" content="科技">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="为什么这波 AI 浪潮没有带来大量的就业岗位？">
+<meta name="twitter:description" content="这就是当下最大的错觉。很多人误以为所有的技术革命都会带来就业爆发，这是一种极为线性的历史误读。 这一波 AI 浪潮的本质，是资本对智力劳动的替代，而非对智力劳动的扩张。 钱去哪了？钱没……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"为什么这波 AI 浪潮没有带来大量的就业岗位？","description":"这就是当下最大的错觉。很多人误以为所有的技术革命都会带来就业爆发，这是一种极为线性的历史误读。 这一波 AI 浪潮的本质，是资本对智力劳动的替代，而非对智力劳动的扩张。 钱去哪了？钱没……","author":{"@type":"Person","name":"跑酱er"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/ai-4.html"},"url":"https://evereternity123.github.io/p/ai-4.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":3722,"inLanguage":"zh-CN","datePublished":"2026-01-04T00:00:00+08:00","keywords":["科技"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">为什么这波 AI 浪潮没有带来大量的就业岗位？</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2026-01-04">2026 年 1 月 4 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">跑酱er</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">3722 字 · 约 11 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="科技">科技</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 88</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,10 +119,8 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
-      <a class="ai-source" id="post-source" href="#" target="_blank"
-         rel="noopener noreferrer" hidden>
+      <a class="ai-source" id="post-source" href="https://www.zhihu.com/question/649006814/answer/1991292888743696347?share_code=rgvPHxGMEtLM&amp;utm_psn=2098068972730049736" target="_blank"
+         rel="noopener noreferrer">
         <span>查看原文</span>
         <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,76 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>针对「AI 浪潮为何没有带来大量就业」，文章给出极为冷酷且现实的解答：<strong>移动互联网时代是「连接革命」，需要海量人力去拓宽网络节点，因此带来就业爆发；AI 时代是「生产力革命」，本质是资本对智力劳动的替代，核心逻辑是压缩成本、剔除中间环节</strong>。</p>
+<p>钱没有流向普通劳动者，而是固化成算力、垄断巨头的利润和极少数顶尖人才的分红。人才结构因此极度两极分化：一端是门槛极高的「造轮子」岗位（底层算法）被极少数天才占据；另一端应用层门槛被拉到极低，AI 成了超级初级员工，「资深工程师 + AI」完全替代了「大量初级程序员」—— 应届生靠基础工作攒经验、成长为资深专家的晋升链条被切断。面对技术性通缩与存量博弈，作者建议普通人放弃死磕底层算法，转向「垂直领域的业务结合」，做懂得用 AI 解决具体问题的行业专家。</p>
+<p><strong>评价</strong></p>
+<ul><li><strong>最有力</strong> —— <strong>洞察深刻、逻辑自洽</strong>：精准剖开互联网与 AI 的底层差异（连接 vs 生产力），用「造轮子 / 用轮子」讲清岗位两极分化的原因；杭州电商 ERP 老板的预算分配案例，把「效率提升如何转化为企业利润而非新增就业」演示得具体可感；也不止于贩卖焦虑，给出了「AI + 垂直领域业务」这条有实操性的求生之道，强调人在洞察力、决策力与复杂博弈上的不可替代。评论区补的「生产力提高但社会总需求未扩大」「消费端萎缩」，更一针见血地点出了技术通缩可能引发的宏观经济死结。</li><li><strong>相对薄弱</strong> —— <strong>视角偏静态、偏悲观</strong>：低估了历史上每次技术革命最终都会创造全新需求（新硬件、新服务生态、AI 合规监管等）的潜力；「超级个体」的叙事对普通人要求过高，垂直赛道未来的竞争同样会陷入极度内卷，这里有微观层面的幸存者偏差。</li></ul>
+<p><strong>值得阅读程度：88 / 100</strong> —— 极其难得的高质量行业反思，剥开「AI 万能论」与「技术必然带来繁荣」的温情面纱，用资本和效率的底层逻辑解释当前的就业困境；对职场人（尤其计算机及相关专业学生）的认知重塑极具价值，准备入行的新人、面临转型的资深打工人都能拿到清晰的现实预警与方向指引。扣掉的 12 分在对 AI 创造新增量的想象力略显不足。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="ai-4"><p>这就是当下最大的错觉。很多人误以为所有的技术革命都会带来就业爆发，这是一种极为线性的历史误读。</p>
+<p>这一波 AI 浪潮的本质，是资本对智力劳动的替代，而非对智力劳动的扩张。</p>
+<p>钱去哪了？钱没有变成工资发到普通人手里，而是固化成了算力，变成了英伟达的财报，变成了电网的营收，变成了极少数顶尖人才的超额分红。我们正在经历人类历史上第一次 <strong>智力与肉体的彻底脱钩</strong>，而绝大多数普通本科生，甚至普通的 985 学生，你们引以为傲的学历光环，在千亿参数的大模型面前，其边际贡献率正在无限趋近于零。</p>
+<p>这并非贩卖焦虑，这是产业发展的冷酷逻辑。</p>
+<p>我们要搞清楚一个核心概念：<strong>互联网时代和 AI 时代是完全不同的两个物种。</strong></p>
+<p>过去二十年的移动互联网浪潮，本质上是 <strong>连接革命</strong>。美团连接了饭馆和食客，滴滴连接了司机和乘客，淘宝连接了义乌和消费者。这种连接需要极其庞大的地推团队、运营团队、客服团队、初级开发团队去维护这个网络的每一个节点。那时候，资本涌入，由于边际成本需要靠人力来摊薄，企业必须疯狂招人来抢占市场。那时候的逻辑是：只要有人，就有流量；只要有流量，就有变现。所以哪怕你是个二本生，只要会写 Java，甚至只要会切图，都能拿到一份不错的薪水，因为你是这个庞大连接网络中必不可少的一颗螺丝钉。</p>
+<p>但是 AI 时代，尤其是生成式 AI，它的本质是 <strong>生产力革命</strong>。它的核心逻辑是压缩成本，剔除中间环节。</p>
+<p>以前一家互联网公司要开发一个新功能，产品经理出文档，UI 出图，前端切图，后端写接口，测试找 Bug。这里面除了核心的产品逻辑和架构设计，中间大量的环节都是 <strong>信息传递的损耗</strong> 和重复性的劳动。</p>
+<p>现在的情况是，一个资深全栈工程师，配合 Copilot+ 和 GPT，一个人就能干完以前五个人的活。涌进来的钱，并没有用来扩大生产规模，而是用来 <strong>提升单点效率</strong>。</p>
+<p>这就解释了为什么算法工程师的门槛被拉得极高。</p>
+<p>目前市面上的 AI 岗位其实分两类。</p>
+<p>第一类是 <strong>造轮子的人</strong>。这群人是在训练基座模型，是在做预训练，是在研究 Transformer 架构+的改进。这需要极深的数学功底，需要对深度学习底层原理有透彻的理解。这部分工作极难，也是真正的护城河所在。所以大厂只招 211 硕士起步，甚至要求你是 Top 10 高校的博士，这非常合理。因为这部分工作的容错率极低，每一次参数调整的背后都是数百万美元的算力成本，企业不敢也不能把这样的权限交给一个只懂调包的本科生。</p>
+<p>第二类是 <strong>用轮子的人</strong>。也就是所谓的应用层开发。很多人以为 AI 浪潮来了，应用层会爆发，会需要大量的调参侠或者 Prompt 工程师。这是一个巨大的误判。应用层开发的门槛，恰恰是因为 AI 的出现而被极度拉低了。当大模型的能力足够强，写代码变成了一种自然语言交互，那么 <strong>初级程序员的价值就归零了</strong>。</p>
+<p>既然门槛低了，为什么不招本科生？因为不需要了。</p>
+<p>以前需要 10 个初级工程师干的活，现在 2 个资深工程师加 AI 就能干完，而且 Bug 更少，沟通成本更低。企业为什么要招那 10 个本科生？为了做慈善吗？</p>
+<p>这就是残酷的现实：<strong>AI 赋予了资深人士 10 倍的杠杆，同时剥夺了初级人士的入场券。</strong></p>
+<p>我们在实际业务中看到过非常典型的案例。</p>
+<p>我认识杭州一家做电商 ERP+ 的公司老板。去年年初，他原本计划扩招 20 人的研发团队，预算大概是每年 800 万。后来 ChatGPT 爆发，他冷静观察了两个月，直接叫停了招聘，转而购买了企业级的大模型服务，并强制要求现有的 5 名核心架构师学习使用 AI 辅助编码。</p>
+<p>结果是什么？那 800 万预算，大概有 200 万花在了购买算力服务和 API 接口上，有 300 万给这 5 名核心骨干涨了薪（防止被挖），剩下的 300 万变成了公司的纯利润。</p>
+<p>至于那原本计划招聘的 20 个普通本科开发？他们连面试的机会都消失了。</p>
+<p>这就回答了你的问题：钱去哪了？</p>
+<p><strong>钱流向了算力垄断者（如英伟达），流向了数据拥有者，流向了极少数能驾驭 AI 的超级个体，以及流向了企业主的利润表。唯独没有流向广大的普通劳动者。</strong></p>
+<p>这是一个资本密集型取代劳动密集型的过程。在工业革命时期，机器取代了纺织工；在 AI 时代，算法取代了初级脑力劳动者。</p>
+<p>我们再往深层看，这波浪潮还有一个非常隐蔽的特征：<strong>人才的极度两极分化。</strong></p>
+<p>在过去，人才结构是金字塔型的。大量的初级员工在底部，通过师徒制或者项目磨炼，慢慢爬升成中级、高级。这是一种健康的生态，企业愿意招聘应届生，因为他们是未来的中坚力量，也就是所谓的 <strong>人才储备</strong>。</p>
+<p>但在 AI 时代，这个链条断了。</p>
+<p>AI 本身就是一个永远不知疲倦、知识储备量巨大的 <strong>超级初级员工</strong>。它能写文案、能写基础代码、能做翻译、能做初级的数据分析，而且成本几乎可以忽略不计。</p>
+<p>这意味着，企业不再需要招聘真人来做这些基础工作。那么问题来了：如果不招应届生做基础工作，这些应届生怎么成长为资深专家？</p>
+<p>不知道。这是目前整个行业都无法回答的死结。企业是个理性的经济体，它只看当下的投入产出比。当培养一个新人的成本远高于使用 AI，且新人成才后的跳槽风险依然存在时，理性的决策就是 <strong>只招高手，不招新手</strong>。</p>
+<p>所以你会看到，招聘要求里全是精通、资深、架构级，而应届生的岗位寥寥无几。即便有，也是要求 985 硕博，因为企业默认只有这部分人的学习能力和潜力，才有可能在极短时间内跨越 AI 的能力边界，成为那个 <strong>控制 AI 的人</strong>，而不是 <strong>被 AI 替代的人</strong>。</p>
+<p>这笔钱的流向，还揭示了一个更宏大的经济学规律：<strong>技术性通缩</strong>。</p>
+<p>当一项技术能够极大地提高生产效率，但市场需求并没有同步爆发时，结果必然是价格战和裁员。</p>
+<p>目前的互联网行业，无论是电商、社交还是游戏，用户增长都已见顶。存量博弈时代，AI 带来的效率提升，并不能带来新的用户，只能让企业用更少的人来维持现有的业务。</p>
+<p>以前做一款游戏，美术成本可能要占到 30%，需要几十个原画师画几个月。现在用 Midjourney 和 Stable Diffusion+，两三个主美加几个修图师，两周就能搞定。省下来的钱，游戏公司并没有用来招聘更多的策划，而是用来买量，用来在红海市场里厮杀。</p>
+<p>这笔钱变成了广告费，变成了平台税，唯独没有变成就业岗位。</p>
+<p>大家必须清醒地认识到，计算机专业 <strong>闭着眼睛都能拿高薪</strong> 的时代彻底结束了。</p>
+<p>那个时代是建立在 <strong>信息不对称</strong> 和 <strong>技术红利</strong> 之上的。当年你会写个网页，你就掌握了稀缺技能。现在，知识的获取成本被 AI 降到了零，代码的生产成本也被 AI 降到了极低。</p>
+<p>现在的计算机行业，正在回归传统行业的逻辑：只有真正的专家、真正的业务理解者、真正的资源掌控者才能赚大钱。普通的 <strong>技术工人</strong>，其价值正在回归社会平均水平，甚至更低。</p>
+<p>对于现在的本科生，甚至非顶尖的硕士生来说，这确实是一个至暗时刻。</p>
+<p>但这并不意味着没有出路。</p>
+<p>出路不在于去卷那个算法工程师的岗位，那个赛道是留给数学天才和顶级极客的。普通人的出路在于 <strong>垂直领域的业务结合</strong>。</p>
+<p>AI 只是一个工具，它懂代码，懂绘画，但它不懂人性，不懂 <strong>具体的业务场景</strong>，不懂 <strong>复杂的利益博弈</strong>。</p>
+<p>未来的高薪岗位，不属于单纯写代码的人，而属于 <strong>懂 AI 的产品经理</strong>，属于 <strong>懂 AI 的运营操盘手</strong>，属于 <strong>懂 AI 的行业专家</strong>。</p>
+<p>不要再去死磕那些底层的算法原理了，除非你是那 1% 的天才。去思考怎么用 AI 解决一个具体的、极其细分的实际问题。</p>
+<p>比如，你能不能利用 AI 技术，结合法律知识，搞定一个自动化的合同审查系统？你能不能利用 AI 绘图，结合服装设计，把设计周期从一周缩短到一小时？</p>
+<p>这些领域，才是大钱流向的地方。涌进来的钱，最终会分发给那些 <strong>善用工具解决实际问题的人</strong>，而不是 <strong>制造工具的人</strong>。</p>
+<p>这波 AI 浪潮没有带来就业岗位，因为它本身就是 <strong>为了消灭岗位</strong> 而生的。它消灭的是平庸的岗位，留下的是精英的岗位。</p>
+<p>这很残酷，但这符合商业进化的底层逻辑。</p>
+<p>作为个体，我们唯一能做的，就是承认这个现实，然后迅速调整身位。不要试图去和机器比拼效率，要去和机器比拼 <strong>洞察力、决策力 和 整合力</strong>。</p>
+<p>不要再问钱去哪了，钱就在那里，在算力中心轰鸣的服务器里，在高效运转的代码里。只有当你成为那个 <strong>驾驭算力、指哪打哪</strong> 的人，钱才会流向你。</p>
+<p>如果你依然抱着 <strong>学好一门编程语言就能吃一辈子</strong> 的旧观念，那么在这个时代，你注定是被清洗的对象。</p>
+<p>这就是真相。<br>发布于 2026-01-04 23:40 · 河北 · 著作权归作者所有</p>
+<hr>
+<p><strong>精选评论</strong></p>
+<p><strong>深冬的故乡</strong><br>生产力提高，社会需求并没有扩大，甚至还会随着失业率提高而萎缩，这是致命的。你就算一秒写一万个 ppt，发一万个小视频也得有人消费才行。社会总需求没扩大，对未来的预期很悲观。<br>01-05 · 北京 · 热评 回复  ❤️ 243</p>
+<p><strong>铁血羊驼</strong><br>很多老板听说预制菜只要会用微波炉就行，于是不要厨子了。但是他也没招微波炉管理员，而是从上菜的服务员里抽了几个倒霉蛋兼职。<br>01-16 · 上海 回复  ❤️ 147</p>
+<p><strong>fcaifyl1313</strong><br>说的太好了，ai只是加速了生产，但是对于消费的拉动却是0<br>01-10 · 浙江 回复  ❤️ 50</p>
+<p> <strong>这个到底该怎么取</strong><br>负数,消费端不断被蚕食,最终只剩下他说的这些赚钱的人,其余人都没有钱消费了<br>03-20 · 北京 回复  ❤️ 44</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +231,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "ai-4";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "ai-4"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

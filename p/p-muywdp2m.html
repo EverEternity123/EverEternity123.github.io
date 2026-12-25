@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>参与感 · Ever Eternity</title>
 <meta name="description" content="全书主线 本书是黎万强对小米早期口碑营销与用户运营的内部复盘。核心可概括为：互联网思维的核心是口碑为王，口碑的本质是用户思维，即让用户有参与感。 小米的方法论是“参与感三三法则”： 三……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-muywdp2m.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="参与感">
 <meta property="og:description" content="全书主线 本书是黎万强对小米早期口碑营销与用户运营的内部复盘。核心可概括为：互联网思维的核心是口碑为王，口碑的本质是用户思维，即让用户有参与感。 小米的方法论是“参与感三三法则”： 三……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-muywdp2m.html">
+<meta property="article:published_time" content="2014-08-01T00:00:00+08:00">
+<meta property="article:author" content="黎万强">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="参与感">
+<meta name="twitter:description" content="全书主线 本书是黎万强对小米早期口碑营销与用户运营的内部复盘。核心可概括为：互联网思维的核心是口碑为王，口碑的本质是用户思维，即让用户有参与感。 小米的方法论是“参与感三三法则”： 三……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"参与感","description":"全书主线 本书是黎万强对小米早期口碑营销与用户运营的内部复盘。核心可概括为：互联网思维的核心是口碑为王，口碑的本质是用户思维，即让用户有参与感。 小米的方法论是“参与感三三法则”： 三……","author":{"@type":"Person","name":"黎万强"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-muywdp2m.html"},"url":"https://evereternity123.github.io/p/p-muywdp2m.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":7298,"inLanguage":"zh-CN","datePublished":"2014-08-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">参与感</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2014-08-01">2014 年 8 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">黎万强</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">7298 字 · 约 21 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 75</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,165 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>综合豆瓣读者口碑与书籍本身的内容价值，如果满分是100分，<strong>《参与感》的“值得阅读程度”评分大约在 75–80 分之间</strong>。它是一本<strong>实操性极强、但带有鲜明“内部视角”局限</strong>的方法论手册，适合特定人群带着批判性眼光去读。</p>
+<h3>📖 这本书在讲什么？</h3>
+<p>黎万强作为小米联合创始人，在书中复盘了小米早期从0到亿级用户的口碑营销逻辑。全书的核心框架是 <strong>“参与感三三法则”</strong>：</p>
+<ul><li><strong>三个战略</strong>：做爆品、做粉丝、做自媒体。</li><li><strong>三个战术</strong>：开放参与节点、设计互动方式、扩散口碑事件。</li></ul>
+<p>其底层判断是：<strong>互联网思维的核心是口碑为王，而口碑的本质是用户思维，即让用户拥有“参与感”</strong>。书中大量篇幅围绕MIUI论坛、小米社群、发布会、新媒体运营等具体场景展开，本质上是一份<strong>小米内部的“作战手册”</strong>，而非学院派的理论著作。</p>
+<h3>👍 值得读的理由（为什么能拿75分以上）</h3>
+<p><strong>1. 第一手实操细节，框架的“超前性”经得起时间检验</strong><br>作者是小米营销体系的核心操盘手，书中呈现了大量未经过滤的执行细节，而非空泛的概念推演。更难得的是，这本书出版于2014年，但它提出的<strong>“做爆品、做粉丝、做自媒体”</strong>，以及“从‘劈开脑海’的硬广到‘潜入大脑’的口碑渗透”等判断，在十二年后的今天依然是品牌营销的主流趋势。有读者在2026年重读后感慨，框架“一点没过时”。</p>
+<p><strong>2. 对“真诚”与“真实”的强调，切中了用户运营的本质</strong><br>书中贯穿的一个字是“真”：对用户说真话、客服“说人话”、“没人喜欢塑料花，真实才动人”。这一点在当下“活人感”成为稀缺品质的舆论环境中，反而显得更具参考价值。它提醒读者，参与感不是一套话术或流程，而是一种<strong>组织与用户之间的关系姿态</strong>。</p>
+<p><strong>3. 对目标读者有直接的“降维打击”式启发</strong><br>对于<strong>创业者、市场/运营从业者、产品经理</strong>而言，书中关于低成本冷启动、社群裂变、用户共创的具体打法，具有很高的“可复刻感”。有豆瓣读者评价“实操性很强，很值得复刻实践”，也有读者读后感到“知识面得到扩充”。</p>
+<h3>⚠️ 扣分项与阅读时需要警惕的局限</h3>
+<p><strong>1. 本质上是“优术”之书，而非“明道”之作</strong><br>有书评一针见血地指出，《参与感》是一本<strong>“优术书”</strong>。它讲清楚了小米“怎么做”，但对“为什么只有小米能做成”的组织前提、资源禀赋和时代窗口，着墨甚少。另一篇书评也点出了同样的困惑：<strong>“为什么小米的‘参与感营销’你学不会？”</strong> 技巧可以读，但支撑技巧的组织土壤（如全员直面用户的文化、高密度的人才投入）往往无法简单复制。</p>
+<p><strong>2. “内部视角”带来的选择性叙事</strong><br>这是该书在豆瓣上收到较多3星评价的核心原因。批评者认为它<strong>“从头至尾都是为小米点赞，看不到对比，看不到犯过的错”</strong>，更像一本<strong>“以书为媒体的广告”</strong>，而非客观的商业复盘。书中呈现的是精心梳理后的成功逻辑，而非充满试错与偶然的真实过程。</p>
+<p><strong>3. 文本质量参差不齐，存在“注水”感</strong><br>黎万强本人是设计师出身，书中<strong>图片多、文字轻</strong>，优点是<strong>易读</strong>，缺点是<strong>结构松散</strong>。有读者直言“后面100页很多重复的内容”，“如果去掉图片，其实也可以只编辑到50—100页就够了”。它更适合作为一本随时翻阅的“手册”或“案例集”，而非需要逐页精读的系统性著作。</p>
+<h3>🎯 适合谁读，怎么读？</h3>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th>人群</th><th>推荐优先级</th><th>阅读建议</th></tr></thead><tbody><tr><td><strong>创业者（尤其是早期阶段）</strong></td><td><strong>强烈推荐</strong></td><td>重点读“冷启动”与“社群种子用户”部分，关注如何在资源有限时撬动口碑。</td></tr><tr><td><strong>市场 / 运营 / 新媒体从业者</strong></td><td><strong>推荐</strong></td><td>将其作为一本“案例工具箱”，提取可迁移的互动设计与事件扩散方法。</td></tr><tr><td><strong>产品经理</strong></td><td><strong>有选择地读</strong></td><td>聚焦“用户共创”与需求反馈机制的部分，忽略与企业资源禀赋强绑定的具体操作。</td></tr><tr><td><strong>寻求系统性商业理论的读者</strong></td><td><strong>不优先推荐</strong></td><td>本书缺乏理论深度与批判性视角，可能无法满足你对“为什么”的追问。</td></tr><tr><td><strong>对小米持中立或质疑态度的读者</strong></td><td><strong>可作参考，但需交叉验证</strong></td><td>把它看作小米官方的“一面之词”，结合外部批评性书评或小米后续的发展事实来对照阅读。</td></tr></tbody></table></div>
+<p><strong>一句话总结</strong>：把《参与感》当作一本<strong>来自小米内部的“营销战术手册”</strong>来读，吸收它在用户互动与口碑启动上的具体手法与真诚姿态，同时清醒地意识到它的成功叙事经过了筛选，且高度依赖小米特定的组织条件。在这个定位下，它的阅读价值是扎实的，但不需要赋予它“圣经”式的地位。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-muywdp2m"><h2>全书主线</h2>
+<p>本书是黎万强对小米早期口碑营销与用户运营的内部复盘。核心可概括为：<strong>互联网思维的核心是口碑为王，口碑的本质是用户思维，即让用户有参与感。</strong> 小米的方法论是“参与感三三法则”：  </p>
+<ul><li><strong>三个战略</strong>：做爆品、做粉丝、做自媒体。  </li><li><strong>三个战术</strong>：开放参与节点、设计互动方式、扩散口碑事件。  </li><li><strong>口碑铁三角</strong>：产品是发动机，社会化媒体是加速器，用户关系链是基础。  </li></ul>
+<p>全书围绕产品、品牌、新媒体、服务、设计、组织文化展开，强调“和用户做朋友”“把用户当朋友”，让用户参与研发、传播、销售和服务。</p>
+<hr>
+<h2>序言：雷军——猪会飞的背后，参与感就是“台风”</h2>
+<p>雷军回顾黎万强从金山到小米的经历，指出小米成功的两个关键：第一，通过用户参与做出好产品；第二，靠用户口碑做传播和营销。小米先做MIUI，每周迭代，在手机发布前已有50万用户，期间几乎没做营销。所谓“台风”不仅是行业大势，也包括用户参与。小米的核心是“把用户当朋友”，把参与感贯穿产品研发、营销推广和用户服务。</p>
+<hr>
+<h2>参与感篇</h2>
+<h3>互联网思维就是口碑为王</h3>
+<p>传统金山时代靠“里程碑式”开发、“风暴式营销”“海陆空”作战和动员会战；小米则转向专注口碑。雷军提出“专注、极致、口碑、快”。互联网时代信息从不对称变对称，传播速度暴增，去中心化，每个普通人都是信息节点。用户主要靠口碑选择产品，因此企业必须做口碑，并善用社会化媒体。小米不做传统广告轰炸，而是让产品和服务成为口碑源头。</p>
+<h3>口碑的铁三角</h3>
+<p>口碑传播有三个核心：  </p>
+<ol><li><strong>发动机：产品</strong>。产品品质是1，营销是后面的0。  </li><li><strong>加速器：社会化媒体</strong>。让好口碑更快扩散。  </li><li><strong>关系链：用户关系</strong>。信任越强，口碑传播越广。  </li></ol>
+<p>小米的用户关系指导思想是“和用户做朋友”。MIUI早期三个口碑节点是“快”“好看”“开放”：系统流畅、主题美观、允许用户定制和编译，吸引国内外发烧友传播。企业不应把用户当上帝或小白，而应做朋友，让用户真心维护口碑。</p>
+<h3>参与感三三法则</h3>
+<p>消费心理从功能式、品牌式、体验式，进化到“参与式消费”。小米让用户参与产品研发和市场运营，满足年轻人“在场介入”和“影响世界”的心理。  </p>
+<ul><li><strong>三战略</strong>：做爆品、做粉丝、做自媒体。  </li><li><strong>三战术</strong>：开放参与节点、设计互动方式、扩散口碑事件。  </li></ul>
+<p>开放节点要双方获益，互动要简单、获益、有趣、真实，口碑事件要从小范围发酵成可传播话题。小米没有KPI和考勤，靠用户反馈驱动改进。参与感不仅用于营销，更深入全公司经营。</p>
+<hr>
+<h2>产品篇</h2>
+<h3>用户模式大于一切工程模式</h3>
+<p>MIUI是小米参与感的第一次实践。通过“橙色星期五”，MIUI每周更新，用户下周二提交四格体验报告，投票产生“爆米花奖”。小米建立了10万人互联网开发团队模型：官方工程师、荣誉内测组、开发版用户、稳定版用户。微软式“3110”模式中用户是0，而小米让用户深度参与。用户不仅使用产品，还拥有产品，人人都是产品经理。</p>
+<h3>优先处理浮出水面的需求</h3>
+<p>面对海量需求，小米：  </p>
+<ol><li>先处理浮出水面的需求，论坛辅助格式化提交，用户可跟帖表达“我也需要”。  </li><li>第一时间公示需求改进计划。  </li><li>让团队结构碎片化，2—3人小组长期改进一个模块，给予自主权。  </li></ol>
+<p>方向选对后，不怕偶尔偏离，最怕反复调头或停滞。早期电商系统通过内部“大卖部”一折卖可乐测试，提前发现问题。</p>
+<h3>用户体验的核心是为谁设计</h3>
+<p>用户体验三个渐进命题：<strong>为谁设计、好用、好看</strong>。“为谁设计”是原点，决定设计坐标。老人、女性等群体需求不同。好用永远第一，保证好用、努力好看。MIUI第一年专注发烧友，用户超千万后才考虑小白用户。设计原点是人，不是产品。</p>
+<h3>活动产品化，产品活动化</h3>
+<p>小米网“红色星期二”开放购买，先预约再抢购，把销售活动做成产品持续优化。防黄牛、绑定手机号、分享微博、搭配虚拟客厅等，让购买成为社会化传播。活动产品化是把活动当产品运营；产品活动化是把运营环节植入产品功能，如MIUI升级公告视频、升级后引导微博分享。</p>
+<h3>极致就是先把自己逼疯</h3>
+<p>极致背后是巨大投入和反复修改。红米1代因硬件不达标取消，损失近4000万元。小米手机3包装盒历时6个月、30多版结构、上百次打样、上万个样品，成本近10元。发布会PPT改近百遍，临上场仍在改。极致就是敢于改、改、再改。</p>
+<h3>产品第二，团队第一</h3>
+<p>创业最重要的是团队，其次才是产品。小米第一年雷军大量时间用于找人，硬件团队尤其难。周光平加盟后打开局面。找人要“最专业”和“最合适”，有创业心态、极度喜欢。乔布斯认为出色的人能顶50名平庸员工。</p>
+<h3>让用户来激励团队</h3>
+<p>让员工成为粉丝，员工入职领工程机，每月可领F码送亲友，全员客服。MIUI初期要求工程师泡论坛，Buglist与社区打通。用户“小米加油”视频、手工小米手机等礼物，让团队感动。做出有爱的产品，用户会回报爱，用户的爱持续激励团队。</p>
+<hr>
+<h2>品牌篇</h2>
+<h3>不是劈开脑海，而是潜入大脑</h3>
+<p>品牌要回答“我是谁”。小米的胜利首先是“互联网手机”新品类的胜利。定位有两点变化：从竞品思维到产品思维，从劈开脑海到潜入大脑。小米不做洗脑广告，而是口碑渗透，先发烧友再扩散。凡客和某音乐手机品牌的打法被分析，小米最终选择死磕新媒体，不花大钱做传统广告。</p>
+<h3>先做忠诚度再做知名度</h3>
+<p>传统品牌先知名度、再美誉度、再忠诚度；互联网产品常先美誉度再知名度。小米路径是：<strong>美誉度—忠诚度—知名度</strong>。MIUI从100人开始积累忠诚用户，再扩知名度。粉丝文化就是看品牌有多少忠诚用户。Beats靠粉丝文化成功。小米先维系核心用户，再投放品牌广告。</p>
+<h3>粉丝效应让猪也能飞</h3>
+<p>粉丝效应不可设计，但可因势利导。小米最初100个用户被拍成微电影《100个梦想的赞助商》，论坛ID写入开机页面。米粉自发形成，小米提供“橙色星期五”“红色星期二”“爆米花”“米粉节”等参与方式。粉丝因共同兴趣聚集，去中心化时代会分化出无数兴趣族群。</p>
+<h3>每个用户都是明星</h3>
+<p>“爆米花”是用户见面会，不是路演，不做产品体验和广告，而是一起玩。活动城市论坛投票，节目用户海选，志愿者布置，资深米粉聚餐。年度盛典铺红毯、T型台、选资深米粉、颁“金米兔”、做《爆米花》杂志。参与感顶点是“成为明星”，让用户和小米一起成为产品改进、品牌传播的主角。</p>
+<h3>做品牌不要输在起跑线上</h3>
+<p>品牌启动要“三位一体”：中文名易记、顶级域名可获、商标可注册、便于国际化、熟悉有情绪。小米名字亲切平和，标志是Mobile Internet首字母“MI”，倒转似“心”少一点，意为让用户省一点心。后买<a href="https://mi.com" target="_blank" rel="noopener noreferrer">mi.com</a>。“为发烧而生”是品牌宣言和产品战略。吉祥物米兔，不装不端有点二，周边销售成功。</p>
+<h3>基础素材是传播的生命线</h3>
+<p>小米认为用户越来越聪明，不靠一句广告词就购买。发布会PPT和产品站是传播重点。营销人员要懂产品技术，把技术语言翻译成人话。小米电视2代产品站详尽，用户看后能成为品类专家。发布会PPT要求海报级。产品卖点和表达素材是传播生命线。</p>
+<h3>四两拨千斤的传播技巧</h3>
+<p>小米用“盒子兄弟”自嘲，两个胖员工站包装盒，证明包装质量。路由器公测让用户自己组装，木箱成本超200元，整体超1000元，只收1元，引发晒组装过程。每个产品都要有自己的“木盒子”，找到爆破点。品牌传播要少花钱办大事，善用巧劲、幽默、自嘲甚至自黑。</p>
+<h3>办一场剧场式的发布会</h3>
+<p>发布会要有热点才做，产品是唯一明星。追求沉浸感：布置简洁、座椅一致、时长不超90分钟、场外互动丰富、每5分钟一个尖叫点、演示文稿海报级。不要把明星、模特、抽奖当核心。沉浸就是产品够分量、内容够明晰、气场够集中。</p>
+<h3>用互联网思维做电视广告</h3>
+<p>小米在春晚投放《我们的时代》，只讲品牌性格与情怀，全程无产品，最后一秒才出标志。提前全网首映、论坛点赞砸金蛋、微博话题、铃声专题，网络播放超400万次。建议：全网互动，把广告当产品二次传播；信息越简单越好，做品牌而非功能；选最大平台集中爆破。不请明星，产品、用户和态度就是明星。</p>
+<h3>抢首发，上头条</h3>
+<p>做产品噱头成不了卖点，做市场段子成不了头条。小米与新浪微博做“社会化营销第一单”，5万台5分14秒售罄。双十一获四项第一。抢首发、做第一，产品要有创新制高点。产品和营销是1和0的关系，好产品是前提，外部平台是功率放大器。</p>
+<h3>互联网公关要练“不生气”功</h3>
+<p>互联网注意力经济，有碰撞才有关注。七成正面就不错。负面要分类：商业抹黑果断亮剑；产品服务吐槽快速回应；误解可闭眼；代表性误解“亮出底裤”系统解决。小米做开放日，公开生产物流。10亿赌局用娱乐化微博活动消解紧张。不装不端有点二，放松娱乐可能是更好的公关方式。</p>
+<hr>
+<h2>新媒体篇</h2>
+<h3>不是做广告，而是做自媒体</h3>
+<p>小米销售以小米网电商为主，重视用户活跃度。新营销第一步是让公司成为自媒体。做内容要先服务再营销，内容要有用、情感、互动，讲人话。员工应是产品玩家，甚至让粉丝成为员工。微博“关注”让人成为媒体，企业要持续提供优质内容，也发动用户产生内容。小米建立自媒体矩阵，节约广告，贴近用户。</p>
+<h3>社会化媒体是主战场</h3>
+<p>小米投入上百人做社会化媒体。做社会化媒体的人首先应是产品经理，懂产品、懂用户。四个核心通道：论坛、微博、微信、QQ空间。微博和QQ空间适合事件传播，微信适合客服，论坛沉淀老用户。用户关系越强，信任传递越强。小米结合产品需要选择平台，不盲目一锅粥。</p>
+<h3>微博是社会化媒体第一站</h3>
+<p>微博运营三经验：把账号当网站运营，把话题当频道运营，一定不要刷屏。案例：  </p>
+<ul><li>“我是手机控”：生成玩机历史图片，激发炫耀与怀旧，零广告。  </li><li>“150克青春”：微博线上发布会，合伙人微电影，青春版手机，转发破纪录。  </li><li>“来自星星的你”：借势炸鸡啤酒，推配件和保护壳。  </li></ul>
+<p>微博要造势也要借势，内容与活动创造话题。</p>
+<h3>年轻人的QQ空间</h3>
+<p>QQ空间用户更年轻，喜欢点赞，外链点击率高，适合事件营销和导流。红米手机在QQ空间首发，预约超745万，10万台90秒售罄，粉丝从100万涨到1000万。红米Note预约超1500万，粉丝破3000万。QQ空间是被忽略的年轻人传播阵地。</p>
+<h3>微信的新玩法</h3>
+<p>微信不适合当营销平台，更适合服务平台。小米微信设最新活动、自助服务、产品导航，开发多客服后台，人工处理少，消息量大。F码发放、微信专场、小米3销售15万台9分55秒售罄。圣诞节“吼一吼”语音活动，30万用户参与。平台变了，玩法也要变，要贴合平台属性。</p>
+<h3>小米论坛是老用户的家</h3>
+<p>微博是广场，论坛是俱乐部。论坛可沉淀深度内容和金字塔用户关系。小米论坛注册用户2000万，发帖超2亿。案例：  </p>
+<ul><li>F码是给老用户的特权，Friend Code。  </li><li>智勇大冲关，答题激发好胜心，参与2100万人次。  </li><li>发布会直播，提前一周筹备，图文视频攻略，砸金蛋送礼物，130万用户同时在线。  </li></ul>
+<p>论坛核心是让用户帮助和管理用户，官方辅助。</p>
+<hr>
+<h2>服务篇</h2>
+<h3>人比制度重要</h3>
+<p>小米客服忘掉KPI，核心是“和用户做朋友”。信任和授权比制度重要。老人买手机案例、员工自主送小礼物、小米之家库存不丢。给客服高薪、好工位、期权、培训，组长以上流失率低于5%。米粉也是兼职客服。制度面前更重视人。</p>
+<h3>服务是小米商业模式的信条</h3>
+<p>小米商业模式像小餐馆，硬件当软件，海量微利，靠增值服务“收小费”。服务是核心竞争力。客服不是成本中心或防火墙，而是战略投入。要死磕服务，先死磕产品。让员工成为粉丝，让粉丝成为员工。</p>
+<h3>用户在哪就到哪做服务</h3>
+<p>用户在哪，服务就到哪。小米提供400、在线、论坛、微博、微信、QQ空间、百度知道贴吧等全渠道。微博私信15分钟内响应，7x24在线。微博客服要配套平台、优化响应、讲人话。传统客服只给400电话和营业时间，小米则主动到用户所在平台。</p>
+<h3>把服务门店做成家</h3>
+<p>小米之家是官方服务旗舰店，提供售后、体验、自提和交流。选址写字楼但交通方便，装修像家。用户可避雨、借伞、蹭网、打印论文、开生日会。米粉帮忙找场地，年夜饭一起吃。开发“点滴系统”，一线员工提建议，点赞采纳，奖励透明。服务门店做成家，也是参与感。</p>
+<h3>快是做好服务的根本</h3>
+<p>用户要发货快、咨询快、售后快。小米推24小时极速配送，增加中心仓库，双十一一天18万单，米粉节一天56万单。建500多家加盟网点、18家小米之家，推“1小时快修敢赔”。售后超时赔20元或掷骰子送礼物。没有快，个性化服务都是空谈。</p>
+<h3>标准之上的非标准化服务</h3>
+<p>客服要有标准答案，但更要忘记标准答案，敢于“说人话”“走心”。苏州小米之家给心情不好的女用户手绘彩壳，用户回赠洗面奶。客服和研发一起办公，问题快速反馈。非标准化本质是重视人超过制度。</p>
+<h3>人是环境的孩子</h3>
+<p>好酒店看厨房，好服务网点看内库。小米之家的内库也干净美观，有绿植、咖啡机、精致摆件。环境塑造服务，制度规范的服务是假的，环境塑造的是真的。内部系统也像前端产品每周更新，如F码发放系统。给员工好环境，员工回报好服务。</p>
+<hr>
+<h2>设计篇</h2>
+<h3>一剑封喉</h3>
+<p>设计要直接、大白话、切中要害、可感知。反对“卓尔不凡”等虚词。案例：  </p>
+<ul><li>小米手机就是快。  </li><li>99元听歌神器：活塞耳机，一级卖点一个，二级两三个。  </li><li>移动电源：10400毫安时，69元。  </li></ul>
+<p>产品海报数码产品最好用产品图，手机是唯一明星。信息架构从上到下：一级卖点、二级卖点、价格、产品图、网址、标志。</p>
+<h3>没人会喜欢塑料花，真实才动人</h3>
+<p>情感化设计从产品定义和生活场景、节日文化入手。小米电视“年轻人的第一台电视”，做样板间，让用户搭配虚拟客厅并分享。随身WiFi借圣诞《铃儿响叮当》，移动电源借情人节，10400与5200拟人化。真实、有体温才动人。</p>
+<h3>设计要有期待感</h3>
+<p>设计要留白，有想象空间。发布会预告海报案例：小米手机x2=816,798；“倚天屠龙”；路由器预热引发PS；4·23“新品新品新品”。留白是选择、精粹、控制，用隐喻表达情怀和质感，让用户参与猜测。</p>
+<h3>现场是检验设计的唯一标准</h3>
+<p>设计有3W+1H：在哪里、对谁说、说什么、如何说。场景化考虑很重要。GMIC现场海报看似简陋，但大字报和醒目颜色最有效。网站广告要模拟到不同网站截图，楼宇广告打印等大测试。现场检验设计好坏。</p>
+<h3>一图胜千言</h3>
+<p>读图时代，能用图片就不用文字。电商网站是店面，图片要大、纯净、杂志式。米粉节图片直播、长微博汇总。技巧：简单直接；可感知情怀；适合移动设备阅读。视频比图片更高效，一图胜千言，一个视频胜千图。创业要找靠谱设计师。</p>
+<h3>面试设计师的一看二问三PK</h3>
+<p>一看：看穿什么，气场、气质、范儿。二问：问玩什么、看什么，判断见识和深度阅读。三PK：PK作品细节、风格稳定性、设计态度。找不同专长设计师，不追求全能超人。</p>
+<h3>设计管理三板斧</h3>
+<p><strong>坚持战略，死磕到底，解放团队。</strong> 品牌要回答我是谁，战略坚持十年。执行中不停修改。解放团队核心是让员工对产品有爱。设计师团队碎片化到项目组，去KPI，用户票选好设计。有玩者之心的团队，才会爱产品和用户。</p>
+<hr>
+<h2>阿黎笔记</h2>
+<h3>亚文化是产品经理的必修课</h3>
+<p>要做年轻人热爱的产品，必须到年轻人第一现场。亚文化是今天年轻人的第一现场。B站弹幕、暴漫、贴吧、豆瓣、AKB48等，都体现参与式消费。弹幕不仅是恶搞，也是看视频方式。亚文化社区有产品工具支撑二次创作。主流文化常来自亚文化。消费从功能、品牌、体验到参与式。年轻一代消费参与感。</p>
+<h3>科技要有慰藉人心的力量</h3>
+<p>“科技生活化”核心是科技应慰藉人心。可穿戴设备要像首饰，让人愿意天天戴。无印良品是样本：无品牌、好产品、好传播、好空间。原研哉设计妇幼医院用棉布指示牌，柔软温暖。好设计寄情于物，注入可感知的用心。未来属于理解消费情绪的品牌，团队应有设计师和艺术家。</p>
+<h3>像艺术家创作般热爱</h3>
+<p>创业如创作，支撑坚持的是热爱。罗丹《地狱之门》37年，莫奈失明仍画睡莲，雷诺阿轮椅上作画，吴冠中烧画。热爱关乎自我实现、成就感、内省。保持热爱，持续学习、钻研、用心。</p>
+<h3>“烧”摄影器材的口碑启示</h3>
+<p>作者以摄影发烧友经历说明：发烧友关注新奇特、高精尖。小米“为发烧而生”，打动发烧友就能打动市场，因为发烧友是意见领袖。社交化媒体放大口碑。小米品牌路径是“美誉度—忠诚度—知名度”。能穿越时间的不是商业，是哲学、文学或艺术。</p>
+<h3>企业互联网转型需要“爆扁爽”</h3>
+<p>互联网转型要内外兼治，核心“爆扁爽”：  </p>
+<ul><li><strong>爆</strong>：产品策略、结构要爆，只做一两款精品。  </li><li><strong>扁</strong>：组织结构扁平化，减少层级，鼓励创新。  </li><li><strong>爽</strong>：团队激励要爽，给回报、授权、尊重，让员工自我燃烧。  </li></ul>
+<p>去KPI化，关注过程，找最好的人，做喜欢擅长的事。让用户管工程师，用户表扬或吐槽。爆扁爽背后是人性尊重，尊重员工，员工才尊重客户。</p>
+<hr>
+<h2>后记</h2>
+<p>黎万强讲述写作过程，感谢雷军、小米团队、家人。回顾小米创业，从14人喝小米粥开始，到全球用户超6000万。以设计视角写案例，观点碎片化但真实。引用尼采三问：我是谁——产品选择；我从哪里来——团队选择；我将到哪里去——用户选择。以《我相信我能飞》送给创业者，每段旅程终点都是新开始。</p>
+<hr>
+<h2>附录</h2>
+<p>包括“参与感三三法则：小米案例”、小米大事记、标题海报索引、《参与感》梦想赞助商。大事记记录2010—2014年小米创立、MIUI发布、米聊、融资、手机发布、米粉节、红米QQ空间首发、小米电视、路由器、小米平板、<a href="https://mi.com" target="_blank" rel="noopener noreferrer">mi.com</a>、服务点赞月等关键节点。</p>
+<hr>
+<h2>总体解析</h2>
+<p>《参与感》不是单纯营销书，而是小米早期以用户为中心的系统方法论。它把产品、品牌、新媒体、服务、设计、组织文化统一在“参与感”下：产品让用户参与改进，品牌让用户成为明星，新媒体让企业成为自媒体，服务让用户感到朋友般信任，设计让信息一剑封喉，组织用“爆扁爽”激发创造力。其核心逻辑是：<strong>好产品是1，口碑是放大器，用户关系是信任链，参与感是持续引爆口碑的引擎。</strong> 局限在于，方法高度依赖小米的爆品、社区和创始人团队，其他企业需结合自身产品与用户关系借鉴，不能只学战术而忽略战略。</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +320,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-muywdp2m";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-muywdp2m"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

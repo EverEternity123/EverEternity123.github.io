@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>未来简史 · Ever Eternity</title>
 <meta name="description" content="下面按全书结构，逐章解析《未来简史》的核心内容。全书主线可以概括为： 智人从“征服世界”到“为世界赋予意义”，再到“可能失去控制权”。 21世纪的人类新议题是：长生不死、幸福快乐、化身……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mutve1o2.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="未来简史">
 <meta property="og:description" content="下面按全书结构，逐章解析《未来简史》的核心内容。全书主线可以概括为： 智人从“征服世界”到“为世界赋予意义”，再到“可能失去控制权”。 21世纪的人类新议题是：长生不死、幸福快乐、化身……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mutve1o2.html">
+<meta property="article:published_time" content="2017-01-01T00:00:00+08:00">
+<meta property="article:author" content="尤瓦尔·赫拉利">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="未来简史">
+<meta name="twitter:description" content="下面按全书结构，逐章解析《未来简史》的核心内容。全书主线可以概括为： 智人从“征服世界”到“为世界赋予意义”，再到“可能失去控制权”。 21世纪的人类新议题是：长生不死、幸福快乐、化身……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"未来简史","description":"下面按全书结构，逐章解析《未来简史》的核心内容。全书主线可以概括为： 智人从“征服世界”到“为世界赋予意义”，再到“可能失去控制权”。 21世纪的人类新议题是：长生不死、幸福快乐、化身……","author":{"@type":"Person","name":"尤瓦尔·赫拉利"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mutve1o2.html"},"url":"https://evereternity123.github.io/p/p-mutve1o2.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":6076,"inLanguage":"zh-CN","datePublished":"2017-01-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">未来简史</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2017-01-01">2017 年 1 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">尤瓦尔·赫拉利</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">6076 字 · 约 17 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 78</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,128 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>综合豆瓣读者口碑、专业书评与媒体评价来看，《未来简史》是一部<strong>思想冲击力远大于论证严谨性</strong>的作品。如果以“是否值得投入时间阅读并引发有效思考”为标准，我给出的<strong>推荐阅读评分是 78/100</strong>。</p>
+<p>这个分数反映的是一个分裂的评价图景：它能让相当多的读者感到“被戳中”，但也让另一部分读者感到失望甚至反感。理解这种分裂，比一个单一分数更重要。</p>
+<h3>豆瓣评分：数字背后的分歧</h3>
+<p>不同版本和时间节点的评分略有浮动，但主流区间清晰：</p>
+<ul><li><strong>2025年新版</strong>：评分一度显示 <strong>9.0</strong>，但评价人数仅 123 人，样本量太小，参考价值有限。</li><li><strong>传播更广的版本</strong>：评分集中在 <strong>8.4—8.7</strong> 之间。例如一个常见数据是 <strong>8.4分（约 3.8 万人评价）</strong>，另有来源显示 <strong>8.7分（约 1.2 万人评价）</strong>，得到电子书平台也标注豆瓣评分 <strong>8.4</strong>。</li></ul>
+<p>综合来看，<strong>8.4—8.5 分是这本书在主流读者群体中比较稳定的位置</strong>。从分布看，给出 5 星“力荐”的比例相当高（有数据显示超过 51%），但 3 星“还行”及以下也占一定比例，说明“喜欢”和“无感”之间的分化明显。</p>
+<h3>它为什么值得读（加分项）</h3>
+<p><strong>1. 核心问题意识锋利，切中时代焦虑</strong><br>书中最有冲击力的部分，集中在“<strong>数据主义</strong>”和“<strong>无用阶级</strong>”这两个概念上。赫拉利将自由意志、个人权威置于算法和大数据的审视之下，提出：当外部算法比你更了解你自己，当大多数人在经济与军事上不再“被需要”，人文主义所承诺的“个人意义”将走向何处。无论你是否认同结论，这些问题本身是当代人无法回避的。有读者评价，这本书的第三部分“对自由主义的诠释、算法和数据正在挑战人类权威的论述十分精彩”。</p>
+<p><strong>2. 宏大叙事带来的“视角冲击”</strong><br>不少读者从中获得了一种“<strong>用历史大河流的视角观测未来</strong>”的体验，将宗教、人文主义、数据主义串联为一条思维演变线索，在世纪尺度上重新定位当下。有书评人认为，在赫拉利的三本书中，《未来简史》是“最令人惊艳的，有着很强的思维启发性和冲击力”。这种认知刷新感，是它最核心的阅读价值。</p>
+<h3>它的硬伤在哪里（减分项）</h3>
+<p><strong>1. 大量重复《人类简史》，结构“注水”</strong><br>这是读者批评中最集中的一点。有评论尖锐指出，书名虽叫“未来简史”，但<strong>近 70% 的篇幅在重述过去</strong>，关于智人如何胜出、小麦如何驯化人类等内容，在《人类简史》中已经读过。对于期待赫拉利在“未来”议题上有同等密度新论述的读者，这种结构安排会带来明显的失望感。</p>
+<p><strong>2. 论证方式游离于“历史学”与“预言”之间</strong><br>专业领域的质疑更为根本：历史学家认为它<strong>抛弃了传统历史学的论证规范</strong>；科学家则不满它对生物技术、人工智能的讨论<strong>缺乏具体的技术性展开</strong>，更像是在用科学词汇支撑一个预先设定的宏大框架。上海交通大学江晓原教授将其定位为“<strong>未来学</strong>”而非严谨科学，认为它“试图用学术的形式陈述科幻”。《经济学人》的评价则更为直接：“一部肤浅、华而不实的作品”，充斥着“浅尝辄止和令人失望的泛化处理技巧”。</p>
+<p><strong>3. “技术决定论”带来的封闭感</strong><br>与《人类简史》那种“看穿虚构故事、因而获得自由”的阅读体验不同，《未来简史》的底层逻辑被一些读者概括为一种<strong>机械的算法决定论</strong>：人类要么被淘汰，要么被奴役，反抗似乎不在选项之中。有批评认为，这种写法“制造了一种新的迷信——对数据和算法的迷信”，将一本本应打开思考的书，收束成了一条“黑暗的单行道”。</p>
+<h3>综合评分与阅读建议</h3>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th>维度</th><th>评分（满分100）</th><th>说明</th></tr></thead><tbody><tr><td><strong>思想启发性</strong></td><td><strong>85</strong></td><td>数据主义、无用阶级等概念极具刺痛感，能有效激活对AI时代人类处境的思考</td></tr><tr><td><strong>可读性</strong></td><td><strong>80</strong></td><td>行文流畅，框架清晰，但前2/3与《人类简史》重复较多</td></tr><tr><td><strong>论证严谨性</strong></td><td><strong>60</strong></td><td>跨学科跨度极大，但缺乏对关键科学命题的严肃展开，论断多于论证</td></tr><tr><td><strong>综合推荐度</strong></td><td><strong>78</strong></td><td>作为“思想刺激物”值得一读，作为“严谨的未来学著作”则需降低期待</td></tr></tbody></table></div>
+<p><strong>适合这样读它</strong>：如果你尚未读过《人类简史》，或者读过但愿意接受赫拉利在“未来”部分提出的新问题，这本书值得投入时间，尤其是<strong>第三部分关于数据主义与自由意志危机的讨论</strong>。如果你期待的是与《人类简史》同等密度的原创洞见和干净论证，可能会感到落差；更适合把它当作一本<strong>引发思考的“危机演习”</strong>，而不是一本提供答案的“预言书”。阅读时保持对结论的警惕，反而能从中获得最大的价值。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mutve1o2"><p>下面按全书结构，逐章解析《未来简史》的核心内容。全书主线可以概括为：</p>
+<blockquote><p><strong>智人从“征服世界”到“为世界赋予意义”，再到“可能失去控制权”。</strong>  <br>21世纪的人类新议题是：<strong>长生不死、幸福快乐、化身为神</strong>。  <br>现代性契约是：<strong>放弃意义，换取力量</strong>。  <br>自由主义曾靠“人类体验”填补意义，但生物科技、人工智能和数据主义正在拆解自由意志、个人主义和人文主义的基础。</p></blockquote>
+<hr>
+<h2>全书结构总览</h2>
+<ul><li><strong>第1章</strong>：提出21世纪人类新议题：不死、快乐、神性。</li><li><strong>第一部分 智人征服世界</strong>（第2—3章）：人类如何成为地球主宰，人类到底特殊在哪里。</li><li><strong>第二部分 智人为世界赋予意义</strong>（第4—7章）：虚构故事、宗教、现代契约、人文主义如何塑造现代世界。</li><li><strong>第三部分 智人失去控制权</strong>（第8—11章）：科学如何瓦解自由意志和个人主义，算法和超人类如何造成“大分离”，科技人文主义与数据主义如何可能取代自由主义。</li></ul>
+<hr>
+<h1>第1章 人类的新议题</h1>
+<p><strong>核心命题：饥荒、瘟疫、战争不再是不可控的命运，人类开始追求不死、幸福和神性。</strong></p>
+<p>赫拉利先回顾人类几千年来的三大敌人：饥荒、瘟疫和战争。过去它们被视为上帝旨意、自然法则或人类宿命。但近几十年，人类已把它们从“不可理解、无法控制的自然力量”变成“可应对的挑战”。</p>
+<ul><li><strong>饥荒</strong>：过去动辄饿死数百万人，如今多数饥荒是政治造成，而非自然造成。肥胖致死人数甚至超过营养不良。</li><li><strong>瘟疫</strong>：黑死病、天花、西班牙流感、艾滋病、埃博拉等仍然可怕，但医学、疫苗、抗生素和全球卫生系统让流行病总体威胁下降。</li><li><strong>战争</strong>：暴力死亡率下降，核武器和知识经济使大国战争变得不理性。恐怖主义主要是“表演”，真正危险是过度反应。</li></ul>
+<p>于是人类转向新议题：</p>
+<ol><li><strong>长生不死</strong>：死亡不再是形而上的神秘，而是技术问题。心脏、癌症、病菌都可被理解为技术故障。</li><li><strong>幸福快乐</strong>：快乐由生化机制控制，而进化只让快感短暂出现以推动生存繁衍。要长久幸福，可能需改造生物化学。</li><li><strong>化身为神</strong>：通过生物工程、半机械人工程、非有机生命，人类可能升级为“神人”。</li></ol>
+<p>赫拉利强调，这不是政治目标，而是历史预测；不是必然成功，而是为了让我们讨论替代选择。最后他用“草坪历史”说明：许多我们以为自然的东西其实是历史偶然，研究历史是为了解放想象，看到其他可能。</p>
+<hr>
+<h1>第2章 人类世</h1>
+<p><strong>核心命题：智人已成为全球生态变化的最重要力量，并把动物变成工具。</strong></p>
+<p>地球过去经历各种“世”，现在可称为“人类世”。人类不是唯一改变生态的物种，但却是第一个独自改变全球生态的单一物种。全球大型动物中超过90%不是人类就是家畜；野狼、狮子、水牛等远少于家犬、牛、鸡。</p>
+<p>智人扩张导致大量大型动物灭绝，如猛犸象、澳大利亚巨型动物等。狩猎采集者并非有意灭绝，但长期猎杀足以改变生态。</p>
+<p>宗教上，狩猎采集者多信泛灵论，认为人与动物、植物、精灵共处同一世界，需要协商。农业革命后，有神论兴起：宇宙变成人与神的戏剧，动物被降为无声背景。神授权人类支配动物，人类以祭祀回报神。这就是“农业交易”。</p>
+<p>家畜的命运尤其悲惨：它们保留了野生动物的情感、社交、好奇和母婴需求，却被工业化农场锁在狭小空间。母猪栏、强制断奶、人工授精等说明：家畜在物种上成功，在个体上受苦。</p>
+<p>赫拉利进一步指出：<strong>生物也是算法</strong>。感觉、情感、欲望是自然选择形成的生化算法，用来计算生存繁衍概率。哺乳动物、鸟类等很可能也有意识和情感。科学革命后，人类进入“五百年孤寂”：泛灵论有动植物，有神论有人与神，而现代科学让世界只剩人类独白。工业化农业比传统农业更严苛。人文主义以人取代神，继续为剥削动物提供理由。</p>
+<hr>
+<h1>第3章 人类的特殊之处</h1>
+<p><strong>核心命题：人类没有灵魂或独特意识，真正特殊之处是能大规模、灵活地合作。</strong></p>
+<p>传统一神论说只有智人有永恒灵魂。但科学既找不到灵魂，也认为灵魂概念违反进化论：进化产生的是可分、可变、暂时的事物，不是永恒不可分的灵魂。</p>
+<p>另一种说法是只有人类有心灵或意识。但意识仍是科学难题。我们无法真正证明他心存在，图灵测试也只能测试社会常规。动物是否有意识？《剑桥意识宣言》认为非人类动物也有产生意识的神经基础。大鼠、黑猩猩、聪明汉斯等例子说明，人类常低估动物能力，也常把人类特质强加给动物。</p>
+<p>那么人类为何能统治世界？不是单靠智力或工具，因为个人智力和工具能力并不比远古祖先强多少。关键是：<strong>智人能够与无数陌生个体进行大规模灵活合作</strong>。蚂蚁合作缺乏灵活性，黑猩猩合作依赖彼此认识，只有智人能围绕共同虚构故事组织庞大网络。</p>
+<p>革命、帝国、军队、公司都靠合作。罗马征服希腊、共产主义革命、埃及革命都说明：组织能力比人数更重要。人类大规模合作的基础是“想象的秩序”——神、国家、金钱、公司等互为主体现实。智人活在三重现实中：客观现实、主观现实、互为主体现实。意义之网由共同相信的故事编织，也会瓦解和更替。</p>
+<hr>
+<h1>第4章 说书人</h1>
+<p><strong>核心命题：文字、货币和虚构故事让人类突破大脑限制，组织大规模社会。</strong></p>
+<p>动物活在双重现实：客观实体与主观体验。智人还活在第三重现实：关于神、国家、公司、金钱的虚构故事。</p>
+<p>认知革命让智人能谈论虚构事物，但狩猎采集时代故事规模有限。农业革命后，城市、王国和神庙需要更复杂的数据处理。苏美尔神庙像现代公司：神是法律实体，拥有土地、奴隶、贷款和税收。但人脑无法处理庞大账目。</p>
+<p>文字和货币的出现打破限制。文字让社会能以算法方式组织：每个人完成小步骤，整个官僚系统做决定。古埃及法老、抄书吏、水库、金字塔都是这种算法的产物。法老不只是生物体，更是品牌和神话。现代猫王、公司、欧盟也类似。</p>
+<p>文字不仅描述现实，还能重塑现实。索萨·门德斯用签证救数万人；大跃进和坦桑尼亚集体农场则因虚假报告造成灾难。官僚体系常让现实服从文本。宗教经典更成为神圣文本，权威巨大，即使扭曲现实也能维持数千年。</p>
+<p>赫拉利提醒：虚构故事是工具，不应成为目标。公司、货币、国家只存在于想象中，本应服务人类，而不是让人类为它们牺牲。</p>
+<hr>
+<h1>第5章 一对冤家</h1>
+<p><strong>核心命题：科学和宗教并非简单对立；宗教提供秩序和契约，科学提供力量。</strong></p>
+<p>人们常误以为宗教就是迷信、超自然或信神。但赫拉利定义宗教为：<strong>任何能让人类法律、规范和价值观获得高于一般人合法性的故事系统</strong>。宗教认为人类受制于某种非人所创、非人所能改变的道德法则。</p>
+<p>宗教是契约，灵性是旅程。宗教要巩固世俗秩序，灵性要逃离世俗秩序。佛陀、耶稣、马丁·路德都曾是灵性挑战者，但其追随者最终建立新宗教制度。</p>
+<p>科学和宗教也不是两个完全分开的国度。科学管事实，宗教管价值，但宗教常包含事实声明。例如堕胎争议不仅是伦理，也涉及“人命始于何时”的事实判断。《君士坦丁赠礼》被瓦拉证明是伪造，说明科学能检验宗教文本的事实基础。乌干达反同性恋法引用《利未记》，但科学可研究《圣经》文本来源，揭示其历史偏见。</p>
+<p>现代科学革命出现在宗教狂热、不宽容的欧洲，而非更宽容的奥斯曼。因为宗教最在乎秩序，科学最在乎力量。两者容易妥协合作。现代历史更准确地说，是科学与特定宗教——人文主义——达成协议的过程。</p>
+<hr>
+<h1>第6章 与“现代”的契约</h1>
+<p><strong>核心命题：现代性是一笔交易——人类放弃意义，换取力量。</strong></p>
+<p>前现代人相信宇宙有伟大计划，生命有意义，但力量受限。现代人不再相信宇宙计划，生活没有剧本、没有剧作家、没有最终结局。现代性座右铭是：“坏事总会发生。”但人类可以克服困难，创造天堂。</p>
+<p>现代经济相信增长。传统世界把经济看成静态大饼，现代则相信信贷、信任和未来增长。银行家与吸血蝙蝠不同：蝙蝠贷血不收利息，也不相信增长；资本主义则相信投入利润、促进增长。经济增长成为现代宗教，几乎一切问题都靠“把饼做大”解决。</p>
+<p>但增长带来生态崩溃风险。赫拉利提出“方舟综合征”：富人相信科技能造高科技方舟，自己可逃避生态灾难，穷人则承担后果。现代性还造成永久竞赛和焦虑：个人、企业、国家都必须不断增长，稳定被视为洪水猛兽。</p>
+<p>资本主义成功解决了饥荒、瘟疫、战争，但无法提供意义。填补意义空缺的是人文主义。</p>
+<hr>
+<h1>第7章 人文主义革命</h1>
+<p><strong>核心命题：人文主义让人类体验成为意义和权威的本源，但它内部发生分裂，并最终可能被科技颠覆。</strong></p>
+<p>现代契约放弃意义，但人文主义让人类体验为宇宙赋予意义。中世纪权威来自神和经文；现代权威来自人的感受。心理治疗师取代神父，民主选举、自由市场、美学、伦理、教育都以个人体验为本。</p>
+<p>知识公式发生变化：</p>
+<ul><li>中世纪：知识 = 经文 × 逻辑</li><li>科学革命：知识 = 实证数据 × 数学</li><li>人文主义：知识 = 体验 × 敏感性</li></ul>
+<p>体验包括知觉、情绪、想法；敏感性是注意并允许体验影响自己。品茶、旅行、艺术、战争叙事都体现这种转向。战争画作从歌颂将军转为描绘士兵感受。</p>
+<p>人文主义分裂为三派：</p>
+<ol><li><strong>自由主义</strong>：个人自由和感受至上。</li><li><strong>社会人文主义</strong>：社会主义/共产主义，强调他人和集体感受，政党和工会权威。</li><li><strong>进化人文主义</strong>：纳粹等，认为冲突和自然选择推动进步，某些人或种族更优越。</li></ol>
+<p>20世纪爆发三种人文主义之间的“宗教人文战争”。自由主义一度节节败退，最终冷战获胜，但传统宗教如伊斯兰激进主义、基督教原教旨主义无法应对生物科技和人工智能。自由主义虽然胜出，却已播下败亡种子：它推动人类追求不死、快乐和神性，而实现这些目标所需科技会颠覆自由主义自身。</p>
+<hr>
+<h1>第8章 实验室里的定时炸弹</h1>
+<p><strong>核心命题：生命科学证明自由意志和单一自我只是神话，自由主义基础被动摇。</strong></p>
+<p>自由主义相信人有自由意志，能自由选择，且每个人有不可分割的自我。但科学认为，人的选择要么是生物预设，要么是随机，没有“自由意志”。机器生化鼠、经颅直流电刺激、专注头盔等实验显示，欲望和感受可被操纵。</p>
+<p>脑裂实验更说明：人脑由多个部分构成，左脑像“翻译官”，会为行为编造合理故事。卡尼曼冷水实验揭示两种自我：</p>
+<ul><li><strong>体验自我</strong>：每时每刻的意识。</li><li><strong>叙事自我</strong>：记忆、讲故事、做决定，遵循“峰终定律”。</li></ul>
+<p>叙事自我编织人生故事，让我们觉得自己有单一身份。博尔赫斯关于堂吉诃德的故事说明：我们牺牲越多，越坚持虚构故事，以免承认牺牲无意义。国家、宗教、婚姻、职业都可能如此。</p>
+<p>因此，“自我”也像国家、神、金钱一样，是虚构故事。自由主义认为个人自由选择赋予宇宙意义，但科学认为这只是生化算法组合。自由主义面临的不只是哲学质疑，而是实际科技挑战。</p>
+<hr>
+<h1>第9章 大分离</h1>
+<p><strong>核心命题：科技可能让多数人失去经济军事价值，算法取代个人权威，超人类精英造成生物不平等。</strong></p>
+<p>自由主义面临三项威胁：</p>
+<ol><li><strong>人类失去经济和军事用途</strong>：现代战争靠无人机、网络战、特种部队，不再需要人海。经济中无意识算法在模式识别上超越人类。</li><li><strong>社会系统仍需要人类整体，但不需要个人</strong>：算法比你更了解你，替你做决定。</li><li><strong>超人类精英崛起</strong>：少数升级后的人类掌握关键能力，多数人成为“无用阶级”。</li></ol>
+<p>算法取代司机、律师、医生、药剂师、教师、艺术家。EMI音乐程序、安妮俳句、AlphaGo、棒球数据算法都说明智能正与意识脱钩。牛津研究预测美国47%工作有高风险被计算机取代。</p>
+<p>“87%的可能性”一节指出：算法能比你自己更了解你。量化自我、安吉丽娜·朱莉基因测试、谷歌流感预测、脸谱网人格预测都显示，外部算法可掌握你的欲望和决定。Waze、Cortana等从先知变成代理人，最后可能成为君主。</p>
+<p>不平等再升级：富人可能购买基因升级、延长寿命、增强认知，形成真正生物差距。自由主义假设人人有同等价值和权威，一旦人类在生物上分裂，自由主义根基崩溃。</p>
+<hr>
+<h1>第10章 意识的海洋</h1>
+<p><strong>核心命题：科技人文主义试图升级人类心智，但我们对心智全谱几乎无知，且欲望可被设计会使人文主义陷入两难。</strong></p>
+<p>新科技宗教出现在硅谷和实验室，而非传统宗教学校。两类新宗教：</p>
+<ul><li><strong>科技人文主义</strong>：仍以人类为中心，但要用科技创造“神人”。</li><li><strong>数据主义</strong>：人类只是数据处理系统，应把接力棒交给数据流。</li></ul>
+<p>科技人文主义希望升级心智，开启第二次认知革命。但问题在于：我们不知道完整心理频谱。心理学研究多基于WEIRD群体（西方、受教育、工业化、富裕、民主）和次规范群体，忽略了狩猎采集者、萨满、僧侣、蝙蝠、鲸鱼等意识状态。蝙蝠回声定位、鲸鱼歌曲说明人类无法理解其他心智世界。</p>
+<p>积极心理学试图研究“优于规范”的状态，但科学仍无知。人类在现代化中可能失去嗅觉、注意力、做梦能力。专注头盔可提升效率，却可能削弱同理心、怀疑和内部冲突。系统喜欢果断高效的人，可能推动人类降级为“放大版蚂蚁”。</p>
+<p>更严重的是：如果科技能控制欲望，人文主义“聆听内心真实声音”就失效。罗密欧与朱丽叶如果可服药消灭爱意，人文主义戏剧无解。于是数据主义登场。</p>
+<hr>
+<h1>第11章 信数据得永生</h1>
+<p><strong>核心命题：数据主义可能取代人文主义，成为以信息流为最高价值的新宗教。</strong></p>
+<p>数据主义认为：<strong>宇宙由数据流组成，任何现象或实体的价值在于对数据处理的贡献。</strong> 生命科学说生物是生化算法，信息科学说电子算法，两者汇流，打破动物与机器界限。</p>
+<p>学习金字塔被翻转：过去数据→信息→知识→智能；现在数据太多，人类无法处理，应交给电子算法。自由市场资本主义是分散式数据处理，苏联共产主义是集中式数据处理。资本主义胜出，因为它更有效处理信息。</p>
+<p>政治也被视为数据处理系统：民主是分散式，专制是集中式。但科技变化太快，政治追不上。互联网设计、人工智能、生物科技等重大议题，民主和专制都难以有效控制。权力真空可能由新结构填补。</p>
+<p>数据主义历史观：人类历史是提高数据处理效率的过程，通过增加处理器数量、种类、连接和流通自由度。最终产出“万物互联网”。数据主义诫命：</p>
+<ol><li><strong>连接越来越多媒体，产生和使用更多信息，让数据流最大化。</strong></li><li><strong>把一切连接到系统，包括人、动物、物品、植物。</strong></li><li><strong>信息自由是最高善；记录、上传、分享。</strong></li></ol>
+<p>施瓦茨是数据主义第一位殉道者。数据主义认为体验不分享就没价值。现代座右铭：“如果你体验到了什么，就记录下来；如果你记录了什么，就上传；如果你上传了什么，就分享。”</p>
+<p>数据主义不反对人文主义，但认为人类体验只是过时算法。一旦更好算法出现，人类可能从设计者降为芯片，再降为数据，最后溶解在数据流中。赫拉利最后提出三大问题：</p>
+<ol><li><strong>生物真的只是算法，生命真的只是数据处理吗？</strong></li><li><strong>智能和意识，究竟哪个更有价值？</strong></li><li><strong>当无意识但高度智能的算法比我们更了解自己时，社会、政治和日常生活会怎样？</strong></li></ol>
+<hr>
+<h1>全书总结</h1>
+<p>《未来简史》的核心不是预言某个确定未来，而是指出：  <br><strong>人类过去靠虚构故事组织大规模合作，现代性用力量交换意义，自由主义用人类体验填补意义；但生物科技和人工智能正在拆解自由意志、个人主义和人文主义，可能带来科技人文主义或数据主义。</strong></p>
+<p>赫拉利最终提醒：未来不是必然的。科技会改变世界，但结果取决于人类如何选择。真正重要的问题是：<strong>当人类不再是世界上最重要的算法时，我们还能凭什么赋予生命意义？</strong></p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +283,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mutve1o2";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mutve1o2"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

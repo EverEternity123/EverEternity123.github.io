@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>创新者的窘境 · Ever Eternity</title>
 <meta name="description" content="下面按全书结构逐章梳理。全书主线是：管理良好的成熟企业之所以在技术变革中失败，不是因为懒惰、傲慢或技术能力不足，而是因为它们按照主流客户、投资者和既有价值网络的要求合理配置资源；这种“……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mw6biwvz.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="创新者的窘境">
 <meta property="og:description" content="下面按全书结构逐章梳理。全书主线是：管理良好的成熟企业之所以在技术变革中失败，不是因为懒惰、傲慢或技术能力不足，而是因为它们按照主流客户、投资者和既有价值网络的要求合理配置资源；这种“……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mw6biwvz.html">
+<meta property="article:published_time" content="2014-01-01T00:00:00+08:00">
+<meta property="article:author" content="克莱顿·克里斯坦森">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="创新者的窘境">
+<meta name="twitter:description" content="下面按全书结构逐章梳理。全书主线是：管理良好的成熟企业之所以在技术变革中失败，不是因为懒惰、傲慢或技术能力不足，而是因为它们按照主流客户、投资者和既有价值网络的要求合理配置资源；这种“……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"创新者的窘境","description":"下面按全书结构逐章梳理。全书主线是：管理良好的成熟企业之所以在技术变革中失败，不是因为懒惰、傲慢或技术能力不足，而是因为它们按照主流客户、投资者和既有价值网络的要求合理配置资源；这种“……","author":{"@type":"Person","name":"克莱顿·克里斯坦森"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mw6biwvz.html"},"url":"https://evereternity123.github.io/p/p-mw6biwvz.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":9180,"inLanguage":"zh-CN","datePublished":"2014-01-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">创新者的窘境</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2014-01-01">2014 年 1 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">克莱顿·克里斯坦森</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">9180 字 · 约 26 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 88</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,135 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>综合来看，《创新者的窘境》是一部<strong>开创性极强、但并非完美无缺的管理学经典</strong>。它最大的价值在于提供了一个颠覆性的视角，来解释一个令所有成功企业都感到不安的现象：为什么“做对了一切”的公司反而会失败。基于其思想深度、行业影响力与存在的争议，它的<strong>推荐阅读评分为 88 / 100</strong>。</p>
+<h3>🏆 核心贡献：重新定义了“创新”与“失败”</h3>
+<p>这本书的奠基性贡献，在于它彻底扭转了人们对企业衰败原因的传统认知。</p>
+<ul><li><strong>核心悖论</strong>：克里斯坦森通过硬盘、挖掘机、钢铁等多个行业的扎实案例，提出了一个反直觉的结论：<strong>正是“良好的管理”导致了领先企业的失败</strong>。那些认真倾听客户、追求高利润、将资源集中于主流业务的“正确”决策，恰恰使它们完美地错过了颠覆性的新兴市场。</li><li><strong>关键框架：延续性 vs. 破坏性创新</strong>：为了解释这一悖论，书中提出了影响深远的概念区分。<strong>延续性创新</strong>是沿着主流客户看重的性能维度持续改进；而<strong>破坏性创新</strong>则最初在主流市场表现更差（更便宜、更简单、更便捷），它瞄准的是被忽视的低端市场或全新市场，并最终向上颠覆在位企业。这个框架将“创新”从一个笼统的褒义词，拆解为具有截然不同战略逻辑的两种类型。</li><li><strong>巨大的行业影响力</strong>：该书被《福布斯》列为“20世纪最具影响力的20本商业图书”之一，并获得了“全球商业书籍奖”。其思想深刻影响了包括<strong>史蒂夫·乔布斯、比尔·盖茨和杰夫·贝索斯</strong>在内的几代科技与商业领袖。吴晓波也曾评价，过去20多年互联网世界的许多变化，早在1997年的这本书中就被描绘过了。</li></ul>
+<h3>⚠️ 主要争议与局限：理论的光环与阴影</h3>
+<p>尽管地位崇高，但该书的理论在其后被证明并非无懈可击，阅读时需要带着批判性眼光。</p>
+<ul><li><strong>案例的“选择性偏差”与预测力不足</strong>：最实质的批评来自对案例严谨性的检验。达特茅斯大学的研究发现，在该书及其续作的<strong>77个案例中，只有9%完全符合</strong>克里斯坦森本人对“破坏性创新”的严格定义。许多案例的成功还包含其他复杂因素。这也引出了该理论的一个核心局限：<strong>它擅长事后解释，但缺乏前瞻性的预测能力</strong>，无法告诉企业下一个颠覆会从何而来。</li><li><strong>现实世界的复杂性超越了理论模型</strong>：理论假设在位企业倾向于固守高端市场，但现实中并非总是如此（例如巅峰期的诺基亚覆盖了全价位段）；它预设颠覆者从低端切入，但iPhone却是从高端市场切入并颠覆了手机行业的典型案例。克里斯坦森本人后来也承认，该理论无法解释所有类型的创新与竞争。</li><li><strong>阅读体验的挑战</strong>：作为一本学术研究著作，它的论证方式是大量案例的铺陈与分析。许多读者反馈其<strong>案例描述冗长、翻译文本晦涩</strong>，导致阅读过程可能较为枯燥。核心观点精炼，但论证过程需要耐心。</li></ul>
+<h3>💎 那么，它值得读吗？</h3>
+<p><strong>值得，但需要选对读者和阅读方式。</strong></p>
+<p>这本书最适合<strong>企业管理者、创业者、战略与投资相关从业者</strong>，以及任何希望深入理解“为什么强大的公司会衰落”这一根本性商业问题的人。对于他们而言，书中的框架是分析竞争格局和识别潜在威胁的利器。</p>
+<p>在阅读时，建议采取一种务实的态度：<strong>重点吸收其“破坏性创新”的思维框架和核心悖论</strong>，理解“良好管理”在特定情境下可能成为盲点这一深刻洞察；同时，<strong>不必将其视为一本精确的“操作手册”</strong>，对其中的案例和预测力保持清醒的批判意识。如果觉得原著案例部分过于厚重，也可以先通过解读文章或作者本人的后续文章（如《什么才是破坏性创新》）来把握其思想精髓。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mw6biwvz"><p>下面按全书结构逐章梳理。全书主线是：<strong>管理良好的成熟企业之所以在技术变革中失败，不是因为懒惰、傲慢或技术能力不足，而是因为它们按照主流客户、投资者和既有价值网络的要求合理配置资源；这种“良好管理”在延续性创新中有效，却在破坏性创新中成为失败根源。</strong> 克里斯坦森用硬盘、挖掘机、钢铁、零售、打印机、软件、胰岛素、电动汽车等案例，提出“破坏性创新原则”，并给出管理解法：独立机构、匹配小市场、学习型规划、RPV能力框架、识别性能过度供给。</p>
+<hr>
+<h2>版权信息与全书定位</h2>
+<p>版权页只提供书名、作者、译者、ISBN、出版方等信息。全书核心不是一般意义上的“企业为什么会失败”，而是聚焦一种特殊失败：<strong>曾被视为管理典范、认真倾听客户、积极研发、资源配置良好的领先企业，为什么会在破坏性技术面前丧失主导地位。</strong> 作者区分“延续性技术”和“破坏性技术”：前者沿着主流客户看重的性能轨道改善产品；后者最初性能更低、更简单、更便宜，却拥有边缘客户看重的其他属性，并最终侵入主流市场。</p>
+<hr>
+<h2>引言：为什么良好管理会导致失败</h2>
+<h3>核心命题</h3>
+<p>本书要解释一个悖论：许多领先企业并不是因为管理差而失败，恰恰是因为它们管理良好——倾听客户、研究市场、投资高利润率技术、把资源分配给最有吸引力的项目——却在破坏性技术出现时失败。</p>
+<h3>关键概念</h3>
+<ol><li><strong>延续性技术</strong>：按主流客户看重的性能维度改善产品，可能是渐进式，也可能是突破式。成熟企业通常在这些技术上领先。</li><li><strong>破坏性技术</strong>：最初性能低于主流产品，但更简单、便宜、小、便捷，首先在边缘或新兴市场商业化；随着性能改善，最终侵入主流市场。</li><li><strong>市场需求轨道与技术改善轨道</strong>：技术进步速度常快于市场能消化的速度，导致“性能过度供给”，为破坏性技术从下方进入创造空间。</li><li><strong>合理投资逻辑导致忽视破坏性技术</strong>：破坏性产品利润率低、市场小、主流客户不需要，因此成熟企业的资源分配流程自然冷落它。</li></ol>
+<h3>全书结构</h3>
+<ul><li>第1—4章建立失败理论框架：硬盘、挖掘机、钢铁。</li><li>第5—10章提出管理解法：资源依赖、机构规模、发现市场、RPV能力、性能过度供给、电动汽车案例。</li><li>第11章总结。</li><li>作者提出“破坏性创新五原则”：资源取决于客户和投资者；小市场不能解决大企业增长需求；不存在的市场无法分析；机构能力由流程和价值观决定；技术供给不等于市场需求。</li></ul>
+<h3>结论</h3>
+<p>领先企业失败的关键不是技术本身，而是<strong>客户、投资者、成本结构、流程和价值观共同塑造的资源分配机制</strong>。管理者要理解这些力量，顺应而非抗拒它们。</p>
+<hr>
+<h2>第1章：大企业为什么会失败？从硬盘行业获得的启示</h2>
+<h3>核心命题</h3>
+<p>硬盘行业是“商业果蝇”：技术变革快、市场结构变化剧烈，能清楚展示领先企业为何在破坏性技术前失败。</p>
+<h3>关键内容</h3>
+<ol><li><strong>硬盘技术变革类型</strong><ul><li>多数创新是延续性技术：薄膜磁头、薄膜磁盘、磁阻磁头、温切斯特结构等，成熟企业通常是领先者。</li><li>破坏性创新主要是结构缩小：14英寸→8英寸→5.25英寸→3.5英寸→2.5英寸→1.8英寸。</li></ul></li><li><strong>破坏性技术的市场逻辑</strong><ul><li>8英寸硬盘最初容量低于大型机客户需求，但体积小，适合微型计算机。</li><li>5.25英寸适合台式个人电脑。</li><li>3.5英寸适合便携/膝上型电脑。</li><li>2.5英寸在便携市场是延续性创新，因为客户正需要更小硬盘。</li><li>1.8英寸最初最大市场不是计算机，而是便携式心脏监护等。</li></ul></li><li><strong>成熟企业为何失败</strong><ul><li>它们并非没有技术能力，往往早已做出样机。</li><li>它们听取主流大客户意见，而主流客户明确不需要更小容量产品。</li><li>资源被用于满足现有客户下一代需求，破坏性项目被搁置。</li><li>新兴企业进入新市场，反复尝试找到应用领域，然后向高端移动，最终侵蚀成熟企业市场。</li></ul></li><li><strong>希捷3.5英寸案例</strong><ul><li>希捷工程师早已开发样机，但营销人员拿给IBM等主流客户测试，客户不感兴趣。</li><li>管理层认为市场小、利润率低，取消项目。</li><li>康诺等新兴企业从便携计算机市场切入，成功后向高端移动。</li></ul></li></ol>
+<h3>结论</h3>
+<p>成熟企业在延续性创新中几乎战无不胜，却在破坏性创新中失败。失败不是因为技术能力差，而是因为<strong>客户牵引和资源分配逻辑</strong>使它们延迟进入新市场。盲目遵循“密切联系客户”在破坏性技术中可能致命。</p>
+<hr>
+<h2>第2章：价值网络和创新推动力</h2>
+<h3>核心命题</h3>
+<p>用“价值网络”解释为什么成熟企业会在破坏性技术中失败。企业不是在真空中决策，而是在由客户、供应商、成本结构、性能排序构成的价值网络中决策。</p>
+<h3>关键内容</h3>
+<ol><li><strong>对既有解释的批评</strong><ul><li>组织障碍、官僚主义、傲慢、风险规避只能解释部分现象。</li><li>能力/突破式技术解释也不充分：硬盘行业成熟企业能引领复杂延续性突破，却在简单破坏性结构创新中失败。</li></ul></li><li><strong>价值网络定义</strong><ul><li>企业处于嵌套的产品系统和商业网络中。</li><li>不同价值网络对产品属性排序不同：大型机看重容量、速度、可靠性；便携机看重体积、重量、能耗、耐用性。</li><li>不同价值网络有不同成本结构：大型机毛利率高，便携机毛利率低。</li></ul></li><li><strong>技术S形曲线与破坏性技术</strong><ul><li>传统S曲线适用于同一价值网络内的延续性技术。</li><li>破坏性技术在另一个价值网络中沿自己的轨道发展，最终与主流市场需求交汇并侵入。</li></ul></li><li><strong>成熟企业决策六步骤</strong><ol><li>破坏性技术首先由成熟企业研制成功；</li><li>营销人员收集主流客户反馈，客户不感兴趣；</li><li>成熟企业加快延续性技术开发；</li><li>新企业出现，破坏性市场在反复尝试中成形；</li><li>新兴企业向高端市场转移；</li><li>成熟企业维护客户基础时棋慢一招。</li></ol></li><li><strong>闪存案例</strong><ul><li>闪存是破坏性技术，低能耗、耐用，但单位容量成本高。</li><li>希捷、昆腾虽具备技术能力，也尝试进入，但闪存最初不在其主流价值网络内，最终退出闪存卡市场。</li><li>价值网络框架预测：企业是否投入资源，不只看技术能力，更看该技术在其可赢利价值网络中的价值。</li></ul></li></ol>
+<h3>结论</h3>
+<p>成熟企业的强势与弱势，不是简单由技术能力决定，而是由其所处价值网络决定。破坏性技术在新价值网络中发展，成熟企业若只用旧价值网络标准评估，就会低估其未来威胁。</p>
+<hr>
+<h2>第3章：挖掘机行业的破坏性技术变革</h2>
+<h3>核心命题</h3>
+<p>挖掘机行业证明：破坏性技术侵蚀可能持续数十年，但逻辑与硬盘相同。领先缆索挖掘机制造商被液压技术淘汰。</p>
+<h3>关键内容</h3>
+<ol><li><strong>延续性技术变革</strong><ul><li>蒸汽→汽油→柴油/电动，缆索挖掘机行业成熟企业大多成功过渡。</li><li>这些是延续性技术，提升主流客户看重的性能。</li></ul></li><li><strong>液压技术的破坏性</strong><ul><li>早期液压挖掘机铲斗小、工作半径短，无法满足普通挖掘、采矿、下水道承建商需求。</li><li>它先作为农用/工业牵引车附加装置，卖给小型民用建筑承建商，用于狭窄沟渠。</li><li>新市场看重铲斗宽度、机动性、可靠性，而非大铲斗容量。</li></ul></li><li><strong>成熟企业的错误应对</strong><ul><li>比塞洛斯–伊利收购液压反铲公司，推出Hydrohoe混合型产品：液压挖斗+缆索提升。</li><li>它试图把液压技术卖给主流客户，而不是寻找看重液压当前属性的新市场。</li><li>结果失败，成熟企业继续专注缆索挖掘机。</li></ul></li><li><strong>新兴企业主导</strong><ul><li>1947—1965年大量新兴企业进入液压挖掘机市场。</li><li>液压技术性能快速提升，最终满足下水道、管道、普通挖掘市场需求。</li><li>竞争基础从“铲斗容量/工作半径”转向“可靠性”，液压机因故障率低而胜出。</li><li>只有少数缆索企业成功转型，大多数被淘汰。</li></ul></li></ol>
+<h3>结论</h3>
+<p>成熟企业不是看不到液压技术，而是按主流客户需求改造它，试图把破坏性技术纳入延续性轨道。成功的新兴企业则在新市场积累经验，再向高端冲击。<strong>成熟企业以客户为创新标杆，反而可能错失新市场。</strong></p>
+<hr>
+<h2>第4章：回不去的低端市场</h2>
+<h3>核心命题</h3>
+<p>为什么领先企业总能向高端市场移动，却很难进入低端市场？因为理性资源分配、利润率、成本结构和客户移动共同形成“东北角牵引力”。</p>
+<h3>关键内容</h3>
+<ol><li><strong>硬盘行业“东北角大迁移”</strong><ul><li>希捷等企业不断把产品重心移向更高容量、更高利润率市场。</li><li>当3.5英寸硬盘从下方侵入台式机市场，希捷选择向高端工作站/服务器撤退。</li><li>破坏性技术企业则从低端进入，再向高端移动。</li></ul></li><li><strong>价值网络与成本结构</strong><ul><li>高端市场毛利率高，低端市场毛利率低。</li><li>企业成本结构决定它必须追求何种毛利率。</li><li>进入高端市场是增加利润的直接方式；进入低端市场则与盈利逻辑相悖。</li></ul></li><li><strong>资源分配过程</strong><ul><li>资源分配不是简单自上而下，而是大量中低层管理者筛选提案。</li><li>中层管理者倾向支持市场需求明确、利润率高的项目。</li><li>破坏性项目市场不明确、利润率低，难以获得资源。</li></ul></li><li><strong>1.8英寸硬盘案例</strong><ul><li>领先企业CEO称已研发多代1.8英寸硬盘，但“市场还没出现”。</li><li>实际市场正在汽车导航等非计算机领域出现，但大企业销售体系不关注。</li><li>成熟企业不仅受客户制约，还受价值网络财务结构和企业文化制约。</li></ul></li><li><strong>钢铁行业案例</strong><ul><li>小型钢铁厂从螺纹钢开始，逐步进入角钢、棒材、结构梁，再到薄板坯连铸连轧。</li><li>综合性钢铁厂理性放弃低利润率低端市场，专注板材、汽车、金属罐等高端市场。</li><li>结果利润率短期上升，但低端形成竞争真空，小型钢厂逐步向上侵蚀。</li><li>薄板坯技术最初表面质量差，只适合建筑面板等低端市场；纽柯率先投资，综合性钢厂认为不值得。</li></ul></li></ol>
+<h3>结论</h3>
+<p>低端市场不是“看不见”，而是“理性地看不上”。成熟企业向高端移动越成功，越给低端破坏者留下空间。<strong>良好管理推动企业向上，也使它难以向下。</strong></p>
+<hr>
+<h2>第5章：把开发破坏性技术的职责赋予存在客户需求的机构</h2>
+<h3>核心命题</h3>
+<p>面对客户说“不”的破坏性技术，管理者不应强行对抗资源依赖力量，而应建立独立机构，让新机构面向真正需要该技术的客户。</p>
+<h3>关键内容</h3>
+<ol><li><strong>资源依赖理论</strong><ul><li>企业行动自由受客户和投资者制约。</li><li>客户通过资源分配流程控制企业投资方向。</li><li>成功企业建立了淘汰客户不认可提案的流程。</li></ul></li><li><strong>成功案例</strong><ul><li><strong>昆腾/Plus开发公司</strong>：昆腾错失5.25英寸，但成立Plus开发公司做3.5英寸硬卡，独立运作，成功后反哺昆腾转型。</li><li><strong>Control Data俄克拉荷马项目</strong>：把5.25英寸项目放在远离总部主流客户的地方，取得一定成功。</li><li><strong>Micropolis</strong>：CEO强力主导内部转型，但付出巨大代价，几乎不可复制。</li></ul></li><li><strong>计算机行业</strong><ul><li>DEC多次进入个人电脑又退出，因为个人电脑业务在母公司内无法获得符合其低利润率成本结构的资源。</li><li>IBM个人电脑成功，部分因为佛罗里达独立机构，有独立采购、销售和成本结构。</li></ul></li><li><strong>零售业</strong><ul><li>折扣零售是破坏性技术。</li><li>克雷斯吉全力转向凯马特，建立新团队，成功。</li><li>伍尔沃思试图在母公司内同时做杂货店和折扣店，后来合并伍尔科，导致折扣模式被主流盈利模式同化，失败。</li></ul></li><li><strong>惠普打印机</strong><ul><li>激光打印机向高端发展；喷墨打印机是破坏性技术。</li><li>惠普在温哥华设独立部门做喷墨，让两者竞争，成功应对。</li></ul></li></ol>
+<h3>结论</h3>
+<p>当破坏性技术需要不同客户群、不同成本结构和不同盈利模式时，<strong>独立机构是成功必要条件</strong>。试图在主流机构内同时维持两种成本结构和价值观，通常失败。</p>
+<hr>
+<h2>第6章：如何使机构与市场的规模相匹配</h2>
+<h3>核心命题</h3>
+<p>大企业难以进入小市场，因为小市场无法解决大企业增长需求。解决办法是让规模足够小的机构负责破坏性项目。</p>
+<h3>关键内容</h3>
+<ol><li><strong>领先地位何时重要</strong><ul><li>延续性技术中，领先或追随差别不大；薄膜磁头案例显示早进入未必有长期优势。</li><li>破坏性技术中，领先进入非常重要：先进入者建立先发优势。</li></ul></li><li><strong>数据支持</strong><ul><li>表6.1显示：进入成熟市场的企业成功率约6%；引领破坏性技术进入新兴市场的企业成功率约37%。</li><li>率先推出破坏性产品的企业累计收入约620亿美元，晚进入者约33亿美元。</li></ul></li><li><strong>大企业增长逻辑</strong><ul><li>股价、员工晋升、人才保留都要求增长。</li><li>企业越大，维持增长率所需新增收入越大；新兴市场初期规模太小。</li></ul></li><li><strong>错误策略</strong><ul><li><strong>苹果Newton</strong>：PDA市场小，苹果投入巨大，按主流市场预期要求销量，结果被视为失败。不是管理差，而是小市场不能满足大企业短期增长需求。</li><li><strong>Priam</strong>：等到5.25英寸市场“足够大”再进入，但产品开发周期仍按旧市场两年一代，无法适应台式机每年一代，失败。</li><li><strong>希捷3.5英寸</strong>：等到市场足够大才认真进入，但便携机市场销售模式和客户定制能力已被康诺掌握。</li></ul></li><li><strong>成功策略</strong><ul><li>Control Data在俄克拉荷马设小机构，“需要为5万美元订单欢呼”的机构。</li><li>艾伦–布拉德利收购小型电子控制器企业，独立运作，成功从机电转向电子控制器。</li><li>强生通过收购小型企业进入破坏性业务。</li></ul></li></ol>
+<h3>结论</h3>
+<p>破坏性项目应由<strong>与目标市场规模匹配的小机构</strong>负责。小机构会为小订单兴奋，能容忍低利润率，能快速试错。大机构即使有资源，也常因增长需求和组织价值观而忽视小市场。</p>
+<hr>
+<h2>第7章：发现新的市场</h2>
+<h3>核心命题</h3>
+<p>不存在的市场无法分析。破坏性技术的市场应用领域不可预知，因此战略应是“学习计划”而非“执行计划”。</p>
+<h3>关键内容</h3>
+<ol><li><strong>预测的失败</strong><ul><li>《磁盘/趋势报告》对延续性技术预测较准：2.5英寸、14英寸温切斯特误差约8%、7%。</li><li>对破坏性技术预测误差巨大：5.25英寸误差265%，3.5英寸35%，1.8英寸550%。</li></ul></li><li><strong>惠普Kittyhawk案例</strong><ul><li>1.3英寸20MB硬盘，最初瞄准PDA市场，做大量市场研究，预测巨大。</li><li>PDA市场未起飞；真正需求来自日语文字处理器、迷你收银机、电子摄影机、工业扫描器等。</li><li>后来游戏机厂商想要低价简化版，但惠普已按PDA高端设计投入太多，无法转向。</li><li>错误根源：假定预测正确，而不是假定预测错误。</li></ul></li><li><strong>本田摩托车案例</strong><ul><li>本田最初想在美国卖大功率摩托车，失败。</li><li>“超级幼兽”小摩托车意外打开越野娱乐市场，创造新市场。</li><li>成功不是源于完美初始战略，而是保留资源、试错、发现。</li></ul></li><li><strong>英特尔微处理器案例</strong><ul><li>微处理器最初是破坏性技术，用途不明确。</li><li>资源分配流程按毛利率把产能从DRAM转向微处理器。</li><li>IBM选8088被视为“小胜利”，没人预测到PC会成为最大应用。</li></ul></li><li><strong>失败理念 vs 失败业务</strong><ul><li>成功企业往往经历多次错误理念，但未在第一次就耗尽资源。</li><li>失败企业常因过早全力投入错误市场计划。</li><li>管理者个人职业风险使企业不愿支持可能失败的项目。</li></ul></li><li><strong>以发现为导向的规划</strong><ul><li>提出假设、测试假设、保留资源、快速调整。</li><li>“不可知营销”：承认没人真正知道破坏性产品如何使用，通过实际销售和观察学习。</li></ul></li></ol>
+<h3>结论</h3>
+<p>破坏性技术应被视为<strong>市场营销挑战</strong>，不是实验室技术挑战。企业需要低成本试错、学习计划、保留资源，在第2次或第3次尝试中找到正确市场。</p>
+<hr>
+<h2>第8章：如何评估机构的能力与缺陷</h2>
+<h3>核心命题</h3>
+<p>机构能力独立于员工个人能力，由资源、流程、价值观（RPV）决定。要判断企业能否创新，必须分析这三者是否匹配任务。</p>
+<h3>关键内容</h3>
+<ol><li><strong>RPV框架</strong><ul><li><strong>资源</strong>：人员、设备、技术、品牌、现金、关系等，最易转移。</li><li><strong>流程</strong>：把资源转化为产品/服务时的互动、协调、沟通、决策模式。正式或非正式，决定能力也决定局限。</li><li><strong>价值观</strong>：员工做优先级决策的标准，如可接受毛利率、市场规模偏好。</li></ul></li><li><strong>能力转移</strong><ul><li>初创企业能力在资源（关键人员）；成熟后能力嵌入流程和价值观，再成为文化。</li><li>流程和价值观越成熟，越难改变。</li></ul></li><li><strong>DEC个人电脑案例</strong><ul><li>DEC有资源做PC，但流程适合微型计算机：内部设计关键组件、2—3年设计周期、直销大公司。</li><li>PC需要外包组件、6—12个月周期、零售渠道、低利润率。</li><li>DEC价值观要求高毛利率，PC不符合，因此多次进入又退出。</li></ul></li><li><strong>创造新能力的方法</strong><ul><li>收购：若收购价值在流程/价值观，应保持独立；若只为资源，可整合。</li><li>内部改变：很难，因为流程和价值观固定。</li><li>成立独立机构：针对新问题建立新流程和价值观。</li></ul></li><li><strong>图8.1框架</strong><ul><li>流程匹配、价值观匹配：轻量级团队即可。</li><li>流程不匹配、价值观匹配：重量级团队。</li><li>流程和价值观都不匹配：独立机构+重量级团队。</li><li>案例：思科收购小公司整合资源；强生保持收购企业独立；康柏互联网直销受零售商抵制，需独立品牌/机构；沃尔玛在线业务独立。</li></ul></li></ol>
+<h3>结论</h3>
+<p>管理者不能只问“我们有没有人和钱”，还要问“我们的流程和价值观是否允许这件事成功”。破坏性技术常需要新流程和新价值观，因此独立机构往往是必要工具。</p>
+<hr>
+<h2>第9章：产品性能、市场需求和生命周期</h2>
+<h3>核心命题</h3>
+<p>技术改善速度超过市场需求，造成性能过度供给；竞争基础会从功能性转向可靠性、便捷性，最后转向价格。破坏性技术正是利用这一转变从下方进入。</p>
+<h3>关键内容</h3>
+<ol><li><strong>硬盘性能过度供给</strong><ul><li>到1988年，5.25英寸硬盘容量已远超台式机需求，3.5英寸硬盘容量达到需求。</li><li>客户开始选择3.5英寸，即使每MB更贵，因为体积更重要。</li><li>竞争基础从容量→体积→可靠性→价格。</li><li>当属性过度满足需求，该属性不再带来溢价，产品趋向商品化。</li></ul></li><li><strong>购买等级</strong><ul><li>温德米尔联合公司模式：功能性→可靠性→便捷性→价格。</li><li>推动阶段转换的因素是性能过度供给。</li></ul></li><li><strong>破坏性技术特征</strong><ul><li>在主流市场无价值的属性，常成为新兴市场最大卖点。</li><li>破坏性产品通常更简单、便宜、可靠、便捷。</li><li>成熟企业常试图把破坏性技术改造成延续性技术，卖给主流客户；成功者则寻找看重其当前属性的新市场。</li></ul></li><li><strong>会计软件案例</strong><ul><li>Intuit的Quickbooks面向不懂会计的小企业主，简化功能，强调便捷。</li><li>两年占小企业会计软件70%份额。</li><li>成熟软件商继续增加功能，向高端移动，失去低端。</li></ul></li><li><strong>胰岛素案例</strong><ul><li>礼来优泌林追求100%纯度，但市场对纯度需求已过度满足，难以溢价。</li><li>诺和诺德/诺和公司推出胰岛素注射笔，强调便捷，获得30%溢价，市场份额上升。</li></ul></li><li><strong>三种战略</strong><ul><li>战略1：向高端移动，放弃低端。</li><li>战略2：紧跟客户需求，随竞争基础变化调整。</li><li>战略3：通过营销扩大需求，使市场轨线与技术轨线平行，延迟过度供给。</li><li>没有绝对最佳战略，但理解供需轨线是关键。</li></ul></li></ol>
+<h3>结论</h3>
+<p>产品生命周期阶段转变的根本机制是性能过度供给。破坏性技术出现时，竞争基础正在改变。企业若只追求高端性能，会创造低端真空，让破坏者进入。</p>
+<hr>
+<h2>第10章：管理破坏性技术变革：电动汽车案例研究</h2>
+<h3>核心命题</h3>
+<p>以第一人称电动汽车项目经理视角，示范如何用全书原则判断和管理破坏性技术。</p>
+<h3>关键内容</h3>
+<ol><li><strong>判断电动汽车是否破坏性</strong><ul><li>主流汽车需求：125—150英里续驶、10秒内0—60英里加速、多选择。</li><li>早期电动车：50—80英里、约20秒加速、选择少。</li><li>当前性能低，但改善速度快于市场要求，因此是潜在破坏性技术。</li></ul></li><li><strong>寻找市场</strong><ul><li>不在主流市场卖电动车。</li><li>寻找能把劣势变优势的市场：青少年父母、南亚拥堵城市出租车/小包裹车等。</li><li>市场不可预知，需实际试错；政府强制令不能替代市场发现。</li><li>计划应是学习计划，保留资源，准备第二次尝试。</li></ul></li><li><strong>产品技术战略</strong><ul><li>不要等待电瓶突破；破坏性技术通常用现成组件重新组合。</li><li>设计应简单、可靠、便捷、低价，平台可快速修改。</li><li>不能像克莱斯勒小型电动货车那样，把电动车放进主流小型货车市场比较，导致成本高、性能差、无吸引力。</li></ul></li><li><strong>经销战略</strong><ul><li>破坏性产品常需新经销渠道，因为主流经销商盈利模式不匹配。</li><li>应寻找或创造新渠道。</li></ul></li><li><strong>机构安排</strong><ul><li>成立独立机构/分公司，独立资源分配，不受主流客户和成本结构干扰。</li><li>小机构会为小订单兴奋，能容忍失败。</li><li>但独立机构只适用于破坏性创新；延续性创新可在主流机构做。</li></ul></li></ol>
+<h3>结论</h3>
+<p>电动汽车应作为破坏性技术管理：找新市场、设计简单低价产品、建立新渠道、设独立机构、以学习为导向，而不是强行把它塞进主流市场或坐等电瓶技术突破。</p>
+<hr>
+<h2>第11章：创新者的窘境：概要</h2>
+<h3>核心命题</h3>
+<p>全书总结：管理良好导致失败，但企业不应放弃主流管理能力；关键是理解哪些条件下适用哪些原则。</p>
+<h3>七点洞见</h3>
+<ol><li>市场可消化的性能改善速度可能低于技术改善速度，今天不够好的破坏性技术日后可能够好；客户不能引导你发展他们当前不需要的创新。</li><li>创新管理反映资源分配流程；得不到资金和人员支持的项目难以成功；中层管理者和员工按主流价值网络直觉分配资源。</li><li>技术供给不等于市场需求；破坏性技术应被看作市场营销挑战，而非技术挑战；应找看重其当前属性的新市场。</li><li>机构能力比管理者想象更具体、更依赖环境；能力由资源、流程、价值观决定，并在价值网络中形成。</li><li>破坏性技术面前没有可靠参考信息；需要低成本试错、失败、学习；不能容忍破坏性创新失败的机构难以成功。</li><li>技术战略不能一成不变；破坏性创新领先很重要，延续性创新追随也可行。</li><li>市场进入和流动壁垒不只是资源，还包括成熟企业认为“不值得做”的破坏性低端市场；这给新兴企业保护。</li></ol>
+<h3>结论</h3>
+<p>企业不应因破坏性技术失败而放弃曾使其成功的能力、流程和价值观，因为大多数创新仍是延续性创新。管理者要认识这些能力的适用条件，并为破坏性业务创造匹配的机构、成本结构和价值观。</p>
+<hr>
+<h2>阅读指南：主题、四原则与讨论问题</h2>
+<p>阅读指南是对全书的教辅式总结：</p>
+<ul><li>主题：为什么管理良好的企业失败；延续性技术 vs 破坏性技术；良好管理方法在破坏性技术中成为阻碍。</li><li>四原则：资源取决于客户和投资者；小市场不能解决大企业增长需求；不存在的市场无法分析；技术供给不等于市场需求。</li><li>建议管理者：把破坏性技术职责交给存在客户需求的机构；设小型独立机构；为失败做准备；不要等突破，尽早为当前属性找市场。</li><li>讨论问题覆盖：破坏性技术特征、向高端移动、假设预测错误、竞争基础从功能到可靠性便捷性价格、中层资源分配、组织结构、电动汽车、良好管理定义变化等。</li></ul>
+<h2>致谢</h2>
+<p>致谢主要感谢哈佛商学院导师、硬盘行业人士、《磁盘/趋势报告》编辑詹姆斯·波特、学生和家人，说明研究数据来源和学术支持。对全书论证无新增理论内容。</p>
+<hr>
+<h2>全书逻辑链总结</h2>
+<ol><li><strong>现象</strong>：管理良好的领先企业在破坏性技术前失败。</li><li><strong>区分</strong>：延续性技术 vs 破坏性技术。</li><li><strong>机制</strong>：客户和投资者通过资源分配控制企业；价值网络决定成本结构、性能排序和盈利能力。</li><li><strong>结果</strong>：成熟企业理性追求高利润率、大市场、主流客户，忽视低端破坏性技术。</li><li><strong>破坏者路径</strong>：在新兴市场立足→积累经验→性能提升→向高端移动→侵蚀主流。</li><li><strong>管理解法</strong>：独立机构、匹配市场规模、学习型规划、RPV能力分析、识别性能过度供给、为新属性找新市场。</li><li><strong>最终洞见</strong>：不是要抛弃良好管理，而是要理解良好管理的适用边界；破坏性创新需要不同的组织、流程、价值观和战略假设。</li></ol></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +290,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mw6biwvz";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mw6biwvz"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

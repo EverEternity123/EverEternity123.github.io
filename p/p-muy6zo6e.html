@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>逃不开的经济周期 · Ever Eternity</title>
 <meta name="description" content="下面按全书目录逐章梳理核心内容。总体线索是：经济周期不是可摘除的“扁桃体”，而更像有机体的“心跳”；它由货币、资产、房地产、资本支出、存货、心理与信用等因素共同驱动，并在债券、股票、商……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-muy6zo6e.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="逃不开的经济周期">
 <meta property="og:description" content="下面按全书目录逐章梳理核心内容。总体线索是：经济周期不是可摘除的“扁桃体”，而更像有机体的“心跳”；它由货币、资产、房地产、资本支出、存货、心理与信用等因素共同驱动，并在债券、股票、商……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-muy6zo6e.html">
+<meta property="article:published_time" content="2008-11-01T00:00:00+08:00">
+<meta property="article:author" content="拉斯·特维德">
+<meta property="article:tag" content="投资书籍">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="逃不开的经济周期">
+<meta name="twitter:description" content="下面按全书目录逐章梳理核心内容。总体线索是：经济周期不是可摘除的“扁桃体”，而更像有机体的“心跳”；它由货币、资产、房地产、资本支出、存货、心理与信用等因素共同驱动，并在债券、股票、商……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"逃不开的经济周期","description":"下面按全书目录逐章梳理核心内容。总体线索是：经济周期不是可摘除的“扁桃体”，而更像有机体的“心跳”；它由货币、资产、房地产、资本支出、存货、心理与信用等因素共同驱动，并在债券、股票、商……","author":{"@type":"Person","name":"拉斯·特维德"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-muy6zo6e.html"},"url":"https://evereternity123.github.io/p/p-muy6zo6e.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":7990,"inLanguage":"zh-CN","datePublished":"2008-11-01T00:00:00+08:00","keywords":["投资书籍"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">逃不开的经济周期</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2008-11-01">2008 年 11 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">拉斯·特维德</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">7990 字 · 约 23 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="投资书籍">投资书籍</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 82</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,105 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>综合多个平台的读者反馈与专业书评，《逃不开的经济周期》是一部<strong>瑕不掩瑜的经济周期“全景式”经典</strong>。如果以100分为满分来衡量其<strong>值得阅读程度，我会给出 82 分</strong>。它非常适合作为构建宏观经济周期认知框架的起点，但需要读者对它的定位有合理预期——它更像一部<strong>思想史与投资地图</strong>，而非一本实操预测手册。</p>
+<h3>📖 书籍核心定位</h3>
+<p>这本书由衍生品交易员、投资人拉斯·特维德所著，核心内容并非提出一套全新的预测模型，而是<strong>系统梳理了过去300多年里关于经济周期的主要理论成果与历史脉络</strong>。作者以历史为叙事主线，将密西西比泡沫、大萧条、次贷危机等事件与各派经济学家的思想串联起来，解释了“萧条的唯一原因就是繁荣”这一核心逻辑。它的独特价值在于，将<strong>周期理论史与各类资产（房地产、股票、债券、黄金等）在不同周期阶段的表现</strong>结合了起来。</p>
+<h3>👍 主要优点：为何值得一读</h3>
+<ul><li><strong>体系宏大且兼具通俗性</strong>：尽管主题严肃，但作者尽量避免堆砌公式，用历史案例和人物故事来阐释概念。有读者形容它将“300年经济周期史写得像侦探小说”，对于希望一次性获得周期理论全景图的读者来说，效率很高。</li><li><strong>连接理论与投资现实</strong>：书的后半部分专门探讨了房地产、贵金属、商品期货等资产市场与周期的互动关系，这使其超越了纯理论读物，对投资实践有直接的启发意义。</li><li><strong>提供穿越周期的理性视角</strong>：书评普遍认为，本书的核心馈赠不是“预测拐点”的能力，而是一种<strong>认知上的从容</strong>——理解繁荣与衰退的必然性，从而在上行期储备、在下行期寻找机遇，避免被市场情绪裹挟。</li></ul>
+<h3>⚠️ 局限与批评：阅读前需要知道的</h3>
+<ul><li><strong>“理论史”定位对部分读者不够解渴</strong>：不少读者反馈，这本书<strong>偏重经济周期理论史的综述</strong>，虽然内容广泛，但对于想了解“当下处于周期哪个位置”或寻求直接操作指导的初学者来说，可能会感到“不够用”，容易读完仍不得要领。</li><li><strong>阅读门槛与知识密度较高</strong>：对于非经济学背景的读者，书中密集的概念、历史事件和理论流派可能会让前半部分显得<strong>枯燥且“难啃”</strong>。有理工科背景的读者坦言，阅读这本书历时半年多，知识密度很高。</li><li><strong>部分版本翻译评价一般</strong>：有短评提及翻译质量不够理想，这可能会在一定程度上影响中文版的阅读流畅度。</li></ul>
+<h3>👥 适合谁读？</h3>
+<ul><li><strong>✅ 非常适合</strong>：希望<strong>系统建立经济周期知识框架</strong>的入门者；对经济思想史感兴趣，想了解各家理论来龙去脉的读者；以及寻求从周期视角理解资产轮动逻辑的投资者。</li><li><strong>⚠️ 需要调整预期</strong>：如果你寻找的是一本<strong>立竿见影的“择时手册”</strong>，或者对长篇的历史理论梳理缺乏耐心，这本书可能不是最佳选择。它的价值在于“<strong>地图</strong>”而非“<strong>导航</strong>”。</li></ul>
+<h3>💎 总结</h3>
+<p>《逃不开的经济周期》的豆瓣评分稳定在<strong>8.2-8.3分</strong>左右，读者口碑也呈现明显的“<strong>高价值、有门槛</strong>”特征。它值得你投入时间，前提是接受它作为一部<strong>周期思想史的定位</strong>。如果你准备好跟随作者进行一场跨越三百年的理论巡礼，它大概率会成为你书架上关于经济周期<strong>那本被反复翻阅的“底稿”</strong>；但如果你期待的是即时的预测工具，它可能会让你感到“隔靴搔痒”。<strong>82分的推荐值，正是对其深厚框架价值与一定阅读门槛的综合权衡。</strong></p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-muy6zo6e"><p>下面按全书目录逐章梳理核心内容。总体线索是：<strong>经济周期不是可摘除的“扁桃体”，而更像有机体的“心跳”</strong>；它由货币、资产、房地产、资本支出、存货、心理与信用等因素共同驱动，并在债券、股票、商品、外汇、房地产、收藏品等资产价格上留下顺序性痕迹。</p>
+<hr>
+<h1>第一篇 发现经济周期——繁荣与崩溃</h1>
+<h2>第1章 密西西比泡沫</h2>
+<ul><li>以约翰·劳为主角：苏格兰人，数学天赋高，赌徒、银行家、货币理论先驱。</li><li>他主张国家繁荣需要纸币和信用，提出“土地银行”方案，认为货币供给不足会抬高利率、压制经济。</li><li>法国路易十四死后，奥尔良公爵摄政，法国债务高达20亿里弗尔，年收入仅1.45亿里弗尔，利息支出9000万里弗尔。</li><li>约翰·劳设立劳氏公司，发行可兑换硬币的银行券；又推动“密西西比计划”，用行政债券购买印度公司股票，把政府债务转为股权。</li><li>股票被疯狂超额认购，价格从150里弗尔涨到8000甚至10000里弗尔，巴黎出现全民投机狂潮。</li><li>核心：纸币信用、债务股权互换、信用扩张与投机泡沫如何制造虚假繁荣。</li></ul>
+<h2>第2章 现金支付危局</h2>
+<ul><li>孔王子用两马车纸币到皇家银行兑换硬币，引发公众对纸币可兑换性的怀疑。</li><li>奥尔良公爵禁止使用硬币、限制持有金银珠宝、继续增发纸币，纸币供应量达到26亿里弗尔。</li><li>资本外逃、货币流通速度下降、银行信用降低，导致有效货币供给收缩。</li><li>印度公司股价崩溃，约50万人亏本；送穷人去新奥尔良挖金失败。</li><li>皇家银行与印度公司合并失败，银行暂停硬币支付，约翰·劳被解职并最终离开法国。</li><li>英国“南海泡沫”几乎同时发生，南海公司股价1720年见顶后暴跌85%。</li><li>核心：纸币信用一旦破裂，资本外逃与货币流通速度下降会加剧崩溃。</li></ul>
+<h2>第3章 经济危机——商业的苦恼</h2>
+<ul><li>亚当·斯密成长与《国富论》背景：劳动分工、自由贸易、看不见的手、最小政府。</li><li>法国魁奈与重农学派：经济表、自由放任、反对重商主义。</li><li>坎蒂隆提出货币流通速度：货币必须不停周转，否则萧条会发生。</li><li>亨利·桑顿被称为“中央银行之父”：<ul><li>高利率可防止资本外逃、吸收货币、降温经济；</li><li>低利率刺激货币供给与经济；</li><li>非计划信用收缩可能导致萧条；</li><li>信用体系具有内在不稳定性。</li></ul></li><li>萨伊提出“萨伊定律”：供给创造自己的需求。</li><li>李嘉图强调边际分析、金本位与货币稳定。</li><li>核心：早期经济学家已经发现货币、信用、利率与商业波动之间的关系。</li></ul>
+<h2>第4章 1837年美国经济危机</h2>
+<ul><li>约翰·斯图尔特·穆勒提出“竞争性投资”：商人高估市场机会，集体扩产导致过剩。</li><li>区分“职业交易商”和“投机者”：前者基于长期分析，后者追逐短期价格。</li><li>1837年美国危机：<ul><li>杰克逊总统反对第二合众国银行和纸币；</li><li>货币供给1832—1836年增长137%，大量资金流入房地产投机；</li><li>杰克逊要求土地交易用金银支付，财政部从纽约银行提款；</li><li>房地产、银行、商业连锁破产，芝加哥土地价格从1.1万美元跌到100美元。</li></ul></li><li>奥弗斯通描述周期阶段：静止、增长、信心、兴旺、激奋、发展过快、震荡、压力、停滞。</li><li>央行创造货币三途径：购买债券、降低贴现率、降低准备金率。</li><li>核心：房地产与信贷泡沫、竞争性投资、中央银行政策失误共同引发危机。</li></ul>
+<h2>第5章 繁荣的终结</h2>
+<ul><li>1847年英国铁路股票分期付款危机，破产从8月22家扩大到10月82家，并扩散到欧美。</li><li>马克思《资本论》：技术革新、资本有机构成提高、利润率下降、危机与革命。</li><li>1857年危机：铁路股票投机、俄亥俄人寿保险信托纽约分公司停业，引发连锁反应。</li><li>1873年危机：<ul><li>杰伊·古尔德与吉姆·菲斯克操纵黄金市场；</li><li>“幽灵黄金”远期合约、财政部出售黄金、金价从165跌到133；</li><li>铁路过度扩张、价格战、产能过剩；</li><li>维也纳、德国、华尔街连锁恐慌，杰·库克公司违约，交易所闭市；</li><li>财政部注入1300万美元，但美国进入长期萧条，失业率一度达30%—50%。</li></ul></li><li>核心：铁路、黄金投机、竞争性过度投资导致大崩溃。</li></ul>
+<h2>第6章 萧条的唯一原因就是繁荣</h2>
+<ul><li>查尔斯·巴贝奇：计算机先驱，提出自动计算数学表。</li><li>克莱门特·朱格拉：<ul><li>1862年《论德、英、美三国经济危机及其发展周期》；</li><li>首次系统提出经济周期是内在、重复的现象；</li><li>周期平均9—10年，阶段为上升、爆发、清算；</li><li>名言：“萧条的唯一原因就是繁荣。”</li></ul></li><li>里昂·瓦尔拉斯：一般均衡、数学化经济学、《纯粹经济学要义》。</li><li>杰文斯：边际效用、理性人、太阳黑子理论；太阳黑子通过预期影响经济。</li><li>西蒙·纽科姆：提出交易方程 MV=PQ，后来被费雪发展为货币数量论。</li><li>埃奇沃思：快乐原子；帕累托：帕累托最优/均衡。</li><li>核心：经济周期被真正“发现”，经济学开始数学化、系统化。</li></ul>
+<hr>
+<h1>第二篇 经济周期的规律</h1>
+<h2>第7章 又到经济危机爆发的时间了吗</h2>
+<ul><li>马歇尔：价格涨跌会引发正反馈，信用收缩会自我强化。</li><li>魏克塞尔：自然利率与实际利率。<ul><li>实际利率低于自然利率，投资扩张；</li><li>实际利率高于自然利率，经济收缩。</li></ul></li><li>霍布森：需求不足理论，认为储蓄过多导致消费不足。</li><li>塔干-巴拉诺夫斯基：自由资本转化为固定资本，蒸汽机比喻。</li><li>斯皮索夫：技术创新是经济扩张触发器。</li><li>1907年危机：摩根救市，海因策与莫斯空头挤压失败，道指跌39%，失业率从3%升到10%。</li><li>卡塞尔：高利率常是衰退触发因素。</li><li>卡钦斯与福斯特：消费不足，建议货币供给年增4%和公共投资。</li><li>庇古：心理因素、价格刚性；农业、工资、价格刚性对周期影响分别约1/2、1/8、1/16。</li><li>克拉克：加速原理。</li><li>罗伯逊：资本投资、利率时滞、货币供给与流通速度放大波动。</li><li>霍特里：货币观点、信用僵局。</li><li>核心：形成投资过度、消费不足、货币、心理等多派周期理论。</li></ul>
+<h2>第8章 究竟什么是经济周期</h2>
+<ul><li>韦斯利·米切尔1913年《经济周期》：<ul><li>经济周期是工商企业占主体的国家整体经济活动的波动；</li><li>包括扩张、衰退、收缩、复苏；</li><li>不定期，持续1—12年。</li></ul></li><li>米切尔创办NBER，发展领先、契合、滞后指标。</li><li>基钦周期：约40个月，存货周期。</li><li>库兹涅茨周期：约20年。</li><li>霍伊特：房产价格周期约18年。</li><li>康德拉季耶夫长周期：约50—60年，资本过度投入，技术发明是触发器。</li><li>核心：经济周期有多种长度，对应不同经济现象。</li></ul>
+<h2>第9章 商业萧条与货币稳定</h2>
+<ul><li>巴布森十阶段模型：<ol><li>提高货币利率；2. 债券跌；3. 股票跌；4. 商品跌；5. 房产跌；6. 货币利率低；7. 债券涨；8. 股票涨；9. 商品涨；10. 房产涨。</li></ol></li><li>欧文·费雪：<ul><li>《货币的购买力》普及 MV=PQ；</li><li>银行能创造货币；</li><li>债务紧缩：债务人越还债，债务负担越重；</li><li>主张稳定价格。</li></ul></li><li>德国恶性通货膨胀：货币幻觉、印钞、汇率崩溃。</li><li>核心：货币数量论、银行创造货币、债务紧缩与稳定政策。</li></ul>
+<h2>第10章 病入膏肓的经济</h2>
+<ul><li>冯·米塞斯与奥地利学派：<ul><li>信用扩张导致过度投资，最终崩溃；</li><li>资本货物先通胀，消费品后通胀；</li><li>中央银行低利率是周期根源。</li></ul></li><li>英国“财政部观点”反对政府支出；凯恩斯与亨德森《劳埃德·乔治能做吗？》支持财政刺激。</li><li>凯恩斯生平、投资经历、1920年做空亏损。</li><li>索玛瑞预言1929危机。</li><li>1920年代美国牛市：工业生产、耐用消费品增长，物价稳定，股市狂热。</li><li>哈耶克：低利率导致资本结构深化、储蓄不足、通胀。</li><li>核心：奥地利学派与凯恩斯早期思想交锋，危机前夜。</li></ul>
+<h2>第11章 大萧条</h2>
+<ul><li>杰西·利弗莫尔做空，巴布森1929年9月5日预言崩盘，费雪否认。</li><li>1929年10月股市崩溃，道指最终跌85%，工业生产跌1/3，耐用品消费跌75%，住宅建造跌95%，失业率25%。</li><li>银行不愿放贷，美联储束手无策。</li><li>凯恩斯《通论》：<ul><li>有效需求、消费倾向、乘数；</li><li>流动性偏好、动物精神、流动性陷阱；</li><li>经济可能陷入失业均衡；</li><li>主张财政政策：减税、转移支付、公共投资。</li></ul></li><li>核心：大萧条催生凯恩斯革命，宏观经济学转向政府干预。</li></ul>
+<h2>第12章 创新与经济周期</h2>
+<ul><li>熊彼特：<ul><li>企业家、创新蜂聚、创造性毁灭；</li><li>创新不是发明，而是技术商业化；</li><li>萧条创造廉价资源，刺激创新；</li><li>1939年《经济周期》两卷，提出第一波、第二波；</li><li>三种周期：康德拉季耶夫、朱格拉、基钦；</li><li>三者下降阶段重合导致大萧条。</li></ul></li><li>熊彼特反对凯恩斯式政策，认为企业家而非政府支出是复苏关键。</li><li>核心：创新与企业家是经济周期和增长的核心动力。</li></ul>
+<h2>第13章 有关货币的问题</h2>
+<ul><li>明斯基：<ul><li>金融内在不稳定性；</li><li>华尔街观点、货币经理资本主义；</li><li>投资依赖主观预期，金融部门是波动根源；</li><li>政府救市会加剧道德风险和脆弱性。</li></ul></li><li>金德尔伯格：<ul><li>狂热、恐慌与崩溃五阶段：投机、财务困境、危机、恐慌、崩溃；</li><li>《大萧条中的世界》《狂热、恐慌与崩溃》。</li></ul></li><li>弗里德曼：<ul><li>货币主义；</li><li>MV=PQ，货币供给固定增长；</li><li>通货膨胀是纯粹货币现象；</li><li>短期货币波动造成经济周期。</li></ul></li><li>菲利普斯曲线批评：自然失业率、理性预期、卢卡斯。</li><li>政治性经济周期：选举前刺激、选举后衰退。</li><li>核心：货币与金融不稳定成为周期理论中心。</li></ul>
+<hr>
+<h1>第三篇 经济周期的隐藏决定力量</h1>
+<h2>第14章 经济周期的图景</h2>
+<ul><li>蛛网理论：时滞导致价格与产量波动。</li><li>恩纳森造船业再投资周期：5年回声，9年、19—20年置换周期。</li><li>计量经济学：丁伯根、弗里希，“夜行列车分析”。</li><li>弗里希“刺激与传播”：<ul><li>木棒随机敲击摇摆木马；</li><li>随机冲击产生周期性运动；</li><li>振幅依赖冲击强度，周期长度依赖传播机制。</li></ul></li><li>萨缪尔森乘数-加速数模型：<ul><li>稳定、衰减周期、爆炸周期、极端增长。</li></ul></li><li>新古典综合：理性人、微观加总、自由市场稳定。</li><li>阿罗-德布鲁：一般均衡存在性。</li><li>真实经济周期：基德兰德、普雷斯科特，供给冲击，经济总是均衡。</li><li>萨默斯批评：参数错误、忽视需求、大萧条无法解释。</li><li>反馈类型：正向、负向、回声、瀑布、时滞、去抑制器。</li><li>核心：周期模型走向动态化、计量化，但复杂性与现实性冲突。</li></ul>
+<h2>第15章 三种周期模式</h2>
+<ul><li>ENIAC、冯·诺伊曼、杰伊·福里斯特“旋风”项目。</li><li>福里斯特创建系统动力学。</li><li>存货周期模型：啤酒游戏，人类行为造成不稳定，需求冲击被放大700%。</li><li>福里斯特认为存在三种周期模式：<ul><li>基钦周期：工资与失业波动；</li><li>康德拉季耶夫周期：失业上升；</li><li>货币供给与价格关系：通胀。</li></ul></li><li>批评菲利普斯曲线：失业与通胀不存在简单替代。</li><li>核心：系统动力学与啤酒游戏揭示存货与心理放大机制。</li></ul>
+<h2>第16章 蝴蝶效应</h2>
+<ul><li>赫斯特水库研究：自然系统存在肥尾、正向反馈、H指数。</li><li>曼德伯：棉花价格肥尾，诺亚效应、约瑟夫效应。</li><li>洛伦茨：蝴蝶效应，确定性混沌。</li><li>罗伯特·梅：鱼群模型，简单方程产生混沌。</li><li>莫斯基尔德等：周期同步模型，康波与库兹涅茨、基钦周期自动同步。</li><li>混沌主要含义：<ul><li>对初始条件敏感；</li><li>自相似性；</li><li>多个吸引因素。</li></ul></li><li>核心：经济系统是非线性、可能混沌的，长期预测困难。</li></ul>
+<h2>第17章 趋势与心理</h2>
+<ul><li>1987年股灾：全球暴跌，索罗斯损失，席勒调查显示非理性。</li><li>巴布森：股票领先经济，债券是更好指示器。</li><li>卡甘：利率周期滞后结构。</li><li>穆尔：信贷质量恶化信号。</li><li>16种心理偏误：代表性效应、错误共识、后悔理论、定锚、同化误差、选择性接受、心理区隔、选择性认知、过度自信、后见之明、确认偏误、适应性态度、社会比较、认知不协调、自我防卫、展望理论。</li><li>“情绪加速器”：价格变化触发情绪，情绪又推动价格，形成正反馈。</li><li>核心：心理与群体行为是周期和泡沫的重要放大器。</li></ul>
+<h2>第18章 网络爆炸</h2>
+<ul><li>互联网泡沫背景：摩尔定律、吉尔德定律、开放标准、解除管制、网络效应、麦特卡夫定律、回报递增。</li><li>1990年代资本投资繁荣，IPO狂热，<a href="https://Theglobe.com" target="_blank" rel="noopener noreferrer">Theglobe.com</a>、雅虎等估值离谱。</li><li>2000年泡沫破裂，许多网络股跌90%以上。</li><li>互联网泡沫包含多种周期理论：<ul><li>朱格拉资本支出周期；</li><li>熊彼特创新蜂聚；</li><li>真实经济周期；</li><li>太阳黑子预期；</li><li>存货周期；</li><li>穆勒竞争性过度投资；</li><li>货币、消费不足、情绪加速器。</li></ul></li><li>核心：网络泡沫是多种周期驱动因素的集中体现。</li></ul>
+<hr>
+<h1>第四篇 经济周期的精髓</h1>
+<h2>第19章 理论与现实的背离</h2>
+<ul><li>波士顿成为周期研究中心。</li><li>凯恩斯主义主导，萨缪尔森教科书；弗里德曼货币主义；卢卡斯理性预期。</li><li>新货币经济学、新凯恩斯经济学。</li><li>宏观与微观对立与融合。</li><li>4种周期模型：<ul><li>内生/外生；</li><li>决定论/随机；</li><li>可预测/混沌。</li></ul></li><li>共同假设：总供给、市场出清、理性预期。</li><li>模型脱离现实，希克斯放弃一般均衡。</li><li>核心：理论日益精致，但与现实仍有距离。</li></ul>
+<h2>第20章 亚当·斯密的3个问题</h2>
+<ul><li>问题一：如何解释经济周期？用共振比喻：消除不稳定源、制造反向波、安装冲击吸收装置。</li><li>问题二：为什么出现明显波动？锁模：许多过程自发同步，形成加总运动。</li><li>问题三：实践表现？三种集群：<ul><li>存货：基钦周期，约4.5年；</li><li>资本支出：朱格拉周期，约9年；</li><li>财产：库兹涅茨周期，约18年。</li></ul></li><li>康德拉季耶夫周期受质疑：统计不足、理论弱、外部冲击。</li><li>核心：周期像共振与锁模，三种主要周期集群最重要。</li></ul>
+<h2>第21章 周期的主要驱动力</h2>
+<ul><li>五大活塞：货币、资产、房地产建造、资本性支出、存货。</li><li>2004年全球GDP约41万亿美元。</li><li>利息支付占GDP约3.6%—5%。</li><li>可变价格资产约170万亿—220万亿美元，房地产约占一半。</li><li>财富效应约4%。</li><li>房地产建造约占GDP 10%—11%；资本性支出约10%；存货约6%。</li><li>灾难情景：滞胀+房地产崩溃+资本支出下降，总损失可达GDP 15%。</li><li>稳定部门：服务、非耐用品、公共部门。</li><li>核心：房地产和资产价格是周期中影响最大的驱动力。</li></ul>
+<h2>第22章 中央银行的挑战</h2>
+<ul><li>格林斯潘承认定义货币困难。</li><li>央行工具：贴现率、公开市场操作、准备金要求。</li><li>十大挑战：<ol><li>选择战略方法（奥地利、瑞典、英国、新西兰、加拿大、美国泰勒规则、津巴布韦）；</li><li>定义M；</li><li>处理资产泡沫；</li><li>测量V；</li><li>阻止V下降；</li><li>预测Q；</li><li>避免过度刺激；</li><li>预测通胀；</li><li>处理汇率；</li><li>维持信誉。</li></ol></li><li>资产泡沫：房地产下跌比股票下跌严重得多，常引发银行危机。</li><li>流动性陷阱、债务紧缩、银行危机成本巨大。</li><li>核心：央行任务极其复杂，无法完全消除周期。</li></ul>
+<hr>
+<h1>第五篇 经济周期与资产价格</h1>
+<h2>第23章 周期之母：房地产市场</h2>
+<ul><li>霍默·霍伊特1933年《百年来芝加哥地区的土地价值》，提出房地产周期20阶段。</li><li>房地产周期平均18—20年，缓慢但振幅巨大。</li><li>房地产约占可变价格财富一半，价值为GDP的2—3倍。</li><li>投资工具：直接所有权、开放式基金、REITs。</li><li>关键指标：净营业收入、资本化率、债务抵补率。</li><li>现实周期：扩张、顶峰、崩溃、瘫痪、清理。</li><li>领先指标：支付能力、房价收入比、房价GDP比；商业房地产看资本化率/利率、租金/抵押成本。</li><li>国际清算银行：房地产萧条与GDP下降8%相关，股票仅4%；40%—55%繁荣以萧条告终。</li><li>核心：房地产是“周期之母”，供给驱动、时滞长、财富效应大、易引发银行危机。</li></ul>
+<h2>第24章 收藏品投资</h2>
+<ul><li>1987—1991艺术品泡沫：凡高《向日葵》《鸢尾花》《嘉舍医生》天价，日本买家主导。</li><li>泡沫破裂，艺术品指数跌约50%。</li><li>收藏品市场规模约3000亿—6000亿美元。</li><li>驱动因素：高净值人士财富、房地产价格、利率、股票市场。</li><li>收藏品与股票相关性低，长期收益优于固收但逊于股票。</li><li>中低价收藏品对周期更敏感。</li><li>核心：收藏品是需求驱动的“真实周期”，主要反映私人财富变化。</li></ul>
+<h2>第25章 贵金属交易</h2>
+<ul><li>黄金历史、克拉、黄金总量约1.3亿—1.4亿千克，价值1.6万亿—2万亿美元。</li><li>央行持有约23%，印度是最大消费国。</li><li>白银、铂兼具工业和首饰用途。</li><li>钻石：戴比尔斯分销体系，全球价值约3000亿—5000亿美元，但不是投资品。</li><li>1980年黄金、白银、铂、钻石泡沫；亨特白银逼仓失败。</li><li>驱动因素：经济增长、房地产周期、实际短期收益低、收益曲线陡峭。</li><li>黄金周期约4.8年。</li><li>核心：贵金属和钻石价格主要由财富与货币环境驱动，市场小，不影响经济周期。</li></ul>
+<h2>第26章 商品期货投资</h2>
+<ul><li>耶鲁基金配置实物资产。</li><li>商品指数：CRB、高盛、道琼斯-国际集团、罗杰斯。</li><li>凯恩斯“正常现货溢价”：生产者对冲，投机者承担风险获得溢价。</li><li>商品期货与股票低相关，肥尾偏右，危机时表现较好。</li><li>工业金属：<ul><li>铜、锌与房地产相关；</li><li>镍与资本支出相关；</li><li>铝、铅与汽车/存货周期相关。</li></ul></li><li>木材、能源与房地产、资本支出相关。</li><li>商品期货投资收益优于商品生产企业。</li><li>核心：商品期货可分散风险，并与房地产、资本支出周期紧密相关。</li></ul>
+<h2>第27章 债券、股票与基金</h2>
+<ul><li>巴布森十阶段次序仍有效。</li><li>债券：周期早期收益下跌，后期上升。</li><li>股票：领先经济，高峰领先约9个月，低谷领先约5个月。</li><li>行业轮动：<ul><li>金融最早；</li><li>可选消费；</li><li>IT；</li><li>工业；</li><li>资源；</li><li>稳定消费；</li><li>公用事业。</li></ul></li><li>规模：中小盘复苏好，大盘下滑好。</li><li>对冲基金：牛市多表现好，熊市中宏观、市场中性、事件主导较好。</li><li>私募股权：危机时进入最佳，繁荣时退出。</li><li>核心：不同资产和行业在周期中有明显轮动顺序。</li></ul>
+<h2>第28章 世界最大的市场：外汇交易</h2>
+<ul><li>每日外汇交易约2万亿美元，年约770万亿美元。</li><li>交易形式：互换、期货、期权、现汇、利差交易、波动性交易。</li><li>两大周期联系：<ol><li>通胀/利率联系：央行加息，本币升值；</li><li>商品货币：澳元、新元、加元与商品价格相关。</li></ol></li><li>商品货币与铜、镍、CRB贱金属指数高度相关。</li><li>外汇策略：<ul><li>扩张早期：买债券和股票，卖货币；</li><li>扩张后期：卖债券，保留股票，后卖股票，买货币；</li><li>下降早期：空债券股票，持货币；</li><li>下降后期：空货币，买债券，再买股票。</li></ul></li><li>核心：外汇市场是最大市场，与利率和商品周期紧密相连。</li></ul>
+<h2>第29章 经济周期和市场循环</h2>
+<ul><li>七个驱动因素：<ol><li>货币加速器；</li><li>存货加速器；</li><li>资本性支出加速器；</li><li>抵押加速器；</li><li>情绪加速器；</li><li>耗竭现象；</li><li>信用崩溃。</li></ol></li><li>周期长度：存货4.5年，资本支出9年，房地产18年，同步时形成大危机。</li><li>投资动机：商业收益、短缺、现货溢价、个人乐趣、财力承受。</li><li>利率是所有资产定价的核心。</li><li>泡沫循环：贵金属/钻石→收藏品→股票→房地产等交替。</li><li>简化模型：新拂晓→存货周期→资本支出周期→房地产繁荣→最后衰退。</li><li>金融次序：短期债券→长期债券→股票→GNP→商品。</li><li>核心：全书综合模型，说明周期与资产轮动的关系。</li></ul>
+<hr>
+<h1>跋</h1>
+<ul><li>作者在楚格州雪景中与家人对话。</li><li>核心结论：经济周期无法根治，但可以修正；若试图完全避免，反而更糟。</li><li>引用熊彼特：周期不像扁桃体可以摘除，而像心跳，是有机体的核心。</li></ul>
+<hr>
+<h1>附录1 经济周期理论重要事件一览</h1>
+<ul><li>按年份列出从1705年约翰·劳《论货币与贸易》到1995年卢卡斯获诺贝尔奖的重要事件。</li><li>涵盖：约翰·劳、坎蒂隆、斯密、桑顿、李嘉图、穆勒、马克思、朱格拉、杰文斯、瓦尔拉斯、费雪、熊彼特、凯恩斯、弗里德曼、明斯基、金德尔伯格、卢卡斯等。</li><li>核心：经济周期理论从货币、信用、投机逐步发展为系统化、数学化、多学派的理论体系。</li></ul>
+<hr>
+<h1>附录2 历史上大规模金融危机一览表</h1>
+<ul><li>以表格形式列举历史上大规模金融危机。</li><li>内容涵盖多次泡沫、银行危机、货币危机、股市崩溃等。</li><li>核心：金融危机在历史上反复出现，说明周期与信用不稳定性是市场经济的内在特征。</li></ul>
+<hr>
+<h1>全书总纲</h1>
+<ol><li><strong>周期是内在的</strong>：不是外部意外，而是信用、投资、心理、房地产、资本支出等共同作用。</li><li><strong>货币与信用是核心</strong>：纸币、银行创造货币、利率、货币流通速度决定波动。</li><li><strong>房地产是周期之母</strong>：规模大、时滞长、财富效应强、易引发银行危机。</li><li><strong>创新与企业家推动增长，也制造蜂聚与过度投资</strong>。</li><li><strong>心理与情绪加速器放大波动</strong>：贪婪、恐慌、后见之明、代表性效应等。</li><li><strong>政策可以缓和，但不能根除</strong>：央行与财政政策面临定义、预测、信誉等挑战。</li><li><strong>投资含义</strong>：不同资产在周期中有顺序轮动，债券→股票→商品→房地产等；理解周期位置比预测精确时点更重要。</li></ol></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +260,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-muy6zo6e";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-muy6zo6e"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

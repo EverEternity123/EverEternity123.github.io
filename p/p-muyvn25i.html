@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>影响力 · Ever Eternity</title>
 <meta name="description" content="总览 西奥迪尼的《影响力》围绕一个核心问题展开：为什么人会向他人说“行”？为什么同样的请求，换个说法就更容易被接受？ 作者既是实验社会心理学家，又通过参与式观察深入销售、筹款、广告、公……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-muyvn25i.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="影响力">
 <meta property="og:description" content="总览 西奥迪尼的《影响力》围绕一个核心问题展开：为什么人会向他人说“行”？为什么同样的请求，换个说法就更容易被接受？ 作者既是实验社会心理学家，又通过参与式观察深入销售、筹款、广告、公……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-muyvn25i.html">
+<meta property="article:published_time" content="1984-01-01T00:00:00+08:00">
+<meta property="article:author" content="罗伯特·B·西奥迪尼">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="影响力">
+<meta name="twitter:description" content="总览 西奥迪尼的《影响力》围绕一个核心问题展开：为什么人会向他人说“行”？为什么同样的请求，换个说法就更容易被接受？ 作者既是实验社会心理学家，又通过参与式观察深入销售、筹款、广告、公……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"影响力","description":"总览 西奥迪尼的《影响力》围绕一个核心问题展开：为什么人会向他人说“行”？为什么同样的请求，换个说法就更容易被接受？ 作者既是实验社会心理学家，又通过参与式观察深入销售、筹款、广告、公……","author":{"@type":"Person","name":"罗伯特·B·西奥迪尼"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-muyvn25i.html"},"url":"https://evereternity123.github.io/p/p-muyvn25i.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":5249,"inLanguage":"zh-CN","datePublished":"1984-01-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">影响力</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="1984-01-01">1984 年 1 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">罗伯特·B·西奥迪尼</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">5249 字 · 约 15 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 88</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,128 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>西奥迪尼的《影响力》是一部社会心理学领域的经典之作，兼具极高的可读性与实用性。如果以<strong>100分为满分</strong>来评价其“值得阅读的程度”，我会给出 <strong>88分</strong>。</p>
+<h3>📊 核心数据速览</h3>
+<ul><li><strong>豆瓣评分</strong>：<strong>8.6分</strong>（基于数千人评价），豆瓣阅读版本评分达<strong>9.0分</strong>，其中66%的读者给出“力荐”。</li><li><strong>权威推荐</strong>：被查理·芒格列为伯克希尔·哈撒韦高管的阅读书目；被《财富》杂志列入“75本必读的最睿智图书”。</li><li><strong>学术地位</strong>：被引述率高居社会心理学研究之冠，全球销量超300万册，被译成40多种语言。</li></ul>
+<h3>👍 主要优点：为何它能成为经典</h3>
+<ul><li><strong>一本顶级的“防忽悠”指南</strong>：这是本书最被低估的价值。西奥迪尼的本意是帮普通人识别“别人正在对我用招”的时刻。书中拆解了<strong>互惠、承诺一致、社会认同、喜好、权威、稀缺</strong>（升级版新增<strong>联盟</strong>）七大原则，让你下次面对“免费试吃”、“限时抢购”或“权威推荐”时，能多一秒停顿，分辨自己是“真的想要”还是“被按了开关”。</li><li><strong>案例生动，门槛极低</strong>：它完全没有学术著作的晦涩。全书用大量生活场景（如商场试吃、销售话术、传销套路）来阐释心理学原理，语言生动，阅读过程毫不费力，非常适合作为心理学入门读物。</li><li><strong>原则本身是强大的思维工具</strong>：无论你从事营销、管理、教育还是日常沟通，这七大原则都提供了理解人类行为（包括你自己）的清晰框架。它能帮你更有效地传递信息，也能让你对自身的“自动化反应”保持警觉。</li></ul>
+<h3>⚠️ 局限与争议：需要注意的地方</h3>
+<ul><li><strong>“防身术”与“进攻手册”的悖论</strong>：这本书最讽刺的命运在于，它本意是教人防御，却因其强大的实用性，被销售和营销群体奉为“进攻宝典”。阅读时需要有意识地把持住西奥迪尼强调的底线——<strong>“别骗人，只是把对的理由摆清楚”</strong>。</li><li><strong>理论深度与例证均衡性</strong>：部分书评指出，书中对原则“为什么”有效的基础原理解释不够深入，更多着墨于“如何”起作用。也有读者感觉，书中后半部分引用的实验例证不如前半部分有力。</li><li><strong>“人是机器”的简化视角</strong>：书中“咔哒，哔”的自动反应模型，将人描述为触发开关就运转的机器。这虽然犀利地揭示了真相的一面，但可能会让部分读者觉得对人性的刻画过于机械和简化。</li><li><strong>结构逻辑的争议</strong>：极少数读者认为全书是“几个观点的堆砌，逻辑不是很顺”，读起来不够流畅。这属于阅读体验上的个体差异。</li></ul>
+<h3>💎 88分评分理由与阅读建议</h3>
+<p><strong>扣掉的12分</strong>，主要源于其作为“科普经典”而非“学术专著”在<strong>理论深度上的天然局限</strong>，以及部分例证的<strong>时效性与均衡性</strong>在几十年后略显不足。</p>
+<p><strong>但88分的高分</strong>，源于它<strong>无可替代的实用价值</strong>。它赋予读者的不是零散的知识，而是一副看清日常说服机制的“眼镜”。无论你是想保护自己免受套路，还是想更有效地沟通，这本书提供的底层框架都极其耐用。</p>
+<p><strong>适合谁读</strong>：几乎所有生活在商业社会中的人，尤其是<strong>消费者、职场人士、营销/运营从业者</strong>，以及<strong>对心理学好奇的入门者</strong>。阅读时，建议带着“<strong>识别套路</strong>”而非“<strong>学习话术</strong>”的心态去读，收获会更大。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-muyvn25i"><h2>总览</h2>
+<p>西奥迪尼的《影响力》围绕一个核心问题展开：<strong>为什么人会向他人说“行”？为什么同样的请求，换个说法就更容易被接受？</strong> 作者既是实验社会心理学家，又通过参与式观察深入销售、筹款、广告、公关等“顺从行业”，发现尽管手段成百上千，但绝大多数可归为六大心理原则：<strong>互惠、承诺和一致、社会认同、喜好、权威、稀缺</strong>。这些原则本是人在复杂社会中高效决策的捷径，但也会被“顺从专家”利用，触发我们自动、无意识的顺从。全书既解释原理，也揭示操纵手法，并给出防御策略。</p>
+<hr>
+<h2>引言：顺从心理学与参与式观察</h2>
+<p>作者自认一生容易上当，因此研究顺从性：哪些因素让人答应请求？哪些技术最有效？他起初在实验室研究大学生，后来意识到真实世界更复杂，于是用三年时间潜入销售、筹款、广告等行业，观察职业老手如何利用心理原则。他发现这些原则在真实世界中反复奏效，因为它们是社会进化的产物，能帮人节省思考成本。全书按六原则展开，每章讨论其社会功能、顺从专家用法、实验证据和防御方法。现代信息过载使自动顺从更普遍，因此理解影响力武器愈发重要。</p>
+<hr>
+<h2>第1章 影响力的武器</h2>
+<h3>1. 固定行为模式与触发特征</h3>
+<p>动物行为学发现，许多物种有“按一下就播放”的固定行为模式。雌火鸡仅凭小火鸡的“叽叽”声就触发母爱，哪怕声音来自天敌臭鼬玩具。关键不是对手整体，而是某个<strong>触发特征</strong>。人类也有类似预设程序，只是多来自经验习得的心理原则。</p>
+<h3>2. 人类捷径：兰格复印机实验</h3>
+<p>兰格实验表明，请求别人帮忙时，给一个理由会提高成功率。但真正起作用的往往不是理由本身，而是“因为”这个词。只要说“因为……”，哪怕理由没有新信息，顺从率也大幅提高。说明人类像动物一样，会被单一触发词激活自动反应。</p>
+<h3>3. 价格贵=东西好</h3>
+<p>珠宝店绿宝石卖不掉，售货员误把“价格乘1/2”看成“乘2”，结果按两倍价格卖光。因为游客对珠宝了解少，用“一分钱一分货”的捷径判断质量。价格成为质量的触发特征。作者朋友后来故意先涨价再打折，利用同一原理。</p>
+<h3>4. 自动行为的必要性</h3>
+<p>现代生活极端复杂，人不可能对所有信息全盘分析，必须依赖范式、首选经验和关键特征。怀特黑德说：“文明的进步，就是人们在不假思索中可以做的事情越来越多。”优惠券也是如此：既省钱，又省脑力。</p>
+<h3>5. 渔利的奸商与柔道术</h3>
+<p>动物中有“拟态体”模仿触发特征，如雌萤火虫模仿求偶信号吃雄虫，鲇鱼模仿清洁鱼咬大鱼。人类奸商也模仿触发特征，利用自动影响力武器。其手法像柔道：不硬碰，而是借用环境中已有的强大心理力量。</p>
+<h3>6. 对比原理</h3>
+<p>两样东西一前一后出现，我们会认为差异比实际更大。冷水热水实验、服装店先卖西服再卖毛衣、房地产先看“垫底货”、汽车先谈整车再卖配件，都是对比原理的应用。读者报告中的“雪伦来信”也利用对比：先讲灾难，再讲成绩差，父母反而容易接受。</p>
+<p><strong>核心防御</strong>：认识自动反应和对比原理，警惕被安排好的顺序和触发特征。</p>
+<hr>
+<h2>第2章 互惠</h2>
+<h3>1. 互惠原理的普遍性</h3>
+<p>互惠原理：人家给了好处，我们应当回报。它普遍存在于所有人类社会，是劳动分工、交换、合作的基础。埃塞俄比亚在饥荒中向墨西哥捐款，因为1935年墨西哥曾援助过它，说明人情债可跨越时间、距离和眼前私利。</p>
+<h3>2. 里根可乐实验</h3>
+<p>实验者乔先给受试者一瓶可乐，稍后请对方买抽奖彩票。接受可乐的人买得更多，且无论是否喜欢乔，都会回报。互惠原理压倒了“好感”对顺从的影响。</p>
+<h3>3. 强加的恩惠</h3>
+<p>互惠原理允许硬塞好处也触发亏欠感。克利须那协会先送花、经书，再募捐；免费样品、安利“臭虫”试用套装、超市免费奶酪，都是先给礼物再索取。人不一定想要礼物，但接受后就有回报义务。</p>
+<h3>4. 不对等交换</h3>
+<p>互惠原理可被用来实现不平等交换。小恩惠可能换回大回报。乔的可乐只值1毛，却换回多张彩票；学生因陌生人帮过小忙，竟把新车借出。亏欠感令人不舒服，违背互惠又会被社会鄙视，因此人常答应更大回报。</p>
+<h3>5. 互惠式让步：拒绝—后撤术</h3>
+<p>若对方让步，我们也觉得该让步。童子军先卖5美元门票，被拒后卖1美元巧克力棒，作者买了。实验：先请求大学生两年每周辅导少年犯，被拒后请求陪游动物园，顺从率从17%升至50%。谈判、电视审查、水门事件都用到此法。它还能提高责任感和满意感，使受害者更愿履行承诺。</p>
+<h3>6. 如何拒绝</h3>
+<p>不要一概拒绝善意，否则会伤害真诚的人。关键是判断：若提议是善意，可接受并回报；若是销售伎俩，就在心理上重新定义——这不是礼物，而是操纵。对“让步”也可重新定义为顺从手法，从而解除压力。必要时可反利用：收下好处，拒绝交易。</p>
+<p><strong>核心</strong>：互惠是强大社会资本，但“先给后要”和“先大后小”都可能被操纵。</p>
+<hr>
+<h2>第3章 承诺和一致</h2>
+<h3>1. 一致性的力量</h3>
+<p>一旦作出选择或采取立场，人就会面对内外压力，迫使自己言行一致。赛马下注后，赌客对所选马信心大增。莎拉在蒂姆和前男友之间选择后，更相信蒂姆。人常欺骗自己，以证明选择没错。</p>
+<h3>2. 言出必行</h3>
+<p>言行一致通常有价值，是逻辑、稳定、诚实的核心，也是逃避思考的捷径。沙滩实验中，助手请受试者“帮忙看着东西”，结果20人中19人阻止偷窃。承诺触发了一致性压力。</p>
+<h3>3. 承诺是关键</h3>
+<p>要让人顺从，可先诱使其作出承诺。电话募捐先问“今晚感觉如何”，客套回答“挺好”后，更难拒绝捐款。霍华德实验：先问感觉，再卖饼干，成功率翻倍。战俘营中，C国让战俘从小合作开始，写文章、签名单、公开讨论，逐步变成“合作者”。</p>
+<h3>4. 登门槛</h3>
+<p>先提小要求，再提大要求。弗里德曼和弗雷泽实验：先请业主签“安全驾驶”小牌子，两周后76%同意立大告示牌；直接请求只有17%。小承诺改变自我形象：“我是有公益精神的人”，后续大请求便顺理成章。</p>
+<h3>5. 书面、公开、努力</h3>
+<p>书面声明是行为物证，还能给他人看，迫使作者相信自己的话。公开承诺更持久。多伊奇和杰拉德实验：公开写下估计值的学生最不愿改变。减肥、戒烟也靠公开承诺。入会仪式和汤加成年礼表明：付出努力越多，越珍视所得。兄弟会“地狱周”虽残酷，却增强团体凝聚力和忠诚。</p>
+<h3>6. 内心抉择与抛低球</h3>
+<p>只有外部压力小，人才会真正为行为负责。弗里德曼玩具实验：严厉威胁短期有效，低压力长期内化。抛低球：先给甜头诱使决定，再取消甜头。汽车经销商、艾奥瓦节能实验都证明，一旦承诺作出，人会自己找新理由支撑决定，甚至诱因消失后更坚持。</p>
+<h3>7. 如何拒绝</h3>
+<p>注意肠胃信号：若意识到被逼答应不想答应的要求，胃会警铃大作。若不明显，问自己：“知道现在情况，时间倒流，我还会作同样选择吗？”警惕死脑筋一致。读者报告：女孩因亲了陌生人一下，竟又订了杂志。</p>
+<p><strong>核心</strong>：承诺会改变自我形象，公开、主动、付出努力的承诺尤其强大。</p>
+<hr>
+<h2>第4章 社会认同</h2>
+<h3>1. 原理与罐头笑声</h3>
+<p>社会认同：判断何为正确时，根据别人意见行事，尤其不确定时。罐头笑声虽假，却能让人笑得更久、觉得节目更好笑。我们对社会认同的反应常是无意识的，伪造证据也能愚弄我们。</p>
+<h3>2. 应用与实验</h3>
+<p>调酒师在小费罐放钱、募款箱放钱、广告说“销量最大”、夜店雇人排队，都是制造社会认同。班杜拉让怕狗儿童看别人玩狗，67%四天后愿意接触；奥康纳用电影让自闭儿童改善社交。</p>
+<h3>3. 邪教与预言失败</h3>
+<p>费斯廷格等研究芝加哥末日邪教：预言洪水失败后，信徒没有散伙，反而更积极宣传。因为信仰投入太大，无法承认错误，只能通过争取社会认同来证明自己正确。不确定性越强，社会认同越重要。</p>
+<h3>4. 多元无知与旁观者</h3>
+<p>吉诺维斯案38名旁观者未救。拉坦纳和达利解释：旁观者越多，个体责任感越分散；且人人观察他人反应，形成“多元无知”——大家都以为没紧急情况。癫痫、烟雾实验证明：一个人在场时帮助率更高。城市混乱、人口多、陌生度高，增加旁观不救概率。紧急时受害者应直接指定某人：“你，穿蓝夹克的，叫救护车。”</p>
+<h3>5. 相似性与维特效应</h3>
+<p>我们最易模仿相似的人。钱包实验：若前一个拾金不昧者像普通美国人，归还率70%；若是外国人，仅33%。自杀新闻后，自杀率和致命事故增加，且模仿者与报道对象相似。琼斯敦集体自杀也因南美丛林的不确定性、孤立、相似群体和多元无知，使社会认同朝自杀方向作用。</p>
+<h3>6. 如何拒绝</h3>
+<p>警惕伪造社会证据；对无心错误，用客观事实、经验和自己的判断核对。不要完全信任自动导航。读者报告：跑马场老手先下注劣马制造“热门”假象，吸引公众跟注。</p>
+<p><strong>核心</strong>：社会认同在不确定和相似性条件下最强大，也最易被伪造。</p>
+<hr>
+<h2>第5章 喜好</h2>
+<h3>1. 喜好原理与特百惠</h3>
+<p>我们更容易答应喜欢的人。特百惠聚会利用互惠、承诺、社会认同，还让女主人分成，使购买变成“给朋友面子”。社会纽带对购买影响比产品本身好恶强两倍。</p>
+<h3>2. 乔·吉拉德</h3>
+<p>最伟大汽车销售员乔·吉拉德：公平价格+让客户喜欢。每月给13000客户寄贺卡，写“我喜欢你”。说明喜好可被系统制造。</p>
+<h3>3. 喜好因素</h3>
+<ul><li><strong>外表魅力</strong>：光环效应。好看的人被认为更有才华、善良、聪明，选举、招聘、司法、求助都占优。</li><li><strong>相似性</strong>：我们喜欢与自己相似的人。穿着、背景、兴趣相似都能提高顺从。销售员常假装相似。</li><li><strong>恭维</strong>：我们喜欢听赞美，哪怕明知对方有目的，甚至虚假赞美也有效。</li><li><strong>接触与合作</strong>：熟悉导致喜好，但竞争性接触会加深敌意。谢里夫露营实验：竞争制造敌意，合作共同目标才能化解。拼图教室让不同族群学生互相依赖，改善关系。</li><li><strong>条件反射和关联</strong>：坏消息报信人遭厌，好天气播报员受欢迎。午宴术、巴甫洛夫、体育迷“我们赢了”、名人广告，都是把积极事物与产品/自己关联。</li></ul>
+<h3>4. 如何拒绝</h3>
+<p>不必识别所有好感来源，只需关注是否对顺从专家产生<strong>超乎寻常的迅速、热烈喜欢</strong>。一旦发现，就把提出请求的人和请求本身分开，按交易本身好坏决定。读者报告：MCI利用朋友“通话圈”施压。</p>
+<p><strong>核心</strong>：好感可被外表、相似、恭维、合作、关联制造；防御是分离“人”与“交易”。</p>
+<hr>
+<h2>第6章 权威</h2>
+<h3>1. 米尔格拉姆实验</h3>
+<p>普通人在研究员命令下，65%按到450伏电击。即使受害者惨叫、要求停止，大多数人仍服从。说明权威命令能让人做可怕的事。后续实验证明，性别、年龄、职业、国家差异不大。</p>
+<h3>2. 盲目服从的诱惑与危险</h3>
+<p>服从权威通常是合理的，因为权威更有知识和权力。但盲目服从会导致错误。医疗中“肛门耳痛”案例：医生写“Rear”而非“Right ear”，护士把耳药点入肛门。中西部医院实验：护士接到陌生“医生”电话，要求给病人用超剂量未批准药，95%准备执行。</p>
+<h3>3. 权威象征：头衔、衣着、身份标志</h3>
+<ul><li><strong>头衔</strong>：能让人更恭顺，还让人觉得头衔者更高大。假冒头衔容易。</li><li><strong>衣着</strong>：警卫制服、白大褂、西装都能提高顺从。银行核查员骗局利用西装和制服。</li><li><strong>身份标志</strong>：名车、珠宝等。豪车堵路时，后面司机更少按喇叭。</li></ul>
+<h3>4. 如何拒绝</h3>
+<p>问两个问题：<strong>“这个权威是真正的专家吗？”</strong> 以及 <strong>“这个专家说的是真话吗？”</strong> 警惕专家是否因我们的顺从而获利，也警惕“小缺点建立可信”的手法。服务员文森特先推荐便宜菜，再卖贵酒；二手车商假装让利，都是利用可信权威。</p>
+<p><strong>核心</strong>：权威象征可伪造；应关注真正资格和可信度，而非头衔、衣着、身份标志。</p>
+<hr>
+<h2>第7章 稀缺</h2>
+<h3>1. 物以稀为贵</h3>
+<p>机会越少，价值越高。损失恐惧比获得渴望更强。收藏中“珍贵错误”因瑕疵稀少而值钱。顺从专家用“数量有限”“最后期限”制造稀缺。</p>
+<h3>2. 逆反心理</h3>
+<p>稀缺威胁自由，激发逆反。两岁“可怕的两岁”、青春期反叛、罗密欧与朱丽叶效应都源于此。肯内索强制持枪法反而让外地人买枪；戴德县禁磷酸盐洗衣剂，居民更想要并认为它更好。审查信息也使其更有价值，陪审团被要求忽略保险证据后反而判更高赔偿。</p>
+<h3>3. 最佳条件</h3>
+<ul><li><strong>新出现的稀缺</strong>比一贯稀缺更强烈。革命常发生在进步后倒退时。</li><li><strong>竞争稀缺资源</strong>刺激性最强。饼干实验：因需求造成短缺的饼干最受欢迎。</li><li>拍卖《海神号》播映权，参与者在竞争中失去理智，出价远超理性。</li></ul>
+<h3>4. 如何拒绝</h3>
+<p>情绪高涨是信号：可能有人在用稀缺手法。问自己：<strong>我想要它是因为想占有，还是因为它的功能？</strong> 若为功能，稀缺不影响功能——稀缺的饼干并不会更好吃。若为占有，可用稀缺性判断出价。读者报告：父母反对反而让恋情更强烈。</p>
+<p><strong>核心</strong>：稀缺制造情绪冲动；理性区分占有欲与实用价值。</p>
+<hr>
+<h2>尾声 即时影响力</h2>
+<p>现代信息过载使人越来越依赖单一代表信息作决定。捷径本身必要且有益，公平利用这些捷径的顺从专家可以是盟友；但伪造、歪曲证据来触发自动反应的人是敌人。我们应抵制、投诉、还击虚假社会证据，保护捷径的可靠性。全书最终不是教人操纵，而是让人理解顺从机制，既保护自己，也反思如何合乎道德地影响他人。</p>
+<p><strong>一句话总结</strong>：六大原则——互惠、承诺一致、社会认同、喜好、权威、稀缺——既是人类高效决策的捷径，也是影响力武器；防御的关键是识别操纵、冷静判断，并在必要时反击。</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +283,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-muyvn25i";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-muyvn25i"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

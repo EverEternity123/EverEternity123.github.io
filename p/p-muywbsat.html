@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>小米创业思考 · Ever Eternity</title>
 <meta name="description" content="以下按原书结构逐章提炼核心内容，并作简要解析。全书主线可概括为：以“效率”为商业目的，用“专注、极致、口碑、快”的互联网七字诀，实践“硬件+新零售+互联网服务”的铁人三项，推动“互联网……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-muywbsat.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="小米创业思考">
 <meta property="og:description" content="以下按原书结构逐章提炼核心内容，并作简要解析。全书主线可概括为：以“效率”为商业目的，用“专注、极致、口碑、快”的互联网七字诀，实践“硬件+新零售+互联网服务”的铁人三项，推动“互联网……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-muywbsat.html">
+<meta property="article:published_time" content="2022-08-01T00:00:00+08:00">
+<meta property="article:author" content="雷军 徐洁云">
+<meta property="article:tag" content="书籍总结">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="小米创业思考">
+<meta name="twitter:description" content="以下按原书结构逐章提炼核心内容，并作简要解析。全书主线可概括为：以“效率”为商业目的，用“专注、极致、口碑、快”的互联网七字诀，实践“硬件+新零售+互联网服务”的铁人三项，推动“互联网……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"小米创业思考","description":"以下按原书结构逐章提炼核心内容，并作简要解析。全书主线可概括为：以“效率”为商业目的，用“专注、极致、口碑、快”的互联网七字诀，实践“硬件+新零售+互联网服务”的铁人三项，推动“互联网……","author":{"@type":"Person","name":"雷军 徐洁云"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-muywbsat.html"},"url":"https://evereternity123.github.io/p/p-muywbsat.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":4627,"inLanguage":"zh-CN","datePublished":"2022-08-01T00:00:00+08:00","keywords":["书籍总结"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">小米创业思考</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2022-08-01">2022 年 8 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">雷军 徐洁云</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">4627 字 · 约 13 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="书籍总结">书籍总结</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 82</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,85 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><p>你提到的《小米创业思考》，作者实际上是<strong>雷军</strong>，徐洁云是合著者或整理者。这本书在豆瓣的评分大致在 <strong>7.9 - 8.2</strong> 之间浮动，微信读书推荐值则高达<strong>90.3%</strong>，整体口碑偏向正面，但也存在一些明确的争议点。</p>
+<h3>📊 综合值得阅读程度评分：<strong>82 / 100</strong></h3>
+<p>这是一个有明确受众偏好的分数。对于<strong>创业者、产品经理、小米的深度关注者</strong>，它的价值会更高（可达90分）；但如果你期待一本深刻、中立、普适的商业教科书，它的分数则会打折扣（可能在70分左右）。</p>
+<h3>📖 书籍定位：一本“坦诚”但有立场的“小米方法论”总结</h3>
+<p>这本书的核心，是雷军对小米创业十余年的系统性复盘，旨在公开其总结的“小米模式”与互联网方法论。它的阅读体验呈现出鲜明的两面性。</p>
+<p><strong>👍 值得肯定的亮点：</strong></p>
+<ul><li><strong>系统化的方法论干货</strong>：清晰梳理了“专注、极致、口碑、快”的七字诀，以及爆品模式、生态链等具体打法，对于想了解小米运营逻辑的人来说信息密度很高。</li><li><strong>难得的“坦诚”感</strong>：书中并未完全回避小米发展中的低谷与挫折，例如供应链挑战和质量问题，这种直面问题的态度让不少读者感到真诚。</li><li><strong>极强的可读性</strong>：语言通俗直白，被评价为“很落地”，适合那些需要将想法付诸实践的人阅读。</li></ul>
+<p><strong>👎 需要注意的局限与争议：</strong></p>
+<ul><li><strong>浓厚的“官方复盘”色彩</strong>：这是本书最主要的批评。它更像一次精心准备的“复盘+宣传”，对失败、内部矛盾、战略误判等“伤疤”的剖析往往<strong>浅尝辄止</strong>，深度批判性不足。</li><li><strong>方法论的“时代局限性”</strong>：书中的成功经验高度依赖于当时中国特定的供应链、互联网普及和消费升级环境。对于不同时代或行业的创业者，直接照搬“小米模式”的可行性需要打上问号。</li><li><strong>部分内容略显重复</strong>：由于由口述整理而来，一些核心结论在不同章节反复出现，使得全书在结构上<strong>不够精炼</strong>。</li></ul>
+<h3>🎯 适合谁读，以及怎么读？</h3>
+<p><strong>最适合的读者：</strong></p>
+<ul><li><strong>创业者与产品经理</strong>：尤其是互联网或消费电子领域的从业者，书中的许多思考能提供直接的启发和“工具书”式的参考。</li><li><strong>小米的长期关注者或“米粉”</strong>：如果你对小米的产品、模式和雷军的经营思想有浓厚兴趣，这本书提供了第一视角的深度信息。</li><li><strong>需要“思维破局”的人</strong>：如果你欣赏“务实”和“接地气”的商业思考，并希望了解如何将理想主义落地，这本书会很有共鸣。</li></ul>
+<p><strong>阅读建议：</strong><br><strong>带着批判性思维去读</strong>。可以将书中讲述的“方法论”与小米实际的发展历程，以及外界对小米的批评（如盈利模式、品控争议等）进行对照。同时，也可以将其与《参与感》（侧重营销）或《雷军传》（侧重人物经历）等书结合阅读，以获得更立体的认知。</p>
+<p>总的来说，《小米创业思考》是一本<strong>信息价值高于思想深度</strong>的书。它是一份来自内部视角、带有明确价值观和方法论色彩的“创业笔记”。如果你能接受它的立场局限性，并专注于其中具体、可操作的经验总结，它仍然是一本收获大于失望的读物。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-muywbsat"><p>以下按原书结构逐章提炼核心内容，并作简要解析。全书主线可概括为：<strong>以“效率”为商业目的，用“专注、极致、口碑、快”的互联网七字诀，实践“硬件+新零售+互联网服务”的铁人三项，推动“互联网+制造”的效率革命，最终以“感动人心、价格厚道”赢得用户信任。</strong></p>
+<hr>
+<h2>前言：复盘与原点</h2>
+<p>雷军说明本书是小米十周年复盘，核心不是理论，而是创业实践总结。他给商业的答案是“效率”：效率能为最多人带来最大化的美好幸福感。小米12年只做一件事：用互联网思维和方法改造传统制造业，实践“互联网+制造”，推动效率革命。互联网不是狭义的行业，而是一种精神、方法和公共服务：高效、透明、公平、普惠。小米方法论的价值可能大于小米本身。解析：前言定调——小米不是单纯硬件公司，而是以效率革命为使命的科技公司；其方法论具有普适野心。</p>
+<hr>
+<h1>第一部分 小米创业历程</h1>
+<h2>第一章 奇迹时代</h2>
+<p>小米2010年成立，梦想是“做全球最好的手机，只卖一半价钱”。切入点从软件开始：在安卓上做MIUI，只专注电话、短信、通讯录、桌面四个功能，用“100个梦想赞助商”启动，建立论坛、每周更新、用户投票决定功能，形成互联网开发模式和口碑传播。随后做手机，定位顶级旗舰，非苹果供应链不用，克服夏普屏幕、高通芯片等困难。成本从1500元涨到2000元，最终定价1999元，首代销量790万台。红米799元扫荡山寨机。小米前三年只做5款爆款。生态展开：盒子、电视、路由器、生态链、云服务、大数据、IoT。解析：奇迹来自产品力、互联网模式和爆品，而非单纯风口。</p>
+<h2>第二章 低谷</h2>
+<p>2014年高光后，2015—2016年销量下滑。外部原因：智能手机市场饱和、电商仅占零售20%、行业寡头化。内部原因：心态膨胀、业务失焦、KPI导向、社区荒废、硬件研发薄弱、管理落后。手机行业销量下滑易入“死亡螺旋”。雷军接管手机部，以“交付、创新、质量”补课：提拔年轻干部、建供应链团队、加大核心技术投入、质量一票否决。2016年MIX全面屏、2017年小米6逆转。解析：逆转根本是靠价值观、反思迭代和用户信任；补课是补系统能力。</p>
+<h2>第三章 重回增长</h2>
+<p>2017年后恢复高速增长。2018年香港上市，成为港股首家同股不同权公司；上市前以法律文件承诺硬件综合净利润率永不超过5%，超出返还用户。2019年成为最年轻世界500强。国际化：印度第一，欧洲拓展，证明小米模式在发展中国家和发达国家均具普适性。解析：5%红线是小米模式的核心制度设计，把“性价比”从口号变成约束。</p>
+<h2>第四章 新十年新征程</h2>
+<p>重启高端：小米10、10 Pro、10 Ultra、11系列、MIX Fold，站稳4000—10000元段。明确“三大铁律”：技术为本、性价比为纲、做最酷的产品。“三大策略”：重新创业、互联网+制造、行稳致远。战略升级为“手机×AIoT”，手机为核心，AIoT为护城河和价值放大器。2021年宣布造车，10年投入100亿美元，首期100亿元。解析：新十年从手机公司转向全场景智能生态，高端化与造车是生死之战。</p>
+<hr>
+<h1>第二部分 小米方法论</h1>
+<h2>第五章 我对互联网思维的理解</h2>
+<p>雷军从金山、卓越网经历出发，反思互联网本质。互联网先是工具，后是观念革命，最终是价值取向和组织机制。早期总结“互联、全天候、快速”，后提炼为“专注、极致、口碑、快”。核心是效率，体现为信任。互联网思维并非互联网独创，而是原有商业准则在新技术条件下的极致放大，可应用于所有行业。解析：小米方法论不是互联网行业专属，而是效率方法论。</p>
+<h2>第六章 互联网七字诀</h2>
+<p><strong>专注</strong>：清晰使命愿景、深刻洞察、明确目标与能力、克制贪婪少就是多。边界由使命决定；单点切入；决定不做什么和决定做什么一样重要；用“对表”和OKR防止失焦；反复问业务对核心战略贡献、是否带动连带增长、消耗什么资源。</p>
+<p><strong>极致</strong>：做到能力极限，追求最优解。要不妥协、多投入、隐藏处也做好、持续修改。但极致不是自嗨，要问是否用户真正需要、是否核心竞争力、是否长期壁垒。最优解有时代性，追求极致是投资未来。</p>
+<p><strong>口碑</strong>：只有超预期才有口碑。口碑是产品、服务、沟通所有触点的总和，阈值不断提升。要全栈口碑，警惕信息茧房，多路交叉验证，区分核心用户“意见点”和大众用户“印象面”，直面真实口碑。品牌是口碑的沉淀固化器。</p>
+<p><strong>快</strong>：快是成长效率，包括洞察快、响应快、决策快、改善快。客服“100分钟必有回应”；但局部慢可为全局快，战略积累快不得，战术演进慢不得。解析：七字诀互为循环：专注定方向，极致做产品，口碑获信任，快保迭代。</p>
+<hr>
+<h1>第三部分 小米方法论的实践</h1>
+<h2>第七章 技术为本</h2>
+<p>小米本质是科技公司，技术是根本驱动力。技术体系五大板块：硬件及驱动、系统及基础软件、通信、人工智能、设计。研发投入持续加大，5年超1000亿元。设立“百万美金技术大奖”，鼓励工程师文化。芯片曾犯错，后从影像、充电芯片切入。技术架构分感知、通信、AI、系统、计算、输出六层。工程师文化鼓励创新，包容失败；工程思维包括找使命、第一性原理、重构系统、找第一把扳手、快速迭代。解析：技术为本是小米模式的地基，工程师文化是创新引擎。</p>
+<h2>第八章 和用户交朋友</h2>
+<p>“和用户交朋友”不是粉丝经济，而是群众路线：一切为了群众，一切依靠群众，从群众中来，到群众中去。性价比是最大诚意，向开市客学习克制贪婪。性价比不是低价，而是比较优势。新媒体不是营销，而是沟通方式；要倾听意见、用行动尊重用户、坚守新媒体阵地。雷军亲自发微博、做直播。线下办米粉活动，让用户参与公司治理。最终目标是让用户“闭着眼睛买”，信任是唯一基石。解析：用户信任是小米模式存续的基石，参与感带来归属感。</p>
+<h2>第九章 爆品模式</h2>
+<p>爆品定义：单款、精品、海量、长周期；产品力超群，一流口碑，海量长销。产生条件：高效工业化大生产、大众消费能力、产品体验导向创新。误区：出货量大不等于爆品，技术工艺先进也不等于爆品。打造爆品四能力：洞察未来“明天属性”、精准取舍功能、重组技术和供应链、精准触达目标用户。强调“小白模式”，从用户本质需求出发。爆品核心是效率，不是营销。解析：爆品是小米效率模型的产品载体。</p>
+<h2>第十章 高效率模型</h2>
+<p>小米模式要解决两个矛盾：“好”与“便宜”、“合理低毛利”与“企业盈利”。商品定价五要素：制造服务分摊、研发分摊、市场推广分摊、销售渠道分摊、利润。关键是分摊成本和流速/周转。铁人三项：硬件、新零售、互联网服务。硬件贴近成本，互联网服务赚“小费”。增长飞轮：MIUI—社区—手机—电商—生态链—更多用户。解析：小米模式本质是效率驱动的复合商业闭环。</p>
+<h2>第十一章 新零售</h2>
+<p>从纯电商走向新零售。线上流量红利见顶，线下仍有价值。小米之家从售后起步，后做零售。经历安阳模式快速扩张的教训，学习印度PPP模式，最终升级为小米之家模式：简化业务模型、组织、动作；全链路数字化；货权在小米；与渠道商合作而非博弈；不做层层分销。做到年周转17次、ROI约30%。零售本质：极致效率实现极致用户体验。解析：新零售是小米模式在线下的延伸，核心仍是效率与体验。</p>
+<hr>
+<h1>第四部分 小米方法论与产业生态</h1>
+<h2>第十二章 生态链模式</h2>
+<p>生态链模式：找认同小米价值观的伙伴，不控股投资，孵化扶持。目的：改变100个行业、支撑AIoT、引流树品牌并赚钱。爆品案例：移动电源、手环、空气净化器、插线板、扫地机器人、台灯。新质量观：硬质量决定下限，软质量决定上限；好看、好用才是好质量。设计是核心产品力，向无印良品学习。生态链2.0确立边界：围绕“手机×AIoT”和科技属性；与生态链企业是兄弟关系；建设技术平台；从单品爆品走向爆品矩阵和体系。解析：生态链是小米方法论的放大器，也是AIoT战略的先遣队。</p>
+<h2>第十三章 智能制造</h2>
+<p>代工是先进生产方式，制造是手段不是目的。效率革命进入生产制造深水区。小米开展产业投资，带动国产供应链。智能制造三道难题：先进装备贵、非标自动化换线难、装备制造商弱。小米选择“做制造的制造”：联合研发和投资装备制造商，自研核心软件，降低机械臂成本。智能工厂三要素：现场自动化、全链路数字化、运营智能化。北京亦庄智能工厂投产，昌平二期规划。向全行业输出方案。解析：智能制造是“互联网+制造”的深化，目标是提升全链条效率。</p>
+<hr>
+<h1>第五部分 小米方法论的演进思考</h1>
+<h2>第十四章 小米方法论的演进思考</h2>
+<p>警惕“规模不经济”：流量、算法、GMV陷阱。要关注用户而非流量，追求闭环而非扩张。确立三大铁律：技术为本、性价比为纲、做最酷的产品。造车思考：终局意识、行业终局、用户期待；大公司做新项目三坑：认知错位、惯性思维、偶像包袱。高端化是生死之战，从性能领先走向体验优先。方法论成长考验：高效率与重资产不矛盾；直面挑战；避免教条；用户在哪里就去哪里。小米仍处长期初期积累阶段，需体系化但警惕官僚僵化。解析：小米方法论不是教条，而是随环境演进的开放系统。</p>
+<hr>
+<h1>后记 什么是小米模式</h1>
+<p>公司分两类：溢价模型和性价比模型。溢价模型依赖信息不透明和高毛利，难持久；性价比模型克制贪婪，一旦领先极具韧性和统治力。小米模式是“创新+效率”的加强型性价比模型，是不合理溢价的粉碎机。幸福方程式：幸福感=效用/欲望。小米模式通过提升效率、降低价格、提升品质，放大用户效用，同时让消费欲望更理性。长期意义：促进生产与消费平衡，加快社会财富流速，提升资源利用率和幸福感。解析：后记把小米模式上升为一种消费思潮和宏观效率发展模型。</p>
+<hr>
+<h1>附录五篇文章</h1>
+<p><strong>《小米是谁，小米为什么而奋斗》</strong>：IPO招股书公开信。小米不是单纯硬件公司，而是创新驱动的互联网公司；铁人三项：硬件+新零售+互联网服务；硬件综合净利润率不超过5%；构建全球化开放生态，让全球每个人享受科技美好生活。</p>
+<p><strong>《小米从哪里来，又将往哪里去》</strong>：十周年演讲。回顾梦想、找人、MIUI、手机、红米、生态链、10亿赌局、低谷、MIX、质量、国际化、10亿库存、RUOK、上市、北漂买房、500强。提出三大铁律和三大策略，强调重新创业、互联网+制造、行稳致远。</p>
+<p><strong>《我的梦想，我的选择》</strong>：2021年度演讲。讲上市破发、回购股票、高端之路小米10/11 Ultra、被列DOD清单并起诉美国政府胜诉、兼任金山董事长、米粉故事、退还首批用户1999元红包，提出三年拿下全球第一。</p>
+<p><strong>《为小米汽车而战》</strong>：宣布造车。人生多次蜕变；调研75天、85场沟通、200多位行业人士、4次管理层讨论、2次董事会；决定10年投入100亿美元，首期100亿元，亲自带队，押上全部声誉，为米粉造好车。</p>
+<p><strong>《金山为什么能活30年》</strong>：金山30周年讲话。核心是程序员文化、技术立业、梦想与坚持、兄弟情谊、不断转型突破。“人因梦想而伟大”，一群人走可以走得更远。</p>
+<hr>
+<h2>全书总解析</h2>
+<p>小米创业思考可归纳为一条飞轮：<strong>使命愿景定边界→专注单点→极致产品→超预期口碑→快速迭代→用户信任→高效交付→爆品分摊成本→互联网服务变现→反哺研发与生态</strong>。其最独特处在于用法律承诺限制硬件利润，把“性价比”变成制度；用生态链和产业投资把方法论外溢到制造业；用新零售和智能制造把效率革命从产品端推向供应链和生产端。风险则在于：规模扩大后如何保持专注与灵活，高端化如何兼顾性价比，造车等新业务如何避免大公司病。总体看，这是一本以效率为轴、以用户信任为基、以工程师文化为魂的商业复盘。</p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +240,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-muywbsat";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-muywbsat"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>

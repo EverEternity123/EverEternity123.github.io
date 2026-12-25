@@ -3,52 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<!-- ===================================================================
-     EE:SEO:START ~ EE:SEO:END 这一整段是「分享预览卡片」用的。
-     微信 / QQ 抓预览卡片时只看静态 HTML，不跑 JS —— 而 post.html 只有
-     一份，标题只能写通用的。所以 .tools/build-posts.py 会给每篇文章生成
-     一张 p/<id>.html，生成时把这一段（含 title）换成那一篇自己的。
-     ⚠️ 别把通用的那几行挪到这一段外面：两套 og 同时存在时，
-        哪个生效取决于解析器的脾气，必须只有一套。
-     =================================================================== -->
+<base href="../">
 <!-- EE:SEO:START -->
 <title>财富与周期：宏观经济第一课 · Ever Eternity</title>
 <meta name="description" content="本书共四大部分、27讲，围绕货币经济学、社会经济学、产业经济学和国家经济学展开。 全书的核心主线是： 货币与信用决定资金如何流动，经济周期影响财富如何分配，产业升级决定财富如何创造，科……">
+<link rel="canonical" href="https://evereternity123.github.io/p/p-mwulxfp5.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ever Eternity">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="财富与周期：宏观经济第一课">
 <meta property="og:description" content="本书共四大部分、27讲，围绕货币经济学、社会经济学、产业经济学和国家经济学展开。 全书的核心主线是： 货币与信用决定资金如何流动，经济周期影响财富如何分配，产业升级决定财富如何创造，科……">
 <meta property="og:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/p/p-mwulxfp5.html">
+<meta property="article:published_time" content="2025-01-01T00:00:00+08:00">
+<meta property="article:author" content="汤山老王">
+<meta property="article:tag" content="投资书籍">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="财富与周期：宏观经济第一课">
+<meta name="twitter:description" content="本书共四大部分、27讲，围绕货币经济学、社会经济学、产业经济学和国家经济学展开。 全书的核心主线是： 货币与信用决定资金如何流动，经济周期影响财富如何分配，产业升级决定财富如何创造，科……">
+<meta name="twitter:image" content="https://evereternity123.github.io/assets/img/og-image.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"财富与周期：宏观经济第一课","description":"本书共四大部分、27讲，围绕货币经济学、社会经济学、产业经济学和国家经济学展开。 全书的核心主线是： 货币与信用决定资金如何流动，经济周期影响财富如何分配，产业升级决定财富如何创造，科……","author":{"@type":"Person","name":"汤山老王"},"publisher":{"@type":"Person","name":"Ever Eternity","url":"https://evereternity123.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://evereternity123.github.io/p/p-mwulxfp5.html"},"url":"https://evereternity123.github.io/p/p-mwulxfp5.html","image":"https://evereternity123.github.io/assets/img/og-image.jpeg","wordCount":8091,"inLanguage":"zh-CN","datePublished":"2025-01-01T00:00:00+08:00","keywords":["投资书籍"]}</script>
 <!-- EE:SEO:END -->
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=fae1aef9">
+<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
   try {
+    var root = document.documentElement;
     var saved = localStorage.getItem('ee-blog-theme');
     var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || sys);
+    root.setAttribute('data-theme', saved || sys);
+    var pal = localStorage.getItem('ee-blog-palette');
+    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
+    var fs = localStorage.getItem('ee-font-scale');
+    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
+    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
   } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
 (function () {
-  // 站点信息（首页介绍 / 关于页正文 / 页脚落款）是 site.js 读完 data/site.json
-  // 才填的，HTML 里那份只是兜底。不先藏起来的话，会先闪一下兜底的旧文案，
-  // 再被替换成新的（副标题、标签、页脚都会闪）。放 <head> 里是为了赶在
-  // 第一帧之前打上标记；site.js 读完（成功或失败）会摘掉它。
-  // JS 被关掉时这几行不会执行，页面照常显示兜底内容，不会开天窗。
   try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  // 万一 site.js / app.js 没跑起来，3 秒后也强制露出来 ——
-  // 宁可看到兜底的旧文案，也不能让这一块一直空着。
   setTimeout(function () {
     try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
   }, 3000);
@@ -56,69 +60,56 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#post-main">跳至正文</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="Ever Eternity 首页">
       <span class="brand-mark"><img src="assets/img/brand-64.png" alt="" width="26" height="26"></span>
       <span class="brand-text">Ever Eternity</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
-      <a href="about.html">关于</a>
+      <button class="cmdk-trigger" type="button" data-cmdk-open title="全局搜索与命令面板 (⌘K / Ctrl+K)" aria-label="全局搜索与命令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-trigger-lbl">搜索</span>
+        <kbd class="cmdk-trigger-kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+      <button class="nav-imm-btn" type="button" data-imm-toggle title="沉浸阅读">沉浸</button>
       <button class="sync-btn" type="button" title="同步最新（强制取一份新页面，绕开缓存）" aria-label="同步最新">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.2 5.8"/><path d="M20.5 5.5V11H15"/></svg>
       </button>
       <button class="theme-toggle" type="button" aria-label="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main class="wrap-narrow post-page" id="post-main">
-  <!-- 「返回」＝回到你来的那一页（首页 / 全部文章页，连标签筛选和滚动位置一起还回来）。
-       没有来路时退回 index.html —— href 就是那层兜底，JS 挂了也能用。
-       逻辑在 assets/js/app.js 的 initBack()。
-       ⚠️ 这个注释里**一个旧词都不能留**：check-content.js 有一条断言，
-          任何 .html 里出现那个已被替换掉的旧导航名就算「旧词泄漏」
-          （页面上的入口早改叫「全部文章」了）。 -->
   <a class="back-link" id="back-link" href="index.html">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     返回
   </a>
 
   <header class="post-header">
-    <h1 id="post-title">加载中…</h1>
-    <p class="lede" id="post-lede"></p>
+    <h1 id="post-title">财富与周期：宏观经济第一课</h1>
+    <p class="lede" id="post-lede" hidden></p>
     <div class="post-meta">
-      <time id="post-date"></time>
+      <time id="post-date" datetime="2025-01-01">2025 年 1 月 1 日</time>
       <span class="dot"></span>
-      <span id="post-author"></span>
+      <span id="post-author">汤山老王</span>
       <span id="post-original" hidden><span class="dot"></span><span class="badge-original">原创</span></span>
       <span class="dot"></span>
-      <span id="post-time"></span>
-      <!-- 2026-11-08 主人要求：阅读时长后面补标签、评分，顺序跟首页卡片一致。
-           ⚠️ id 别叫 post-tags —— 那个是以前「文章页底部标签栏」的 id，
-              check-content.js 有一条断言钉着它必须不存在。这里在标题下的 meta 行。 -->
-      <span id="post-meta-tags-wrap" hidden><span class="dot"></span><span id="post-meta-tags"></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">8091 字 · 约 23 分钟读完</span>
+      <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="投资书籍">投资书籍</span></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 83</span></span></span>
     </div>
   </header>
 
-  <!-- 按钮行：AI 摘要与评价（折叠）+ 查看原文 + 分享本文。
-       「查看原文」2026-10-04 从正文首行的 [查看原文](url) 挪到这里（数据里是 source 字段）；
-       「分享本文」2026-10-04 又在它右边加了一个（正文底部那个 .post-share 仍留着）。
-       ⚠️ 这一行里的**分享按钮每篇都要有**，所以 #ai-intro 不能再像以前那样
-           「两个按钮都没内容 → 整块 remove()」—— 改成各个按钮自己决定去留，
-           容器只负责「有文章就显示」（逻辑在 app.js 的 initAiIntro()）。
-       ⚠️ AI 那块 2026-10-06 起**走 Markdown 渲染** —— app.js 用 MD.render() 填
-          #ai-intro-inner，所以里面会出现 <p>/<strong>/<ul> 这些元素。
-          排版样式在 style.css 的 .ai-intro-inner（**别再按纯文本给它加
-          white-space: pre-wrap**，那会把 <p> 之间的换行也显示出来）。 -->
-  <div class="ai-intro" id="ai-intro" hidden>
+  <div class="ai-intro" id="ai-intro">
     <div class="ai-tools">
       <button class="ai-toggle" id="ai-toggle" type="button"
               aria-expanded="false" aria-controls="ai-intro-body">
@@ -128,8 +119,6 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </button>
-      <!-- 原文链接：只有 source 有值时才出现。rel 里的 noopener noreferrer 别删 ——
-           目标是别人的站点（知乎 / 公众号），别把 window.opener 递过去。 -->
       <a class="ai-source" id="post-source" href="#" target="_blank"
          rel="noopener noreferrer" hidden>
         <span>查看原文</span>
@@ -140,9 +129,6 @@
           <path d="M10 14L21 3"/>
         </svg>
       </a>
-      <!-- 分享本文：复制「标题 - 站点名的博客 - 链接」一行。
-           和正文底部那个 #btn-share 是同一套行为 —— initShare() 按 data-share 一起绑，
-           别在这里再写一份复制逻辑（两处迟早就长歪）。 -->
       <button class="ai-share" id="btn-share-top" type="button" data-share
               aria-label="复制这篇文章的标题和网址">
         <span class="share-text">分享本文</span>
@@ -153,28 +139,223 @@
         </svg>
       </button>
     </div>
-    <!-- 展开是靠 .ai-intro-body 的 grid-template-rows 从 0fr 过渡到 1fr（见 style.css），
-         所以这里不能再挂 hidden —— display:none 会把过渡直接掐掉。
-         真正要「藏」的是中间那层 .ai-intro-clip（min-height:0 + overflow:hidden），
-         它才是 grid 的那一行。⚠️ padding 必须放在最里面一层 .ai-intro-inner，
-         不能放在 clip 上 —— 否则行高 0 时也会被 padding 撑出 30px 的空隙。 -->
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><h3><strong>一、主要优点</strong></h3>
+<p><strong>1. 知识体系比较完整。</strong> 全书从货币与信用出发，逐步延伸至经济周期、房地产、社会就业、产业升级和国际货币体系，建立了从微观财富现象到宏观国家竞争的分析框架。</p>
+<p><strong>2. 通俗易懂，适合经济学入门。</strong> 作者善于通过日本泡沫经济、美国量化宽松、巴西农业、阿根廷经济危机等案例解释复杂概念，降低了宏观经济学的学习门槛。</p>
+<p><strong>3. 具有较强的现实关联性。</strong> 对房地产调整、通货紧缩、内卷、产业升级和人民币国际化等问题的讨论，能够帮助读者理解经济新闻背后的逻辑。</p>
+<p><strong>4. 具有一定的启发性。</strong> 全书反复强调全要素生产率、科技创新和产业竞争力，让读者从追逐资产价格转向思考财富的真正来源。</p>
+<h3><strong>二、主要不足</strong></h3>
+<p><strong>1. 理论严谨性不足。</strong> 部分观点属于作者个人的经济解释框架，与主流经济学理论存在差异，部分复杂经济现象被简化为信用和周期问题。</p>
+<p><strong>2. 部分因果分析比较主观。</strong> 尤其是国际金融竞争、美元霸权和金融战等内容，存在较强的立场性，部分论断需要更多独立证据支持。</p>
+<p><strong>3. 内容深度不够均衡。</strong> 涉及的领域非常广泛，但部分章节侧重案例和观点输出，对经济模型、学术争论和定量分析的展开相对有限。</p>
+<h3><strong>三、值得阅读程度</strong></h3>
+<p>我认为这本书属于<strong>优秀的宏观经济通识读物，但不是严谨的经济学专业教材</strong>。</p>
+<p>它最适合三类读者：对宏观经济感兴趣的初学者；希望理解房地产、就业、货币政策与产业转型关系的普通读者；希望建立经济周期和财富认知框架的投资入门者。</p>
+<p>不太适合希望系统学习经济学数学模型、计量分析和主流经济学理论的读者。</p>
+<h3><strong>四、最终评价</strong></h3>
+<p><strong>我的最终建议：值得花时间阅读，推荐指数 83/100。</strong></p>
+<p>这本书最大的价值不是告诉读者未来哪个行业一定赚钱，而是帮助读者建立一种宏观视角：</p>
+<p><strong>不要只看货币和资产价格，更要理解信用、经济周期、产业结构和生产率之间的关系。</strong></p>
+<p>阅读时建议采取批判性吸收的态度：学习作者的分析框架，但不要把作者的所有判断当成经济学定论。</p>
+<p><strong>一句话评价：</strong> 一本视野广、案例丰富、通俗易懂且具有启发性的宏观经济入门读物，广度优于深度，启发性优于理论严谨性，值得一读，但不宜奉为经济学权威教材。</p></div>
       </div>
     </div>
   </div>
 
-  <article class="post-body" id="post-body"></article>
+  <article class="post-body" id="post-body" data-prerendered="p-mwulxfp5"><p>本书共四大部分、27讲，围绕货币经济学、社会经济学、产业经济学和国家经济学展开。</p>
+<p>全书的核心主线是：</p>
+<p><strong>货币与信用决定资金如何流动，经济周期影响财富如何分配，产业升级决定财富如何创造，科技与制度决定国家长期竞争力。</strong></p>
+<p>下面按照原书章节顺序，提炼每一讲的核心内容、主要观点和结论。</p>
+<h1><strong>第一部分：货币经济学——钱从哪里来</strong></h1>
+<p>本部分主要研究货币的产生机制、央行的货币调控方式、利率体系，以及美联储货币政策对全球经济的影响。</p>
+<h3><strong>第01讲：中国央行如何“控制”人民币</strong></h3>
+<p>作者从货币的本质入手，提出货币是一种信用关系，本质上与债务和付款承诺密切相关。</p>
+<p>现代银行体系中，商业银行发放贷款时，会同时创造存款货币。因此，货币不仅来自央行发行，也来自银行信用扩张。</p>
+<p>作者梳理了中国货币政策的发展，介绍再贷款、再贴现、存款准备金率、MLF、PSL等工具。</p>
+<p>**核心结论：**央行可以影响货币供应，但货币能否真正进入实体经济，还取决于企业、居民和银行是否愿意借贷。</p>
+<h3><strong>第02讲：“高能”人民币：中国央行资产负债表</strong></h3>
+<p>本讲通过央行资产负债表分析人民币的发行机制。</p>
+<p>作者介绍了央行资产端和负债端的构成，重点讨论外汇占款对人民币基础货币投放的影响，以及中国货币投放方式的变化。</p>
+<p>过去，中国外汇占款是基础货币投放的重要渠道；随着外汇占款作用减弱，央行逐渐更多使用公开市场操作、MLF、PSL等工具。</p>
+<p>**核心结论：**理解货币不能只看M0、M1、M2，还要关注央行资产负债表、银行信用扩张及资金流向。</p>
+<h3><strong>第03讲：重新认识“利率”</strong></h3>
+<p>作者将利率理解为资金的价格，介绍名义利率、实际利率、银行间市场利率和贷款利率。</p>
+<p>重点分析了利率体系的不同层次，以及中国过去存在的利率双轨制和影子银行问题。</p>
+<p>银行融资与信托、资管等非银行融资渠道之间存在资金成本差异，这会影响企业的融资成本和金融风险。</p>
+<p>**核心结论：**利率不仅影响借贷成本，也反映市场预期和资金供求，是连接货币政策与实体经济的重要变量。</p>
+<h3><strong>第04讲：美联储——“预期管理大师”</strong></h3>
+<p>作者介绍美联储的组织结构和货币政策工具，重点讨论联邦基金利率、量化宽松（QE）和前瞻性指引。</p>
+<p>美联储不仅通过加息、降息影响经济，还会通过政策声明、经济预测和官员讲话影响市场预期。</p>
+<p>美国国债收益率、美元汇率和全球资本流动都可能受到美联储政策影响。</p>
+<p>**核心结论：**金融市场交易的不仅是当前利率，更是对未来利率和经济形势的预期。美联储政策具有明显的全球影响力。</p>
+<h3><strong>第05讲：美日量化宽松对中国经济的启示</strong></h3>
+<p>作者以美国2008年金融危机和日本长期低增长为案例，分析量化宽松政策的作用与局限。</p>
+<p>QE通过购买金融资产增加银行体系流动性、降低长期融资成本，但并不能强迫企业和居民扩大贷款。</p>
+<p>日本长期宽松却未能迅速摆脱经济低迷，说明货币宽松无法自动创造投资需求。</p>
+<p>**核心结论：**货币宽松只能改善融资环境，不能代替真实的消费、投资需求和产业增长动力。</p>
+<p><strong>第一部分总结：货币是信用体系的一部分。研究经济，既要看央行投放了多少货币，也要看银行是否愿意放贷、居民是否愿意借钱，以及资金最终流向哪里。</strong></p>
+<h1><strong>第二部分：社会经济学——一切皆为周期</strong></h1>
+<p>本部分将经济学与普通人的现实生活联系起来，分析GDP、房地产、教育、就业、内卷、通缩和长期经济周期。</p>
+<h3><strong>第06讲：GDP一直在增长，为什么钱却这么难挣</strong></h3>
+<p>作者从中国工业化和城镇化的发展历程解释这一现象。</p>
+<p>过去，中国依靠劳动密集型制造业吸纳大量劳动力，创造就业和居民收入。后来，经济增长逐渐更多依靠资本密集型产业和基础设施投资。</p>
+<p>资本投入虽然能够推动GDP增长，但未必能创造同等规模的就业和居民收入。</p>
+<p>**核心结论：**GDP增长不等于居民收入同步增长。经济发展需要从单纯扩大投资转向更加重视就业、居民收入和消费能力。</p>
+<h3><strong>第07讲：中国楼市：向常识回归</strong></h3>
+<p>作者认为，中国房地产经历了高速城镇化推动的繁荣阶段后，正在进入新的发展阶段。</p>
+<p>随着人口流动、城镇化速度和居民杠杆发生变化，过去依靠房价上涨获得投资收益的模式难以简单延续。</p>
+<p>判断房地产价值，需要考虑租金回报、资金成本、房屋折旧和未来需求，而不是只依赖升值预期。</p>
+<p>**核心结论：**房地产应当回归居住属性和投资常识，不同城市、区域和房屋之间可能出现明显分化。</p>
+<h3><strong>第08讲：学区房、教育和周期红利</strong></h3>
+<p>作者通过中国高考和教育发展历程，分析学历价值与经济周期之间的关系。</p>
+<p>不同时期经济发展的重点不同，对人才的需求也不同。工业化、房地产发展和科技产业升级，分别创造了不同的就业机会。</p>
+<p>过去热门的专业不一定永远热门，学历回报取决于专业能力与产业需求是否匹配。</p>
+<p>**核心结论：**教育投资具有周期性，选择专业和职业方向不能只看过去的就业红利，还要关注未来产业发展趋势。</p>
+<h3><strong>第09讲：“内卷”和“躺平”的根源</strong></h3>
+<p>作者从东亚社会的发展模式出发，解释年轻人的竞争压力和生活选择。</p>
+<p>高房价、教育支出、就业竞争、家庭负债和社会流动机会变化，都可能增加年轻人的生活压力。</p>
+<p>当努力与收入、生活质量和社会地位之间的关联减弱时，部分人就会降低消费、婚育和职业竞争预期。</p>
+<p>**核心结论：**内卷和躺平不只是个人心态问题，也与经济增长、财富分配、生活成本和未来预期有关。</p>
+<h3><strong>第10讲：“通缩”的来龙去脉</strong></h3>
+<p>作者重点讨论通缩与信用收缩之间的关系。</p>
+<p>当房地产等资产价格下跌时，居民和企业可能面临资产缩水、债务负担相对上升的问题，进而减少消费和投资。</p>
+<p>企业销售下降，又可能导致收入和就业减少，进一步压低市场需求。</p>
+<p>即使央行增加货币供应，如果企业和居民不愿借贷，资金也不一定能够进入实体经济。</p>
+<p>**核心结论：**通缩不仅是商品价格下降，还可能涉及信用收缩、资产负债表恶化和社会需求不足。</p>
+<h3><strong>第11讲：康波周期下的世界经济繁荣和衰退</strong></h3>
+<p>作者介绍康德拉季耶夫长波理论，以及朱格拉周期、基钦周期。</p>
+<p>康波理论认为，技术革命会推动长期经济增长，技术扩散、产业成熟和增长动力减弱又可能形成经济周期。</p>
+<p>蒸汽机、电力、内燃机和信息技术等技术变革，都曾对世界经济产生深远影响。</p>
+<p>**核心结论：**货币政策可以缓解短期经济波动，但长期经济繁荣更需要技术突破和生产率提高。</p>
+<p><strong>第二部分总结：经济周期影响每个人的生活。GDP、房价、教育回报和就业机会都不是孤立存在的，而是与产业发展、财富分配和社会预期密切相关。</strong></p>
+<h1><strong>第三部分：产业经济学——重新认识“新质生产力”</strong></h1>
+<p>本部分是全书的重要内容，讨论房地产之后的经济增长动力，以及产业升级、科技创新和金融体系如何相互配合。</p>
+<h3><strong>第12讲：三十年财富逻辑——资本游戏的演变与新挑战</strong></h3>
+<p>作者通过过去三十年房地产、互联网和科技产业的发展，分析资本创造财富的逻辑。</p>
+<p>其中一个重要概念是“借短买长”：利用短期低成本资金购买长期资产，依靠资产升值和收益差获取回报。</p>
+<p>但这种模式依赖融资成本稳定和资产价格上涨，一旦融资环境变化或资产价格下跌，就容易出现风险。</p>
+<p>**核心结论：**过去依靠房地产和资产价格上涨的财富模式难以持续，未来需要寻找新的产业增长动力。</p>
+<h3><strong>第13讲：后房地产时代，对社会的下一轮融资</strong></h3>
+<p>作者分析土地财政、房地产和中国过去的融资模式。</p>
+<p>过去，地方政府通过土地出让获得资金，支持基础设施建设；房地产又与银行信贷、居民财富和地方财政形成紧密联系。</p>
+<p>进入后房地产时代，传统融资模式面临调整。</p>
+<p>作者认为，未来经济应当逐渐从“做大土地、做大财政”转向“做大企业”，让资本市场和股权融资承担更重要的作用。</p>
+<p>**核心结论：**未来资金配置应更多服务企业成长和产业升级，而不能长期依赖土地和房地产融资。</p>
+<h3><strong>第14讲：日本的“长痛模式”和美国的“短痛法”</strong></h3>
+<p>作者比较日本泡沫破裂后的长期债务处理方式，以及美国2008年金融危机后的部分债务出清方式。</p>
+<p>日本通过展期、续贷和长期宽松缓解压力，但可能造成低效率企业长期存在，延缓经济结构调整。</p>
+<p>美国则通过部分资产减记、破产重组和金融机构资本重整处理危机。</p>
+<p>作者进一步强调，旧产业和债务出清之后，还必须有新的产业接替。</p>
+<p>**核心结论：**经济转型不能只处理旧债，还要创造新的增长动力。解决问题的关键在于产业升级，而不是永远修补旧模式。</p>
+<h3><strong>第15讲：什么是“全要素生产率”</strong></h3>
+<p>作者介绍全要素生产率（TFP），解释经济增长除了依靠资本和劳动力投入，还需要依靠效率提升。</p>
+<p>技术进步、管理改善、制度创新、人力资本积累和资源配置优化，都可能提高全要素生产率。</p>
+<p>如果经济增长长期依赖资本和债务扩张，而生产效率没有明显改善，就可能形成较大的债务负担。</p>
+<p>**核心结论：**经济长期增长的关键不是投入更多资源，而是让每单位资源创造更多价值。</p>
+<h3><strong>第16讲：中国新能源产业对新质生产力的解释</strong></h3>
+<p>作者以新能源汽车和光伏产业为例，分析中国制造业转型升级的机会。</p>
+<p>中国新能源汽车通过技术创新、完整产业链和国内市场规模，逐渐形成国际竞争优势。</p>
+<p>但作者提醒，企业不能只追求产量和市场份额，还应关注核心技术、品牌、渠道和利润。</p>
+<p>光伏产业也说明，产能规模扩大不一定意味着企业盈利能力增强。</p>
+<p>**核心结论：**产业竞争力不仅体现在产量和规模，更体现在技术、品牌、定价权和持续盈利能力。</p>
+<h3><strong>第17讲：美国创新药产业对新质生产力的解释</strong></h3>
+<p>作者通过美国创新药产业说明科技创新需要怎样的金融支持。</p>
+<p>创新药研发具有周期长、成本高、失败率高的特点，单纯依靠传统银行贷款难以满足其融资需求。</p>
+<p>美国通过科研机构、初创企业、风险投资和大型制药企业形成创新链条。</p>
+<p>不同主体分工合作，使创新药能够从基础研究逐步走向商业化。</p>
+<p>**核心结论：**科技创新需要长期资本和风险分担机制，金融体系应当能够支持高风险、长周期的研发项目。</p>
+<h3><strong>第18讲：新质生产力和人民币国际化</strong></h3>
+<p>作者以中东主权财富基金投资中国科技产业为例，讨论产业发展与人民币国际化之间的关系。</p>
+<p>中东国家希望实现经济多元化，中国则拥有较为完整的制造业和科技产业体系。</p>
+<p>作者认为，人民币国际化不能只依靠贸易结算，还需要有足够多具有吸引力的中国商品、企业和金融资产。</p>
+<p>**核心结论：**产业竞争力是人民币国际化的重要基础。只有持续提供有价值的商品、技术和投资机会，才能增强海外主体持有人民币的意愿。</p>
+<h3><strong>第19讲：“金融强国”的本质</strong></h3>
+<p>作者以SpaceX为例，说明科技创新需要怎样的金融生态。</p>
+<p>创新型企业通常面临高投入、高风险和长周期问题，需要风险投资、股权融资、公共科研支持和资本市场提供帮助。</p>
+<p>作者认为，中国金融体系过去更加依赖银行信贷和抵押融资，这种模式不一定适合所有创新产业。</p>
+<p>**核心结论：**金融强国不只是金融机构规模大，而是能够有效支持科技创新、企业成长和实体经济发展。</p>
+<h3><strong>第20讲：金融机构的对外开放</strong></h3>
+<p>作者介绍中国金融开放的发展历程，将金融开放分为金融机构开放和资本市场开放两个方面。</p>
+<p>前者包括银行、证券、保险等金融机构的市场准入；后者涉及跨境投资、资本流动和汇兑等制度。</p>
+<p>金融开放有利于引入竞争、改善金融服务和提升国内金融机构的国际竞争力，但也需要加强风险管理。</p>
+<p>**核心结论：**金融开放不仅是允许外资进入，更是推动金融制度改革、提高资源配置效率和增强国际竞争力。</p>
+<p><strong>第三部分总结：后房地产时代，中国需要寻找新的财富创造方式。未来增长应更多依靠科技创新、产业升级和全要素生产率提高，同时建立适合创新产业的金融体系。</strong></p>
+<h1><strong>第四部分：国家经济学——国家经济启示录</strong></h1>
+<p>本部分从国家层面分析国际竞争、金融体系、资源控制、产业自主和人民币国际化。</p>
+<h3><strong>第21讲：新世纪的“合纵连横”</strong></h3>
+<p>作者介绍麦金德的“世界岛”理论，讨论欧亚大陆的地缘战略价值。</p>
+<p>通过中欧班列、中亚铁路和“一带一路”等案例，分析交通基础设施对国际贸易、产业合作和国家关系的影响。</p>
+<p>作者还讨论金砖国家、G7和全球南方国家之间的合作与竞争。</p>
+<p>**核心结论：**国际经济关系不仅是贸易关系，也是围绕市场、资源、交通、产业和战略利益展开的竞争与合作。</p>
+<h3><strong>第22讲：从几个现实案例理解“金融战”</strong></h3>
+<p>作者通过日本、越南和中国房地产企业等案例，讨论美国货币政策和全球资本流动的影响。</p>
+<p>日本长期低利率使投资者可以借入日元，再投资于其他高收益资产，形成日元套利交易。</p>
+<p>当日本利率或汇率发生变化时，套利交易可能逆转，引发国际资本市场波动。</p>
+<p>美联储加息也可能导致资金回流美国，增加其他国家的汇率和融资压力。</p>
+<p>**核心结论：**在全球金融体系相互连接的情况下，一国货币政策可能通过汇率、资本流动和债务影响其他国家的经济稳定。</p>
+<h3><strong>第23讲：非洲——货币殖民的试验场</strong></h3>
+<p>作者通过非洲法郎体系分析货币主权问题。</p>
+<p>部分非洲国家虽然已经实现政治独立，但仍与法国保持固定汇率、外汇储备管理等制度联系。</p>
+<p>作者认为，这种安排在稳定货币的同时，也可能限制相关国家独立运用货币政策的空间。</p>
+<p>**核心结论：**真正的经济自主不仅是拥有政治独立，还需要掌握货币政策、外汇管理和产业发展的自主权。</p>
+<h3><strong>第24讲：埃及——马尔萨斯陷阱的背后</strong></h3>
+<p>作者以埃及为案例，讨论固定汇率、外汇短缺、人口增长和粮食安全问题。</p>
+<p>埃及的外汇收入依赖苏伊士运河、旅游业、能源等领域。当外汇收入不足以支撑进口需求时，就容易出现汇率贬值和债务压力。</p>
+<p>同时，人口增长快于就业、粮食供应和经济承载能力的改善，使人口规模没有充分转化为人口红利。</p>
+<p>**核心结论：**人口多不等于经济优势。人口必须与就业、教育、粮食供应和产业发展相匹配，才能形成真正的人口红利。</p>
+<h3><strong>第25讲：巴西——被绑架的农业</strong></h3>
+<p>作者分析巴西资源丰富却仍面临粮食安全问题的原因。</p>
+<p>首先，巴西曾大量依靠外债发展经济，在美国加息和全球经济变化后遭遇债务危机。</p>
+<p>其次，全球大型粮商在种子、化肥、仓储、运输和销售等农业产业链中拥有重要地位。</p>
+<p>同时，农产品还可能被用于生物燃料生产，与食品和饲料需求产生竞争。</p>
+<p>**核心结论：**粮食安全不仅取决于粮食产量，还取决于种子、化肥、物流、仓储、贸易和定价权等整个产业链的自主能力。</p>
+<h3><strong>第26讲：阿根廷——制度经济学的又一次实践</strong></h3>
+<p>作者通过阿根廷的经济发展历程，分析经济制度和政策稳定性的重要性。</p>
+<p>阿根廷曾经依靠农牧业出口成为富裕国家，但长期面临产业结构单一、财政赤字、通胀和债务等问题。</p>
+<p>庇隆主义时期的国有化、高福利和政府干预，在一定阶段推动了社会发展，但也带来效率和财政压力。</p>
+<p>之后反复进行的国有化、私有化和政策调整，又影响了市场预期和投资信心。</p>
+<p>作者通过玻利维亚和俄罗斯的经济改革案例，进一步说明相同的经济政策可能因制度环境不同而产生不同结果。</p>
+<p>**核心结论：**稳定的产权保护、法律制度、政府治理和市场规则，是长期经济发展的重要基础。单纯依靠货币和财政刺激无法解决深层制度问题。</p>
+<h3><strong>第27讲：美元霸权和人民币国际化</strong></h3>
+<p>作者从布雷顿森林体系解体和石油美元体系说起，分析美元国际地位的形成。</p>
+<p>美元通过国际贸易结算、石油交易、美国金融市场和美元资产投资形成循环。</p>
+<p>随后，作者讨论人民币国际化面临的挑战，包括资本流动管理、汇率稳定、在岸与离岸人民币市场以及特里芬难题。</p>
+<p>人民币要真正获得国际影响力，不仅需要扩大贸易结算，还需要形成完善的金融市场和丰富的投资资产。</p>
+<p>**核心结论：**人民币国际化不能只靠货币政策推动，更需要依靠中国强大的制造业、科技创新能力、金融市场深度和国际信用。</p>
+<p><strong>第四部分总结：国家经济实力不仅取决于GDP，还取决于产业体系、金融自主能力、粮食能源安全、制度建设和国际货币地位。</strong></p>
+<h1><strong>五、全书最重要的八个核心观点</strong></h1>
+<p>将27讲联系起来，可以总结为以下八点：</p>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th>核心观点</th><th>主要含义</th></tr></thead><tbody><tr><td>1. 货币是信用</td><td>货币创造与贷款、债务和信用扩张密切相关</td></tr><tr><td>2. 货币宽松不等于经济繁荣</td><td>流动性增加不意味着企业和居民一定扩大投资与消费</td></tr><tr><td>3. 经济增长不等于人人受益</td><td>GDP与居民收入、财富分配和就业之间存在差异</td></tr><tr><td>4. 房地产财富模式难以无限延续</td><td>经济发展需要寻找新的投资和融资载体</td></tr><tr><td>5. 长期增长依赖生产率</td><td>技术进步、管理创新和资源配置效率决定长期增长潜力</td></tr><tr><td>6. 产业规模不等于产业竞争力</td><td>核心技术、品牌、定价权和利润同样重要</td></tr><tr><td>7. 金融必须服务科技创新</td><td>风险投资和资本市场需要支持高风险、长周期项目</td></tr><tr><td>8. 国家竞争力来自综合实力</td><td>科技、产业、金融、资源和制度共同决定国家发展能力</td></tr></tbody></table></div>
+<h1><strong>六、阅读本书需要掌握的关键概念</strong></h1>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th>概念</th><th>含义</th></tr></thead><tbody><tr><td>信用货币</td><td>与债务和信用关系密切的现代货币</td></tr><tr><td>资产负债表衰退</td><td>资产缩水、债务负担相对加重，企业和居民转向偿债</td></tr><tr><td>量化宽松（QE）</td><td>央行购买资产以改善金融体系流动性</td></tr><tr><td>明松实紧</td><td>宏观流动性宽松，但实体融资和信用扩张不足</td></tr><tr><td>土地财政</td><td>地方政府通过土地出让等方式获得财政收入</td></tr><tr><td>借短买长</td><td>用短期资金投资长期资产，赚取收益差或资产升值</td></tr><tr><td>全要素生产率（TFP）</td><td>反映技术进步、管理和资源配置效率等带来的产出提升</td></tr><tr><td>康波周期</td><td>通过技术革命解释长期经济波动的理论</td></tr><tr><td>风险投资</td><td>为高风险、高成长企业提供股权资金</td></tr><tr><td>微笑曲线</td><td>研发和品牌等环节可能拥有更高附加值</td></tr><tr><td>资源诅咒</td><td>资源丰富但产业单一、制度薄弱，反而制约长期发展</td></tr><tr><td>不可能三角</td><td>货币政策独立、汇率稳定和资本自由流动难以同时完全实现</td></tr><tr><td>特里芬难题</td><td>国际储备货币供给与发行国自身经济目标之间的矛盾</td></tr></tbody></table></div>
+<h1><strong>七、对全书的评价与思考</strong></h1>
+<p><strong>值得学习的地方：</strong></p>
+<ol><li><strong>具有系统性。</strong> 作者将货币、房地产、就业、产业和国际金融联系起来，帮助读者建立宏观经济的整体视角。</li><li><strong>案例丰富。</strong> 通过美国、日本、巴西、埃及和阿根廷等国家的案例解释经济学原理。</li><li><strong>重视长期增长。</strong> 强调科技创新、全要素生产率和产业升级，而不是只关注货币刺激。</li><li><strong>关注金融与实体经济的关系。</strong> 特别是对创新药、SpaceX等案例的分析，说明科技创新离不开适合的金融体系。</li></ol>
+<p><strong>需要审慎看待的地方：</strong></p>
+<p>本书是通俗宏观经济读物，并非严格的经济学教材。作者提出的一些观点属于个人分析框架，尤其是金融战、美元霸权、康波周期及部分国家经济问题的因果解释，不能直接当作经济学界的统一结论。</p>
+<p>此外，书中部分数据和案例主要来自2023—2024年，不能直接视为2026年的最新情况。</p>
+<p>阅读时应当区分经济事实、作者的解释和作者对未来的预测。</p>
+<h1><strong>八、最终总结：这本书究竟想告诉我们什么？</strong></h1>
+<p>我认为，整本书可以归结为一个核心问题：</p>
+<p><strong>当过去的经济增长模式发生变化，未来的财富究竟从哪里来？</strong></p>
+<p>作者通过27讲给出的答案是：</p>
+<p>过去，经济增长在很大程度上依赖货币信用扩张、房地产、基础设施和资本投入；未来，则需要更加依赖科技创新、产业升级、企业竞争力和全要素生产率。</p>
+<p>从个人角度看，需要理解经济周期对就业、教育和财富积累的影响。</p>
+<p>从企业角度看，需要从依赖资本扩张转向技术创新、效率提升和持续盈利。</p>
+<p>从国家角度看，需要建立自主可控的产业体系，完善金融市场，提高科技竞争力和制度治理能力。</p>
+<p><strong>全书最重要的逻辑链条是：</strong></p>
+<p><strong>货币与信用</strong></p>
+<p>资金如何产生与流动</p>
+<p><strong>经济周期与财富分配</strong></p>
+<p>财富如何积累与重新分配</p>
+<p><strong>产业升级与生产率</strong></p>
+<p>财富如何持续创造</p>
+<p><strong>国家竞争力</strong></p>
+<p>如何形成长期经济优势</p>
+<p><strong>一句话概括全书：理解货币是为了理解经济周期，理解周期是为了看清财富流动，理解产业是为了找到财富创造的根源，而理解国家经济，是为了看清长期竞争力的来源。</strong></p></article>
 
-  <!-- 标签栏 2026-10-04 撤掉：主人要求文章页不显示标签。
-       数据里的 tags 字段**一个字都没动** —— 首页标签栏、筛选、全部文章页的标签云
-       都还在用，只是文章页底部不再列出来。 -->
-
-  <!-- 分享：一键把这篇文章的标题和网址复制走。默认藏起来，JS 找到文章后再显示。
-       2026-10-04 起顶部按钮行里也有一个（#btn-share-top），两个共用 initShare()。
-       2026-11-30 主人要求在它右边加「保存长图」（#btn-longimg）—— 纯前端 Canvas
-       画出来，长文会自动分成几张。逻辑在 longimage.js，绑定在 app.js initPost()。 -->
   <div class="post-share" id="post-share" hidden>
     <button class="share-btn" id="btn-share" type="button" data-share
             aria-label="复制这篇文章的标题和网址">
@@ -197,30 +378,35 @@
     </button>
   </div>
 
-  <nav class="post-nav" id="post-nav"></nav>
+  <section class="post-comments" id="post-comments" aria-label="交流与评论" hidden></section>
+
+  <nav class="post-nav" id="post-nav" aria-label="相邻文章"></nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div id="footer-note">© 2026 Ever Eternity · 慢慢写，慢慢活</div>
-    <div class="footer-links">
+    <div id="footer-note">© 2026 Ever Eternity · 从何时你也学会不要离群</div>
+    <nav class="footer-links" aria-label="页脚导航">
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-    </div>
+      <a href="feed.xml">RSS</a>
+    </nav>
   </div>
 </footer>
 
-<!-- 提示条：复制链接成功 / 失败都走它，2 秒多自己消失 -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=9103ca92"></script>
-<script src="assets/js/site.js?v=2ff99437"></script>
-<script src="assets/js/order.js?v=39a74233"></script>
-<script src="assets/js/theme.js?v=a24d0a87"></script>
-<script>window.EE_POST_ID = "p-mwulxfp5";</script><!-- p/<id>.html 里会被换成这一篇自己的 id，这样不用靠 ?p= 也能知道是哪篇 -->
-<!-- 保存长图：必须在 app.js 之前加载，app.js 里 initPost() 会用到 window.LongImage -->
-<script src="assets/js/longimage.js?v=4734d5d0"></script>
-<script src="assets/js/app.js?v=228a0d0e"></script>
+<script src="write.config.js?v=5a422b61"></script>
+<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
+<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/order.js?v=b4d71672"></script>
+<script src="assets/js/theme.js?v=4438bc78"></script>
+<script>window.EE_POST_ID = "p-mwulxfp5"; window.EE_PRERENDERED = true;</script>
+<script src="assets/js/longimage.js?v=4b05ae89"></script>
+<script src="assets/js/comments.js?v=2eb984a8"></script>
+<script src="assets/js/app.js?v=ddbdaaba"></script>
+<script src="assets/js/enhance.js?v=9eb4cc02"></script>
+<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
 </body>
 </html>
