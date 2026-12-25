@@ -33,7 +33,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="stylesheet" href="assets/css/style.css?v=e59ffa1d">
 <link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
@@ -105,7 +105,7 @@
       <span class="dot"></span>
       <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">1750 字 · 约 5 分钟读完</span>
       <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="科技">科技</span></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 79</span></span></span>
     </div>
   </header>
 
@@ -141,12 +141,14 @@
     </div>
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"><p>一篇评价「霍奇猜想疑似被解决」的回答，作者的态度是：<strong>不必惊讶</strong>。</p>
-<p>他先算了一笔人脑的硬件账 —— 约 860 亿神经元、100 万亿突触，其中很大一部分消耗在运动与感知上，真正负责逻辑的比例很小；又因为单个突触只有五成到八成的放电概率，生物神经网络高度依赖大量神经元的统计行为，冗余极大，<strong>100T 突触或许只等效于 1T 真正的浮点参数</strong>。而数学并非人脑专门优化过的功能，也没人读遍本领域的全部论文。</p>
-<p>由此他推断：一个 10T BF16、14 次递归、吃下世界上所有数学论文、再加千亿 token 思维链的模型，如果在解数学题上超不过人类，<strong>才奇怪</strong>；何况还能让 10000 个 agent 一起上，人类这辈子都凑不出这么多研究七大千禧难题的博士。他也区分难度：真正的硬骨头是 <strong>P 不等于 NP</strong>，目前的里程碑大多只是证明「现有工具解决不了」，而不是逼近答案。</p>
-<p>后段转到<strong>质疑口径的迁移</strong>：从「连 9.11 和 9.8 都比不对」，到「拿 IMO 有什么用」，再到「做几个冷门低垂果实算什么」，现在是「构造反例只是暴力枚举，正面证明还得靠人」，作者反问这个版本能撑多久。结尾给出两面：好消息是随意写一个命题几乎必然不可判定，数学不可能被通用智能彻底攻克；坏消息是没人关心，未来的通用智能大概也不会关心这种一般命题。</p>
-<p><strong>评价</strong></p>
-<ul><li><strong>最有力</strong> —— 把人脑换算成一笔<strong>硬件账</strong>：神经元与突触的冗余、逻辑占比之小、没人读遍论文，几步推下来，「超过人类才奇怪」几乎顺理成章。质疑口径的演变也锋利，从 9.11 到 IMO 再到千禧年难题，列出来就自带说服力。</li><li><strong>相对薄弱</strong> —— 跳过去的一步在<strong>等效换算</strong>上：100T 突触等于 1T 参数靠的是「功能等价」，可补充说明也只是重复噪声大、依赖统计行为，没给出可验证的对应；P 等于 NP 时的推论同样是断言，缺少支撑。</li></ul></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><blockquote><p><strong>一句话定位</strong>：作者 MoonCancer 从“人脑突触有效参数估算”与 P vs NP 难度分层切入的科技短评，借此审视 AI 攻克顶级数学难题的必然性与边界。</p></blockquote>
+<h3>核心提要</h3>
+<ul><li><strong>硅基算力与人脑冗余的尺度算账</strong>：区别于围绕数学证明细节的常规讨论，作者从硬件等效视角切入，指出人脑八百六十亿神经元与百万亿突触多耗于运动感知且噪声极大，功能等价上或仅约万亿浮点参数；相比之下，十万亿级专攻数学、通读全量论文并配千亿思维链与万级 Agent 协作的模型超越人类解题实属必然。</li><li><strong>千禧难题的分层与安全警示</strong>：指出七大千禧难题难度并不均等，真正能宣告人类理论科学“退休”的硬骨头是 P≠NP（历史进展多在证明现有工具失效）；而若结论为 P=NP 且 AI 构造出 3-SAT 多项式算法，将立刻引爆密码学与网络安全的巨大危机。</li><li><strong>批评者移动球门与不可判定性尾声</strong>：敏锐勾勒怀疑论者四阶段退守的话术轨迹——从调侃 9.11 与 9.8 比较，到轻视 IMO、贬低冷门猜想，再到将构造反例贬为暴力搜索；最后以“任意命题几乎必然不可判定，但人类与 AGI 均不在乎”的冷幽默作结，并在补注中区分了逐突触模拟与功能等价的参数换算逻辑。</li></ul>
+<h3>深度评价</h3>
+<ul><li><strong>亮点</strong>：跳出热点情绪与单一题目的真伪口水战，以“生物大脑有效算力天花板”重构对 AI 数学能力的基准预期，视角鲜明；对四阶段“移动球门”的排比极具讽刺张力，兼顾计算复杂性理论常识与短评的凌厉节奏。</li><li><strong>局限</strong>：核心论据依赖粗略的量级拍脑袋估算（百万亿突触折算万亿参数）与未经验证的假设模型配置（10T BF16、14 次递归、万级 Agent），既忽略了生物神经系统在极低能耗、结构可塑性上的非等价差异，也未涉及霍奇猜想本身的数学特征或事件事实核查。</li><li><strong>适读人群</strong>：适合关注 AI 能力边界、计算理论与科技舆论心理的读者，作为启发视角的快评而非严谨论证来阅读。</li></ul>
+<h3>综合评分：79 / 100</h3>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th style="text-align:center">思想洞察</th><th style="text-align:center">论证密度</th><th style="text-align:center">表达结构</th><th style="text-align:center">留存价值</th></tr></thead><tbody><tr><td style="text-align:center">21 / 25</td><td style="text-align:center">18 / 25</td><td style="text-align:center">21 / 25</td><td style="text-align:center">19 / 25</td></tr></tbody></table></div>
+<p><strong>评分依据</strong>：独特的硬件等效切入点、P vs NP 洞察与利落讽刺是主要加分项，但核心换算缺乏实证支撑、预设参数偏主观推演，在论证密度与长期留存上扣分，落点 79 分。</p></div>
       </div>
     </div>
   </div>

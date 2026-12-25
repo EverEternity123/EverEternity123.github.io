@@ -34,7 +34,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
+<link rel="stylesheet" href="assets/css/style.css?v=e59ffa1d">
 <link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
 <script>
 (function () {
@@ -106,7 +106,7 @@
       <span class="dot"></span>
       <span id="post-time" title="字数＝去掉代码块和空白后的正文字数；阅读时长按每分钟 350 字估算">5638 字 · 约 16 分钟读完</span>
       <span id="post-meta-tags-wrap"><span class="dot"></span><span id="post-meta-tags"><span class="tag" data-tag="科技">科技</span><span class="tag" data-tag="站长推荐">站长推荐</span></span></span>
-      <span id="post-meta-score-wrap" hidden><span class="dot"></span><span id="post-meta-score"></span></span>
+      <span id="post-meta-score-wrap"><span class="dot"></span><span id="post-meta-score"><span class="badge-score" title="值得阅读程度（满分 100）">评分 86</span></span></span>
     </div>
   </header>
 
@@ -142,13 +142,14 @@
     </div>
     <div class="ai-intro-body" id="ai-intro-body">
       <div class="ai-intro-clip">
-        <div class="ai-intro-inner" id="ai-intro-inner"><p>一篇 DeepSeek 算子工程师的自述与告别。作者做算子的设计编写，一年之内，他从只能查文档、找 bug 的助手，成长为能独立阅读 CUDA、PTX、SASS、分析指令停顿并优化算子的「算子大师」。<strong>DeepSeek v4.1 的主 Attention 算子出自他手</strong>，他为此骄傲，却清楚再过半年到一年，AI 写算子会与他相当甚至超过他。</p>
-<p>明知优化算子等于加速自己被取代，为何还尽力去做？他给出两层理由：</p>
-<ol><li>写算子对他<strong>像打游戏一样</strong>带来快感与自豪；</li><li>更现实的是，即便他故意下绊子，别家模型照样发展，最终仍会取代他 —— <strong>「如果非被革命不可，我希望革我自己命的人是我自己」</strong>。</li></ol>
-<p>他的判断是<strong>不会失业，但必须转业</strong> —— 从深耕热爱的算子优化，转向做 Agent 的「机甲驾驶员」，织毛衣匠人被机器取代的比方说的就是这件事。</p>
-<p>后半篇转向社会：担忧学生依赖 AI 做 Lab 导致工程能力退化，追问这些能力会像 x86 汇编般被淘汰，还是如系统级理解般永远有价值 —— 若是后者，能力差的人配上 AI 只会更快产出「屎山」；也抛出未来权力是否比技术与智商更重要。结语认为社会可能走向共产主义与赛博朋克 2077 两极，主张前沿智能应以开放、廉价的方式供应所有人，这也是他留在 DeepSeek 的原因。</p>
-<p><strong>评价</strong></p>
-<ul><li><strong>最有力</strong> —— 那句<strong>自我革命的告白</strong>：不是看清了就抽身，而是明知会革自己的命也要先革自己。它挡掉了技术乐观主义者常见的虚伪，也解释了作者为何继续写算子。织毛衣的比方把抽象的职业位移讲得具体，是最容易被记住的一段。</li><li><strong>相对薄弱</strong> —— 从个人担忧跳到共产主义与 2077 的两极判断，中间<strong>几乎没论证</strong>，作者又把它放在结语，读者自然容易把注意力全放在这一段；附带的补充说明印证了这一点，但它更像事后辩解，对论证没有增量。</li></ul></div>
+        <div class="ai-intro-inner" id="ai-intro-inner"><blockquote><p><strong>一句话定位</strong>：DeepSeek 一线算子工程师在 AI 接管底层编程前夜写下的时代告别信，附出圈反思，真挚记录手艺人的范式失落。</p></blockquote>
+<h3>核心提要</h3>
+<ul><li><strong>自我替代的军备悖论</strong>：作为 DeepSeek v4.1 主 Attention 算子编写者，作者目睹 AI 进化到能读懂 CUDA/PTX/SASS 并独立调优；明知算子越强自己越早被取代，但在极客快感与行业竞速下，只能选择“自己革自己的命”。</li><li><strong>从“失业焦虑”到“转业失落”</strong>：作者相信凭系统理解力不会失业，但必须从手写算子转业为 Agent“机甲驾驶员”；如同织毛衣匠面对自动织机，保得住饭碗，却痛失静心雕琢代码的审美清欢。</li><li><strong>工程退化与权力隐忧</strong>：文章追问学生用几毛钱跑出满分 Lab 后，系统架构能力是会像汇编一样退场，还是会造成低能力者配强 AI 加速制造“屎山”，并担忧未来权力权重压过智力与技术。</li><li><strong>开源信念与传播错位</strong>：作者寄望开源普惠使世界远离巨头垄断的“2077”；但在补充说明中坦言，舆论过度炒作结尾关于 Anthropic 与意识形态的随感，反而遮蔽了告别手写代码时代的初衷。</li></ul>
+<h3>深度评价</h3>
+<ul><li><strong>亮点</strong>：稀缺的算力底层亲历者证词，情绪克制真挚；织毛衣比喻、“手中多了些齿轮，心中少了些节拍”及“手写代码终将如标枪打猎变为娱乐”的洞察极富张力，附文更构成珍贵的舆论对照。</li><li><strong>局限</strong>：正文后两节失重，教育与权力仅抛问未展开；结尾将 AI 终局粗暴二分为“共产主义与 2077”并把闭源巨头类比希特勒掌握原子弹，情绪化标签过重；“仅转业不失业”的底气亦带顶尖工程师幸存者视角。</li><li><strong>适读人群</strong>：适合软件工程师、AI 从业者及科技史观察者阅读，宜透过情绪化结尾，细品技术跃迁期专业热爱的时代切片。</li></ul>
+<h3>综合评分：86 / 100</h3>
+<div class="md-table-wrap"><table class="md-table"><thead><tr><th style="text-align:center">思想洞察</th><th style="text-align:center">论证密度</th><th style="text-align:center">表达结构</th><th style="text-align:center">留存价值</th></tr></thead><tbody><tr><td style="text-align:center">22 / 25</td><td style="text-align:center">19 / 25</td><td style="text-align:center">22 / 25</td><td style="text-align:center">23 / 25</td></tr></tbody></table></div>
+<p><strong>评分依据</strong>：一线核心工程师的历史见证与情感洞察极具时代留存价值，但后半段社会议题论述粗糙、情绪化二分拉低了论证严谨度。</p></div>
       </div>
     </div>
   </div>

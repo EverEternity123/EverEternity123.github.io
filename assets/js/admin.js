@@ -4328,6 +4328,87 @@
       });
     }
 
+    var AI_TEMPLATE_SKELETON = [
+      '> **一句话定位**：用一句话精准概括文章主题、立场或核心价值。',
+      '',
+      '### 核心提要',
+      '',
+      '- **要点一**：提炼核心论点、框架或事实支撑。',
+      '- **要点二**：提炼关键案例、推导或转折。',
+      '- **要点三**：提炼结论或行动启示。',
+      '',
+      '### 深度评价',
+      '',
+      '- **亮点**：具体指出文章最有说服力或最见洞察的 2–3 处。',
+      '- **局限**：客观指出论证盲区、单一视角、证据缺口或适用边界。',
+      '- **适读人群**：一句话说明最适合哪类读者阅读。',
+      '',
+      '### 综合评分：85 / 100',
+      '',
+      '| 思想洞察 | 论证密度 | 表达结构 | 留存价值 |',
+      '| :---: | :---: | :---: | :---: |',
+      '| 22 / 25 | 21 / 25 | 21 / 25 | 21 / 25 |',
+      '',
+      '**评分依据**：一句话说明核心加分项与主要扣分点。'
+    ].join('\n');
+
+    var btnAiTpl = $('#btn-ai-template');
+    if (btnAiTpl) {
+      btnAiTpl.addEventListener('click', function () {
+        var ta = $('#f-ai');
+        if (!ta) return;
+        if (ta.disabled) {
+          var onEl = $('#f-ai-on');
+          if (onEl) { onEl.checked = true; syncAiSwitch(); }
+        }
+        if (ta.value.trim() && !window.confirm('当前已有总结内容，确定替换为统一模板吗？')) return;
+        ta.value = AI_TEMPLATE_SKELETON;
+        afterFieldEdit();
+        scheduleLivePreview(true);
+        ta.focus();
+        toast('已插入统一总结模板');
+      });
+    }
+
+    var btnAiSync = $('#btn-ai-sync-score');
+    if (btnAiSync) {
+      btnAiSync.addEventListener('click', function () {
+        var ta = $('#f-ai');
+        var scEl = $('#f-score');
+        if (!ta || !scEl) return;
+        var text = ta.value || '';
+        var dimMatch = text.match(/\|\s*(\d{1,2})\s*\/\s*25\s*\|\s*(\d{1,2})\s*\/\s*25\s*\|\s*(\d{1,2})\s*\/\s*25\s*\|\s*(\d{1,2})\s*\/\s*25\s*\|/);
+        var total = null;
+        if (dimMatch) {
+          var d1 = parseInt(dimMatch[1], 10);
+          var d2 = parseInt(dimMatch[2], 10);
+          var d3 = parseInt(dimMatch[3], 10);
+          var d4 = parseInt(dimMatch[4], 10);
+          if (d1 <= 25 && d2 <= 25 && d3 <= 25 && d4 <= 25) {
+            total = d1 + d2 + d3 + d4;
+            if (/###\s*综合评分：\d{1,3}\s*\/\s*100/.test(text)) {
+              ta.value = text.replace(/###\s*综合评分：\d{1,3}\s*\/\s*100/, '### 综合评分：' + total + ' / 100');
+            }
+          }
+        }
+        if (total === null) {
+          var headMatch = text.match(/###\s*综合评分：(\d{1,3})\s*\/\s*100/);
+          if (headMatch) {
+            var n = parseInt(headMatch[1], 10);
+            if (n >= 0 && n <= 100) total = n;
+          }
+        }
+        if (total === null) {
+          toast('未识别到四维分数或「综合评分：XX / 100」行', true);
+          return;
+        }
+        scEl.value = String(total);
+        afterFieldEdit();
+        scheduleLivePreview(true);
+        toast('已同步综合评分：' + total + ' 分');
+      });
+    }
+
     $('#f-tags').addEventListener('input', renderTagPicks);
     $('#tag-picks').addEventListener('click', function (e) {
       var btn = e.target.closest('.tag-pick');

@@ -2158,7 +2158,7 @@ html[data-theme="dark"] .page-head {
   overflow: hidden;
 }
 .ai-intro-inner {
-  padding: 16px 20px;
+  padding: 18px 22px;
   background: color-mix(in srgb, var(--bg-soft) 78%, var(--bg-elev));
   border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
   border-left: 3px solid var(--accent-line);
@@ -2170,11 +2170,11 @@ html[data-theme="dark"] .page-head {
   text-align: justify;
 }
 .ai-intro-inner > :first-child { margin-top: 0; }
-.ai-intro-inner p { margin: 0 0 .95em; }
+.ai-intro-inner p { margin: 0 0 .9em; }
 .ai-intro-inner p:last-child { margin-bottom: 0; }
 .ai-intro-inner ul,
 .ai-intro-inner ol { margin: 0 0 .95em; padding-left: 1.35em; }
-.ai-intro-inner li { margin-bottom: .3em; }
+.ai-intro-inner li { margin-bottom: .38em; }
 .ai-intro-inner li:last-child { margin-bottom: 0; }
 .ai-intro-inner ul li::marker { color: var(--accent); }
 .ai-intro-inner ol li::marker { color: var(--accent); font-family: var(--font-mono); font-size: .88em; }
@@ -2192,10 +2192,14 @@ html[data-theme="dark"] .page-head {
   color: var(--accent);
 }
 .ai-intro-inner blockquote {
-  margin: 0 0 .95em;
-  padding: 2px 0 2px 14px;
-  border-left: 3px solid var(--accent-line);
-  color: var(--text-3);
+  margin: 0 0 1.05em;
+  padding: 9px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 9px 9px 0;
+  background: color-mix(in srgb, var(--accent-soft) 52%, var(--bg-elev));
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.78;
 }
 .ai-intro-inner blockquote p { margin: 0; }
 .ai-intro-inner .md-pre {
@@ -2216,11 +2220,31 @@ html[data-theme="dark"] .page-head {
 .ai-intro-inner h4,
 .ai-intro-inner h5,
 .ai-intro-inner h6 {
-  margin: 1em 0 .5em;
-  font-size: 16px;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 1.18em 0 .58em;
+  padding-top: .85em;
+  border-top: 1px dashed color-mix(in srgb, var(--border) 78%, transparent);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 700;
   color: var(--text);
-  letter-spacing: 0;
+  letter-spacing: .02em;
+}
+.ai-intro-inner h3::before {
+  content: "";
+  width: 3px;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.ai-intro-inner > blockquote:first-child + h3,
+.ai-intro-inner > h3:first-child {
+  margin-top: .25em;
+  padding-top: 0;
+  border-top: 0;
 }
 
 /* Bottom Share & Save Long Image Buttons */
@@ -2848,8 +2872,35 @@ html[data-theme="dark"] .md-callout {
 .md-table td strong { color: var(--text); }
 .md-table tbody tr:last-child td { border-bottom: 0; }
 .md-table a { color: var(--accent); }
-.ai-intro-inner .md-table-wrap { margin: 0 0 1em; }
-.ai-intro-inner .md-table { font-size: 13.5px; }
+.ai-intro-inner .md-table-wrap {
+  margin: .35em 0 .9em;
+  border-radius: 10px;
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--accent-line) 55%, var(--border));
+}
+.ai-intro-inner .md-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  font-size: 13px;
+}
+.ai-intro-inner .md-table th {
+  padding: 7px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+  background: color-mix(in srgb, var(--accent-soft) 52%, var(--bg-soft));
+  white-space: nowrap;
+}
+.ai-intro-inner .md-table td {
+  padding: 8px 6px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--bg-elev) 86%, transparent);
+}
 .admin-list .row-preview-inner .md-table { font-size: 13px; }
 
 /* Image Lightbox */
@@ -4812,6 +4863,10 @@ html[data-theme="dark"] .toast {
   /* Tables, Modals, Mascot & Footer Mobile */
   .md-table { min-width: 300px; font-size: 13px; }
   .md-table th, .md-table td { padding: 7px 9px; }
+  .ai-intro-inner { padding: 14px 15px; font-size: 14.5px; }
+  .ai-intro-inner .md-table { min-width: 0; }
+  .ai-intro-inner .md-table th { padding: 6px 3px; font-size: 11px; }
+  .ai-intro-inner .md-table td { padding: 7px 3px; font-size: 12.5px; }
 
   .ee-cmdk-backdrop { padding: 14px 10px 20px; }
   .ee-cmdk-dialog { max-height: 82vh; border-radius: 16px; }

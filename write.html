@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/write.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/style.css?v=57776b10">
-<link rel="stylesheet" href="assets/css/admin.css?v=fb3f0fc2">
+<link rel="stylesheet" href="assets/css/style.css?v=e59ffa1d">
+<link rel="stylesheet" href="assets/css/admin.css?v=27d349ae">
 <script>
 (function () {
   try {
@@ -288,12 +288,18 @@
           </label>
         </div>
 
-        <label class="field field-ai-wrap">
-          <span>总结与评价（可留空）</span>
-          <textarea id="f-ai" rows="3" maxlength="3000"
-                    placeholder="摘要写一段；空一行，再用 **评价** 起头写评价。短文可以只写评价。"></textarea>
-          <span class="field-hint">支持 Markdown 与 LaTeX：**加粗**、*斜体*、`代码`、[链接](网址)、$公式$、- 列表、&gt; 引用</span>
-        </label>
+        <div class="field field-ai-wrap">
+          <div class="field-ai-head">
+            <label for="f-ai">总结与评价（可留空）</label>
+            <div class="field-ai-actions">
+              <button class="btn-mini" type="button" id="btn-ai-template" title="插入全站统一的总结与四维评分模板">插入模板</button>
+              <button class="btn-mini" type="button" id="btn-ai-sync-score" title="根据四维分项自动求和，并同步到综合评分标题与上方「值得阅读程度」">同步评分</button>
+            </div>
+          </div>
+          <textarea id="f-ai" rows="6" maxlength="3000"
+                    placeholder="> **一句话定位**：用一句话精准概括文章主题与核心价值。&#10;&#10;### 核心提要&#10;- **要点一**：……&#10;&#10;### 深度评价&#10;- **亮点**：……&#10;- **局限**：……&#10;- **适读人群**：……&#10;&#10;### 综合评分：85 / 100"></textarea>
+          <span class="field-hint">统一模板含「一句话定位 / 核心提要 / 深度评价 / 综合评分与四维分项」，支持 Markdown 与 LaTeX；点「同步评分」可自动求和并回填上方评分栏</span>
+        </div>
       </div>
     </div>
 
@@ -577,6 +583,6 @@
 <script src="assets/js/order.js?v=b4d71672"></script>
 <script src="assets/js/theme.js?v=4438bc78"></script>
 <script src="write.config.js?v=5a422b61"></script>
-<script src="assets/js/admin.js?v=1be44c48"></script>
+<script src="assets/js/admin.js?v=a2c10d40"></script>
 </body>
 </html>
