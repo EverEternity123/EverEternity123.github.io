@@ -42,7 +42,7 @@
      放行 http:// / https:// / 可选 mailto: / 站内相对路径 / #锚点 / ?查询串。 */
   function decodeEntitiesForProbe(s) {
     var prev, cur = s, guard = 0;
-    while (guard++ < 4) {
+    while (guard++ < 8) {
       prev = cur;
       cur = cur
         .replace(/&#x0*([0-9a-f]+);?/gi, function (_, hex) {
@@ -84,8 +84,10 @@
       return '';
     }
 
-    // 显式站内锚点 / 查询串
-    if (decoded.charAt(0) === '#' || decoded.charAt(0) === '?') return s;
+    // 显式站内锚点 / 查询串（要求原始字符串本身即以 # 或 ? 开头，拒绝 &#35; / &#63; 实体伪装）
+    if (decoded.charAt(0) === '#' || decoded.charAt(0) === '?') {
+      return s.charAt(0) === decoded.charAt(0) ? s : '';
+    }
 
     // 显式根相对路径 (/path) 或点相对路径 (./path, ../path)
     if (/^\/(?!\/|\\)/.test(decoded) || /^\.\.?\//.test(decoded)) return s;
@@ -123,7 +125,7 @@
     return map;
   }
 
-  var LANG_ALIAS = {
+  var LANG_ALIAS = Object.assign(Object.create(null), {
     js: 'js', javascript: 'js', jsx: 'js', mjs: 'js', cjs: 'js',
     ts: 'ts', typescript: 'ts', tsx: 'ts',
     py: 'py', python: 'py',
@@ -138,9 +140,9 @@
     rust: 'rust', rs: 'rust',
     md: 'md', markdown: 'md',
     tex: 'tex', latex: 'tex'
-  };
+  });
 
-  var CLIKE_CFG = {
+  var CLIKE_CFG = Object.assign(Object.create(null), {
     js: {
       line: '//', block: true, backtick: true, single: true, decorator: true,
       kw: makeSet('async await break case catch class const continue debugger default delete do else export extends false finally for from function if import in instanceof let new null of return static super switch this throw true try typeof undefined var void while with yield')
@@ -177,7 +179,7 @@
       line: '//', block: true, single: false, rustChar: true, rustAttr: true,
       kw: makeSet('as async await break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize f32 f64 bool char str String Vec Option Result Some None Ok Err')
     }
-  };
+  });
 
   function tok(cls, raw) {
     return '<span class="tok-' + cls + '">' + esc(raw) + '</span>';
@@ -727,6 +729,14 @@
     var out = '';
     var i = 0, n = s.length;
     while (i < n) {
+      // 跳过裸 http(s):// URL，防止 URL 查询参数中的 $ 被误切为行内公式
+      if ((s.charAt(i) === 'h' || s.charAt(i) === 'H') && /^https?:\/\//i.test(s.slice(i, i + 8))) {
+        var uEnd = i;
+        while (uEnd < n && !/[\s<>"'\u0000\u3000-\u303f\uff00-\uffef]/.test(s.charAt(uEnd))) uEnd++;
+        out += s.slice(i, uEnd);
+        i = uEnd;
+        continue;
+      }
       if (s.charAt(i) === '\\' && s.charAt(i + 1) === '$') {
         out += '\\$';
         i += 2;
@@ -777,7 +787,10 @@
       if (found > i + 1) {
         var tex = s.slice(i + 1, found);
         var escTex = esc(tex);
-        out += hold('<span class="md-math md-math-inline" data-math="' + escTex + '">$' + escTex + '$</span>');
+        out += hold(
+          '<span class="md-math md-math-inline" data-math="' + escTex + '">$' + escTex + '$</span>',
+          '$' + tex + '$'
+        );
         i = found + 1;
       } else {
         out += '$';
@@ -788,7 +801,7 @@
   }
 
   /* ---------- 支持平衡括号的 Markdown 链接/图片扫描 ---------- */
-  function parseLinksAndImages(s, hold, isImage, formatLabel) {
+  function parseLinksAndImages(s, hold, isImage, formatLabel, resolveRaw) {
     var out = '';
     var i = 0, n = s.length;
     while (i < n) {
@@ -859,36 +872,44 @@
       if (urlPart.charAt(0) === '<' && urlPart.charAt(urlPart.length - 1) === '>') {
         urlPart = urlPart.slice(1, -1);
       }
+      // 还原链接目标、alt、title 中可能出现的占位符（如转义字符 \_/\( 或行内公式/代码），
+      // 防止 safeUrl 误拒合法转义 URL，并彻底阻断 HTML 属性内占位符展开导致的属性逃逸
+      var plainUrl = resolveRaw ? resolveRaw(urlPart) : urlPart;
+      var plainTitle = titlePart ? (resolveRaw ? resolveRaw(titlePart) : titlePart) : '';
       // 图片/链接 URL 中不允许含未转义空白
-      if (!urlPart || /\s/.test(urlPart)) {
+      if (!plainUrl || /\s/.test(plainUrl)) {
         out += s.charAt(i);
         i++;
         continue;
       }
 
       if (isImage) {
-        var safeSrc = safeUrl(urlPart, { allowMailto: false });
+        var plainAlt = resolveRaw ? resolveRaw(label) : label;
+        var safeSrc = safeUrl(plainUrl, { allowMailto: false });
         if (!safeSrc) {
-          out += hold(esc(label));
+          out += hold(esc(plainAlt), plainAlt);
         } else {
           out += hold(
-            '<img class="md-img" src="' + esc(safeSrc) + '" alt="' + esc(label) + '"' +
-            (titlePart ? ' title="' + esc(titlePart) + '"' : '') +
-            ' loading="lazy">'
+            '<img class="md-img" src="' + esc(safeSrc) + '" alt="' + esc(plainAlt) + '"' +
+            (plainTitle ? ' title="' + esc(plainTitle) + '"' : '') +
+            ' loading="lazy">',
+            plainAlt
           );
         }
       } else {
-        var safeHref = safeUrl(urlPart, { allowMailto: true });
+        var safeHref = safeUrl(plainUrl, { allowMailto: true });
         var labelHtml = formatLabel ? formatLabel(label) : esc(label);
+        var plainLabel = resolveRaw ? resolveRaw(label) : label;
         if (!safeHref) {
-          out += hold(labelHtml);
+          out += hold(labelHtml, plainLabel);
         } else {
           var isHash = safeHref.charAt(0) === '#';
           out += hold(
             '<a href="' + esc(safeHref) + '"' +
-            (titlePart ? ' title="' + esc(titlePart) + '"' : '') +
+            (plainTitle ? ' title="' + esc(plainTitle) + '"' : '') +
             (isHash ? '' : ' target="_blank" rel="noopener noreferrer"') +
-            '>' + labelHtml + '</a>'
+            '>' + labelHtml + '</a>',
+            plainLabel
           );
         }
       }
@@ -938,7 +959,8 @@
       if (!safe) return whole;
       return hold(
         '<a href="' + esc(safe) + '" target="_blank" rel="noopener noreferrer">' +
-        esc(url) + '</a>'
+        esc(url) + '</a>',
+        url
       ) + tail;
     });
   }
@@ -962,9 +984,20 @@
 
   function inline(rawText, ctx) {
     var store = [];
-    function hold(html) {
-      store.push(html);
+    function hold(html, raw) {
+      store.push({ html: html, raw: raw != null ? String(raw) : '' });
       return '\u0000H' + (store.length - 1) + '\u0000';
+    }
+    function resolveRaw(str) {
+      var res = String(str == null ? '' : str);
+      var g = 0;
+      while (res.indexOf('\u0000') >= 0 && g++ < 8) {
+        res = res.replace(/\u0000H(\d+)\u0000/g, function (_, idx) {
+          var item = store[Number(idx)];
+          return item ? item.raw : '';
+        });
+      }
+      return res;
     }
 
     // 清除输入中可能存在的 NUL 字节，确保占位符绝不被伪造
@@ -977,7 +1010,7 @@
       if (c.length >= 2 && c.charAt(0) === ' ' && c.charAt(c.length - 1) === ' ' && /\S/.test(c)) {
         c = c.slice(1, -1);
       }
-      return hold('<code>' + esc(c) + '</code>');
+      return hold('<code>' + esc(c) + '</code>', c);
     });
 
     // 2. 行内 LaTeX 公式 $...$（先于转义与粗斜体，保护公式内的 _、*、\、<、>）
@@ -985,16 +1018,16 @@
 
     // 3. 反斜杠转义 ASCII 标点（如 \*、\_、\~、\$、\[、\\ 等）
     s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|~$^<>])/g, function (_, ch) {
-      return hold(esc(ch));
+      return hold(esc(ch), ch);
     });
 
     // 4. 图片 ![alt](src)
-    s = parseLinksAndImages(s, hold, true, null);
+    s = parseLinksAndImages(s, hold, true, null, resolveRaw);
 
     // 5. 链接 [text](url)（支持链接文字里嵌套粗体/斜体/删除线/图片/行内代码）
     s = parseLinksAndImages(s, hold, false, function (label) {
       return formatSimpleEmphasis(esc(label));
-    });
+    }, resolveRaw);
 
     // 6. 脚注引用 [^id]（仅当文中有对应定义时生效）
     if (ctx && ctx.fnDefs) {
@@ -1012,7 +1045,8 @@
         ctx.fnRefs[id].push(refId);
         return hold(
           '<sup class="md-fn-ref" id="' + refId + '">' +
-          '<a href="#fn-' + num + '" data-fn="' + num + '" aria-label="脚注 ' + num + '">[' + num + ']</a></sup>'
+          '<a href="#fn-' + num + '" data-fn="' + num + '" aria-label="脚注 ' + num + '">[' + num + ']</a></sup>',
+          '[' + num + ']'
         );
       });
     }
@@ -1030,14 +1064,15 @@
     var guard = 0;
     while (s.indexOf('\u0000') >= 0 && guard++ < 8) {
       s = s.replace(/\u0000H(\d+)\u0000/g, function (_, idx) {
-        return store[Number(idx)];
+        var item = store[Number(idx)];
+        return item ? item.html : '';
       });
     }
 
     return s;
   }
 
-  /* ---------- 表格工具（正确处理单元格内的 `a | b`、$a | b$ 与 \| 转义） ---------- */
+  /* ---------- 表格工具（正确处理单元格内的 `a | b`、$a | b$、货币 $5 | $10 与 \| 转义） ---------- */
   function splitCells(line) {
     var s = String(line).trim();
     if (s.charAt(0) === '|') s = s.slice(1);
@@ -1050,7 +1085,7 @@
     var cells = [];
     var cur = '';
     var inCode = 0;   // 当前行内代码反引号长度，0 表示不在代码内
-    var inMath = false;
+    var mathEnd = -1; // 当前合法行内公式的闭合 $ 索引，-1 表示不在公式内
     for (var i = 0; i < s.length; i++) {
       var ch = s.charAt(i);
       if (ch === '\\' && inCode === 0 && i + 1 < s.length) {
@@ -1074,11 +1109,37 @@
         continue;
       }
       if (ch === '$' && inCode === 0) {
-        inMath = !inMath;
+        if (mathEnd >= 0) {
+          if (i === mathEnd) mathEnd = -1;
+          cur += ch;
+          continue;
+        }
+        // 与 extractInlineMath 一致的开闭边界判定，防止 | $5 | $10 | 吞并列分隔符
+        var prevC = i > 0 ? s.charAt(i - 1) : '';
+        var nextC = s.charAt(i + 1);
+        if (nextC && !/\s/.test(nextC) && nextC !== '$' && nextC !== '%' &&
+            !(prevC && /[A-Za-z0-9@#%$`\\]/.test(prevC))) {
+          var j = i + 1;
+          while (j < s.length) {
+            var cj = s.charAt(j);
+            if (cj === '\\' && j + 1 < s.length) { j += 2; continue; }
+            if (cj === '$') {
+              var beforeJ = s.charAt(j - 1);
+              var afterJ = s.charAt(j + 1);
+              if (j > i + 1 && !/\s/.test(beforeJ) && beforeJ !== '$' &&
+                  !(afterJ && /[0-9$#%@]/.test(afterJ))) {
+                mathEnd = j;
+                break;
+              }
+              if (afterJ && /[0-9]/.test(afterJ)) break;
+            }
+            j++;
+          }
+        }
         cur += ch;
         continue;
       }
-      if (ch === '|' && inCode === 0 && !inMath) {
+      if (ch === '|' && inCode === 0 && mathEnd < 0) {
         cells.push(cur.trim());
         cur = '';
         continue;
@@ -1623,11 +1684,13 @@
         if (window.katex && typeof window.katex.render === 'function') {
           resolve(window.katex);
         } else {
+          if (s.parentNode) s.parentNode.removeChild(s);
           katexLoadPromise = null;
           reject(new Error('KaTeX unavailable after load'));
         }
       };
       s.onerror = function () {
+        if (s.parentNode) s.parentNode.removeChild(s);
         katexLoadPromise = null;
         reject(new Error('Failed to load ' + s.src));
       };
@@ -1738,7 +1801,10 @@
      ⚠️ 阅读时长就是拿它除以 350 算的 —— 两处必须走同一个函数，
         否则「1 千字」和「约 4 分钟」会互相打架。 */
   function charCount(src) {
-    return String(src || '').replace(/```[\s\S]*?```/g, ' ').replace(/\s+/g, '').length;
+    return String(src || '')
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/~~~[\s\S]*?~~~/g, ' ')
+      .replace(/\s+/g, '').length;
   }
 
   /* 中文阅读时长估算（约 350 字/分钟） */

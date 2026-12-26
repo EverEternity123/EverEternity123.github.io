@@ -15,7 +15,6 @@
   var TOKEN_KEY = 'ee-gh-token';
   var DRAFT_PREFIX = 'ee-draft:';
   var EDIT_MODE_KEY = 'ee-edit-mode';
-  var SCROLL_SYNC_KEY = 'ee-scroll-sync';
   var META_COLLAPSE_KEY = 'ee-meta-collapsed';
   var ADMIN_VIEW_KEY = 'ee-admin-view';
 
@@ -24,18 +23,20 @@
   var EXCERPT_LIMIT = 92;
   var SPLIT_MIN_WIDTH = 960;
 
-  /* 客户端图片自动优化配置：JPEG/PNG/BMP 自动转 WebP（最大宽 1920px，质量 0.85）；
-     跳过 GIF / SVG；若未缩放且 WebP 体积不小于原图，则保留原图。 */
+  /* 客户端图片自动优化配置：JPEG/PNG/BMP 自动转 WebP（最大宽/高 1920px，质量 0.85）；
+     跳过 GIF 保动画；出于 XSS 安全策略禁止上传原始 SVG；若未缩放且 WebP 体积不小于原图，则保留原图。 */
   var IMG_DIR = 'assets/img/post';
   var IMG_MAX_WIDTH = 1920;
+  var IMG_MAX_HEIGHT = 1920;
   var IMG_QUALITY = 0.85;
   var IMG_MAX_BYTES = 12 * 1024 * 1024;
-  var IMG_HINT_IDLE = '支持粘贴/拖拽图片 · 自动转 WebP 优化（最大宽 ' + IMG_MAX_WIDTH + 'px）';
+  var IMG_HINT_IDLE = '支持粘贴/拖拽图片 · 自动转 WebP 优化（最大 1920px）';
 
   var $ = function (s) { return document.querySelector(s); };
 
   var state = {
     token: '',
+    tokenSessionOnly: false,
     user: '',
     sha: null,              // 当前 data/posts.json 的 blob sha
     cacheHit: false,
@@ -45,12 +46,14 @@
     isNew: true,
     openedDraftKey: '',
     filterTag: '',
+    statusFilter: 'all',    // all | public | hidden | original | draft
+    sortBy: 'default',      // default | date | score | words
     q: '',
     previewId: '',
     listScroll: 0,
     site: null,
     siteSha: null,
-    siteMeta: null,         // data/site.json 只读缓存（用于 feed.xml description 与 build-site.js 逐字节一致）
+    siteMeta: null,         // data/site.json 只读缓存（用于 feed.xml / feed.json 与 build-site.js 逐字节一致）
     order: { ids: [], tags: [] },
     orderSha: null,
     tagOrder: [],
@@ -60,7 +63,8 @@
     batchSnapshot: null,
     tagEdit: null,
     editMode: 'write',      // 用户的期望模式：write | split | preview
-    scrollSync: true
+    deleteBusy: false,
+    uploadedPreviewUrls: Object.create(null)
   };
 
   /* ======================================================================
@@ -151,6 +155,7 @@
 
     var y = state.listScroll || 0;
     requestAnimationFrame(function () {
+      moveAdminThumb($('#ee-admin-view-switch'));
       var li = null;
       if (anchorId) {
         var rows = document.querySelectorAll('#list li[data-id]');
@@ -160,6 +165,22 @@
       }
       if (li && li.scrollIntoView) li.scrollIntoView({ block: 'center' });
       else window.scrollTo(0, y);
+    });
+  }
+
+  function notifySiteSync() {
+    try { sessionStorage.setItem('ee-sync', String(Date.now())); } catch (e) {}
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      try { navigator.serviceWorker.controller.postMessage({ type: 'EE_CLEAR_CACHE' }); } catch (e) {}
+    }
+  }
+
+  function revokeUploadedPreviews() {
+    var map = state.uploadedPreviewUrls;
+    if (!map) return;
+    Object.keys(map).forEach(function (k) {
+      try { URL.revokeObjectURL(map[k]); } catch (e) {}
+      delete map[k];
     });
   }
 
@@ -266,6 +287,8 @@
     }).then(function (res) {
       var expHdr = res.headers && res.headers.get && res.headers.get('github-authentication-token-expiration');
       if (expHdr) checkTokenExpiration(expHdr);
+      var retryAfterRaw = res.headers && res.headers.get && res.headers.get('retry-after');
+      var retryAfterSec = retryAfterRaw ? parseInt(retryAfterRaw, 10) : 0;
       return res.text().then(function (text) {
         var data = null;
         try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
@@ -273,16 +296,25 @@
           var err = new Error(ghError(res.status, data));
           err.status = res.status;
           err.ghMessage = (data && data.message) || '';
+          if (retryAfterSec > 0 && isFinite(retryAfterSec)) err.retryAfter = retryAfterSec;
           throw err;
         }
         return data;
       });
     }).catch(function (err) {
-      var retryable = (!err || !err.status || err.status >= 500) && (attempt || 0) < 2;
-      var safeMethod = method === 'GET' || options.retryable === true;
-      if (retryable && safeMethod) {
-        return delay(450 * ((attempt || 0) + 1)).then(function () {
-          return gh(path, options, (attempt || 0) + 1);
+      var tries = attempt || 0;
+      var isRateLimit = !!err && (
+        err.status === 429 ||
+        (err.status === 403 && /rate limit|secondary|abuse/i.test(String(err.ghMessage || '')))
+      );
+      var isTransient = !err || !err.status || err.status >= 500;
+      var safeMethod = method === 'GET' || options.retryable === true || isRateLimit;
+      if ((isRateLimit || isTransient) && safeMethod && tries < (isRateLimit ? 3 : 2)) {
+        var waitMs = isRateLimit
+          ? Math.min(15000, Math.max(1000, (err.retryAfter ? err.retryAfter * 1000 : 1200 * Math.pow(2, tries))))
+          : (450 * (tries + 1));
+        return delay(waitMs).then(function () {
+          return gh(path, options, tries + 1);
         });
       }
       throw err;
@@ -854,6 +886,83 @@
     ].join('\n');
   }
 
+  function buildFeedJson(pubPosts, siteData) {
+    var base = (CFG.siteUrl || 'https://evereternity123.github.io').replace(/\/+$/, '');
+    var sd = siteData || state.site || state.siteMeta || null;
+    var siteDesc = (sd && sd.hero && sd.hero.tagline)
+      ? String(sd.hero.tagline)
+      : 'Ever Eternity 的个人博客';
+    var latest = pubPosts.slice(0, 20);
+    var feed = {
+      version: 'https://jsonfeed.org/version/1.1',
+      title: 'Ever Eternity',
+      home_page_url: base + '/',
+      feed_url: base + '/feed.json',
+      description: siteDesc,
+      icon: base + '/assets/img/icon-512.png',
+      favicon: base + '/assets/img/favicon-32.png',
+      language: 'zh-CN',
+      authors: [{ name: defaultAuthor(), url: base + '/about.html' }],
+      items: latest.map(function (p) {
+        var url = base + '/p/' + encodeURIComponent(p.id) + '.html';
+        var summary = String(p.lede || MD.excerpt(p.content || '', 160));
+        var rendered = absolutizeRelativeAssetsInHtml(MD.render(p.content || ''), base);
+        var item = {
+          id: url,
+          url: url,
+          title: String(p.title || '文章'),
+          summary: summary,
+          content_html: rendered,
+          authors: [{ name: p.author ? String(p.author) : defaultAuthor() }]
+        };
+        if (/^\d{4}-\d{2}-\d{2}$/.test(String(p.date || ''))) {
+          item.date_published = p.date + 'T00:00:00+08:00';
+        }
+        if (Array.isArray(p.tags) && p.tags.length) {
+          item.tags = p.tags.map(String);
+        }
+        var cover = coverOfPost(p, base);
+        if (!cover.isDefault) item.image = cover.url;
+        return item;
+      })
+    };
+    return JSON.stringify(feed, null, 2) + '\n';
+  }
+
+  function buildSanitizedOrder(orderData, pubPosts) {
+    var pubIds = Object.create(null);
+    var pubTags = Object.create(null);
+    pubPosts.forEach(function (p) {
+      pubIds[String(p.id)] = true;
+      if (Array.isArray(p.tags)) {
+        p.tags.forEach(function (t) { pubTags[String(t)] = true; });
+      }
+    });
+    var seenIds = Object.create(null);
+    var ids = [];
+    if (orderData && Array.isArray(orderData.ids)) {
+      orderData.ids.forEach(function (id) {
+        var s = String(id);
+        if (pubIds[s] && !seenIds[s]) {
+          seenIds[s] = true;
+          ids.push(s);
+        }
+      });
+    }
+    var seenTags = Object.create(null);
+    var tags = [];
+    if (orderData && Array.isArray(orderData.tags)) {
+      orderData.tags.forEach(function (t) {
+        var s = String(t);
+        if (pubTags[s] && !seenTags[s]) {
+          seenTags[s] = true;
+          tags.push(s);
+        }
+      });
+    }
+    return { ids: ids, tags: tags };
+  }
+
   /* 以下 3 个 HTML 注入工具函数与 .tools/build-site.js 完全一致（且统一用回调避免 $$ / $& 被误解析） */
   function setOpeningTagAttr(openTag, name, value) {
     var attrRe = new RegExp('\\s' + name + '(?:="[^"]*"|=\'[^\']*\'|=[^\\s>]+)?(?=\\s|>)', 'i');
@@ -880,7 +989,7 @@
     });
   }
 
-  /* 用 post.html 模板生成单篇完整预渲染静态页 p/<id>.html（与 .tools/build-site.js 100% 对齐） */
+  /* 用 post.html 模板生成单篇完整预渲染静态页 p/<id>.html（与 .tools/build-site.js 100% 逐字节对齐） */
   function renderStaticPostHtml(tpl, post) {
     var base = (CFG.siteUrl || 'https://evereternity123.github.io').replace(/\/+$/, '');
     var siteName = 'Ever Eternity';
@@ -898,8 +1007,15 @@
     var hasIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(dateStr);
     var datePublished = hasIsoDate ? (dateStr + 'T00:00:00+08:00') : undefined;
 
-    var jsonLd = {
-      '@context': 'https://schema.org',
+    var breadcrumbLd = {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首页', item: base + '/' },
+        { '@type': 'ListItem', position: 2, name: '全部文章', item: base + '/archive.html' },
+        { '@type': 'ListItem', position: 3, name: title, item: url }
+      ]
+    };
+    var blogPostingLd = {
       '@type': 'BlogPosting',
       headline: title,
       description: desc,
@@ -911,8 +1027,12 @@
       wordCount: words,
       inLanguage: 'zh-CN'
     };
-    if (datePublished) jsonLd.datePublished = datePublished;
-    if (tags.length) jsonLd.keywords = tags;
+    if (datePublished) blogPostingLd.datePublished = datePublished;
+    if (tags.length) blogPostingLd.keywords = tags;
+    var jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [blogPostingLd, breadcrumbLd]
+    };
 
     var seoLines = [
       '<!-- EE:SEO:START -->',
@@ -952,15 +1072,20 @@
       : ('约 ' + words + ' 字 · 约 ' + MD.readingTime(post.content || '') + ' 分钟读完');
     var hasAi = Boolean(post.ai && String(post.ai).trim()) && post.aiOff !== true;
     var aiHtml = hasAi ? MD.render(String(post.ai)) : '';
-    var safeSource = post.source
-      ? (typeof MD.safeUrl === 'function' ? MD.safeUrl(post.source, { allowMailto: false }) : String(post.source))
+    var safeSource = post.source && /^https?:\/\//i.test(String(post.source).trim())
+      ? (typeof MD.safeUrl === 'function' ? MD.safeUrl(post.source, { allowMailto: false }) : String(post.source).trim())
       : '';
+    var sourceGone = post.sourceGone === true;
+    var selfRelUrl = 'p/' + encodeURIComponent(pid) + '.html';
 
     var out = tpl;
     out = out.replace('<!-- EE:BASE -->', function () { return '<base href="../">'; });
     out = out.replace(/<!-- EE:SEO:START -->[\s\S]*?<!-- EE:SEO:END -->/, function () { return seoBlock; });
     out = out.replace('<!-- EE:POST_ID -->', function () {
-      return '<script>window.EE_POST_ID = ' + safeJsonForScript(pid) + '; window.EE_PRERENDERED = true;</script>';
+      return '<meta name="ee-post-id" content="' + esc(pid) + '">\n<meta name="ee-prerendered" content="1">';
+    });
+    out = out.replace('href="#post-main"', function () {
+      return 'href="' + selfRelUrl + '#post-main"';
     });
 
     out = setElementContentById(out, 'h1', 'post-title', esc(title));
@@ -1000,26 +1125,49 @@
     out = updateOpeningTagById(out, 'button', 'ai-toggle', function (open) {
       return setOpeningTagAttr(open, 'hidden', hasAi ? false : true);
     });
-    out = updateOpeningTagById(out, 'a', 'post-source', function (open) {
-      if (safeSource) {
+    if (safeSource) {
+      out = updateOpeningTagById(out, 'a', 'post-source', function (open) {
         var next = setOpeningTagAttr(open, 'href', safeSource);
+        next = setOpeningTagAttr(next, 'class', sourceGone ? 'ai-source is-gone' : 'ai-source');
+        if (sourceGone) next = setOpeningTagAttr(next, 'title', '该原文已被原作者或平台删除，点击仍可尝试访问原地址');
         return setOpeningTagAttr(next, 'hidden', false);
+      });
+      if (sourceGone) {
+        out = out.replace(/(<a\b[^>]*\bid="post-source"[^>]*>[\s\S]*?<span>)([^<]*)(<\/span>)/i, '$1查看原文（已失效）$3');
       }
-      return setOpeningTagAttr(open, 'hidden', true);
-    });
-    out = setElementContentById(out, 'div', 'ai-intro-inner', aiHtml);
+    } else if (sourceGone) {
+      out = updateOpeningTagById(out, 'a', 'post-source', function (open) {
+        var next = setOpeningTagAttr(open, 'href', null);
+        next = setOpeningTagAttr(next, 'class', 'ai-source is-gone is-gone-nolink');
+        next = setOpeningTagAttr(next, 'aria-disabled', 'true');
+        next = setOpeningTagAttr(next, 'title', '原出处已删且未留存链接');
+        return setOpeningTagAttr(next, 'hidden', false);
+      });
+      out = out.replace(/(<a\b[^>]*\bid="post-source"[^>]*>[\s\S]*?<span>)([^<]*)(<\/span>)/i, '$1原文已失效$3');
+    } else {
+      out = updateOpeningTagById(out, 'a', 'post-source', function (open) {
+        return setOpeningTagAttr(open, 'hidden', true);
+      });
+    }
+    var rewriteFragmentLinks = function (h) {
+      return h.replace(/href="#([^"]+)"/g, 'href="' + selfRelUrl + '#$1"');
+    };
+    out = setElementContentById(out, 'div', 'ai-intro-inner', rewriteFragmentLinks(aiHtml));
 
-    out = setElementContentById(out, 'article', 'post-body', bodyHtml, function (open) {
+    out = setElementContentById(out, 'article', 'post-body', rewriteFragmentLinks(bodyHtml), function (open) {
       return setOpeningTagAttr(open, 'data-prerendered', pid);
     });
 
     return out;
   }
 
-  /* 拿远端树路径 -> blob sha 映射（用于：1. 安全删除，避免删不存在文件报 422；2. SHA 比对跳过未变更文件） */
+  /* 拿远端树路径 -> blob sha 映射（用于并发冲突预检、安全删除、SHA 去重跳过未变更文件） */
   function fetchRemoteTreeMap(treeSha) {
     return gh(repoBasePath() + '/git/trees/' + encodeURIComponent(treeSha) + '?recursive=1')
       .then(function (data) {
+        if (data && data.truncated) {
+          throw new Error('仓库文件树被 GitHub 截断，已中止写入以防误删。请改用本地脚本提交');
+        }
         var map = Object.create(null);
         var list = (data && data.tree) || [];
         for (var i = 0; i < list.length; i++) {
@@ -1029,14 +1177,46 @@
       });
   }
 
+  /* 将 UTF-8 文本树条按批叠加写入 /git/trees（每批 <= 80 项且 <= 3 MB），彻底避免全站重建触发 260 次 /git/blobs 限流 */
+  function createTreeStacked(repoBase, baseTreeSha, entries, onProgress) {
+    var MAX_ITEMS = 80;
+    var MAX_BYTES = 3 * 1024 * 1024;
+    var batches = [];
+    var cur = [], curBytes = 0;
+    entries.forEach(function (ent) {
+      var sz = ent.content ? (ent.content.length * 2 + 256) : 256;
+      if (cur.length && (cur.length >= MAX_ITEMS || curBytes + sz > MAX_BYTES)) {
+        batches.push(cur);
+        cur = [];
+        curBytes = 0;
+      }
+      cur.push(ent);
+      curBytes += sz;
+    });
+    if (cur.length) batches.push(cur);
+
+    var p = Promise.resolve(baseTreeSha);
+    batches.forEach(function (batch, idx) {
+      p = p.then(function (prevTree) {
+        if (onProgress) {
+          var pct = 0.25 + ((idx + 1) / Math.max(1, batches.length)) * 0.65;
+          onProgress('正在打包提交批次 ' + (idx + 1) + ' / ' + batches.length + '…', pct);
+        }
+        return gh(repoBase + '/git/trees', {
+          method: 'POST',
+          retryable: true,
+          body: { base_tree: prevTree, tree: batch }
+        }).then(function (res) { return res.sha; });
+      });
+    });
+    return p;
+  }
+
   /* 单次原子提交（Git Data API）：
      一次 commit 同时写入 data/posts.json + data/index.json + data/search.json
-     + data/c/<id>.json + p/<id>.html（隐藏/删除时安全清理）+ sitemap.xml + feed.xml
-     （+ 可选 data/order.json）。
-     支持：
-     - 单篇发文/编辑/隐藏/删除：targetPosts = post 或 [ { post, deleted } ]
-     - 全站重建：opts.rebuildAll = true
-     - 409 / 422 非快进冲突自动检测与重试（若远端 posts.json 未被别人改过则无缝重挂新基线） */
+     + data/c/<id>.json + p/<id>.html（隐藏/删除时安全清理）+ sitemap.xml + feed.xml + feed.json
+     （+ 可选 data/order.json，严格过滤隐藏文章与隐藏标签）。
+     内置并发远端 posts.json SHA 预检 + 批量内联树提交 + 409/422 非快进冲突自动重试。 */
   function commitAtomic(message, targetPosts, opts) {
     opts = opts || {};
     var branch = CFG.branch || 'main';
@@ -1061,17 +1241,17 @@
     filesToWrite.push({ path: 'data/search.json', text: searchJson });
     filesToWrite.push({ path: 'sitemap.xml', text: sitemapXml });
 
-    if (opts.orderPayload) {
+    var sanitizedOrder = opts.orderPayload ? buildSanitizedOrder(opts.orderPayload, pubPosts) : null;
+    if (sanitizedOrder) {
       filesToWrite.push({
         path: orderPath(),
-        text: jsonText(opts.orderPayload),
+        text: jsonText(sanitizedOrder),
         isOrder: true
       });
     }
 
     var postsNeedingStatic = [];
     var delPathsMap = Object.create(null);
-    var needTreeScan = !!opts.rebuildAll;
 
     if (opts.rebuildAll) {
       pubPosts.forEach(function (p) {
@@ -1091,7 +1271,6 @@
         if (del || p.hidden) {
           delPathsMap[cPath] = true;
           delPathsMap[pPath] = true;
-          needTreeScan = true;
         } else {
           filesToWrite.push({ path: cPath, text: jsonText(postBodyOf(p)) });
           postsNeedingStatic.push(p);
@@ -1101,12 +1280,10 @@
 
     if (onProgress) onProgress('正在获取模板与仓库最新状态…', 0.08);
 
-    // 关键修复：ghRaw 必须传 contentsPathOf('post.html')（以前漏了前缀导致静默 404）
     var tplPromise = postsNeedingStatic.length
       ? ghRaw(contentsPathOf('post.html'), branch).catch(function () { return ''; })
       : Promise.resolve('');
 
-    // 若尚未加载 site.json，顺手并行拉一次（~1KB），让 feed.xml description 与 build-site.js 逐字节一致
     var siteMetaP = (state.site || state.siteMeta)
       ? Promise.resolve(state.site || state.siteMeta)
       : ghRaw(contentsPathOf(sitePath()), branch)
@@ -1124,7 +1301,7 @@
     var remoteTree = null;
     var newPostsSha = '';
     var newOrderSha = '';
-    var uploadedEntries = null;
+    var treeEntries = null;
 
     return Promise.all([tplPromise, headRefP, siteMetaP]).then(function (triple) {
       var tpl = triple[0];
@@ -1133,30 +1310,35 @@
       parentSha = ref.object.sha;
 
       filesToWrite.push({ path: 'feed.xml', text: buildFeedXml(pubPosts, siteData) });
+      filesToWrite.push({ path: 'feed.json', text: buildFeedJson(pubPosts, siteData) });
 
       if (postsNeedingStatic.length) {
         if (!tpl || tpl.indexOf('<!-- EE:POST_ID -->') < 0) {
-          if (opts.rebuildAll) {
-            throw new Error('未能读取到有效的 post.html 模板，已中止全站重建');
-          }
-        } else {
-          postsNeedingStatic.forEach(function (p) {
-            filesToWrite.push({
-              path: 'p/' + p.id + '.html',
-              text: renderStaticPostHtml(tpl, p)
-            });
-          });
+          throw new Error('未能读取到有效的 post.html 模板，已中止本次提交（请检查网络后重试）');
         }
+        postsNeedingStatic.forEach(function (p) {
+          filesToWrite.push({
+            path: 'p/' + p.id + '.html',
+            text: renderStaticPostHtml(tpl, p)
+          });
+        });
       }
 
       return gh(repoBase + '/git/commits/' + parentSha);
     }).then(function (parentCommit) {
       baseTreeSha = parentCommit.tree.sha;
-      if (!needTreeScan) return null;
-      if (onProgress) onProgress('正在比对远端文件树…', 0.16);
+      if (onProgress) onProgress('正在校验远端版本并比对文件树…', 0.16);
       return fetchRemoteTreeMap(baseTreeSha);
     }).then(function (treeMap) {
       remoteTree = treeMap;
+
+      // P0-1 并发编辑预检：写入 posts.json 前强制核对远端 HEAD 的 posts.json SHA
+      if (!opts.skipPosts && expectedPostsSha && remoteTree &&
+          remoteTree[postsPath] && remoteTree[postsPath] !== expectedPostsSha) {
+        var preConflict = new Error('远端 posts.json 已被其他设备或脚本更新，已阻止覆盖！请先点「刷新」合并最新内容后再保存');
+        preConflict.status = 409;
+        throw preConflict;
+      }
 
       // 全站重建：扫描远端 data/c/*.json 和 p/*.html，清理隐藏/已删除文章残留
       if (opts.rebuildAll && remoteTree) {
@@ -1175,128 +1357,102 @@
         return !remoteTree || Boolean(remoteTree[dp]);
       });
 
-      // 利用本地 Git Blob SHA-1 跳过未变更文件（在全站重建时节省大量 API 请求）
-      var filterPromise = remoteTree
-        ? Promise.all(filesToWrite.map(function (f) {
-            return gitBlobShaText(f.text).then(function (localSha) {
-              if (localSha && remoteTree[f.path] === localSha) {
-                if (f.isPosts) newPostsSha = localSha;
-                if (f.isOrder) newOrderSha = localSha;
-                return null;
-              }
-              return f;
-            });
-          })).then(function (arr) { return arr.filter(Boolean); })
-        : Promise.resolve(filesToWrite);
-
-      return filterPromise.then(function (changedFiles) {
+      // 利用本地 Git Blob SHA-1 跳过未变更文件，同时记录写入后的新 SHA
+      return Promise.all(filesToWrite.map(function (f) {
+        return gitBlobShaText(f.text).then(function (localSha) {
+          if (f.isPosts && localSha) newPostsSha = localSha;
+          if (f.isOrder && localSha) newOrderSha = localSha;
+          if (localSha && remoteTree && remoteTree[f.path] === localSha) {
+            return null;
+          }
+          return f;
+        });
+      })).then(function (arr) {
+        var changedFiles = arr.filter(Boolean);
         if (!changedFiles.length && !realDelPaths.length) {
           return { unchanged: true };
         }
-
-        var doneUpload = 0;
-        var totalUpload = changedFiles.length;
-        if (onProgress) {
-          onProgress(
-            totalUpload
-              ? ('正在上传变更文件 0 / ' + totalUpload + '…')
-              : ('正在清理 ' + realDelPaths.length + ' 个过期文件…'),
-            0.22
-          );
-        }
-
-        return mapWithConcurrency(changedFiles, 6, function (f) {
-          return gh(repoBase + '/git/blobs', {
-            method: 'POST',
-            retryable: true,
-            body: { content: b64encode(f.text), encoding: 'base64' }
-          }).then(function (b) {
-            if (f.isPosts) newPostsSha = b.sha;
-            if (f.isOrder) newOrderSha = b.sha;
-            doneUpload++;
-            if (onProgress && totalUpload) {
-              var pct = 0.22 + (doneUpload / totalUpload) * 0.66;
-              onProgress('正在上传变更文件 ' + doneUpload + ' / ' + totalUpload + '…', pct);
-            }
-            return { path: f.path, mode: '100644', type: 'blob', sha: b.sha };
-          });
-        }).then(function (entries) {
-          realDelPaths.forEach(function (dp) {
-            entries.push({ path: dp, mode: '100644', type: 'blob', sha: null });
-          });
-          uploadedEntries = entries;
-          return {
-            unchanged: false,
-            writtenCount: changedFiles.length,
-            deletedCount: realDelPaths.length
-          };
+        treeEntries = changedFiles.map(function (f) {
+          return { path: f.path, mode: '100644', type: 'blob', content: f.text };
         });
+        realDelPaths.forEach(function (dp) {
+          treeEntries.push({ path: dp, mode: '100644', type: 'blob', sha: null });
+        });
+        return {
+          unchanged: false,
+          writtenCount: changedFiles.length,
+          deletedCount: realDelPaths.length
+        };
       });
     }).then(function (prep) {
       if (prep.unchanged) return prep;
 
       function finalizeCommit(curParentSha, curBaseTree, retryLeft) {
-        if (onProgress) onProgress('正在生成原子提交…', 0.92);
-        return gh(repoBase + '/git/trees', {
-          method: 'POST',
-          body: { base_tree: curBaseTree, tree: uploadedEntries }
-        }).then(function (newTree) {
-          return gh(repoBase + '/git/commits', {
-            method: 'POST',
-            body: { message: message, tree: newTree.sha, parents: [curParentSha] }
-          });
-        }).then(function (newCommit) {
-          return gh(repoBase + '/git/refs/heads/' + encodeURIComponent(branch), {
-            method: 'PATCH',
-            body: { sha: newCommit.sha, force: false }
-          }).then(function () {
-            if (onProgress) onProgress('发布完成！', 1);
-            if (!opts.skipPosts && newPostsSha) {
-              state.sha = newPostsSha;
-              cacheSet(CACHE_KEY_POSTS, { sha: state.sha, text: postsJson, ts: Date.now() });
-            }
-            if (opts.orderPayload && newOrderSha) state.orderSha = newOrderSha;
-            state.posts = applyOrder(state.posts);
-            return {
-              unchanged: false,
-              writtenCount: prep.writtenCount,
-              deletedCount: prep.deletedCount,
-              commit: { sha: newCommit.sha }
-            };
-          });
-        }).catch(function (err) {
-          var isConflict = err && (err.status === 409 || err.status === 422);
-          if (!isConflict || retryLeft <= 0) throw err;
-          // 409/422 fast-forward 冲突恢复：检查远端 posts.json 是否被他人改动
-          return delay(450).then(function () {
-            return Promise.all([
-              gh(repoBase + '/git/ref/heads/' + encodeURIComponent(branch)),
-              opts.skipPosts ? Promise.resolve(null) : ghContentsMeta(postsPath, branch)
-            ]);
-          }).then(function (resPair) {
-            var latestRef = resPair[0];
-            var latestPostsMeta = resPair[1];
-            if (!opts.skipPosts && expectedPostsSha && latestPostsMeta &&
-                latestPostsMeta.sha !== expectedPostsSha) {
-              var conflictErr = new Error('远端 posts.json 在别处被修改过了，请先点「刷新」合并最新内容后再保存');
-              conflictErr.status = 409;
-              throw conflictErr;
-            }
-            var nextParent = latestRef.object.sha;
-            return gh(repoBase + '/git/commits/' + nextParent).then(function (c) {
-              return finalizeCommit(nextParent, c.tree.sha, retryLeft - 1);
+        return createTreeStacked(repoBase, curBaseTree, treeEntries, onProgress)
+          .then(function (newTreeSha) {
+            if (onProgress) onProgress('正在生成原子提交…', 0.92);
+            return gh(repoBase + '/git/commits', {
+              method: 'POST',
+              body: { message: message, tree: newTreeSha, parents: [curParentSha] }
+            });
+          }).then(function (newCommit) {
+            return gh(repoBase + '/git/refs/heads/' + encodeURIComponent(branch), {
+              method: 'PATCH',
+              body: { sha: newCommit.sha, force: false }
+            }).then(function () {
+              if (onProgress) onProgress('发布完成！', 1);
+              if (!opts.skipPosts) {
+                if (newPostsSha) {
+                  state.sha = newPostsSha;
+                  cacheSet(CACHE_KEY_POSTS, { sha: state.sha, text: postsJson, ts: Date.now() });
+                } else {
+                  state.sha = null;
+                  cacheDel(CACHE_KEY_POSTS);
+                }
+              }
+              if (sanitizedOrder) {
+                state.order = sanitizedOrder;
+                if (newOrderSha) state.orderSha = newOrderSha;
+              }
+              state.posts = applyOrder(state.posts);
+              notifySiteSync();
+              return {
+                unchanged: false,
+                writtenCount: prep.writtenCount,
+                deletedCount: prep.deletedCount,
+                commit: { sha: newCommit.sha }
+              };
+            });
+          }).catch(function (err) {
+            var isConflict = err && (err.status === 409 || err.status === 422);
+            if (!isConflict || retryLeft <= 0) throw err;
+            return delay(450).then(function () {
+              return gh(repoBase + '/git/ref/heads/' + encodeURIComponent(branch));
+            }).then(function (latestRef) {
+              var nextParent = latestRef.object.sha;
+              return gh(repoBase + '/git/commits/' + nextParent).then(function (c) {
+                return fetchRemoteTreeMap(c.tree.sha).then(function (latestMap) {
+                  if (!opts.skipPosts && expectedPostsSha && latestMap &&
+                      latestMap[postsPath] && latestMap[postsPath] !== expectedPostsSha) {
+                    var conflictErr = new Error('远端 posts.json 在别处被修改过了，请先点「刷新」合并最新内容后再保存');
+                    conflictErr.status = 409;
+                    throw conflictErr;
+                  }
+                  return finalizeCommit(nextParent, c.tree.sha, retryLeft - 1);
+                });
+              });
             });
           });
-        });
       }
 
       return finalizeCommit(parentSha, baseTreeSha, 2);
     });
   }
 
-  /* 只写 data/order.json（仅当只调整顺序、未改动任何文章内容/标签/隐藏状态时使用） */
+  /* 只写 data/order.json（仅当只调整顺序、未改动任何文章内容/标签/隐藏状态时使用，严格排除隐藏文章） */
   function commitOrder(message, ids, tags) {
-    var payload = { ids: ids, tags: tags || [] };
+    var pubPosts = state.posts.filter(function (p) { return !p.hidden; });
+    var payload = buildSanitizedOrder({ ids: ids, tags: tags || [] }, pubPosts);
     var body = {
       message: message,
       content: b64encode(jsonText(payload)),
@@ -1307,6 +1463,8 @@
     return gh(contentsPathOf(orderPath()), { method: 'PUT', body: body })
       .then(function (data) {
         if (data && data.content && data.content.sha) state.orderSha = data.content.sha;
+        state.order = payload;
+        notifySiteSync();
       });
   }
 
@@ -1342,7 +1500,7 @@
       '确定要一键重建全站静态页与索引吗？\n\n' +
       '将在一次原子提交中：\n' +
       '· 重新生成全部 ' + pubCount + ' 篇公开文章的 p/<id>.html 与 data/c/<id>.json\n' +
-      '· 重建 data/index.json、data/search.json、feed.xml、sitemap.xml\n' +
+      '· 重建 data/index.json、data/search.json、feed.xml、feed.json、sitemap.xml\n' +
       '· 自动清理隐藏或已删除文章的残留文件（未变更文件会自动跳过）'
     )) return;
 
@@ -1394,11 +1552,32 @@
     $('#token-form').hidden = false;
   }
 
-  function setToken(t) {
+  function getSavedToken() {
+    var s = '';
+    try { s = sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    if (s) {
+      state.tokenSessionOnly = true;
+      return s;
+    }
+    try { s = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    state.tokenSessionOnly = false;
+    return s;
+  }
+
+  function setToken(t, sessionOnly) {
     state.token = t || '';
+    if (typeof sessionOnly === 'boolean') state.tokenSessionOnly = sessionOnly;
     try {
-      if (t) localStorage.setItem(TOKEN_KEY, t);
-      else localStorage.removeItem(TOKEN_KEY);
+      if (!t) {
+        localStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem(TOKEN_KEY);
+      } else if (state.tokenSessionOnly) {
+        sessionStorage.setItem(TOKEN_KEY, t);
+        localStorage.removeItem(TOKEN_KEY);
+      } else {
+        localStorage.setItem(TOKEN_KEY, t);
+        sessionStorage.removeItem(TOKEN_KEY);
+      }
     } catch (e) {}
   }
 
@@ -1437,35 +1616,48 @@
     }
   }
 
-  function connect(token, onProgress) {
+  function connect(token, onProgress, sessionOnly) {
     state.token = token;
+    if (typeof sessionOnly === 'boolean') state.tokenSessionOnly = sessionOnly;
     tokenExpChecked = false;
     var userP = gh('/user').then(function (me) { state.user = me.login; });
     var repoP = gh(repoBasePath()).then(function (repo) {
       if (repo && repo.permissions && repo.permissions.push === false) {
-        throw new Error('这个令牌没有该仓库的写入权限：请把 Contents 权限设为 Read and write');
+        var pe = new Error('这个令牌没有该仓库的写入权限：请把 Contents 权限设为 Read and write');
+        pe.missingPushPerm = true;
+        throw pe;
       }
     });
     var postsP = loadPosts({ onProgress: onProgress });
     return Promise.all([userP, repoP, postsP]).then(function () {
-      setToken(token);
+      setToken(token, state.tokenSessionOnly);
       $('#f-token').value = '';
       renderList();
       show('list');
       toast('已连接 ' + CFG.owner + '/' + CFG.repo +
+            (state.tokenSessionOnly ? '（仅本次会话）' : '') +
             (state.cacheHit ? '（远端没变，用的是本机缓存）' : ''));
     });
   }
 
   function disconnect() {
-    setToken('');
+    clearTimeout(draftTimer);
+    clearTimeout(previewTimer);
+    revokeUploadedPreviews();
+    cacheDel(CACHE_KEY_POSTS);
+    setToken('', false);
     tokenExpChecked = false;
     var expBanner = $('#token-exp-banner');
     if (expBanner) { expBanner.hidden = true; expBanner.textContent = ''; }
     state.user = '';
     state.sha = null;
     state.posts = [];
+    state.editing = null;
+    state.original = null;
+    state.openedDraftKey = '';
     state.filterTag = '';
+    state.statusFilter = 'all';
+    state.sortBy = 'default';
     state.q = '';
     state.previewId = '';
     state.site = null;
@@ -1480,6 +1672,10 @@
     state.batchSnapshot = null;
     state.tagEdit = null;
     $('#f-token').value = '';
+    var sb = $('#admin-search');
+    if (sb) { sb.value = ''; sb.__eeLastQ = null; }
+    var sc = $('#btn-search-clear');
+    if (sc) sc.hidden = true;
     renderConnect();
     show('connect');
   }
@@ -1504,18 +1700,65 @@
 
   function matchQuery(p, q) {
     if (!q) return true;
-    var hay = [p.title, p.lede || '', (p.tags || []).join(' '),
-               p.author || '', p.content || '']
+    var terms = q.split(/\s+/).filter(Boolean);
+    if (!terms.length) return true;
+    var hay = [p.id || '', p.title || '', p.lede || '', (p.tags || []).join(' '),
+               p.author || '', p.ai || '', p.content || '']
                 .join(' ').toLowerCase();
-    return hay.indexOf(q) !== -1;
+    for (var i = 0; i < terms.length; i++) {
+      if (hay.indexOf(terms[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function draftIdSet() {
+    var set = Object.create(null);
+    listDrafts().forEach(function (d) {
+      if (d.post && d.post.id) set[d.post.id] = true;
+    });
+    return set;
+  }
+
+  function updateDraftBadge() {
+    var badge = $('#draft-count-badge');
+    if (!badge) return;
+    var n = listDrafts().length;
+    badge.textContent = String(n);
+    badge.hidden = n === 0;
   }
 
   function visiblePosts() {
     var q = state.q;
-    return state.posts.filter(function (p) {
+    var st = state.batch ? 'all' : (state.statusFilter || 'all');
+    var dSet = st === 'draft' ? draftIdSet() : null;
+    var defAuth = defaultAuthor();
+    var filtered = state.posts.filter(function (p) {
       if (state.filterTag && (p.tags || []).indexOf(state.filterTag) === -1) return false;
+      if (st === 'public' && p.hidden === true) return false;
+      if (st === 'hidden' && p.hidden !== true) return false;
+      if (st === 'original' && p.author && p.author !== defAuth) return false;
+      if (st === 'draft' && (!dSet || !dSet[p.id])) return false;
       return matchQuery(p, q);
     });
+    var sort = state.batch ? 'default' : (state.sortBy || 'default');
+    if (sort === 'date') {
+      return filtered.slice().sort(byDateDesc);
+    }
+    if (sort === 'score') {
+      return filtered.slice().sort(function (a, b) {
+        var sa = typeof a.score === 'number' ? a.score : -1;
+        var sb = typeof b.score === 'number' ? b.score : -1;
+        return sb !== sa ? (sb - sa) : byDateDesc(a, b);
+      });
+    }
+    if (sort === 'words') {
+      return filtered.slice().sort(function (a, b) {
+        var wa = MD.charCount(a.content || '');
+        var wb = MD.charCount(b.content || '');
+        return wb !== wa ? (wb - wa) : byDateDesc(a, b);
+      });
+    }
+    return filtered;
   }
 
   function renderTagbar() {
@@ -1732,18 +1975,35 @@
 
     if (batch) {
       state.filterTag = '';
+      state.statusFilter = 'all';
+      state.sortBy = 'default';
       state.q = '';
       var sb = $('#admin-search');
       if (sb) { sb.value = ''; sb.__eeLastQ = null; }
       var sc = $('#btn-search-clear');
       if (sc) sc.hidden = true;
     }
+    updateDraftBadge();
     renderTagbar();
     var tagbarEl = $('#admin-tagbar');
     if (tagbarEl && batch) tagbarEl.hidden = true;
 
+    var filterBar = $('#admin-list-filters');
+    if (filterBar) {
+      Array.prototype.forEach.call(filterBar.querySelectorAll('.filter-pill[data-status]'), function (b) {
+        var on = b.getAttribute('data-status') === (state.statusFilter || 'all');
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(filterBar.querySelectorAll('.sort-pill[data-sort]'), function (b) {
+        var on = b.getAttribute('data-sort') === (state.sortBy || 'default');
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
     var shown = visiblePosts();
-    var narrowed = state.filterTag || state.q;
+    var narrowed = state.filterTag || state.q || (state.statusFilter && state.statusFilter !== 'all');
     $('#count-pill').textContent = narrowed
       ? shown.length + ' / ' + state.posts.length + ' 篇'
       : state.posts.length + ' 篇';
@@ -1754,9 +2014,11 @@
       ? '还没有文章，没什么可编辑的。'
       : (state.q
           ? '没有匹配「' + state.q + '」的文章。'
-          : (state.filterTag
-              ? '没有「' + state.filterTag + '」标签的文章。'
-              : '还没有文章，点右上角开始写第一篇。'));
+          : (state.statusFilter && state.statusFilter !== 'all'
+              ? '当前筛选条件下没有文章。'
+              : (state.filterTag
+                  ? '没有「' + state.filterTag + '」标签的文章。'
+                  : '还没有文章，点右上角开始写第一篇。')));
 
     $('#repo-strip').innerHTML =
       '<span class="repo-name"><span class="repo-ok">●</span><span>' +
@@ -1777,7 +2039,8 @@
 
     ul.innerHTML = shown.map(function (p, i) {
       var isHidden = p.hidden === true;
-      var author = p.author
+      var isOrig = !p.author || p.author === defaultAuthor();
+      var author = !isOrig
         ? '<span class="pill pill-author">' + esc(p.author) + '</span>'
         : '<span class="pill pill-original">原创</span>';
       var hiddenPill = isHidden ? '<span class="pill pill-hidden">已隐藏</span>' : '';
@@ -1791,12 +2054,16 @@
         var tags = (p.tags || []).map(function (t) {
           return '<span class="pill">' + esc(t) + '</span>';
         }).join(' ');
+        var liveLink = isHidden ? '' :
+          '<a class="btn btn-live-link" href="p/' + esc(encodeURIComponent(p.id)) + '.html"' +
+            ' target="_blank" rel="noopener noreferrer" title="新窗口打开线上文章页" aria-label="打开线上文章页">↗</a>';
         inner =
           '<div class="info">' +
             '<div class="ttl">' + esc(p.title) + '</div>' +
             metaStart + author + tags + scorePill + '</div>' +
           '</div>' +
           '<div class="ops">' +
+            liveLink +
             '<button class="btn' + (state.previewId === p.id ? ' on' : '') + '" type="button"' +
               ' data-act="preview" title="就地看一眼正文（再点一次收起）">' +
               (state.previewId === p.id ? '收起' : '预览') + '</button>' +
@@ -2448,6 +2715,25 @@
     var orderDirty = tagOrderDirty();
     var touched = applyTagRenames();
     if (touched === null) return;
+
+    // P0-3 修复：若从批量编辑入口进入标签总览，合并尚未提交的批量顺序/标签/隐藏状态改动
+    var bc = state.batch === true ? batchChanges() : null;
+    if (bc) {
+      if (bc.order) orderDirty = true;
+      var touchedMap = Object.create(null);
+      touched.forEach(function (item) {
+        if (item && item.post && item.post.id) touchedMap[item.post.id] = true;
+      });
+      bc.tags.concat(bc.hidden).forEach(function (id) {
+        if (touchedMap[id]) return;
+        var p = state.posts.filter(function (x) { return x.id === id; })[0];
+        if (p) {
+          touchedMap[id] = true;
+          touched.push({ post: p, deleted: false });
+        }
+      });
+    }
+
     if (!touched.length && !orderDirty) { toast('标签没有改动'); return; }
 
     var ids = currentIds();
@@ -2455,8 +2741,8 @@
     state.order = { ids: ids, tags: tags };
 
     var parts = [];
-    if (touched.length) parts.push('标签');
-    if (orderDirty) parts.push('标签顺序');
+    if (touched.length) parts.push('标签' + (bc && bc.hidden.length ? '与公开状态' : ''));
+    if (orderDirty) parts.push(bc && bc.order ? '文章与标签顺序' : '标签顺序');
     var message = '标签总览：' + parts.join(' + ');
 
     var btn = $('#btn-tags-save');
@@ -2527,19 +2813,37 @@
 
   function saveDraft() {
     if (!state.editing) return;
-    if (!isDirty()) {
+    // 若草稿恢复横幅仍在显示，避免自动保存把待恢复草稿覆盖掉
+    var banner = $('#draft-banner');
+    if (banner && !banner.hidden) return;
+    var isDelBackup = !!(state.openedDraftKey && state.openedDraftKey.indexOf(DRAFT_PREFIX + 'del-') === 0);
+    var targetKey = isDelBackup ? state.openedDraftKey : draftKey(state.editing.id);
+    if (!isDirty() && !isDelBackup) {
       clearDraft(state.editing.id);
       return;
     }
     var hasAny = String(state.editing.title || '').trim() || String(state.editing.content || '').trim();
     if (!hasAny) {
-      clearDraft(state.editing.id);
+      if (!isDelBackup) clearDraft(state.editing.id);
       return;
     }
+    var payload = JSON.stringify({
+      post: state.editing,
+      at: Date.now(),
+      deletedBackup: isDelBackup ? true : undefined
+    });
     try {
-      localStorage.setItem(draftKey(state.editing.id),
-        JSON.stringify({ post: state.editing, at: Date.now() }));
-    } catch (e) {}
+      localStorage.setItem(targetKey, payload);
+    } catch (e) {
+      // 存储空间满时自动清理最早的 3 份非删除备份草稿后重试一次
+      try {
+        var olds = listDrafts().filter(function (d) { return !d.deletedBackup && d.key !== targetKey; });
+        olds.slice(-3).forEach(function (d) { try { localStorage.removeItem(d.key); } catch (err) {} });
+        localStorage.setItem(targetKey, payload);
+      } catch (e2) {
+        toast('浏览器本地存储已满，草稿未能自动保存，建议清理草稿箱', true);
+      }
+    }
   }
 
   function readDraft(id) {
@@ -2625,6 +2929,7 @@
     var ul = $('#draft-list');
     if (!ul) return;
     var list = listDrafts();
+    updateDraftBadge();
     $('#drafts-count').textContent = list.length ? (list.length + ' 份草稿') : '草稿箱';
     $('#drafts-empty').hidden = list.length > 0;
     var bar = $('#drafts-batch-bar');
@@ -2696,7 +3001,7 @@
 
   function isDirty() {
     if (!state.editing || !state.original) return false;
-    return JSON.stringify(state.editing) !== JSON.stringify(state.original);
+    return !postsEqualForDraft(state.editing, state.original);
   }
 
   /* ======================================================================
@@ -2717,13 +3022,79 @@
   }
 
   function currentTags() {
-    return $('#f-tags').value.split(/[,，]/)
-      .map(function (t) { return t.trim(); })
-      .filter(Boolean);
+    var seen = Object.create(null);
+    var out = [];
+    $('#f-tags').value.split(/[,，]/).forEach(function (raw) {
+      var t = raw.trim().replace(/^#/, '');
+      if (!t || seen[t]) return;
+      seen[t] = true;
+      out.push(t);
+    });
+    return out;
+  }
+
+  /* 实时解析并校验「总结与评价」中的四维分项与综合评分一致性 */
+  function parseAiRubric(text) {
+    var s = String(text || '');
+    var dimMatch = s.match(/\|\s*(?:\*\*)?(\d{1,2})(?:\*\*)?\s*\/\s*25\s*\|\s*(?:\*\*)?(\d{1,2})(?:\*\*)?\s*\/\s*25\s*\|\s*(?:\*\*)?(\d{1,2})(?:\*\*)?\s*\/\s*25\s*\|\s*(?:\*\*)?(\d{1,2})(?:\*\*)?\s*\/\s*25\s*\|/);
+    var headMatch = s.match(/###\s*综合评分\s*[:：]\s*(?:\*\*)?(\d{1,3})(?:\*\*)?\s*\/\s*100/);
+    var dims = null, sum = null, dimInvalid = false;
+    if (dimMatch) {
+      dims = [1, 2, 3, 4].map(function (i) { return parseInt(dimMatch[i], 10); });
+      dimInvalid = dims.some(function (n) { return n < 0 || n > 25; });
+      if (!dimInvalid) sum = dims[0] + dims[1] + dims[2] + dims[3];
+    }
+    var headScore = headMatch ? parseInt(headMatch[1], 10) : null;
+    if (headScore !== null && (headScore < 0 || headScore > 100)) headScore = null;
+    return { dims: dims, sum: sum, dimInvalid: dimInvalid, headScore: headScore };
+  }
+
+  function updateAiRubricStatus() {
+    var el = $('#ai-rubric-status');
+    var ta = $('#f-ai');
+    if (!el || !ta) return;
+    el.classList.remove('is-ok', 'is-warn');
+    var raw = ta.value.trim();
+    if (!raw) {
+      el.textContent = '支持 Markdown 与 LaTeX · 可留空';
+      return;
+    }
+    var r = parseAiRubric(raw);
+    var inputScore = scoreFromInput();
+    if (r.dimInvalid) {
+      el.classList.add('is-warn');
+      el.textContent = '⚠ 四维单项需在 0–25 之间';
+      return;
+    }
+    if (r.sum !== null) {
+      var mismatch = [];
+      if (r.headScore !== null && r.headScore !== r.sum) mismatch.push('标题 ' + r.headScore);
+      if (typeof inputScore === 'number' && inputScore !== r.sum) mismatch.push('评分框 ' + inputScore);
+      if (mismatch.length) {
+        el.classList.add('is-warn');
+        el.textContent = '⚠ 四维合计 ' + r.sum + '（与' + mismatch.join('、') + '不一致，点「同步评分」）';
+      } else {
+        el.classList.add('is-ok');
+        el.textContent = '✓ 四维合计 ' + r.sum + ' / 100' + (typeof inputScore === 'number' ? ' · 已同步' : ' · 可点「同步评分」');
+      }
+      return;
+    }
+    if (r.headScore !== null) {
+      if (typeof inputScore === 'number' && inputScore !== r.headScore) {
+        el.classList.add('is-warn');
+        el.textContent = '⚠ 标题评分 ' + r.headScore + ' ≠ 评分框 ' + inputScore;
+      } else {
+        el.classList.add('is-ok');
+        el.textContent = '✓ 综合评分 ' + r.headScore + ' / 100';
+      }
+      return;
+    }
+    el.textContent = '支持 Markdown 与 LaTeX · 可点「插入模板」统一四维评分';
   }
 
   function afterFieldEdit() {
     state.editing = readForm();
+    updateAiRubricStatus();
     scheduleDraft();
     scheduleLivePreview(false);
   }
@@ -2791,6 +3162,8 @@
     $('#f-date').value = p.date || todayISO();
     $('#f-tags').value = (p.tags || []).join(', ');
     renderTagPicks();
+    var ledeEl = $('#f-lede');
+    if (ledeEl) ledeEl.value = p.lede || '';
     $('#f-source').value = p.source || '';
     $('#f-source-gone').checked = p.sourceGone === true;
     $('#f-ai').value = p.ai || '';
@@ -2802,16 +3175,23 @@
     paintSelHint();
     $('#f-author').value = p.author || '';
     $('#f-hidden').checked = p.hidden === true;
+    var aiBox = $('#preview-ai-box');
+    var aiToggle = $('#preview-ai-toggle');
+    if (aiBox) aiBox.classList.add('open');
+    if (aiToggle) aiToggle.setAttribute('aria-expanded', 'true');
     updateCount();
+    updateAiRubricStatus();
   }
 
   function readForm() {
+    var ledeEl = $('#f-lede');
+    var ledeVal = ledeEl ? ledeEl.value.trim() : (state.editing ? String(state.editing.lede || '').trim() : '');
     var out = {
       id: state.editing ? state.editing.id : '',
       title: $('#f-title').value.trim(),
       date: $('#f-date').value || todayISO(),
       tags: currentTags().slice(0, MAX_TAGS),
-      lede: state.editing ? (state.editing.lede || '') : '',
+      lede: ledeVal,
       source: $('#f-source').value.trim(),
       sourceGone: $('#f-source-gone').checked ? true : null,
       content: $('#f-content').value,
@@ -2826,6 +3206,7 @@
         if (!(k in out)) out[k] = state.editing[k];
       });
     }
+    if (!out.lede) delete out.lede;
     if (!out.hidden) delete out.hidden;
     if (!out.author) delete out.author;
     if (!out.ai) delete out.ai;
@@ -2836,10 +3217,12 @@
     return out;
   }
 
+  var WIN_RESERVED_ID = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
   function makeId(title, taken) {
     var base = String(title || '').toLowerCase()
       .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
     if (!base) base = 'p-' + Date.now().toString(36);
+    if (WIN_RESERVED_ID.test(base)) base = 'p-' + base;
     var id = base, n = 2;
     while (taken.has(id)) id = base + '-' + (n++);
     return id;
@@ -2950,13 +3333,17 @@
     var head = $('#preview-header');
     if (!head) return;
     var title = ($('#f-title').value || '').trim();
+    var lede = ($('#f-lede') ? $('#f-lede').value : '').trim();
     var date = $('#f-date').value || todayISO();
     var author = ($('#f-author').value || '').trim();
+    var isOrig = !author || author === defaultAuthor();
     var tags = currentTags();
     var score = scoreFromInput();
+    var source = ($('#f-source').value || '').trim();
+    var sourceGone = $('#f-source-gone') && $('#f-source-gone').checked;
     var reading = MD.readingLabel($('#f-content').value || '');
 
-    var authorPart = author
+    var authorPart = !isOrig
       ? '<span>' + esc(author) + '</span>'
       : '<span>' + esc(defaultAuthor()) + '</span><span class="pill pill-original">原创</span>';
     var tagPart = tags.map(function (t) {
@@ -2965,16 +3352,25 @@
     var scorePart = typeof score === 'number'
       ? '<span class="pill pill-score">评分 ' + score + '</span>'
       : '';
+    var srcPart = '';
+    if (source && /^https?:\/\//i.test(source)) {
+      srcPart = '<a class="preview-source' + (sourceGone ? ' is-gone' : '') +
+        '" href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">' +
+        (sourceGone ? '查看原文（已失效）' : '查看原文 ↗') + '</a>';
+    } else if (sourceGone) {
+      srcPart = '<span class="preview-source is-gone">原文已失效</span>';
+    }
 
     head.innerHTML =
       '<h1>' + esc(title || '（未命名文章）') + '</h1>' +
+      (lede ? '<p class="preview-lede">' + esc(lede) + '</p>' : '') +
       '<div class="preview-article-meta">' +
         '<span>' + esc(fmtDate(date)) + '</span>' +
         '<span class="meta-dot" aria-hidden="true"></span>' +
         authorPart +
         '<span class="meta-dot" aria-hidden="true"></span>' +
         '<span>' + esc(reading) + '</span>' +
-        tagPart + scorePart +
+        tagPart + scorePart + srcPart +
       '</div>';
   }
 
@@ -2992,9 +3388,11 @@
       box.hidden = true;
       inner.innerHTML = '';
       off.hidden = true;
+      if (aiBox) aiBox.hidden = false;
       return;
     }
     box.hidden = false;
+    if (aiBox) aiBox.hidden = !on;
     off.hidden = on;
     inner.innerHTML = on ? MD.render(text) : '';
     if (on) safeRenderMath(inner);
@@ -3004,6 +3402,18 @@
         btn.setAttribute('aria-expanded', open ? 'false' : 'true');
         aiBox.classList.toggle('open', !open);
       };
+    }
+  }
+
+  /* 将本次会话刚上传的本地图片替换为 ObjectURL，不等 GitHub Pages CDN 部署即可实时看到预览 */
+  function hydrateLocalUploadedImages(container) {
+    if (!container || !state.uploadedPreviewUrls) return;
+    var imgs = container.querySelectorAll('img[src]');
+    for (var i = 0; i < imgs.length; i++) {
+      var rawSrc = imgs[i].getAttribute('src');
+      if (rawSrc && state.uploadedPreviewUrls[rawSrc]) {
+        imgs[i].src = state.uploadedPreviewUrls[rawSrc];
+      }
     }
   }
 
@@ -3017,6 +3427,7 @@
     var raw = ($('#f-content') && $('#f-content').value) || '';
     if (raw.trim()) {
       body.innerHTML = MD.render(raw);
+      hydrateLocalUploadedImages(body);
       safeRenderMath(body);
     } else {
       body.innerHTML = '<p class="preview-placeholder">开始写作，这里将实时呈现排版、代码高亮、提示块与 LaTeX 公式效果…</p>';
@@ -3050,52 +3461,349 @@
     else applyEditMode('split', true);
   }
 
-  /* ---------- 分屏柔和双向滚动同步 ---------- */
+  /* ---------- 预览顶栏「回到编辑」快捷按钮 ---------- */
   function initScrollSync() {
-    var ta = $('#f-content');
-    var pv = $('#preview-scroll');
-    var btn = $('#btn-scroll-sync');
-    if (!ta || !pv) return;
+    var btnTop = $('#btn-scroll-top-edit');
+    if (!btnTop) return;
+    btnTop.addEventListener('click', function () {
+      var pane = $('#editor-pane');
+      if (pane && pane.scrollIntoView) {
+        pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      var ta = $('#f-content');
+      if (ta) ta.focus({ preventScroll: true });
+    });
+  }
 
-    try {
-      var saved = localStorage.getItem(SCROLL_SYNC_KEY);
-      if (saved === '0') state.scrollSync = false;
-    } catch (e) {}
+  /* ---------- 中英文排版助手（安全跳过代码块、行内代码、链接与 LaTeX 公式） ---------- */
+  function formatMarkdownText(src) {
+    var lines = String(src || '').replace(/\r\n?/g, '\n').split('\n');
+    var out = [];
+    var fence = null;
+    var inMathBlock = false;
 
-    function paintSyncBtn() {
-      if (!btn) return;
-      btn.classList.toggle('on', state.scrollSync);
-      btn.setAttribute('aria-pressed', state.scrollSync ? 'true' : 'false');
+    function formatPlainChunk(s) {
+      return s
+        .replace(/([\u4e00-\u9fff])([A-Za-z0-9])/g, '$1 $2')
+        .replace(/([A-Za-z0-9])([\u4e00-\u9fff])/g, '$1 $2');
     }
-    paintSyncBtn();
 
-    if (btn) {
-      btn.addEventListener('click', function () {
-        state.scrollSync = !state.scrollSync;
-        try { localStorage.setItem(SCROLL_SYNC_KEY, state.scrollSync ? '1' : '0'); } catch (e) {}
-        paintSyncBtn();
-        toast(state.scrollSync ? '已开启编辑/预览同步滚动' : '已暂停同步滚动');
+    function formatLine(line) {
+      var trailBreak = /  $/.test(line);
+      var core = line.replace(/[ \t]+$/, '');
+      // 保护行内代码、Markdown 链接/图片、裸 URL、行内/块级 LaTeX 公式
+      var tokens = [];
+      var masked = core.replace(
+        /`+[^`]*`+|!\[[^\]]*\]\([^)]*\)|\[[^\]]*\]\([^)]*\)|\$\$[^$]+\$\$|\$[^$\n]+\$|https?:\/\/[^\s)>"']+/g,
+        function (m) {
+          var key = '\u0000EEFMT' + tokens.length + '\u0000';
+          tokens.push(m);
+          return key;
+        }
+      );
+      masked = formatPlainChunk(masked);
+      masked = masked.replace(/\u0000EEFMT(\d+)\u0000/g, function (_, idx) {
+        return tokens[Number(idx)];
       });
+      return masked + (trailBreak ? '  ' : '');
     }
 
-    var lockSource = null;
-    var lockTimer = null;
-
-    function sync(fromEl, toEl, tag) {
-      if (!state.scrollSync || effectiveEditMode() !== 'split') return;
-      if (lockSource && lockSource !== tag) return;
-      var fromMax = fromEl.scrollHeight - fromEl.clientHeight;
-      var toMax = toEl.scrollHeight - toEl.clientHeight;
-      if (fromMax <= 2 || toMax <= 2) return;
-      lockSource = tag;
-      clearTimeout(lockTimer);
-      var ratio = Math.max(0, Math.min(1, fromEl.scrollTop / fromMax));
-      toEl.scrollTop = Math.round(ratio * toMax);
-      lockTimer = setTimeout(function () { lockSource = null; }, 90);
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      var fm = ln.match(/^\s*(`{3,}|~{3,})/);
+      if (fm) {
+        var ch = fm[1].charAt(0), len = fm[1].length;
+        if (!fence) fence = { ch: ch, len: len };
+        else if (fence.ch === ch && len >= fence.len && /^\s*[`~]+\s*$/.test(ln)) fence = null;
+        out.push(ln);
+        continue;
+      }
+      if (fence) { out.push(ln); continue; }
+      if (/^\s*\$\$\s*$/.test(ln)) {
+        inMathBlock = !inMathBlock;
+        out.push(ln);
+        continue;
+      }
+      if (inMathBlock) { out.push(ln); continue; }
+      out.push(formatLine(ln));
     }
 
-    ta.addEventListener('scroll', function () { sync(ta, pv, 'ta'); }, { passive: true });
-    pv.addEventListener('scroll', function () { sync(pv, ta, 'pv'); }, { passive: true });
+    // 合并 3 个及以上连续空行为 2 个空行（仅在非代码块区域简单收敛）
+    var joined = out.join('\n').replace(/\n{3,}/g, '\n\n');
+    return joined;
+  }
+
+  /* ---------- 编辑器键盘手感（Tab 缩进 / Shift+Tab 反缩进 / Enter 列表与引用续行） ---------- */
+  function bindEditorErgonomics(ta) {
+    if (!ta) return;
+    ta.addEventListener('keydown', function (e) {
+      if (e.isComposing) return;
+      if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        var start = ta.selectionStart == null ? 0 : ta.selectionStart;
+        var end = ta.selectionEnd == null ? start : ta.selectionEnd;
+        var val = ta.value;
+        if (start === end && !e.shiftKey) {
+          replaceRangeWithUndo(ta, start, end, '  ', start + 2, start + 2);
+          return;
+        }
+        var lineStart = val.lastIndexOf('\n', start - 1) + 1;
+        var lineEnd = val.indexOf('\n', end);
+        if (lineEnd < 0) lineEnd = val.length;
+        var block = val.slice(lineStart, lineEnd);
+        var next = block.split('\n').map(function (l) {
+          if (e.shiftKey) return l.replace(/^(?:  |\t)/, '');
+          return '  ' + l;
+        }).join('\n');
+        replaceRangeWithUndo(ta, lineStart, lineEnd, next, lineStart, lineStart + next.length);
+        return;
+      }
+      if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+        var pos = ta.selectionStart;
+        if (pos == null || pos !== ta.selectionEnd) return;
+        var v = ta.value;
+        var ls = v.lastIndexOf('\n', pos - 1) + 1;
+        var cur = v.slice(ls, pos);
+        var mTask = cur.match(/^(\s*[-*+]\s+\[[ xX]\]\s+)(.*)$/);
+        var mUl = !mTask && cur.match(/^(\s*[-*+]\s+)(.*)$/);
+        var mOl = !mTask && !mUl && cur.match(/^(\s*)(\d+)(\.\s+)(.*)$/);
+        var mQuote = !mTask && !mUl && !mOl && cur.match(/^(\s*>\s?)(.*)$/);
+        if (mTask) {
+          e.preventDefault();
+          if (!mTask[2].trim()) {
+            replaceRangeWithUndo(ta, ls, pos, '', ls, ls);
+          } else {
+            var nextTask = '\n' + mTask[1].replace(/\[[xX]\]/, '[ ]');
+            replaceRangeWithUndo(ta, pos, pos, nextTask, pos + nextTask.length, pos + nextTask.length);
+          }
+        } else if (mUl) {
+          e.preventDefault();
+          if (!mUl[2].trim()) replaceRangeWithUndo(ta, ls, pos, '', ls, ls);
+          else {
+            var nextUl = '\n' + mUl[1];
+            replaceRangeWithUndo(ta, pos, pos, nextUl, pos + nextUl.length, pos + nextUl.length);
+          }
+        } else if (mOl) {
+          e.preventDefault();
+          if (!mOl[4].trim()) replaceRangeWithUndo(ta, ls, pos, '', ls, ls);
+          else {
+            var nextOl = '\n' + mOl[1] + (parseInt(mOl[2], 10) + 1) + mOl[3];
+            replaceRangeWithUndo(ta, pos, pos, nextOl, pos + nextOl.length, pos + nextOl.length);
+          }
+        } else if (mQuote) {
+          e.preventDefault();
+          if (!mQuote[2].trim()) replaceRangeWithUndo(ta, ls, pos, '', ls, ls);
+          else {
+            var nextQ = '\n' + mQuote[1];
+            replaceRangeWithUndo(ta, pos, pos, nextQ, pos + nextQ.length, pos + nextQ.length);
+          }
+        }
+      }
+    });
+  }
+
+  /* ---------- 编辑器内查找与替换（Ctrl/Cmd+Shift+F） ---------- */
+  function initFindReplace() {
+    var bar = $('#find-bar');
+    var toggleBtn = $('#btn-find-toggle');
+    var findInput = $('#find-input');
+    var repInput = $('#replace-input');
+    var countEl = $('#find-count');
+    var caseChk = $('#find-case');
+    var ta = $('#f-content');
+    if (!bar || !toggleBtn || !findInput || !ta) return;
+
+    var matches = [];
+    var curIdx = -1;
+
+    function computeMatches() {
+      matches = [];
+      var needle = findInput.value;
+      if (!needle) {
+        curIdx = -1;
+        if (countEl) countEl.textContent = '0/0';
+        return;
+      }
+      var hay = ta.value;
+      var hCmp = caseChk && caseChk.checked ? hay : hay.toLowerCase();
+      var nCmp = caseChk && caseChk.checked ? needle : needle.toLowerCase();
+      var pos = 0;
+      while (true) {
+        var idx = hCmp.indexOf(nCmp, pos);
+        if (idx < 0) break;
+        matches.push([idx, idx + needle.length]);
+        pos = idx + Math.max(1, needle.length);
+        if (matches.length >= 2000) break;
+      }
+      if (!matches.length) curIdx = -1;
+      else if (curIdx < 0 || curIdx >= matches.length) curIdx = 0;
+      if (countEl) countEl.textContent = matches.length ? ((curIdx + 1) + '/' + matches.length) : '0/0';
+    }
+
+    function jumpToMatch(idx, focusEditor) {
+      if (!matches.length) return;
+      curIdx = ((idx % matches.length) + matches.length) % matches.length;
+      if (countEl) countEl.textContent = (curIdx + 1) + '/' + matches.length;
+      var range = matches[curIdx];
+      if (focusEditor) ta.focus();
+      ta.setSelectionRange(range[0], range[1]);
+      var beforeLines = ta.value.slice(0, range[0]).split('\n').length;
+      var totalLines = Math.max(1, ta.value.split('\n').length);
+      ta.scrollTop = Math.max(0, Math.round((beforeLines / totalLines) * ta.scrollHeight - ta.clientHeight * 0.35));
+    }
+
+    function openFind() {
+      bar.hidden = false;
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      toggleBtn.classList.add('on');
+      var selText = ta.value.slice(ta.selectionStart || 0, ta.selectionEnd || 0);
+      if (selText && selText.length <= 80 && selText.indexOf('\n') < 0) {
+        findInput.value = selText;
+      }
+      computeMatches();
+      findInput.focus();
+      findInput.select();
+    }
+
+    function closeFind() {
+      bar.hidden = true;
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.classList.remove('on');
+      ta.focus();
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      if (bar.hidden) openFind(); else closeFind();
+    });
+    $('#btn-find-close').addEventListener('click', closeFind);
+    findInput.addEventListener('input', function () {
+      curIdx = 0;
+      computeMatches();
+      if (matches.length) jumpToMatch(0, false);
+    });
+    if (caseChk) caseChk.addEventListener('change', function () { curIdx = 0; computeMatches(); });
+    findInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeFind(); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        computeMatches();
+        jumpToMatch(e.shiftKey ? curIdx - 1 : curIdx + 1, false);
+      }
+    });
+    $('#btn-find-next').addEventListener('click', function () { computeMatches(); jumpToMatch(curIdx + 1, true); });
+    $('#btn-find-prev').addEventListener('click', function () { computeMatches(); jumpToMatch(curIdx - 1, true); });
+    $('#btn-replace-one').addEventListener('click', function () {
+      computeMatches();
+      if (!matches.length || curIdx < 0) { toast('未找到匹配内容'); return; }
+      var r = matches[curIdx];
+      var rep = repInput ? repInput.value : '';
+      replaceRangeWithUndo(ta, r[0], r[1], rep, r[0], r[0] + rep.length);
+      computeMatches();
+      if (matches.length) jumpToMatch(curIdx, false);
+    });
+    $('#btn-replace-all').addEventListener('click', function () {
+      computeMatches();
+      if (!matches.length) { toast('未找到匹配内容'); return; }
+      var count = matches.length;
+      var rep = repInput ? repInput.value : '';
+      var out = [];
+      var last = 0;
+      for (var i = 0; i < matches.length; i++) {
+        out.push(ta.value.slice(last, matches[i][0]));
+        out.push(rep);
+        last = matches[i][1];
+      }
+      out.push(ta.value.slice(last));
+      replaceRangeWithUndo(ta, 0, ta.value.length, out.join(''), 0, 0);
+      computeMatches();
+      toast('已替换全部 ' + count + ' 处');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (currentView !== 'edit') return;
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key || '').toLowerCase() === 'f') {
+        e.preventDefault();
+        openFind();
+      }
+    });
+  }
+
+  /* ---------- 正文标题大纲快速跳转 ---------- */
+  function initOutlineMenu() {
+    var btn = $('#btn-outline');
+    var menu = $('#outline-menu');
+    var ta = $('#f-content');
+    if (!btn || !menu || !ta) return;
+
+    function closeOutline() {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function extractHeadings(src) {
+      var lines = String(src || '').split('\n');
+      var res = [];
+      var fence = null;
+      var offset = 0;
+      for (var i = 0; i < lines.length; i++) {
+        var ln = lines[i];
+        var fm = ln.match(/^\s*(`{3,}|~{3,})/);
+        if (fm) {
+          var ch = fm[1].charAt(0), len = fm[1].length;
+          if (!fence) fence = { ch: ch, len: len };
+          else if (fence.ch === ch && len >= fence.len && /^\s*[`~]+\s*$/.test(ln)) fence = null;
+        } else if (!fence) {
+          var hm = ln.match(/^(#{1,4})\s+(.+?)\s*#*$/);
+          if (hm) {
+            res.push({ level: hm[1].length, text: hm[2].trim(), offset: offset, len: ln.length, line: i });
+          }
+        }
+        offset += ln.length + 1;
+      }
+      return res;
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var willOpen = menu.hidden;
+      if (!willOpen) { closeOutline(); return; }
+      var heads = extractHeadings(ta.value);
+      if (!heads.length) {
+        menu.innerHTML = '<div class="outline-empty">正文里还没有 # 标题</div>';
+      } else {
+        menu.innerHTML = heads.map(function (h, i) {
+          return '<button type="button" role="menuitem" class="outline-item lvl-' + h.level +
+            '" data-off="' + h.offset + '" data-len="' + h.len + '" data-line="' + h.line + '">' +
+            esc(h.text) + '</button>';
+        }).join('');
+      }
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+    });
+
+    menu.addEventListener('click', function (e) {
+      var item = e.target.closest ? e.target.closest('.outline-item') : null;
+      if (!item) return;
+      e.stopPropagation();
+      var off = parseInt(item.getAttribute('data-off'), 10) || 0;
+      var len = parseInt(item.getAttribute('data-len'), 10) || 0;
+      var line = parseInt(item.getAttribute('data-line'), 10) || 0;
+      closeOutline();
+      if (effectiveEditMode() === 'preview') {
+        applyEditMode(window.innerWidth >= SPLIT_MIN_WIDTH ? 'split' : 'write', false);
+      }
+      ta.focus();
+      ta.setSelectionRange(off, off + len);
+      var totalLines = Math.max(1, ta.value.split('\n').length);
+      ta.scrollTop = Math.max(0, Math.round((line / totalLines) * ta.scrollHeight - 40));
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && (!e.target.closest || !e.target.closest('.outline-picker'))) {
+        closeOutline();
+      }
+    });
   }
 
   /* ---------- Markdown 格式化工具栏与快捷键 ---------- */
@@ -3240,6 +3948,16 @@
       return insertBlockSnippet(ta, tbl, 2, 2);
     }
 
+    if (kind === 'format-md') {
+      var orig = ta.value;
+      var formatted = formatMarkdownText(orig);
+      if (formatted === orig) { toast('排版已经很整洁，无需调整'); return; }
+      var pos = Math.min(ta.selectionStart || 0, formatted.length);
+      replaceRangeWithUndo(ta, 0, orig.length, formatted, pos, pos);
+      toast('已完成中英文空格与空行排版（可 Ctrl+Z 撤销）');
+      return;
+    }
+
     if (kind === 'link') {
       if (selected && /^https?:\/\/\S+$/i.test(selected.trim())) {
         var urlText = selected.trim();
@@ -3329,6 +4047,9 @@
 
     $('#edit-mode').textContent = state.isNew ? '新文章' : ('编辑 · ' + state.editing.id);
     fillForm(state.editing);
+    state.original = readForm();
+    state.editing = shallowCopy(state.original);
+    state.editing.tags = (state.original.tags || []).slice();
 
     var draft = readDraft(state.editing.id);
     var banner = $('#draft-banner');
@@ -3372,11 +4093,23 @@
     if (post.author && post.author.length > 60) {
       toast('作者名太长了', true); $('#f-author').focus(); return;
     }
+    if (post.source && !/^https?:\/\/\S+$/i.test(post.source)) {
+      toast('原文链接需以 http:// 或 https:// 开头且不含空格', true);
+      $('#f-source').focus();
+      return;
+    }
+    var tooLongTag = (post.tags || []).filter(function (t) { return t.length > MAX_TAG_LEN; })[0];
+    if (tooLongTag) {
+      toast('标签「' + tooLongTag + '」超过 ' + MAX_TAG_LEN + ' 字限制', true);
+      $('#f-tags').focus();
+      return;
+    }
     var scRaw = String($('#f-score').value || '').trim();
     if (scRaw && !/^(?:100|[0-9]|[1-9][0-9])$/.test(scRaw)) {
       toast('值得阅读程度要填 0–100 的整数', true); $('#f-score').focus(); return;
     }
 
+    var prevPosts = state.posts.slice();
     var list = state.posts.slice();
     var idx = post.id ? list.findIndex(function (p) { return p.id === post.id; }) : -1;
     var created = idx < 0;
@@ -3410,9 +4143,10 @@
         var sha = data && data.commit && data.commit.sha ? data.commit.sha.slice(0, 7) : '';
         toast('已原子发布' + (sha ? '（' + sha + '）' : '') +
               (post.hidden ? '（已隐藏，公开索引与静态页已清理）'
-                           : '，静态页 / 搜索索引 / RSS / Sitemap 已同步'));
+                           : '，静态页 / 搜索索引 / RSS / JSON Feed / Sitemap 已同步'));
       })
       .catch(function (err) {
+        state.posts = prevPosts;
         return loadPosts({ force: true }).catch(function () {}).then(function () {
           toast(err.message, true);
         });
@@ -3424,30 +4158,49 @@
   }
 
   function doDelete(id, title) {
+    if (state.deleteBusy) { toast('正在处理上一条删除，请稍候…'); return; }
     if (!confirm('确定删掉《' + title + '》吗？\n删除前会在本地草稿箱留一份备份，防止手滑误删。')) return;
 
+    state.deleteBusy = true;
     var removed = state.posts.filter(function (p) { return p.id === id; })[0];
+    var backupKey = '';
+    var backupSaved = false;
     if (removed) {
+      backupKey = DRAFT_PREFIX + 'del-' + id + '-' + Date.now();
       try {
         var bak = shallowCopy(removed);
         bak.id = '';
-        localStorage.setItem(DRAFT_PREFIX + 'del-' + id + '-' + Date.now(),
+        localStorage.setItem(backupKey,
           JSON.stringify({ post: bak, at: Date.now(), deletedBackup: true }));
-      } catch (e) {}
+        backupSaved = true;
+      } catch (e) { backupSaved = false; }
     }
+    var prevPosts = state.posts.slice();
     state.posts = state.posts.filter(function (p) { return p.id !== id; });
 
-    commitAtomic('删除：' + title, removed || { id: id, title: title }, { deleted: true })
+    var orderHasId = state.order && Array.isArray(state.order.ids) && state.order.ids.indexOf(id) >= 0;
+    var nextOrder = orderHasId
+      ? { ids: state.order.ids.filter(function (x) { return x !== id; }), tags: (state.order.tags || []).slice() }
+      : null;
+
+    commitAtomic('删除：' + title, removed || { id: id, title: title }, { deleted: true, orderPayload: nextOrder })
       .then(function () {
         clearDraft(id);
         renderList();
-        toast('已删除并清理线上静态页与索引（草稿箱已留本地备份）');
+        toast(backupSaved
+          ? '已删除并清理线上静态页与索引（草稿箱已留本地备份）'
+          : '已删除并清理线上静态页与索引（本地存储已满，未能保存删除备份）');
       })
       .catch(function (err) {
-        if (removed) state.posts.push(removed);
-        state.posts = applyOrder(state.posts);
+        state.posts = prevPosts;
+        if (backupSaved && backupKey) {
+          try { localStorage.removeItem(backupKey); } catch (e) {}
+        }
         renderList();
         toast(err.message, true);
+      })
+      .then(function () {
+        state.deleteBusy = false;
       });
   }
 
@@ -3475,8 +4228,13 @@
     var origBytes = file.size || 0;
     var origExt = extFromFile(file);
 
-    // 跳过 GIF 和 SVG，保持原格式上传
-    if (origExt === 'gif' || origExt === 'svg') {
+    // P0-2 安全加固：禁止上传原始 SVG（SVG 可内嵌可执行脚本造成同源存储型 XSS）
+    if (origExt === 'svg') {
+      return Promise.reject(new Error('出于安全限制，不支持上传 SVG 矢量图（请转为 PNG/WebP 后上传）'));
+    }
+
+    // 跳过 GIF，保持动图原格式上传
+    if (origExt === 'gif') {
       return Promise.resolve({
         blob: file,
         ext: origExt,
@@ -3496,7 +4254,9 @@
         URL.revokeObjectURL(url);
         if (!w || !h) { reject(new Error('读不出这张图的尺寸')); return; }
 
-        var scale = w > IMG_MAX_WIDTH ? (IMG_MAX_WIDTH / w) : 1;
+        var scaleW = w > IMG_MAX_WIDTH ? (IMG_MAX_WIDTH / w) : 1;
+        var scaleH = h > IMG_MAX_HEIGHT ? (IMG_MAX_HEIGHT / h) : 1;
+        var scale = Math.min(scaleW, scaleH);
         var tw = Math.max(1, Math.round(w * scale));
         var th = Math.max(1, Math.round(h * scale));
 
@@ -3588,6 +4348,9 @@
             branch: CFG.branch || 'main'
           }
         }).then(function () {
+          try {
+            state.uploadedPreviewUrls[path] = URL.createObjectURL(out.blob);
+          } catch (e) {}
           return {
             path: path,
             w: out.w,
@@ -3606,8 +4369,8 @@
     var end = ta.selectionEnd == null ? start : ta.selectionEnd;
     var before = ta.value.slice(0, start);
     var after = ta.value.slice(end);
-    var head = (before && !/\n$/.test(before)) ? '\n\n' : '';
-    var tail = (after && !/^\n/.test(after)) ? '\n\n' : '';
+    var head = (before && !/\n\n$/.test(before)) ? (/\n$/.test(before) ? '\n' : '\n\n') : '';
+    var tail = (after && !/^\n\n/.test(after)) ? (/^\n/.test(after) ? '\n' : '\n\n') : '';
     var chunk = head + text + tail;
     replaceRangeWithUndo(ta, start, end, chunk, start + chunk.length, start + chunk.length);
   }
@@ -3706,8 +4469,10 @@
       var files = (e.dataTransfer && e.dataTransfer.files) || [];
       var imgs = [];
       for (var i = 0; i < files.length; i++) {
-        if (/^image\//i.test(files[i].type) || /\.(png|jpe?g|webp|gif|svg|bmp)$/i.test(files[i].name || '')) {
+        if (/^image\/(?!svg)/i.test(files[i].type) || /\.(png|jpe?g|webp|gif|bmp)$/i.test(files[i].name || '')) {
           imgs.push(files[i]);
+        } else if (/svg/i.test(files[i].type || '') || /\.svg$/i.test(files[i].name || '')) {
+          toast('出于安全限制，不支持拖拽上传 SVG 矢量图（请转为 PNG/WebP）', true);
         }
       }
       if (!imgs.length) return;
@@ -3846,16 +4611,110 @@
   }
 
   function doExport() {
-    var blob = new Blob([jsonText(state.posts)], { type: 'application/json' });
+    var bundle = {
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      posts: state.posts,
+      site: state.site || state.siteMeta || null,
+      order: state.order || { ids: [], tags: [] },
+      drafts: listDrafts()
+    };
+    var blob = new Blob([jsonText(bundle)], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'posts-' + todayISO() + '.json';
+    a.download = 'blog-backup-' + todayISO() + '.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-    toast('已导出备份');
+    toast('已导出全站备份（' + state.posts.length + ' 篇文章 + 排序 + 站点信息 + 本地草稿）');
+  }
+
+  function doImportBackup(file) {
+    if (!file) return;
+    if (!guardBatch()) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var parsed = null;
+      try { parsed = JSON.parse(String(fr.result || '')); }
+      catch (e) { toast('备份文件不是合法的 JSON：' + e.message, true); return; }
+
+      var incoming = Array.isArray(parsed)
+        ? parsed
+        : (parsed && Array.isArray(parsed.posts) ? parsed.posts : null);
+      if (!incoming || !incoming.length) {
+        toast('未在备份文件中找到有效的文章数组', true);
+        return;
+      }
+
+      var validErr = '';
+      var seen = Object.create(null);
+      for (var i = 0; i < incoming.length; i++) {
+        var p = incoming[i];
+        if (!p || !p.id || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(String(p.id))) {
+          validErr = '第 ' + (i + 1) + ' 篇 ID 非法'; break;
+        }
+        if (seen[p.id]) { validErr = '重复的文章 ID：' + p.id; break; }
+        seen[p.id] = true;
+        if (!String(p.title || '').trim()) { validErr = p.id + ' 标题为空'; break; }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(p.date || ''))) { validErr = p.id + ' 日期格式非法'; break; }
+        if (!Array.isArray(p.tags)) { validErr = p.id + ' tags 不是数组'; break; }
+        if (p.source && !/^https?:\/\/\S+$/i.test(String(p.source))) { validErr = p.id + ' 原文链接非法'; break; }
+      }
+      if (validErr) { toast('备份校验未通过：' + validErr, true); return; }
+
+      var liveMap = Object.create(null);
+      state.posts.forEach(function (p) { liveMap[p.id] = p; });
+      var added = 0, updated = 0, same = 0;
+      incoming.forEach(function (p) {
+        if (!liveMap[p.id]) added++;
+        else if (postsEqualForDraft(liveMap[p.id], p)) same++;
+        else updated++;
+      });
+
+      if (!added && !updated) {
+        toast('备份中的 ' + incoming.length + ' 篇文章与线上完全一致，无需导入');
+        return;
+      }
+
+      if (!confirm(
+        '备份校验通过（共 ' + incoming.length + ' 篇）：\n' +
+        '· 新增：' + added + ' 篇\n' +
+        '· 更新：' + updated + ' 篇\n' +
+        '· 未变化：' + same + ' 篇\n' +
+        '· 线上已有但不在备份中的文章将被保留\n\n' +
+        '确定合并并原子发布到仓库吗？'
+      )) return;
+
+      var prevPosts = state.posts.slice();
+      var mergedMap = Object.create(null);
+      state.posts.forEach(function (p) { mergedMap[p.id] = p; });
+      incoming.forEach(function (p) { mergedMap[p.id] = p; });
+      state.posts = Object.keys(mergedMap).map(function (k) { return mergedMap[k]; }).sort(byDateDesc);
+
+      var btn = $('#btn-import');
+      if (btn) { btn.disabled = true; btn.textContent = '导入中…'; }
+      setRebuildProgress('正在合并备份并重建索引…');
+
+      commitAtomic('导入备份：新增 ' + added + ' 篇，更新 ' + updated + ' 篇', null, {
+        rebuildAll: true,
+        onProgress: function (msg, pct) { setRebuildProgress(msg, pct); }
+      }).then(function (res) {
+        renderList();
+        var sha = res && res.commit && res.commit.sha ? res.commit.sha.slice(0, 7) : '';
+        toast('备份导入成功' + (sha ? '（' + sha + '）' : '') + '：新增 ' + added + ' 篇，更新 ' + updated + ' 篇');
+      }).catch(function (err) {
+        state.posts = prevPosts;
+        renderList();
+        toast('导入失败：' + err.message, true);
+      }).then(function () {
+        clearRebuildProgress();
+        if (btn) { btn.disabled = false; btn.textContent = '导入备份'; }
+      });
+    };
+    fr.onerror = function () { toast('读取备份文件失败', true); };
+    fr.readAsText(file, 'utf-8');
   }
 
   /* ======================================================================
@@ -3978,20 +4837,58 @@
     btn.disabled = true;
     btn.textContent = '提交中…';
 
-    var body = {
-      message: '更新站点信息',
-      content: b64encode(jsonText(site)),
-      branch: CFG.branch || 'main'
-    };
-    if (state.siteSha) body.sha = state.siteSha;
+    var branch = CFG.branch || 'main';
+    var repoBase = repoBasePath();
+    var sPath = sitePath();
+    var expectedSiteSha = state.siteSha;
+    var siteJson = jsonText(site);
+    var pubPosts = state.posts.slice().sort(byDateDesc).filter(function (p) { return !p.hidden; });
+    var feedXml = buildFeedXml(pubPosts, site);
+    var feedJson = buildFeedJson(pubPosts, site);
 
-    gh(contentsPathOf(sitePath()), { method: 'PUT', body: body }).then(function (data) {
-      if (data && data.content && data.content.sha) state.siteSha = data.content.sha;
-      state.site = site;
-      state.siteMeta = site;
-      $('#site-missing').hidden = true;
-      var sha = data && data.commit && data.commit.sha ? data.commit.sha.slice(0, 7) : '';
-      toast('已提交' + (sha ? '（' + sha + '）' : '') + '，网站约 1 分钟后更新');
+    var entries = [
+      { path: sPath, mode: '100644', type: 'blob', content: siteJson },
+      { path: 'feed.xml', mode: '100644', type: 'blob', content: feedXml },
+      { path: 'feed.json', mode: '100644', type: 'blob', content: feedJson }
+    ];
+
+    var parentSha = '';
+    var newSiteSha = '';
+
+    Promise.all([
+      gh(repoBase + '/git/ref/heads/' + encodeURIComponent(branch)),
+      gitBlobShaText(siteJson)
+    ]).then(function (pair) {
+      parentSha = pair[0].object.sha;
+      newSiteSha = pair[1] || '';
+      return gh(repoBase + '/git/commits/' + parentSha);
+    }).then(function (parentCommit) {
+      return fetchRemoteTreeMap(parentCommit.tree.sha).then(function (treeMap) {
+        if (expectedSiteSha && treeMap && treeMap[sPath] && treeMap[sPath] !== expectedSiteSha) {
+          var err = new Error('远端 site.json 在别处被修改过，请重新打开「站点信息」合并后再保存');
+          err.status = 409;
+          throw err;
+        }
+        return createTreeStacked(repoBase, parentCommit.tree.sha, entries, null);
+      });
+    }).then(function (newTreeSha) {
+      return gh(repoBase + '/git/commits', {
+        method: 'POST',
+        body: { message: '更新站点信息并同步订阅源', tree: newTreeSha, parents: [parentSha] }
+      });
+    }).then(function (newCommit) {
+      return gh(repoBase + '/git/refs/heads/' + encodeURIComponent(branch), {
+        method: 'PATCH',
+        body: { sha: newCommit.sha, force: false }
+      }).then(function () {
+        if (newSiteSha) state.siteSha = newSiteSha;
+        state.site = site;
+        state.siteMeta = site;
+        $('#site-missing').hidden = true;
+        notifySiteSync();
+        var sha = newCommit && newCommit.sha ? newCommit.sha.slice(0, 7) : '';
+        toast('已原子提交站点信息与 RSS / JSON Feed' + (sha ? '（' + sha + '）' : '') + '，约 1 分钟后更新');
+      });
     }).catch(function (err) {
       return loadSite().catch(function () {}).then(function () {
         toast(err.message, true);
@@ -4055,13 +4952,16 @@
     /* ---------- 连接 ---------- */
     $('#btn-connect').addEventListener('click', function () {
       var btn = this;
-      var token = $('#f-token').value.trim();
+      var typed = $('#f-token').value.trim();
+      var token = typed || getSavedToken();
       if (!token) { toast('先贴上令牌', true); $('#f-token').focus(); return; }
+      var sessChk = $('#f-token-session');
+      var sessionOnly = typed ? !!(sessChk && sessChk.checked) : state.tokenSessionOnly;
 
       btn.disabled = true;
       btn.textContent = '连接中…';
       loginProgress('正在验证令牌…');
-      connect(token, onLoginProgress).catch(function (err) {
+      connect(token, onLoginProgress, sessionOnly).catch(function (err) {
         state.token = '';
         toast(err.message, true);
       }).then(function () {
@@ -4090,6 +4990,20 @@
     initScrollSync();
     initImageDrop();
     initTextTools();
+    initFindReplace();
+    initOutlineMenu();
+    bindEditorErgonomics($('#f-content'));
+    bindEditorErgonomics($('#f-ai'));
+
+    var btnAiCollapse = $('#btn-ai-collapse');
+    var aiPaneEl = $('#ai-pane');
+    if (btnAiCollapse && aiPaneEl) {
+      btnAiCollapse.addEventListener('click', function () {
+        var collapsed = aiPaneEl.classList.toggle('is-mobile-collapsed');
+        btnAiCollapse.textContent = collapsed ? '展开' : '收起';
+        btnAiCollapse.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      });
+    }
 
     /* ---------- 插入图片（选择 / 剪贴板粘贴，仅绑定一次！） ---------- */
     $('#btn-image').addEventListener('click', function () { $('#f-image').click(); });
@@ -4115,6 +5029,32 @@
     var btnRebuild = $('#btn-rebuild');
     if (btnRebuild) btnRebuild.addEventListener('click', doRebuildSite);
     $('#btn-export').addEventListener('click', doExport);
+    var btnImport = $('#btn-import');
+    var fImport = $('#f-import-json');
+    if (btnImport && fImport) {
+      btnImport.addEventListener('click', function () { fImport.click(); });
+      fImport.addEventListener('change', function () {
+        if (this.files && this.files[0]) doImportBackup(this.files[0]);
+        this.value = '';
+      });
+    }
+
+    var filterBar = $('#admin-list-filters');
+    if (filterBar) {
+      filterBar.addEventListener('click', function (e) {
+        var stBtn = e.target.closest ? e.target.closest('.filter-pill[data-status]') : null;
+        if (stBtn) {
+          state.statusFilter = stBtn.getAttribute('data-status') || 'all';
+          renderList();
+          return;
+        }
+        var soBtn = e.target.closest ? e.target.closest('.sort-pill[data-sort]') : null;
+        if (soBtn) {
+          state.sortBy = soBtn.getAttribute('data-sort') || 'default';
+          renderList();
+        }
+      });
+    }
 
     /* ---------- 站点信息 ---------- */
     $('#btn-site').addEventListener('click', openSite);
@@ -4315,8 +5255,8 @@
       toast('草稿已丢弃');
     });
 
-    /* ---------- 表单字段监听（含 #f-score，修复漏监听 bug） ---------- */
-    ['#f-title', '#f-date', '#f-tags', '#f-source', '#f-source-gone',
+    /* ---------- 表单字段监听（含 #f-lede 与 #f-score） ---------- */
+    ['#f-title', '#f-date', '#f-tags', '#f-lede', '#f-source', '#f-source-gone',
      '#f-ai', '#f-ai-on', '#f-score', '#f-content', '#f-author', '#f-hidden']
       .forEach(function (selector) {
         var el = $(selector);
@@ -4387,30 +5327,22 @@
         var scEl = $('#f-score');
         if (!ta || !scEl) return;
         var text = ta.value || '';
-        var dimMatch = text.match(/\|\s*(\d{1,2})\s*\/\s*25\s*\|\s*(\d{1,2})\s*\/\s*25\s*\|\s*(\d{1,2})\s*\/\s*25\s*\|\s*(\d{1,2})\s*\/\s*25\s*\|/);
-        var total = null;
-        if (dimMatch) {
-          var d1 = parseInt(dimMatch[1], 10);
-          var d2 = parseInt(dimMatch[2], 10);
-          var d3 = parseInt(dimMatch[3], 10);
-          var d4 = parseInt(dimMatch[4], 10);
-          if (d1 <= 25 && d2 <= 25 && d3 <= 25 && d4 <= 25) {
-            total = d1 + d2 + d3 + d4;
-            if (/###\s*综合评分：\d{1,3}\s*\/\s*100/.test(text)) {
-              ta.value = text.replace(/###\s*综合评分：\d{1,3}\s*\/\s*100/, '### 综合评分：' + total + ' / 100');
-            }
-          }
+        var r = parseAiRubric(text);
+        if (r.dimInvalid) {
+          toast('四维分项存在超过 25 分的异常值，请检查后重试', true);
+          return;
         }
-        if (total === null) {
-          var headMatch = text.match(/###\s*综合评分：(\d{1,3})\s*\/\s*100/);
-          if (headMatch) {
-            var n = parseInt(headMatch[1], 10);
-            if (n >= 0 && n <= 100) total = n;
-          }
-        }
+        var total = r.sum !== null ? r.sum : r.headScore;
         if (total === null) {
           toast('未识别到四维分数或「综合评分：XX / 100」行', true);
           return;
+        }
+        var headRe = /###\s*综合评分\s*[:：]\s*(?:\*\*)?\d{1,3}(?:\*\*)?\s*\/\s*100/;
+        if (r.sum !== null && headRe.test(text)) {
+          var nextText = text.replace(headRe, '### 综合评分：' + total + ' / 100');
+          if (nextText !== text) {
+            replaceRangeWithUndo(ta, 0, text.length, nextText, ta.selectionStart || 0, ta.selectionEnd || 0);
+          }
         }
         scEl.value = String(total);
         afterFieldEdit();
@@ -4465,8 +5397,7 @@
 
     show('connect');
 
-    var saved = '';
-    try { saved = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    var saved = getSavedToken();
     if (!saved) return;
 
     var btn = $('#btn-connect');
@@ -4474,12 +5405,12 @@
     btn.textContent = '正在自动登录…';
     loginProgress('正在验证令牌…');
 
-    connect(saved, onLoginProgress).catch(function (err) {
+    connect(saved, onLoginProgress, state.tokenSessionOnly).catch(function (err) {
       loginProgressDone();
-      var authFail = !!err && (err.status === 401 || err.status === 403);
-      if (authFail) setToken('');
+      var authFail = !!err && (err.status === 401 || err.missingPushPerm === true);
+      if (authFail) setToken('', false);
       show('connect');
-      toast((authFail ? '令牌失效了' : '这次没连上') + '：' + err.message +
+      toast((authFail ? '令牌失效或权限不足' : '这次没连上') + '：' + err.message +
             (authFail ? '，请重新贴一次令牌'
                       : '。令牌还留着，点「连接仓库」再试一次就行（不用重贴）'), true);
     }).then(function () {

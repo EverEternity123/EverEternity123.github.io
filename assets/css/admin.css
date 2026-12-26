@@ -22,7 +22,7 @@
   padding: 9px 15px;
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent, #fff);
   font-size: 13.5px;
   font-weight: 500;
   box-shadow: var(--shadow);
@@ -304,7 +304,7 @@ body.ee-admin-wide .admin {
 .btn-primary {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   border-color: transparent;
-  color: #fff;
+  color: var(--on-accent, #fff);
   font-weight: 500;
   box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 26%, transparent);
 }
@@ -508,6 +508,90 @@ html[data-theme="dark"] .btn-danger { color: #ef7a6a; }
   border-radius: 999px;
 }
 
+/* 会话级令牌选项 */
+.token-session-check {
+  margin: -4px 0 16px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+
+/* 草稿箱角标 */
+.draft-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 列表状态筛选 + 排序条 */
+.admin-list-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 10px 0 10px;
+}
+body.ee-batch .admin-list-filters { display: none; }
+.filter-pills,
+.filter-sort {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.filter-pill,
+.sort-pill {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .18s var(--ease-apple),
+              border-color .18s var(--ease-apple),
+              background-color .18s var(--ease-apple),
+              transform .15s var(--ease-apple);
+}
+.filter-pill:hover,
+.sort-pill:hover { color: var(--text); border-color: var(--border-2); background: var(--bg-soft); }
+.filter-pill:active,
+.sort-pill:active { transform: scale(.95); }
+.filter-pill.on,
+.sort-pill.on {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+/* 导语单行字段 */
+.field-lede-row { margin-bottom: 12px; }
+.field-lede-row .field { margin-bottom: 0; }
+
+/* 编辑模式胶囊溢出保护 */
+#edit-mode {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
 /* ---------- 编辑器工作区（左：总结与评价 / 中：正文编辑 / 右：实时预览） ---------- */
 .editor-workspace {
   display: flex;
@@ -531,6 +615,33 @@ html[data-theme="dark"] .btn-danger { color: #ef7a6a; }
   box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
+/* 允许工具栏下拉菜单（提示块/大纲）在编辑器外层可见不被裁剪 */
+.editor-pane {
+  overflow: visible;
+}
+.editor-pane .md-toolbar {
+  border-radius: 15px 15px 0 0;
+}
+.editor-pane #f-content {
+  border-radius: 0 0 15px 15px;
+}
+
+/* 移动端可折叠 AI 面板 */
+.ai-collapse-btn { display: none; }
+@media (max-width: 959px) {
+  .ai-collapse-btn { display: inline-flex; }
+  .ai-pane.is-mobile-collapsed #f-ai,
+  .ai-pane.is-mobile-collapsed .ai-pane-foot {
+    display: none;
+  }
+  .ai-pane.is-mobile-collapsed .ai-pane-head {
+    border-bottom: 0;
+  }
+}
+.ai-pane-hint.is-ok { color: #2f9e44; font-weight: 500; }
+html[data-theme="dark"] .ai-pane-hint.is-ok { color: #51cf66; }
+.ai-pane-hint.is-warn { color: #c96a1b; font-weight: 500; }
+html[data-theme="dark"] .ai-pane-hint.is-warn { color: #f0a85b; }
 
 /* 总结与评价独立面板 */
 .ai-pane {
@@ -783,6 +894,89 @@ html[data-theme="dark"] .btn-danger { color: #ef7a6a; }
   color: var(--accent);
 }
 
+/* 标题大纲下拉 */
+.outline-picker { position: relative; }
+.outline-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 32;
+  width: min(290px, 78vw);
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.outline-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.outline-item:hover { background: var(--accent-soft); color: var(--accent); }
+.outline-item.lvl-3 { padding-left: 20px; font-size: 12px; }
+.outline-item.lvl-4 { padding-left: 30px; font-size: 11.5px; color: var(--text-3); }
+.outline-empty { padding: 10px 12px; font-size: 12.5px; color: var(--text-3); text-align: center; }
+
+/* 查找替换条 */
+.find-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-soft) 84%, var(--bg-elev));
+}
+.find-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.admin .find-bar input[type="text"] {
+  flex: 1 1 150px;
+  min-width: 110px;
+  padding: 6px 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  border-radius: 8px;
+}
+.find-count {
+  font-size: 12px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  min-width: 34px;
+  text-align: center;
+}
+.find-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.find-case input { accent-color: var(--accent); }
+
 /* ---------- 次级选区工具 + 统计栏 ---------- */
 .editor-subbar {
   display: flex;
@@ -880,9 +1074,39 @@ html[data-theme="dark"] .btn-danger { color: #ef7a6a; }
   background: var(--accent-soft);
   border-color: var(--accent-line);
 }
-/* 预览位于下方自然展开，无需内部同步滚动按钮 */
-.sync-pill {
-  display: none;
+.preview-top-btn {
+  flex: none;
+}
+.preview-lede {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+.preview-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-line);
+}
+.preview-source.is-gone {
+  color: var(--text-3);
+  border-bottom-style: dashed;
+  border-bottom-color: var(--border-2);
+}
+.admin-list .ops .btn-live-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--text-2);
+}
+.admin-list .ops .btn-live-link:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
 }
 
 .preview-scroll {
@@ -1204,8 +1428,9 @@ html[data-theme="dark"] .banner-warn code { background: rgba(255, 255, 255, .09)
   transition: max-width .32s var(--ease-apple);
 }
 @media (min-width: 960px) {
+  body.ee-admin-write .edit-actions .inner,
   body.ee-admin-split .edit-actions .inner {
-    max-width: 1400px;
+    max-width: 1280px;
   }
 }
 .edit-actions .btn { flex: 1; padding: 13px 18px; font-size: 15.5px; }
@@ -1377,7 +1602,7 @@ html[data-theme="dark"] .pill-hidden {
 }
 .check .check-box svg {
   width: 11px; height: 11px;
-  color: #fff;
+  color: var(--on-accent, #fff);
   opacity: 0;
   transform: scale(.6);
   transition: opacity .15s, transform .15s;
@@ -1789,12 +2014,13 @@ html[data-theme="dark"] .chip-x:hover { background: rgba(255, 255, 255, .13); }
     line-height: 1.4;
   }
   body:not(.ee-batch) .admin-list[data-view="grid3"] > li .ops {
-    gap: 2px;
+    flex-wrap: wrap;
+    gap: 3px;
     padding-top: 6px;
   }
   body:not(.ee-batch) .admin-list[data-view="grid3"] > li .ops .btn {
     padding: 3px 5px;
-    font-size: 11px;
+    font-size: 10.5px;
   }
   body:not(.ee-batch) .admin-list[data-view="grid2"] > li .ops .btn {
     padding: 4px 8px;
@@ -1881,7 +2107,8 @@ html[data-theme="dark"] .chip-x:hover { background: rgba(255, 255, 255, .13); }
   }
   .admin,
   .edit-actions .inner,
-  .edit-mode-switch .ems-thumb {
+  .edit-mode-switch .ems-thumb,
+  body:not(.ee-batch) .admin-list > li {
     transition: none;
   }
 }

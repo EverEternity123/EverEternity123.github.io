@@ -9,8 +9,10 @@
   'use strict';
 
   var SEARCH_PATH = 'data/search.json';
+  var HISTORY_KEY = 'ee-read-history';
   var localSearchCache = null;
   var localSearchPromise = null;
+  var searchLoadFailed = false;
 
   var paletteEl = null;
   var inputEl = null;
@@ -87,8 +89,12 @@
   /* ---------- 公开全文索引加载（与 app.js 共享缓存） ---------- */
 
   function loadSearchData() {
+    searchLoadFailed = false;
     if (global.EE_SEARCH && typeof global.EE_SEARCH.load === 'function') {
-      return global.EE_SEARCH.load();
+      return global.EE_SEARCH.load().then(function (data) {
+        if (!data) searchLoadFailed = true;
+        return data;
+      });
     }
     if (localSearchCache) return Promise.resolve(localSearchCache);
     if (localSearchPromise) return localSearchPromise;
@@ -100,6 +106,7 @@
       .then(function (list) {
         if (!Array.isArray(list)) {
           localSearchPromise = null;
+          searchLoadFailed = true;
           return null;
         }
         localSearchCache = list;
@@ -107,6 +114,7 @@
       })
       .catch(function () {
         localSearchPromise = null;
+        searchLoadFailed = true;
         return null;
       });
     return localSearchPromise;
@@ -120,12 +128,66 @@
     return localSearchCache;
   }
 
+  /* 0ms 一阶段索引兜底：全文索引尚未下完时直接复用已加载的 index.json（window.EE_POSTS） */
+  function quickIndexItems() {
+    if (typeof global.EE_POSTS !== 'function') return null;
+    var posts = global.EE_POSTS();
+    if (!Array.isArray(posts) || !posts.length) return null;
+    return posts.map(function (p) {
+      return {
+        id: p.id,
+        t: p.title || '',
+        a: p.author || '',
+        d: p.date || '',
+        tags: Array.isArray(p.tags) ? p.tags : [],
+        s: typeof p.score === 'number' ? p.score : null,
+        e: p.lede || p.excerpt || '',
+        x: p._searchText || ''
+      };
+    });
+  }
+
+  function buildRecentItems() {
+    var hist = [];
+    try {
+      var raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      if (Array.isArray(raw)) hist = raw;
+    } catch (e) { hist = []; }
+    if (!hist.length) return [];
+    var postsById = Object.create(null);
+    if (typeof global.EE_POSTS === 'function') {
+      (global.EE_POSTS() || []).forEach(function (p) { if (p && p.id) postsById[p.id] = p; });
+    }
+    var out = [];
+    for (var i = 0; i < hist.length && out.length < 4; i++) {
+      var h = hist[i];
+      if (!h || !h.id) continue;
+      var live = postsById[h.id];
+      var ttl = (live && live.title) || h.title || '';
+      if (!ttl) continue;
+      var pct = Math.max(0, Math.min(100, Math.round((Number(h.pct) || 0) * 100)));
+      var meta = h.done || pct >= 92 ? '已读' : (pct > 5 ? '读到 ' + pct + '%' : '最近打开');
+      (function (pid) {
+        out.push({
+          id: 'recent-' + pid,
+          group: '最近阅读',
+          icon: h.done || pct >= 92 ? '✓' : '📖',
+          title: ttl,
+          sub: (live && live.date) ? live.date + (live.author ? ' · ' + live.author : '') : '继续上次阅读进度',
+          meta: meta,
+          run: function () { location.href = pageHref('post.html?p=' + encodeURIComponent(pid)); }
+        });
+      })(h.id);
+    }
+    return out;
+  }
+
   /* ---------- 高亮片段生成（严格先转义、再包裹 <mark>） ---------- */
 
   function highlightEscaped(rawText, terms) {
     var raw = String(rawText || '');
     if (!raw) return '';
-    var cleanTerms = (terms || []).filter(Boolean).sort(function (a, b) {
+    var cleanTerms = (terms || []).filter(Boolean).slice(0, 12).sort(function (a, b) {
       return b.length - a.length;
     });
     if (!cleanTerms.length) return esc(raw);
@@ -346,6 +408,23 @@
           if (global.EE_THEME) global.EE_THEME.applyFont(nextFont);
           renderPalette();
         }
+      },
+      {
+        id: 'act-font-family',
+        group: '快捷操作',
+        icon: '✒️',
+        title: (global.EE_THEME && global.EE_THEME.currentFontFamily && global.EE_THEME.currentFontFamily() === 'sans')
+          ? '正文字体：切换为衬线体' : '正文字体：切换为无衬线体',
+        sub: '在经典书卷衬线与现代清朗无衬线间切换',
+        keywords: 'font family serif sans chenxian 衬线 无衬线 字体风格',
+        meta: (global.EE_THEME && global.EE_THEME.currentFontFamily && global.EE_THEME.currentFontFamily() === 'sans') ? '当前无衬线' : '当前衬线',
+        run: function () {
+          if (global.EE_THEME && global.EE_THEME.applyFontFamily) {
+            var nextFF = global.EE_THEME.currentFontFamily() === 'sans' ? 'serif' : 'sans';
+            global.EE_THEME.applyFontFamily(nextFF);
+          }
+          renderPalette();
+        }
       }
     ];
 
@@ -356,7 +435,7 @@
         group: '快捷操作',
         icon: '🐾',
         title: mHidden ? '显示猫娘陪伴挂件' : '隐藏猫娘陪伴挂件',
-        sub: '切换右下角常驻猫娘显隐状态',
+        sub: '切换左下角常驻猫娘显隐状态',
         keywords: 'mascot pet cat maoniang 猫娘 挂件 隐藏 显示',
         meta: mHidden ? '已隐藏' : '显示中',
         run: function () {
@@ -412,11 +491,18 @@
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (!it || !it.id) continue;
-      var t = String(it.t || '').toLowerCase();
-      var a = String(it.a || 'Ever Eternity').toLowerCase();
-      var tags = Array.isArray(it.tags) ? it.tags.join(' ').toLowerCase() : '';
-      var e = String(it.e || '').toLowerCase();
-      var x = String(it.x || '').toLowerCase();
+      if (it._lcT === undefined) {
+        it._lcT = String(it.t || '').toLowerCase();
+        it._lcA = String(it.a || 'Ever Eternity').toLowerCase();
+        it._lcTags = Array.isArray(it.tags) ? it.tags.join(' ').toLowerCase() : '';
+        it._lcE = String(it.e || '').toLowerCase();
+        it._lcX = String(it.x || '').toLowerCase();
+      }
+      var t = it._lcT;
+      var a = it._lcA;
+      var tags = it._lcTags;
+      var e = it._lcE;
+      var x = it._lcX;
 
       var score = 0;
       var matchedAll = true;
@@ -493,7 +579,7 @@
           '<input class="ee-cmdk-input" type="search" autocomplete="off" spellcheck="false" ' +
                  'role="combobox" aria-expanded="true" aria-controls="ee-cmdk-list" aria-autocomplete="list" ' +
                  'placeholder="搜索文章标题、标签或正文，或输入快捷指令…">' +
-          '<kbd class="ee-cmdk-kbd">Esc</kbd>' +
+          '<button type="button" class="ee-cmdk-kbd ee-cmdk-close-btn" aria-label="关闭搜索面板">Esc</button>' +
         '</div>' +
         '<div class="ee-cmdk-body" id="ee-cmdk-list" role="listbox"></div>' +
         '<div class="ee-cmdk-foot">' +
@@ -510,7 +596,9 @@
     listEl = bd.querySelector('.ee-cmdk-body');
 
     bd.addEventListener('click', function (e) {
-      if (e.target === bd) closePalette();
+      if (e.target === bd || (e.target.closest && e.target.closest('.ee-cmdk-close-btn'))) {
+        closePalette();
+      }
     });
 
     inputEl.addEventListener('compositionstart', function () { composing = true; });
@@ -607,18 +695,21 @@
     var q = inputEl.value.trim();
     var qLower = q.toLowerCase();
     var searchData = cachedSearchData();
+    var poolData = searchData || quickIndexItems();
 
     var groups = [];
     if (q) {
-      if (searchData) {
-        var hits = searchArticles(q, searchData);
-        if (hits.length) groups.push({ title: '文章（' + hits.length + '）', items: hits });
+      if (poolData) {
+        var hits = searchArticles(q, poolData);
+        if (hits.length) groups.push({ title: '文章（' + hits.length + (searchData ? '' : ' · 正在补全正文索引') + '）', items: hits });
       }
       var matchedNav = filterCommands(buildNavItems(), qLower);
       var matchedAct = filterCommands(buildActionItems(), qLower);
       if (matchedNav.length) groups.push({ title: '快速导航', items: matchedNav });
       if (matchedAct.length) groups.push({ title: '快捷操作', items: matchedAct });
     } else {
+      var recent = buildRecentItems();
+      if (recent.length) groups.push({ title: '最近阅读', items: recent });
       groups.push({ title: '快速导航', items: buildNavItems() });
       groups.push({ title: '快捷操作', items: buildActionItems() });
     }
@@ -627,7 +718,9 @@
     var html = '';
 
     if (q && !searchData) {
-      html += '<div class="ee-cmdk-loading">正在加载全文索引…</div>';
+      html += searchLoadFailed
+        ? '<div class="ee-cmdk-loading">正文全文索引暂时不可用，当前展示标题、标签与摘要结果</div>'
+        : '<div class="ee-cmdk-loading">' + (poolData ? '正在后台补充全文正文匹配…' : '正在加载全文索引…') + '</div>';
     }
 
     for (var g = 0; g < groups.length; g++) {
@@ -642,7 +735,7 @@
         var titlePart = it.titleHtml != null ? it.titleHtml : esc(it.title || '');
         var subPart = it.subHtml != null ? it.subHtml : esc(it.sub || '');
         html +=
-          '<button type="button" class="ee-cmdk-item" id="' + optId + '" ' +
+          '<button type="button" class="ee-cmdk-item" id="' + optId + '" tabindex="-1" ' +
                   'role="option" aria-selected="false" data-idx="' + idx + '">' +
             '<span class="ee-cmdk-item-icon" aria-hidden="true">' + esc(it.icon || '•') + '</span>' +
             '<span class="ee-cmdk-item-main">' +
@@ -655,7 +748,7 @@
       html += '</div>';
     }
 
-    if (!flatItems.length && searchData) {
+    if (!flatItems.length && (searchData || searchLoadFailed)) {
       html = '<div class="ee-cmdk-empty">没有找到与「' + esc(q) + '」匹配的文章或指令</div>';
     }
 
@@ -682,8 +775,8 @@
     renderPalette();
     // 打开面板即预加载公开 data/search.json（若未加载）
     if (!cachedSearchData()) {
-      loadSearchData().then(function (data) {
-        if (data && isOpen) renderPalette();
+      loadSearchData().then(function () {
+        if (isOpen) renderPalette();
       });
     }
     requestAnimationFrame(function () {
@@ -734,7 +827,7 @@
         '<div class="ee-kbd-grid">' +
           '<div class="ee-kbd-row"><span class="ee-kbd-desc">打开全局搜索与快捷指令</span><span class="ee-kbd-keys"><kbd>⌘</kbd><kbd>K</kbd> / <kbd>Ctrl</kbd><kbd>K</kbd></span></div>' +
           '<div class="ee-kbd-row"><span class="ee-kbd-desc">聚焦搜索框（无搜索框时打开面板）</span><span class="ee-kbd-keys"><kbd>/</kbd></span></div>' +
-          '<div class="ee-kbd-row"><span class="ee-kbd-desc">文章页：上一篇 / 下一篇</span><span class="ee-kbd-keys"><kbd>[</kbd><kbd>]</kbd> 或 <kbd>Alt</kbd><kbd>←</kbd><kbd>→</kbd></span></div>' +
+          '<div class="ee-kbd-row"><span class="ee-kbd-desc">文章页：上一篇 / 下一篇</span><span class="ee-kbd-keys"><kbd>[</kbd> / <kbd>]</kbd></span></div>' +
           '<div class="ee-kbd-row"><span class="ee-kbd-desc">关闭弹层 / 灯箱 / 退出沉浸阅读</span><span class="ee-kbd-keys"><kbd>Esc</kbd></span></div>' +
           '<div class="ee-kbd-row"><span class="ee-kbd-desc">显示或隐藏此快捷键说明</span><span class="ee-kbd-keys"><kbd>?</kbd></span></div>' +
         '</div>' +
@@ -804,14 +897,16 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      // Cmd/Ctrl + K：随时切换命令面板
+      // Cmd/Ctrl + K：随时切换命令面板（若图片灯箱正打开则先不抢占焦点）
       if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key && e.key.toLowerCase() === 'k') {
+        if (!isOpen && document.querySelector('.img-lightbox.is-open')) return;
         e.preventDefault();
         togglePalette();
         return;
       }
 
       if (e.key === 'Escape') {
+        if (e.defaultPrevented) return;
         if (isOpen) {
           e.preventDefault();
           closePalette();
@@ -849,9 +944,9 @@
         return;
       }
 
-      // '[' / ']' 或 Alt+Left / Alt+Right：文章页切换上一篇 / 下一篇
-      var isPrev = (!e.altKey && e.key === '[') || (e.altKey && e.key === 'ArrowLeft');
-      var isNext = (!e.altKey && e.key === ']') || (e.altKey && e.key === 'ArrowRight');
+      // '[' / ']'：文章页切换上一篇 / 下一篇（不劫持浏览器原生 Alt+←/→）
+      var isPrev = !e.altKey && e.key === '[';
+      var isNext = !e.altKey && e.key === ']';
       if (isPrev || isNext) {
         var navLink = document.querySelector(isPrev ? '#post-nav a.prev' : '#post-nav a.next');
         if (navLink && navLink.href) {

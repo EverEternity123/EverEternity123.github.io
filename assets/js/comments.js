@@ -229,10 +229,12 @@
     s.setAttribute('data-theme', giscusThemeFor(g, currentTheme()));
     s.setAttribute('data-lang', g.lang || 'zh-CN');
     s.setAttribute('data-loading', 'lazy');
+    s.onerror = function () {
+      mountEl.innerHTML = '<p class="ee-comments-error">Giscus 评论脚本加载失败（请检查网络与 CSP 策略）。</p>';
+    };
     mountEl.appendChild(s);
 
-    activeThemeHandler = function (ev) {
-      var mode = (ev && ev.detail && ev.detail.theme) || currentTheme();
+    var sendGiscusTheme = function (mode) {
       var iframe = mountEl.querySelector('iframe.giscus-frame');
       if (iframe && iframe.contentWindow) {
         iframe.contentWindow.postMessage(
@@ -241,14 +243,31 @@
         );
       }
     };
+
+    if (typeof MutationObserver !== 'undefined') {
+      var mo = new MutationObserver(function () {
+        var iframe = mountEl.querySelector('iframe.giscus-frame');
+        if (iframe) {
+          mo.disconnect();
+          iframe.addEventListener('load', function () { sendGiscusTheme(currentTheme()); }, { once: true });
+        }
+      });
+      mo.observe(mountEl, { childList: true, subtree: true });
+    }
+
+    activeThemeHandler = function (ev) {
+      var mode = (ev && ev.detail && ev.detail.theme) || currentTheme();
+      sendGiscusTheme(mode);
+    };
     global.addEventListener('ee:theme-change', activeThemeHandler);
   }
 
   function mountWaline(mountEl, cfg) {
     var w = cfg.waline;
-    if (!w.serverURL || !isSafeScriptSrc(w.scriptUrl)) {
+    var validServer = w.serverURL && /^https?:\/\//i.test(String(w.serverURL).trim());
+    if (!validServer || !isSafeScriptSrc(w.scriptUrl)) {
       mountEl.innerHTML =
-        '<p class="ee-comments-error">Waline 尚未配置完整（请在 write.config.js 填写 serverURL 与 scriptUrl）。</p>';
+        '<p class="ee-comments-error">Waline 尚未配置完整（请在 write.config.js 填写合法的 serverURL 与 scriptUrl）。</p>';
       return;
     }
     mountEl.innerHTML = '';

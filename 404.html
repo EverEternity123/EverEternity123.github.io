@@ -7,7 +7,7 @@
 <title>走丢了 · Ever Eternity</title>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf7f1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -22,31 +22,9 @@
 <meta property="og:url" content="https://evereternity123.github.io/404.html">
 <meta name="twitter:card" content="summary_large_image">
 <!-- 404 页可能出现在任意层级，静态资源一律使用根相对路径 -->
-<link rel="stylesheet" href="/assets/css/style.css?v=e59ffa1d">
-<script>
-(function () {
-  try {
-    var root = document.documentElement;
-    var saved = localStorage.getItem('ee-blog-theme');
-    var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    root.setAttribute('data-theme', saved || sys);
-    var pal = localStorage.getItem('ee-blog-palette');
-    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
-    var fs = localStorage.getItem('ee-font-scale');
-    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
-    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
-  } catch (e) { /* ignore */ }
-})();
-</script>
-<script>
-(function () {
-  var m = /^\/p\/([^\/]+)\.html$/.exec(location.pathname);
-  if (!m) return;
-  try {
-    location.replace('/post.html?p=' + encodeURIComponent(decodeURIComponent(m[1])));
-  } catch (e) { /* ignore malformed path */ }
-})();
-</script>
+<link rel="stylesheet" href="/assets/css/style.css?v=8b9bfb5c">
+<script src="/assets/js/theme-init.js?v=c9fe6c4d"></script>
+<script src="/assets/js/notfound.js?v=cf2f2242"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳至正文</a>
@@ -106,32 +84,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/assets/js/theme.js?v=4438bc78"></script>
-<script src="/assets/js/cmdk.js?v=56ebf2c2"></script>
-<script>
-(function () {
-  var btn = document.querySelector('.sync-btn');
-  if (!btn) return;
-  btn.addEventListener('click', function () {
-    btn.classList.add('is-busy');
-    btn.disabled = true;
-    if (/^https?:$/.test(location.protocol)) {
-      var slashes = new Array(2 + (Date.now() % 200) + 1).join('/');
-      var path = location.pathname.replace(/^\/+/, '');
-      location.replace(location.origin + '/' + slashes + path + location.search + location.hash);
-    } else {
-      location.reload();
-    }
-  });
-})();
-(function () {
-  var rb = document.getElementById('nf-random');
-  if (!rb) return;
-  rb.addEventListener('click', function () {
-    if (window.EE_AMBIENCE && window.EE_AMBIENCE.goRandomPost) window.EE_AMBIENCE.goRandomPost();
-    else location.href = '/index.html';
-  });
-})();
-</script>
+<script src="/assets/js/theme.js?v=95b51447"></script>
+<script src="/assets/js/cmdk.js?v=2460d56b"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@
   var IMM_KEY = 'ee-immersive';
   var RAIN_KEY = 'ee-rain-on';
   var FONT_KEY = 'ee-font-scale';
+  var FONT_FAMILY_KEY = 'ee-font-family';
 
   var PALETTES = [
     { id: 'warm',   label: '暖纸书房' },
@@ -20,14 +21,15 @@
   ];
 
   var THEME_COLORS = {
-    warm:   { light: '#faf6ef', dark: '#151210' },
-    aurora: { light: '#f2f5ff', dark: '#0b0f1a' },
-    mist:   { light: '#f2f7f7', dark: '#0f1617' },
-    dusk:   { light: '#faf4f5', dark: '#141013' }
+    warm:   { light: '#faf7f1', dark: '#131210' },
+    aurora: { light: '#f3f6ff', dark: '#0a0e1a' },
+    mist:   { light: '#f2f8f7', dark: '#0e1516' },
+    dusk:   { light: '#fbf4f5', dark: '#140f12' }
   };
 
   var root = document.documentElement;
   var syncMenuCallback = null;
+  var closeMenuCallback = null;
 
   /* ---------- 通用轻提示（若页面未放 #toast 自动补一个） ---------- */
   function ensureToast() {
@@ -110,7 +112,16 @@
     });
   }
 
+  function syncImmersiveInert() {
+    var on = isImmersive();
+    var targets = document.querySelectorAll('.site-header, .site-footer, #post-toc');
+    for (var i = 0; i < targets.length; i++) {
+      try { targets[i].inert = on; } catch (e) { /* ignore */ }
+    }
+  }
+
   function setImmersive(on, silent) {
+    if (on && closeMenuCallback) closeMenuCallback();
     root.classList.toggle('is-immersive', !!on);
     try {
       if (on) localStorage.setItem(IMM_KEY, '1');
@@ -119,6 +130,7 @@
     if (document.body) {
       syncExitPill();
       syncNavImmBtns();
+      syncImmersiveInert();
     }
     if (syncMenuCallback) syncMenuCallback();
     if (!silent) showThemeToast(on ? '已开启全局沉浸阅读（按 Esc 退出）' : '已退出沉浸阅读');
@@ -136,6 +148,7 @@
     if (document.body) {
       syncExitPill();
       syncNavImmBtns();
+      syncImmersiveInert();
     }
   }
 
@@ -158,6 +171,14 @@
       }
       if (syncMenuCallback) syncMenuCallback();
     }
+    if (e && e.key === FONT_KEY && /^(sm|md|lg)$/.test(e.newValue || '')) {
+      root.setAttribute('data-font', e.newValue);
+      if (syncMenuCallback) syncMenuCallback();
+    }
+    if (e && e.key === FONT_FAMILY_KEY && /^(serif|sans)$/.test(e.newValue || '')) {
+      root.setAttribute('data-font-family', e.newValue);
+      if (syncMenuCallback) syncMenuCallback();
+    }
   });
 
   /* ---------- 全局轻雨声（WebAudio 零依赖合成） ---------- */
@@ -165,12 +186,14 @@
   var rainNode = null;
   var rainGain = null;
   var rainPlaying = false;
+  var stopRainTimer = null;
 
   function rainPref() {
     try { return localStorage.getItem(RAIN_KEY) === '1'; } catch (e) { return false; }
   }
 
   function startRainAudio() {
+    if (stopRainTimer) { clearTimeout(stopRainTimer); stopRainTimer = null; }
     if (rainPlaying) return true;
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -217,8 +240,15 @@
       }
       var old = rainNode;
       rainNode = null;
-      setTimeout(function () {
+      if (stopRainTimer) clearTimeout(stopRainTimer);
+      stopRainTimer = setTimeout(function () {
+        stopRainTimer = null;
         try { if (old) old.stop(); } catch (e) { /* ignore */ }
+        try {
+          if (!rainPlaying && audioCtx && audioCtx.state === 'running' && audioCtx.suspend) {
+            audioCtx.suspend().catch(function () {});
+          }
+        } catch (e) { /* ignore */ }
       }, 340);
     } catch (e) { /* ignore */ }
     rainPlaying = false;
@@ -243,7 +273,7 @@
     setRain(!rainPref(), silent);
   }
 
-  /* ---------- 阅读字号 ---------- */
+  /* ---------- 阅读字号 & 字体风格 ---------- */
   function currentFont() {
     var f = root.getAttribute('data-font');
     return (f === 'sm' || f === 'lg') ? f : 'md';
@@ -260,21 +290,41 @@
     }
   }
 
+  function currentFontFamily() {
+    return root.getAttribute('data-font-family') === 'sans' ? 'sans' : 'serif';
+  }
+
+  function applyFontFamily(ff, silent) {
+    if (ff !== 'sans') ff = 'serif';
+    root.setAttribute('data-font-family', ff);
+    try { localStorage.setItem(FONT_FAMILY_KEY, ff); } catch (e) { /* ignore */ }
+    if (syncMenuCallback) syncMenuCallback();
+    if (!silent) {
+      showThemeToast('正文字体：' + (ff === 'sans' ? '无衬线（现代清朗）' : '衬线（经典书卷）'));
+    }
+  }
+
   try {
     var savedF = localStorage.getItem(FONT_KEY);
     if (savedF === 'sm' || savedF === 'md' || savedF === 'lg') {
       root.setAttribute('data-font', savedF);
     }
+    var savedFF = localStorage.getItem(FONT_FAMILY_KEY);
+    if (savedFF === 'serif' || savedFF === 'sans') {
+      root.setAttribute('data-font-family', savedFF);
+    }
   } catch (e) { /* ignore */ }
 
-  /* ---------- 随便逛逛（仅从公开 data/index.json 随机抽取） ---------- */
+  /* ---------- 随便逛逛（优先复用已加载的公开索引，兜底拉取 data/index.json） ---------- */
   function goRandomPost() {
     var prefix = rootPrefix();
-    fetch(prefix + 'data/index.json')
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
+    var loadList = (typeof window.EE_POSTS === 'function')
+      ? window.EE_POSTS()
+      : fetch(prefix + 'data/index.json').then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        });
+    loadList
       .then(function (list) {
         if (!Array.isArray(list) || !list.length) return;
         var curId = window.EE_POST_ID || '';
@@ -402,6 +452,7 @@
       var cur = currentPalette();
       var rOn = rainPref();
       var fs = currentFont();
+      var ff = currentFontFamily();
       Array.prototype.forEach.call(menu.querySelectorAll('.palette-opt[data-pal]'), function (b) {
         var on = b.getAttribute('data-pal') === cur;
         b.classList.toggle('on', on);
@@ -416,18 +467,34 @@
         var rp = rBtn.querySelector('.palette-pill');
         if (rp) rp.textContent = rOn ? '开' : '关';
       }
-      var seg = menu.querySelector('.font-seg');
+      var seg = menu.querySelector('.font-seg[data-seg="size"]');
       if (seg) {
         var activeBtn = null;
         Array.prototype.forEach.call(seg.querySelectorAll('button[data-font]'), function (b) {
           var on = b.getAttribute('data-font') === fs;
           b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
           if (on) activeBtn = b;
         });
         var thumb = seg.querySelector('.font-thumb');
         if (thumb && activeBtn) {
           thumb.style.width = activeBtn.offsetWidth + 'px';
           thumb.style.transform = 'translate3d(' + activeBtn.offsetLeft + 'px, 0, 0)';
+        }
+      }
+      var ffSeg = menu.querySelector('.font-seg[data-seg="family"]');
+      if (ffSeg) {
+        var activeFF = null;
+        Array.prototype.forEach.call(ffSeg.querySelectorAll('button[data-ff]'), function (b) {
+          var on = b.getAttribute('data-ff') === ff;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (on) activeFF = b;
+        });
+        var ffThumb = ffSeg.querySelector('.font-thumb');
+        if (ffThumb && activeFF) {
+          ffThumb.style.width = activeFF.offsetWidth + 'px';
+          ffThumb.style.transform = 'translate3d(' + activeFF.offsetLeft + 'px, 0, 0)';
         }
       }
     }
@@ -448,11 +515,20 @@
           '<div class="palette-font-row" role="group" aria-label="阅读字号">' +
             '<span class="palette-icon">🅰️</span>' +
             '<span class="palette-name">字号</span>' +
-            '<div class="font-seg">' +
+            '<div class="font-seg" data-seg="size">' +
               '<span class="font-thumb" aria-hidden="true"></span>' +
-              '<button type="button" data-font="sm">小</button>' +
-              '<button type="button" data-font="md">中</button>' +
-              '<button type="button" data-font="lg">大</button>' +
+              '<button type="button" data-font="sm" aria-pressed="false">小</button>' +
+              '<button type="button" data-font="md" aria-pressed="true">中</button>' +
+              '<button type="button" data-font="lg" aria-pressed="false">大</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="palette-font-row" role="group" aria-label="正文字体">' +
+            '<span class="palette-icon">Aa</span>' +
+            '<span class="palette-name">字体</span>' +
+            '<div class="font-seg font-seg-2" data-seg="family">' +
+              '<span class="font-thumb" aria-hidden="true"></span>' +
+              '<button type="button" data-ff="serif" aria-pressed="true">衬线</button>' +
+              '<button type="button" data-ff="sans" aria-pressed="false">无衬线</button>' +
             '</div>' +
           '</div>' +
           '<button type="button" class="palette-opt" role="menuitemcheckbox" data-toggle="rain">' +
@@ -460,7 +536,7 @@
           '<span class="palette-name">轻雨声</span>' +
           '<span class="palette-pill">关</span>' +
           '</button>' +
-          '<button type="button" class="palette-opt" data-toggle="random">' +
+          '<button type="button" class="palette-opt" role="menuitem" data-toggle="random">' +
           '<span class="palette-icon">🎲</span>' +
           '<span class="palette-name">随便逛逛</span>' +
           '<span class="palette-pill">随机</span>' +
@@ -471,15 +547,32 @@
       requestAnimationFrame(syncMenuState);
     }
 
+    var menuCloseTimer = null;
     function openMenu(open) {
-      menu.hidden = !open;
-      pBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) renderMenu();
+      if (menuCloseTimer) { clearTimeout(menuCloseTimer); menuCloseTimer = null; }
+      if (open) {
+        menu.hidden = false;
+        menu.classList.remove('is-closing');
+        pBtn.setAttribute('aria-expanded', 'true');
+        renderMenu();
+        requestAnimationFrame(function () { menu.classList.add('is-open'); });
+      } else {
+        pBtn.setAttribute('aria-expanded', 'false');
+        if (menu.hidden) return;
+        menu.classList.remove('is-open');
+        menu.classList.add('is-closing');
+        menuCloseTimer = setTimeout(function () {
+          menuCloseTimer = null;
+          menu.hidden = true;
+          menu.classList.remove('is-closing');
+        }, 180);
+      }
     }
+    closeMenuCallback = function () { openMenu(false); };
 
     pBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      openMenu(menu.hidden);
+      openMenu(menu.hidden || menu.classList.contains('is-closing'));
     });
 
     menu.addEventListener('click', function (e) {
@@ -487,6 +580,12 @@
       var fBtn = e.target.closest ? e.target.closest('button[data-font]') : null;
       if (fBtn) {
         applyFont(fBtn.getAttribute('data-font'), true);
+        syncMenuState();
+        return;
+      }
+      var ffBtn = e.target.closest ? e.target.closest('button[data-ff]') : null;
+      if (ffBtn) {
+        applyFontFamily(ffBtn.getAttribute('data-ff'), false);
         syncMenuState();
         return;
       }
@@ -520,10 +619,12 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' || e.defaultPrevented) return;
-      if (!menu.hidden) {
+      if (!menu.hidden && !menu.classList.contains('is-closing')) {
+        e.preventDefault();
         openMenu(false);
         pBtn.focus();
       } else if (isImmersive() && !hasBlockingOverlay()) {
+        e.preventDefault();
         setImmersive(false);
       }
     });
@@ -546,6 +647,8 @@
     rainPref: rainPref,
     applyFont: applyFont,
     currentFont: currentFont,
+    applyFontFamily: applyFontFamily,
+    currentFontFamily: currentFontFamily,
     goRandomPost: goRandomPost
   };
 
@@ -553,17 +656,29 @@
     current: current,
     currentPalette: currentPalette,
     currentFont: currentFont,
+    currentFontFamily: currentFontFamily,
     apply: apply,
     applyPalette: applyPalette,
     toggle: toggle,
     cyclePalette: cyclePalette,
     applyFont: applyFont,
+    applyFontFamily: applyFontFamily,
     palettes: PALETTES.slice()
   };
 
   document.addEventListener('DOMContentLoaded', function () {
     mountPaletteButton();
     syncImmersiveFromStorage();
+
+    // 平台自适应快捷键角标（Windows/Linux 显示 Ctrl K，macOS 显示 ⌘K）
+    try {
+      var isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+      if (!isApple) {
+        Array.prototype.forEach.call(document.querySelectorAll('.cmdk-trigger-kbd, .search-kbd-btn'), function (el) {
+          if (el.textContent && el.textContent.trim() === '⌘K') el.textContent = 'Ctrl K';
+        });
+      }
+    } catch (e) { /* ignore */ }
     Array.prototype.forEach.call(document.querySelectorAll('[data-imm-toggle]'), function (b) {
       b.addEventListener('click', function () { setImmersive(!isImmersive()); });
     });

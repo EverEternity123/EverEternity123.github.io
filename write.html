@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>写作台 · Ever Eternity</title>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf6ef">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://evereternity123.github.io; base-uri 'self'; object-src 'none';">
+<meta name="theme-color" content="#faf7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://evereternity123.github.io; base-uri 'self'; object-src 'none'; form-action 'self';">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -20,34 +20,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/write.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/style.css?v=e59ffa1d">
-<link rel="stylesheet" href="assets/css/admin.css?v=2610c1f0">
-<script>
-(function () {
-  try {
-    var root = document.documentElement;
-    var saved = localStorage.getItem('ee-blog-theme');
-    var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    var theme = saved || sys;
-    root.setAttribute('data-theme', theme);
-    var pal = localStorage.getItem('ee-blog-palette');
-    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') {
-      root.setAttribute('data-palette', pal);
-    } else {
-      pal = 'warm';
-      root.setAttribute('data-palette', pal);
-    }
-    var colors = {
-      warm: { light: '#faf6ef', dark: '#151210' },
-      aurora: { light: '#f2f5ff', dark: '#0b0f1a' },
-      mist: { light: '#f2f7f7', dark: '#0f1617' },
-      dusk: { light: '#faf4f5', dark: '#141013' }
-    };
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta && colors[pal]) meta.setAttribute('content', colors[pal][theme] || colors[pal].light);
-  } catch (e) { /* ignore */ }
-})();
-</script>
+<link rel="stylesheet" href="assets/css/style.css?v=8b9bfb5c">
+<link rel="stylesheet" href="assets/css/admin.css?v=26a7bcd4">
+<script src="assets/js/theme-init.js?v=c9fe6c4d"></script>
 </head>
 <body>
 
@@ -96,6 +71,14 @@
           <input type="password" id="f-token" autocomplete="off"
                  placeholder="github_pat_… 或 ghp_…" spellcheck="false">
         </label>
+        <label class="check token-session-check">
+          <input type="checkbox" id="f-token-session">
+          <span class="check-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                 stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <span class="check-text">仅本次会话保存令牌（关闭标签页后自动清除）</span>
+        </label>
         <button class="btn btn-primary btn-block" id="btn-connect" type="button">连接仓库</button>
         <div class="login-prog" id="login-prog" hidden>
           <div class="login-prog-bar"><i id="login-prog-fill"></i></div>
@@ -136,7 +119,7 @@
       <div class="group">
         <button class="btn" id="btn-tags" type="button">标签总览</button>
         <button class="btn" id="btn-site" type="button">站点信息</button>
-        <button class="btn" id="btn-drafts" type="button">草稿箱</button>
+        <button class="btn" id="btn-drafts" type="button">草稿箱<span class="draft-count-badge" id="draft-count-badge" hidden>0</span></button>
         <button class="btn btn-primary" id="btn-new" type="button">＋ 写新的</button>
       </div>
     </div>
@@ -157,6 +140,22 @@
     </div>
 
     <div class="tagbar admin-tagbar" id="admin-tagbar" hidden></div>
+
+    <div class="admin-list-filters" id="admin-list-filters">
+      <div class="filter-pills" role="group" aria-label="按文章状态筛选">
+        <button type="button" class="filter-pill on" data-status="all" aria-pressed="true">全部</button>
+        <button type="button" class="filter-pill" data-status="public" aria-pressed="false">公开</button>
+        <button type="button" class="filter-pill" data-status="hidden" aria-pressed="false">隐藏</button>
+        <button type="button" class="filter-pill" data-status="original" aria-pressed="false">原创</button>
+        <button type="button" class="filter-pill" data-status="draft" aria-pressed="false">有草稿</button>
+      </div>
+      <div class="filter-sort" role="group" aria-label="排序方式">
+        <button type="button" class="sort-pill on" data-sort="default" aria-pressed="true">默认</button>
+        <button type="button" class="sort-pill" data-sort="date" aria-pressed="false">最新</button>
+        <button type="button" class="sort-pill" data-sort="score" aria-pressed="false">评分</button>
+        <button type="button" class="sort-pill" data-sort="words" aria-pressed="false">字数</button>
+      </div>
+    </div>
 
     <div class="batch-bar" id="batch-bar" hidden>
       <div class="batch-note">
@@ -188,8 +187,10 @@
       <button class="btn" id="btn-batch" type="button">批量编辑文章</button>
       <button class="btn" id="btn-refresh" type="button">刷新</button>
       <button class="btn btn-rebuild" id="btn-rebuild" type="button"
-              title="重新生成所有公开文章的 p/*.html 静态页、data/c/*.json、data/index.json、data/search.json、feed.xml、sitemap.xml，并清理已隐藏或已删除的残留文件">一键重建全站静态页与索引</button>
-      <button class="btn" id="btn-export" type="button">导出备份</button>
+              title="重新生成所有公开文章的 p/*.html 静态页、data/c/*.json、data/index.json、data/search.json、feed.xml、feed.json、sitemap.xml，并清理已隐藏或已删除的残留文件">一键重建全站静态页与索引</button>
+      <button class="btn" id="btn-export" type="button">导出全站备份</button>
+      <button class="btn" id="btn-import" type="button">导入备份</button>
+      <input type="file" id="f-import-json" accept="application/json,.json" hidden>
       <button class="btn btn-ghost" id="btn-disconnect" type="button">断开连接</button>
     </div>
   </section>
@@ -248,14 +249,21 @@
             <input type="text" id="f-source" inputmode="url"
                    placeholder="可留空；留空则文章页不显示「查看原文」">
           </label>
-          <div class="field field-tags">
+          <label class="field field-tags" for="f-tags">
             <span>标签</span>
             <input type="text" id="f-tags" placeholder="生活, 随笔">
-          </div>
+          </label>
           <label class="field">
             <span>值得阅读程度</span>
             <input type="text" id="f-score" inputmode="numeric" maxlength="3"
                    placeholder="0–100，留空就不显示">
+          </label>
+        </div>
+
+        <div class="field-row field-lede-row">
+          <label class="field">
+            <span>导语（可选 · 用于标题下方引语、列表卡片摘要与 SEO 描述）</span>
+            <input type="text" id="f-lede" placeholder="留空则自动截取正文前 92 字作为摘要" maxlength="220">
           </label>
         </div>
 
@@ -302,12 +310,13 @@
           <div class="field-ai-actions">
             <button class="btn-mini" type="button" id="btn-ai-template" title="插入全站统一的总结与四维评分模板">插入模板</button>
             <button class="btn-mini" type="button" id="btn-ai-sync-score" title="根据四维分项自动求和，并同步到综合评分标题与上方「值得阅读程度」">同步评分</button>
+            <button class="btn-mini ai-collapse-btn" type="button" id="btn-ai-collapse" aria-expanded="true" aria-controls="f-ai">收起</button>
           </div>
         </div>
         <textarea id="f-ai" rows="8" maxlength="3000"
                   placeholder="> **一句话定位**：用一句话精准概括文章主题与核心价值。&#10;&#10;### 核心提要&#10;- **要点一**：……&#10;&#10;### 深度评价&#10;- **亮点**：……&#10;- **局限**：……&#10;- **适读人群**：……&#10;&#10;### 综合评分：85 / 100"></textarea>
         <div class="ai-pane-foot">
-          <span class="ai-pane-hint">支持 Markdown 与 LaTeX · 可留空</span>
+          <span class="ai-pane-hint" id="ai-rubric-status">支持 Markdown 与 LaTeX · 可留空</span>
           <span class="ai-pane-count" id="f-ai-count">0 / 3000</span>
         </div>
       </div>
@@ -366,6 +375,15 @@
               <span>图片</span>
             </button>
           </div>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <div class="tb-group">
+            <button class="tb-btn" type="button" data-fmt="format-md" title="中英文自动加空格并清理多余空行（跳过代码块、链接与公式）">排版</button>
+            <button class="tb-btn" type="button" id="btn-find-toggle" aria-expanded="false" aria-controls="find-bar" title="查找与替换 (Ctrl/Cmd+Shift+F)">查找</button>
+            <div class="outline-picker">
+              <button class="tb-btn" type="button" id="btn-outline" aria-haspopup="menu" aria-expanded="false" title="查看正文标题大纲并跳转">大纲 ▾</button>
+              <div class="outline-menu" id="outline-menu" role="menu" hidden></div>
+            </div>
+          </div>
         </div>
 
         <!-- 选区快捷编辑 + 字数/上传提示栏 -->
@@ -386,21 +404,37 @@
           </div>
         </div>
 
+        <div class="find-bar" id="find-bar" hidden>
+          <div class="find-row">
+            <input type="text" id="find-input" placeholder="查找文字…" aria-label="查找文字">
+            <span class="find-count" id="find-count">0/0</span>
+            <button class="btn-mini" type="button" id="btn-find-prev" title="上一处 (Shift+Enter)">↑</button>
+            <button class="btn-mini" type="button" id="btn-find-next" title="下一处 (Enter)">↓</button>
+            <label class="find-case"><input type="checkbox" id="find-case">区分大小写</label>
+            <button class="btn-mini" type="button" id="btn-find-close" aria-label="关闭查找替换">×</button>
+          </div>
+          <div class="find-row">
+            <input type="text" id="replace-input" placeholder="替换为…" aria-label="替换为">
+            <button class="btn-mini" type="button" id="btn-replace-one">替换</button>
+            <button class="btn-mini" type="button" id="btn-replace-all">全部替换</button>
+          </div>
+        </div>
+
         <textarea id="f-content" placeholder="直接写就行。
 
 ## 小标题
 **粗体**、*斜体*、~~删除线~~、> 引用、> [!TIP] 提示块、$E=mc^2$ 公式、代码块与表格都支持。
 
 可直接粘贴截图或拖拽图片到此处自动压缩上传。"></textarea>
-        <input type="file" id="f-image" accept="image/*" multiple hidden>
+        <input type="file" id="f-image" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" multiple hidden>
       </div>
 
       <!-- 实时预览面板 -->
       <div class="preview-pane" id="preview-wrap" hidden>
         <div class="preview-head">
           <span class="preview-label">实时预览</span>
-          <button class="sync-pill on" id="btn-scroll-sync" type="button" aria-pressed="true"
-                  title="编辑框与预览框按比例同步滚动">同步滚动</button>
+          <button class="btn-mini preview-top-btn" id="btn-scroll-top-edit" type="button"
+                  title="回到上方编辑区">↑ 回到编辑</button>
         </div>
         <div class="preview-scroll" id="preview-scroll">
           <header class="preview-article-head" id="preview-header"></header>
@@ -424,7 +458,7 @@
               </div>
             </div>
             <div class="preview-note" id="preview-ai-off" hidden>
-              这篇关掉了「显示 AI 摘要与评价」—— 文章页不会出现这一块（文字还在，随时能勾回来）。
+              这篇关掉了「显示 AI 摘要」—— 文章页不会出现这一块（文字还在，随时能勾回来）。
             </div>
           </div>
           <article class="post-body preview-body" id="preview"></article>
@@ -585,11 +619,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
-<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/markdown.js?v=740c30c2"></script>
+<script src="assets/js/site.js?v=b5544503"></script>
 <script src="assets/js/order.js?v=b4d71672"></script>
-<script src="assets/js/theme.js?v=4438bc78"></script>
+<script src="assets/js/theme.js?v=95b51447"></script>
 <script src="write.config.js?v=5a422b61"></script>
-<script src="assets/js/admin.js?v=cea99042"></script>
+<script src="assets/js/admin.js?v=fe49994c"></script>
 </body>
 </html>

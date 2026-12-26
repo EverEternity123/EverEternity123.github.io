@@ -88,7 +88,7 @@
     var card = nowCardHTML(now);
     if (!card) return html;
     var marker = /<p>\s*\{\{\s*此刻\s*\}\}\s*<\/p>/;
-    return marker.test(html) ? html.replace(marker, card) : html + '\n' + card;
+    return marker.test(html) ? html.replace(marker, function () { return card; }) : html + '\n' + card;
   }
 
   function setTextIfChanged(el, text) {

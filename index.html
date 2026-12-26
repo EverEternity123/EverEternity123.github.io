@@ -7,9 +7,10 @@
 <meta name="description" content="Ever Eternity 的个人博客，记录生活里那些没什么用但舍不得忘的事。">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf7f1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
 <link rel="canonical" href="https://evereternity123.github.io/">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="data/index.json" as="fetch" crossorigin>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -22,8 +23,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://evereternity123.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/style.css?v=e59ffa1d">
+<link rel="stylesheet" href="assets/css/style.css?v=8b9bfb5c">
 <link rel="alternate" type="application/rss+xml" title="Ever Eternity RSS" href="feed.xml">
+<link rel="alternate" type="application/feed+json" title="Ever Eternity JSON Feed" href="feed.json">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,29 +47,7 @@
   }
 }
 </script>
-<script>
-(function () {
-  try {
-    var root = document.documentElement;
-    var saved = localStorage.getItem('ee-blog-theme');
-    var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    root.setAttribute('data-theme', saved || sys);
-    var pal = localStorage.getItem('ee-blog-palette');
-    if (pal === 'warm' || pal === 'aurora' || pal === 'mist' || pal === 'dusk') root.setAttribute('data-palette', pal);
-    var fs = localStorage.getItem('ee-font-scale');
-    if (fs === 'sm' || fs === 'md' || fs === 'lg') root.setAttribute('data-font', fs);
-    if (localStorage.getItem('ee-immersive') === '1') root.classList.add('is-immersive');
-  } catch (e) { /* ignore */ }
-})();
-</script>
-<script>
-(function () {
-  try { document.documentElement.classList.add('ee-site-pending'); } catch (e) { /* ignore */ }
-  setTimeout(function () {
-    try { document.documentElement.classList.remove('ee-site-pending'); } catch (e) { /* ignore */ }
-  }, 3000);
-})();
-</script>
+<script src="assets/js/theme-init.js?v=c9fe6c4d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳至正文</a>
@@ -143,19 +123,19 @@
       <a href="index.html">首页</a>
       <a href="archive.html">全部文章</a>
       <a href="about.html">关于</a>
-      <a href="feed.xml">RSS</a>
+      <a href="feed.xml" data-feed-trigger>RSS</a>
     </nav>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/markdown.js?v=a2ae9f8b"></script>
-<script src="assets/js/site.js?v=44de2007"></script>
+<script src="assets/js/markdown.js?v=740c30c2"></script>
+<script src="assets/js/site.js?v=b5544503"></script>
 <script src="assets/js/order.js?v=b4d71672"></script>
-<script src="assets/js/theme.js?v=4438bc78"></script>
-<script src="assets/js/app.js?v=ddbdaaba"></script>
-<script src="assets/js/enhance.js?v=9eb4cc02"></script>
-<script src="assets/js/cmdk.js?v=56ebf2c2"></script>
+<script src="assets/js/theme.js?v=95b51447"></script>
+<script src="assets/js/app.js?v=2ce5fce8"></script>
+<script src="assets/js/enhance.js?v=6280da38"></script>
+<script src="assets/js/cmdk.js?v=2460d56b"></script>
 </body>
 </html>
